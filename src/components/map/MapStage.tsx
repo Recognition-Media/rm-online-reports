@@ -72,19 +72,27 @@ export function MapStage({
   const prev = prevStep(steps, step)
   const next = nextStep(steps, step)
 
-  // Keys while a drawer is open: Escape goes back/closes; in a drawer stop, arrows move between stops.
+  const closePopup = useCallback(() => {
+    // Return focus to the pill of the stop the reader was on.
+    const last = step
+    setStep(null)
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-stop-id="${last}"]`)?.focus())
+  }, [step])
+
+  // ONE keyboard handler for every stop type (pop-up or drawer), so a single key press
+  // can never be handled twice and skip a stop. Escape closes/goes back; arrows move.
   useEffect(() => {
-    if (!selectedId) return
+    if (!step && !selectedId) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return closePanel()
-      if (!panelStop || e.altKey || e.metaKey || e.ctrlKey) return
+      if (e.key === 'Escape') return step && !panelStop ? closePopup() : closePanel()
+      if (!step || e.altKey || e.metaKey || e.ctrlKey) return
       if ((e.target as HTMLElement | null)?.tagName === 'INPUT') return
       if (e.key === 'ArrowLeft' && prev) go(prev)
       if (e.key === 'ArrowRight' && next) go(next)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [selectedId, closePanel, panelStop, prev, next, go])
+  }, [step, selectedId, panelStop, closePopup, closePanel, prev, next, go])
 
   const popupStop = stop && !stop.panel ? stop : null
 
@@ -118,17 +126,7 @@ export function MapStage({
         <StopModal
           stop={popupStop}
           labels={content.labels}
-          onClose={() => {
-            // Return focus to the pill of the stop the reader was on (or the tour button after the intro).
-            const last = step
-            setStep(null)
-            requestAnimationFrame(() => {
-              const target = document.querySelector<HTMLElement>(`[data-stop-id="${last}"]`)
-              target?.focus()
-            })
-          }}
-          onPrev={prev ? () => go(prev) : undefined}
-          onNext={next ? () => go(next) : undefined}
+          onClose={closePopup}
         />
       )}
     </section>

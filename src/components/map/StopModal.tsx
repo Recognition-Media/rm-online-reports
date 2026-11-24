@@ -9,34 +9,18 @@ import { FeatureVideo } from './FeatureVideo'
 /**
  * Large pop-up for a stop. It sits between the top bar and the bottom
  * navigation (both stay usable), over a dim layer that covers only the field.
- * Escape, × and a click on the dim layer close it; ← / → (and arrow keys) move between stops.
+ * × and a click on the dim layer close it; Escape and ← / → are handled in MapStage.
  */
 export function StopModal({
   stop,
   labels,
   onClose,
-  onPrev,
-  onNext,
 }: {
   stop: MapStop
   labels: MapContent['labels']
   onClose: () => void
-  onPrev?: () => void
-  onNext?: () => void
 }) {
-  // Keyboard: arrows move between stops wherever focus is (except inside inputs
-  // like the Q10 slider); Escape closes.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') return onClose()
-      if (e.altKey || e.metaKey || e.ctrlKey) return
-      if ((e.target as HTMLElement | null)?.tagName === 'INPUT') return
-      if (e.key === 'ArrowLeft' && onPrev) onPrev()
-      if (e.key === 'ArrowRight' && onNext) onNext()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [onClose, onPrev, onNext])
+  // Keyboard (Escape, ← / →) is handled once, in MapStage, for every kind of stop.
 
   // Move focus to the title whenever a new stop shows.
   const titleRef = useRef<HTMLHeadingElement>(null)
