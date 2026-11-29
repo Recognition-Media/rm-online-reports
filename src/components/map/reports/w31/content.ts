@@ -69,7 +69,7 @@ export const content: MapContent = {
       title: 'Made With Collective Memories',
       lead: '400 people told us what stuck with them online this year, and why.',
       stats: [
-        { value: '400', label: 'People told us what stuck', detail: '285 at Community Talks and 115 Webby Judges' },
+        { value: '400', label: 'Memories shared', detail: '285 at Community Talks and 115 Webby Judges' },
         { value: '1', label: 'Question everyone answered', detail: 'What is something from the Internet you still remember, and why?' },
         // To confirm: city count and list (answers carry event names only).
         { value: '35', label: 'Community Talks', detail: 'Across seven cities' },

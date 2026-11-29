@@ -69,3 +69,7 @@ test('method stats read as phrases, with 285 + 115 combined into 400', () => {
   assert.equal(stats[0].detail, '285 at Community Talks and 115 Webby Judges')
   assert.equal(Number(stats[0].value), 285 + 115)
 })
+
+test('the 400 stat is labelled "Memories shared"', () => {
+  assert.equal(content.sections.find((x) => x.id === 'method').stats[0].label, 'Memories shared')
+})
