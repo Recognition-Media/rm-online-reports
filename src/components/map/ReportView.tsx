@@ -7,15 +7,14 @@ import { getMapReport } from './reports'
 import { Landing } from './Landing'
 import { TopBar } from './TopBar'
 import { Ticker } from './Ticker'
-import { MapStage } from './MapStage'
+import { ScrollReport } from './ScrollReport'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
 import './map.css'
 
 /**
- * Interactive Map template. Reusable layout: a central visual with the
- * report's sections as stops around it. Report-specific pieces live in
- * ./reports/<key>/.
+ * Interactive Map template: landing, then the report as a vertical scroll of
+ * sections. Report-specific pieces live in ./reports/<key>/.
  */
 export function ReportView({ report }: { report: Report }) {
   const config = getMapReport(report.slug.current)
@@ -27,9 +26,8 @@ export function ReportView({ report }: { report: Report }) {
 
   // Once the report mounts, jump down to it.
   useEffect(() => {
-    if (entered) document.getElementById('map')?.scrollIntoView({ behavior: 'smooth' })
+    if (entered) document.getElementById('report')?.scrollIntoView({ behavior: 'smooth' })
   }, [entered])
-  const [selectedId, setSelectedId] = useState<string | null>(null)
 
   return (
     <main className={`map-root ${config.className}`}>
@@ -39,15 +37,13 @@ export function ReportView({ report }: { report: Report }) {
         content={config.content}
         onExplore={() => {
           if (!hasAccess) setShowGate(true)
-          else if (entered) document.getElementById('map')?.scrollIntoView({ behavior: 'smooth' })
+          else if (entered) document.getElementById('report')?.scrollIntoView({ behavior: 'smooth' })
           else setEntered(true)
         }}
       >
         <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
       </Landing>
-      {entered && (
-        <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
-      )}
+      {entered && <ScrollReport config={config} />}
       {showGate && (
         <SignupGate
           report={report}

@@ -20,7 +20,7 @@ export function TopBar({ content }: { content: MapContent }) {
   useEffect(() => {
     // Solid once the report section reaches the top of the screen.
     const onScroll = () => {
-      const report = document.getElementById('map')
+      const report = document.getElementById('report')
       setSolid(!!report && report.getBoundingClientRect().top <= 1)
     }
     onScroll()
