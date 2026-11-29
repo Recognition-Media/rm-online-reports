@@ -25,6 +25,10 @@ export interface Theme {
   shape: string
   line: string
   copy?: string
+  /** Theme family (8 families group the 18 themes). */
+  family?: string
+  /** Coded answers that name this theme at all (first, second or third). */
+  mentions?: number
   /** Center of the blob on the 1440×900 canvas. Omit to auto-place. */
   position?: { x: number; y: number }
   answers: ThemeAnswer[]
@@ -207,4 +211,115 @@ export function rankPole(summary: ThemeSummary, pole: Pole): ThemeStat[] {
   return summary.themes
     .filter((t) => t.pole === pole)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
+
+// ---------- Families (field organised by lead family) ----------
+
+export interface FamilyTheme extends Theme {
+  /** Share of coded answers that name this theme at all. */
+  mentionShare: number
+}
+
+export interface FamilyStat {
+  name: string
+  pole: Pole
+  color: string
+  ink: string
+  /** Coded answers whose FIRST theme is in this family. */
+  count: number
+  share: number
+  label: string
+  themes: FamilyTheme[]
+}
+
+export interface PlacedFamily extends FamilyStat {
+  x: number
+  y: number
+  r: number
+}
+
+/** Groups themes into families: a family's size = answers led by it; its themes are sized by how often they're named at all. */
+export function familyStats(themes: Theme[], total: number): FamilyStat[] {
+  const by = new Map<string, Theme[]>()
+  for (const t of themes) {
+    const k = t.family ?? t.name
+    by.set(k, [...(by.get(k) ?? []), t])
+  }
+  return [...by.entries()]
+    .map(([name, ts]) => {
+      const count = ts.reduce((s, t) => s + t.count, 0)
+      const share = total ? count / total : 0
+      return {
+        name,
+        pole: ts[0].pole,
+        color: ts[0].color,
+        ink: ts[0].ink,
+        count,
+        share,
+        label: formatShare(share),
+        themes: ts
+          .map((t) => ({ ...t, mentionShare: total ? (t.mentions ?? t.count) / total : 0 }))
+          .sort((a, b) => b.mentionShare - a.mentionShare || a.name.localeCompare(b.name)),
+      }
+    })
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
+const FAMILY_FIELD = { top: 250, bottom: 805, left: 140, right: 1300 }
+const POLE_CENTER: Record<Pole, { x: number; y: number }> = { meaning: { x: 440, y: 530 }, form: { x: 1000, y: 530 } }
+/** Starting spots around each side's centre (biggest first), mirrored for Form. */
+const SEEDS = [{ x: 0, y: -40 }, { x: 170, y: -150 }, { x: -170, y: 170 }, { x: 160, y: 190 }, { x: -170, y: -170 }]
+
+/** Places family clouds (area ∝ lead share), each on its own side of the line, inside the field, without overlap. */
+export function layoutFamilies(fams: FamilyStat[], maxR = 150): PlacedFamily[] {
+  const maxShare = Math.max(...fams.map((f) => f.share), 0.0001)
+  for (let scale = 1; scale > 0.5; scale -= 0.05) {
+    const placed: PlacedFamily[] = []
+    const seen: Record<Pole, number> = { meaning: 0, form: 0 }
+    for (const f of fams) {
+      const c = POLE_CENTER[f.pole]
+      const seed = SEEDS[seen[f.pole]++ % SEEDS.length]
+      const dir = f.pole === 'meaning' ? -1 : 1
+      placed.push({ ...f, x: c.x + seed.x * dir, y: c.y + seed.y, r: Math.max(55, maxR * scale * Math.sqrt(f.share / maxShare)) })
+    }
+    const clamp = (p: PlacedFamily) => {
+      if (p.pole === 'meaning') p.x = Math.min(Math.max(p.x, FAMILY_FIELD.left + p.r), CANVAS.divider - p.r - 8)
+      else p.x = Math.max(Math.min(p.x, FAMILY_FIELD.right - p.r), CANVAS.divider + p.r + 8)
+      p.y = Math.min(Math.max(p.y, FAMILY_FIELD.top + p.r), FAMILY_FIELD.bottom - p.r)
+    }
+    placed.forEach(clamp)
+    for (let it = 0; it < 500; it++) {
+      for (let i = 0; i < placed.length; i++)
+        for (let j = i + 1; j < placed.length; j++) {
+          const a = placed[i], b = placed[j]
+          if (a.pole !== b.pole) continue
+          const min = a.r + b.r + 6
+          let dx = b.x - a.x, dy = b.y - a.y
+          let d = Math.hypot(dx, dy)
+          if (d >= min) continue
+          if (d < 0.01) { dx = 1; dy = 0; d = 1 }
+          const push = (min - d) / 2
+          a.x -= (dx / d) * push; a.y -= (dy / d) * push
+          b.x += (dx / d) * push; b.y += (dy / d) * push
+        }
+      placed.forEach(clamp)
+    }
+    const ok = placed.every((a, i) => placed.every((b, j) => j <= i || a.pole !== b.pole || Math.hypot(a.x - b.x, a.y - b.y) >= (a.r + b.r) * 0.99))
+    if (ok) return placed.map((p) => ({ ...p, x: Math.round(p.x), y: Math.round(p.y), r: Math.round(p.r) }))
+  }
+  throw new Error('layoutFamilies: could not fit the family clouds without overlap')
+}
+
+/** Where each theme sits inside its cloud (offset from the cloud centre) and how big it is. */
+export function placeThemesInFamily(f: PlacedFamily, k = 330): { theme: FamilyTheme; dx: number; dy: number; size: number }[] {
+  const n = f.themes.length
+  const angles: Record<number, number[]> = { 1: [0], 2: [200, 20], 3: [-90, 30, 150], 4: [225, 315, 45, 135] }
+  const angs = angles[n] ?? f.themes.map((_, i) => (360 / n) * i)
+  const d = n === 1 ? 0 : f.r * (n >= 4 ? 0.46 : 0.4)
+  return f.themes.map((theme, i) => {
+    const a = (angs[i] * Math.PI) / 180
+    const size = Math.round(Math.min(k * Math.sqrt(theme.mentionShare), f.r * (n === 1 ? 1.4 : n >= 4 ? 0.95 : 1.15)))
+    return { theme, dx: Math.round(Math.cos(a) * d), dy: Math.round(Math.sin(a) * d), size: Math.max(40, size) }
+  })
 }

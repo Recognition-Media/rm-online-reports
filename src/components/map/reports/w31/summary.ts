@@ -1,4 +1,4 @@
-import { assertValidThemes, computeThemeStats, spreadPositions } from './themeMath'
+import { assertValidThemes, computeThemeStats, familyStats, layoutFamilies, spreadPositions } from './themeMath'
 import { themes } from './themes'
 import { content } from './content'
 import { fitZoom, pillRect } from '../../ringGeometry'
@@ -19,9 +19,13 @@ export const FIELD_ORIGIN = { x: 720, y: 470 }
 /** Jordana: field at 100% with the ring (was 1.2 before the ring). Smaller only if a pill would cover a blob. */
 export const MAX_FIELD_ZOOM = 1.0
 
-/** Biggest zoom at which no blob sits under a stop pill. Recomputed if data or stop positions change. */
+/** The field's 8 family clouds: size = share of answers led by the family; themes inside sized by how often they're named. */
+export const families = layoutFamilies(familyStats(themes, summary.total))
+
+/** Biggest zoom at which no family cloud sits under a stop pill. Recomputed if data or stop positions change. */
 export const fieldZoom = fitZoom(
-  summary.themes.filter((t) => t.size > 0).map((t) => ({ x: t.x, y: t.y, r: t.size / 2 })),
+  // Cloud edges are a soft glow, so pills may sit over the outer fifth of a cloud.
+  families.map((f) => ({ x: f.x, y: f.y, r: f.r * 0.8 })),
   content.stops.filter(isRingStop).map(pillRect),
   FIELD_ORIGIN,
   MAX_FIELD_ZOOM,

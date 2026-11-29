@@ -229,3 +229,24 @@
 .map-root.map-w31 .w31-pole-quote { margin: auto 0 0; padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
 .map-root.map-w31 .w31-pole-quote blockquote { margin: 0; font-family: var(--map-font-display); font-size: 21px; line-height: 1.18; }
 .map-root.map-w31 .w31-pole-quote figcaption { margin-top: 8px; font-size: 12px; }
+
+/* Family clouds (field organised by lead family) */
+.map-root.map-w31 .w31-family { position: absolute; transition: opacity 400ms ease; }
+.map-root.map-w31 .w31-family.is-dimmed { opacity: 0.18; }
+.map-root.map-w31 .w31-family-cloud {
+  position: absolute; inset: -6%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fam) 34%, transparent), color-mix(in srgb, var(--fam) 10%, transparent) 70%, transparent);
+  filter: blur(10px);
+}
+.map-root.map-w31 .w31-family-label {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); z-index: 2;
+  display: flex; align-items: baseline; gap: 8px; white-space: nowrap; pointer-events: none;
+}
+.map-root.map-w31 .w31-family-label.is-top { bottom: auto; top: -14px; }
+.map-root.map-w31 .w31-family-name { font-family: var(--map-font-body); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.map-root.map-w31 .w31-family-pct { font-family: var(--map-font-display); font-size: 30px; line-height: 1; }
+.map-root.map-w31 .w31-blob-in-family .w31-blob-name { font-size: 13px; line-height: 1.1; padding: 0 6px; text-align: center; }
+
+/* With family clouds carrying the colour, the side washes step back */
+.map-root.map-w31 .w31-wash { opacity: calc(var(--map-wash-opacity) * 0.45); }
+.map-root.map-w31 .w31-blob-in-family .w31-blob-name { font-size: 14px; }

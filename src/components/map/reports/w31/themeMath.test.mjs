@@ -133,3 +133,36 @@ test('spreadPositions never lets a blob cross the center line', async () => {
     else assert.ok(b.x - b.size / 2 >= CANVAS.divider, `${b.id} left edge ${b.x - b.size / 2}`)
   }
 })
+
+test('familyStats: families sized by lead share; themes inside sized by mention share', async () => {
+  const { familyStats } = await import('./themeMath.ts')
+  const fs = familyStats([
+    t('a', 'meaning', 30, { family: 'Feeling', mentions: 40 }),
+    t('b', 'meaning', 10, { family: 'Feeling', mentions: 20 }),
+    t('c', 'form', 60, { family: 'Invention', mentions: 80 }),
+  ], 100)
+  assert.deepEqual(fs.map((f) => [f.name, f.count, f.label]), [['Invention', 60, '60%'], ['Feeling', 40, '40%']])
+  const feeling = fs.find((f) => f.name === 'Feeling')
+  assert.equal(feeling.pole, 'meaning')
+  assert.deepEqual(feeling.themes.map((x) => [x.id, x.mentionShare]), [['a', 0.4], ['b', 0.2]])
+})
+
+test('layoutFamilies keeps every cloud on its own side and inside the field, with no overlaps', async () => {
+  const { familyStats, layoutFamilies, CANVAS } = await import('./themeMath.ts')
+  const mk = (id, pole, n, fam) => t(id, pole, n, { family: fam, mentions: n })
+  const fs = familyStats([
+    mk('a', 'meaning', 100, 'F1'), mk('b', 'meaning', 54, 'F2'), mk('c', 'meaning', 46, 'F3'), mk('d', 'meaning', 40, 'F4'),
+    mk('e', 'form', 44, 'F5'), mk('f', 'form', 40, 'F6'), mk('g', 'form', 33, 'F7'), mk('h', 'form', 19, 'F8'),
+  ], 376)
+  const out = layoutFamilies(fs)
+  for (const f of out) {
+    if (f.pole === 'meaning') assert.ok(f.x + f.r <= CANVAS.divider, `${f.name} crosses`)
+    else assert.ok(f.x - f.r >= CANVAS.divider, `${f.name} crosses`)
+  }
+  for (const a of out) for (const b of out) {
+    if (a.name >= b.name || a.pole !== b.pole) continue
+    assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= (a.r + b.r) * 0.97, `${a.name}/${b.name} overlap`)
+  }
+  const big = out.find((f) => f.name === 'F1'), small = out.find((f) => f.name === 'F8')
+  assert.ok(big.r > small.r * 2)
+})
