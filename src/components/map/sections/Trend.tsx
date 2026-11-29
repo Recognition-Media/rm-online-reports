@@ -10,7 +10,7 @@ export function Trend({ s, labels }: { s: TrendSection; labels: MapContent['labe
     <section id={s.id} className="map-section map-trend" style={{ ['--stop-color' as string]: s.color }} aria-labelledby={`${s.id}-h`}>
       <div className="map-trend-panels">
         <div className="map-trend-left">
-          <p className="map-pill map-pill-trend">{/^\d+$/.test(s.eyebrow) ? `${s.eyebrow}. ${s.name}` : s.name}</p>
+          <p className="map-pill map-pill-trend">{s.name}</p>
           <h2 id={`${s.id}-h`}>{s.headline}</h2>
           {s.copy.map((p) => <p key={p}>{p}</p>)}
           {featureVideo ? s.module && <StopModule module={s.module} /> : s.voice && <VoiceBlock voice={s.voice} labels={labels} />}

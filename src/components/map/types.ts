@@ -194,7 +194,7 @@ export interface PartSection extends SectionBase {
 /** One problem/turn section; the headline is the insight. */
 export interface TrendSection extends SectionBase {
   kind: 'trend'
-  /** e.g. "01" or "The turn". */
+  /** Internal ordering note, e.g. "1" or "The turn" (not shown; trend labels show the name only). */
   eyebrow: string
   /** Spine name, e.g. "Too Many Tabs". */
   name: string
