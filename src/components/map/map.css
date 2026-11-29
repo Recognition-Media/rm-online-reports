@@ -468,18 +468,16 @@
 .map-root .map-corner .map-btn { padding: 10px 20px; font-size: 14px; box-shadow: inset 0 0 0 1.5px var(--map-ink); }
 .map-root .map-corner a.map-btn { background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text); box-shadow: none; }
 
-/* The opening: Anthem intro layout (header, then subheader + copy) over the report art at 30%. */
-.map-root .map-question { position: relative; isolation: isolate; display: block; text-align: left; padding-block: clamp(96px, 16vh, 180px) clamp(80px, 12vh, 140px); }
+/* The opening: centered question (GT Standard Black Oblique) with the copy centered underneath, over the report art at 30%. */
+.map-root .map-question { position: relative; isolation: isolate; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .map-root .map-question::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity, 0.3); }
-.map-root .map-question h2 { max-width: 20ch; margin: 0; font-family: var(--map-font-intro); font-weight: 500; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; }
-.map-root .map-question-body { max-width: 640px; margin: clamp(56px, 10vh, 120px) 0 0 auto; margin-right: clamp(0px, 8vw, 140px); display: grid; gap: 22px; }
-.map-root .map-question-subhead { margin: 0; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
-.map-root .map-question-body p:not(.map-question-subhead) { margin: 0; font-family: var(--map-font-body); font-size: 18px; line-height: 1.75; }
+.map-root .map-question h2 { max-width: 18ch; margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.map-root .map-question-body { max-width: 640px; margin-top: clamp(40px, 7vh, 72px); display: grid; gap: 18px; }
+.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.7; }
 
 @media (max-width: 960px) {
   .map-root .map-corner { top: 16px; }
   .map-root .map-corner button.map-btn { display: none; }
   .map-root .map-dots { right: 8px; gap: 12px; }
   .map-root .map-dots-label { display: none; }
-  .map-root .map-question-body { margin: 40px 0 0; }
 }

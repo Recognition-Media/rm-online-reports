@@ -12,6 +12,6 @@ test('brand.css loads both Terminal Grotesque font files (display font for heade
   }
 })
 
-test('brand.css loads GT Standard for the question header', () => {
-  assert.match(css, /@font-face\s*\{[^}]*font-family:\s*'W31 GT Standard';[^}]*\/map\/w31\/fonts\/gt-standard-medium\.otf/)
+test('brand.css loads GT Standard Black Oblique for the question header', () => {
+  assert.match(css, /@font-face\s*\{[^}]*font-family:\s*'W31 GT Standard';[^}]*\/map\/w31\/fonts\/gt-standard-black-oblique\.otf/)
 })

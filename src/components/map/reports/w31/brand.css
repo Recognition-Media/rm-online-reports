@@ -8,8 +8,9 @@
 }
 @font-face {
   font-family: 'W31 GT Standard';
-  src: url('/map/w31/fonts/gt-standard-medium.otf') format('opentype');
-  font-weight: 500;
+  src: url('/map/w31/fonts/gt-standard-black-oblique.otf') format('opentype');
+  font-weight: 900;
+  font-style: italic;
   font-display: swap;
 }
 @font-face {
@@ -73,7 +74,7 @@
      subhead = subheaders (e.g. About the Report) → Aktiv Grotesk Bold
      body    = body copy, labels, buttons, ticker → Aktiv Grotesk */
   --map-font-display: 'W31 Terminal Grotesque', 'Aktiv Grotesk', monospace;
-  /* GT Standard: only the opening question header (Jordana, 2026-11-29). */
+  /* GT Standard L Standard Black Oblique: only the opening question header (Jordana, 2026-11-29). */
   --map-font-intro: 'W31 GT Standard', 'Aktiv Grotesk', -apple-system, sans-serif;
   --map-font-display-open: 'W31 Terminal Grotesque Open', 'W31 Terminal Grotesque', monospace;
   /* 'aktiv-grotesk' (Adobe Fonts kit in the site layout) has real Bold;
