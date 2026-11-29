@@ -173,7 +173,8 @@ export interface MethodSection extends SectionBase {
   kind: 'method'
   title: string
   lead: string
-  stats: { value: string; label: string }[]
+  /** Each reads as a phrase: value + label, with an optional detail line (Love in Collaboration pattern). */
+  stats: { value: string; label: string; detail?: string }[]
   /** One entry per paragraph. */
   copy: string[]
   answers: { project: string; why: string }[]

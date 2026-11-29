@@ -69,14 +69,14 @@ export const content: MapContent = {
       title: 'Made With Collective Memories',
       lead: '400 people told us what stuck with them online this year, and why.',
       stats: [
-        { value: '285', label: 'memories collected at Community Talks' },
-        { value: '115', label: 'Webby Judges' },
-        { value: '35', label: 'Community Talks' },
-        // To confirm: city count (answers carry event names only).
-        { value: '7', label: 'Cities' },
+        { value: '400', label: 'People told us what stuck', detail: '285 at Community Talks and 115 Webby Judges' },
+        { value: '1', label: 'Question everyone answered', detail: 'What is something from the Internet you still remember, and why?' },
+        // To confirm: city count and list (answers carry event names only).
+        { value: '35', label: 'Community Talks', detail: 'Across seven cities' },
+        { value: '18', label: 'Themes', detail: 'Sorted into Meaning and Form' },
         // To confirm: Karam, Gerde, Lopez, Nderi, Wesnaes, Green.
-        { value: '6', label: 'Expert Interviews' },
-        { value: '18', label: 'Themes' },
+        { value: '6', label: 'Expert interviews' },
+        { value: '5', label: 'Months', detail: 'July–November 2026' },
       ],
       copy: [
         "The content of this report is the result of insights gathered during a community event tour and research done between July–November 2026. Participants contributed to 'By Popular Demand' either by being interviewed, attending one of 35 Community Talks across seven cities, or answering survey questions. 285 people and 115 Webby Judges answered one overlapping question: what is something from the Internet you still remember, and why?",

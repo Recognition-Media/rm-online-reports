@@ -10,6 +10,7 @@ export function Method({ s }: { s: MethodSection }) {
           <div key={st.label}>
             <dt>{st.label}</dt>
             <dd>{st.value}</dd>
+            {st.detail && <dd className="map-method-stat-detail">{st.detail}</dd>}
           </div>
         ))}
       </dl>
