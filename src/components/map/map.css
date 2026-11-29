@@ -519,11 +519,18 @@
 /* Opener → "Made With Collective Memories": one tight gap, not two full section paddings. */
 .map-root .map-question + .map-method { padding-top: clamp(32px, 5vh, 56px); }
 
-/* Method stats (Love in Collaboration pattern): number + phrase + optional detail, each with a rule on the left. */
+/* Method stats (Love in Collaboration pattern): number + phrase + optional detail; each number sits on a brand-color highlighter. */
 .map-root .map-method-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; margin: 0 0 48px; }
-.map-root .map-method-stats div { display: flex; flex-direction: column; padding-left: 20px; border-left: 2px solid var(--map-ink); }
-.map-root .map-method-stats dd { order: 1; margin: 0; font-family: var(--map-font-display); font-size: clamp(56px, 6vw, 84px); line-height: 0.9; }
+.map-root .map-method-stats div { display: flex; flex-direction: column; }
+.map-root .map-method-stats dd { order: 1; align-self: flex-start; margin: 0; padding: 0 0.12em; font-family: var(--map-font-display); font-size: clamp(56px, 6vw, 84px); line-height: 0.9;
+  /* Brand-color highlighter behind the lower part of each number (cycles through the data colors). */
+  background: linear-gradient(transparent 55%, var(--hl, var(--map-data-1)) 55%, var(--hl, var(--map-data-1)) 92%, transparent 92%); }
+.map-root .map-method-stats div:nth-child(5n+1) { --hl: var(--map-data-2); }
+.map-root .map-method-stats div:nth-child(5n+2) { --hl: var(--map-data-3); }
+.map-root .map-method-stats div:nth-child(5n+3) { --hl: var(--map-data-1); }
+.map-root .map-method-stats div:nth-child(5n+4) { --hl: var(--map-data-4); }
+.map-root .map-method-stats div:nth-child(5n+5) { --hl: var(--map-data-5); }
 .map-root .map-method-stats dt { order: 2; margin-top: 8px; font-family: var(--map-font-body); font-size: 20px; line-height: 1.25; }
-.map-root .map-method-stats .map-method-stat-detail { order: 3; margin-top: 8px; font-family: var(--map-font-body); font-size: 15px; line-height: 1.4; color: var(--map-ink); }
+.map-root .map-method-stats .map-method-stat-detail { order: 3; align-self: auto; padding: 0; background: none; margin-top: 8px; font-family: var(--map-font-body); font-size: 15px; line-height: 1.4; color: var(--map-ink); }
 @media (max-width: 960px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .map-root .map-method-stats { grid-template-columns: 1fr; } }
