@@ -11,7 +11,7 @@ test('sections follow the agreed structure, with valid data', () => {
 })
 
 test('the side menu lists every section after the question, in order (the question itself is not listed)', () => {
-  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['Made With Collective Memories', 'Too Many Tabs', 'When Metrics Lose Meaning', 'Optimization-Maxxing', 'Cache Full', 'Core Memories', 'Part 2', 'Takeaways'])
+  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['Made With Collective Memories', 'The Attention Trap', 'When Metrics Lose Meaning', 'Optimization-Maxxing', 'Cache Full', 'Core Memories', 'Part 2', 'Takeaways'])
 })
 
 test('no section is still called Permalinks', () => {
@@ -72,4 +72,10 @@ test('method stats: 285 + 115 shown as one 400, no separate Webby Judges stat', 
 
 test('the method section has no answer wall', () => {
   assert.equal(content.sections.find((x) => x.id === 'method').answers, undefined)
+})
+
+test('trend 1 is "1. The Attention Trap" (numbers without a leading zero)', () => {
+  const trends = content.sections.filter((x) => x.kind === 'trend')
+  assert.deepEqual(trends.slice(0, 3).map((t) => t.eyebrow), ['1', '2', '3'])
+  assert.equal(trends[0].name, 'The Attention Trap')
 })

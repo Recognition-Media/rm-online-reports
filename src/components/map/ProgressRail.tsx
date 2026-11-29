@@ -31,7 +31,7 @@ export function ProgressRail({ sections, aria }: { sections: ReportSection[]; ar
   return (
     <nav className="map-dots" aria-label={aria}>
       {items.map((s, i) => {
-        const label = s.kind === 'part' ? `${s.rail} · ${s.title}` : s.kind === 'trend' && /^\d+$/.test(s.eyebrow) ? `${s.eyebrow} ${s.rail}` : s.rail
+        const label = s.kind === 'part' ? `${s.rail} · ${s.title}` : s.kind === 'trend' && /^\d+$/.test(s.eyebrow) ? `${s.eyebrow}. ${s.rail}` : s.rail
         return (
           <a
             key={s.id}
