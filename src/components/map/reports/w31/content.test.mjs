@@ -25,8 +25,9 @@ test('Too Many Tabs keeps the Lea Karam video and the 69/100 scale', () => {
   assert.equal(s.module.value, 69)
 })
 
-test('Beat 1 headline is locked', () => {
-  assert.equal(content.sections.find((x) => x.kind === 'field').headline, 'Two out of three memories came down to meaning.')
+test('Beat 1 headline is locked (GT lead-in + Terminal payoff)', () => {
+  const f = content.sections.find((x) => x.kind === 'field')
+  assert.equal(`${f.headline} ${f.payoff}`, 'Two out of three memories came down to meaning.')
 })
 
 test('five takeaways', () => {
@@ -41,7 +42,7 @@ test('trend colors are brand colors and not repeated', () => {
 
 test('the question opens like Anthem: header, subheader, then the old Part 1 copy', () => {
   const q = content.sections[0]
-  assert.equal(q.text, 'On an Internet overwhelmed with similar content, what do we remember, and why?')
+  assert.equal(`${q.text} ${q.payoff}`, 'On an Internet overwhelmed with similar content, what do we remember, and why?')
   assert.match(q.subhead, /^Previously, knowing what audiences would respond to was a guessing game\./)
   assert.equal(q.copy.length, 2)
   assert.match(q.copy[1], /^The industry is now questioning/)
@@ -54,4 +55,10 @@ test('the closing question in the opening is bold', () => {
 
 test('the method section is titled "Made With Collective Memories"', () => {
   assert.equal(content.sections.find((x) => x.id === 'method').title, 'Made With Collective Memories')
+})
+
+test('the method section leads with its finding as the headline, under the "Made With Collective Memories" label', () => {
+  const m = content.sections.find((x) => x.id === 'method')
+  assert.equal(m.title, 'Made With Collective Memories')
+  assert.equal(m.lead, '400 people told us what stuck with them online this year, and why.')
 })

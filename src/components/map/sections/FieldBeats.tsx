@@ -62,7 +62,10 @@ export function FieldBeats({ s, config }: { s: FieldSection; config: MapReportCo
   return (
     <section id={s.id} ref={sectionRef} className="map-section map-field-section" aria-labelledby={`${s.id}-h`}>
       <div className="map-beat map-beat-split">
-        <h2 id={`${s.id}-h`} className="map-beat-headline">{s.headline}</h2>
+        <h2 id={`${s.id}-h`} className="map-beat-headline">
+          <span className="map-leadin">{s.headline}</span>
+          {s.payoff && <span className="map-payoff">{s.payoff}</span>}
+        </h2>
         <div className="map-split-bar" role="img" aria-label={`${s.meaning.name} ${pct(poleShares.meaning)}, ${s.form.name} ${pct(poleShares.form)}`}>
           <span className="is-meaning" style={{ flexGrow: poleShares.meaning }} />
           <span className="is-form" style={{ flexGrow: poleShares.form }} />

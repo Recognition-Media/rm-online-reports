@@ -159,7 +159,10 @@ interface SectionBase {
 /** The report's opening (Anthem intro layout): the question as the header, then a subheader and copy. */
 export interface QuestionSection extends SectionBase {
   kind: 'question'
+  /** Lead-in, GT Standard (sentence case). */
   text: string
+  /** Payoff line after the lead-in, Terminal Grotesque caps. */
+  payoff?: string
   subhead?: string
   /** One entry per paragraph. */
   copy?: string[]
@@ -205,7 +208,10 @@ export interface QuoteSection extends SectionBase { kind: 'quote'; quote: Quote 
 /** Part 2: Beat 1 split, Beat 2 field, Beat 3 drawers. */
 export interface FieldSection extends SectionBase {
   kind: 'field'
+  /** Lead-in, GT Standard. */
   headline: string
+  /** Payoff word(s) after the lead-in, Terminal Grotesque caps. */
+  payoff?: string
   meaning: { name: string; definition: string }
   form: { name: string; definition: string }
   /** Small line under the split (what the numbers count). */

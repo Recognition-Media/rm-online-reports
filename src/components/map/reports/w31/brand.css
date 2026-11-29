@@ -53,6 +53,7 @@
   --map-data-4: var(--w31-blue);
   --map-data-5: var(--w31-green);
   --map-meaning: var(--w31-orange);
+  --map-pill-bg: var(--w31-yellow); /* labels without a trend color (Webby Talks "Chapter" pill) */
   --map-form: var(--w31-blue);
   /* Stop drawers (mockup style) */
   --map-stop-left: var(--w31-white);

@@ -54,7 +54,8 @@ export const content: MapContent = {
     {
       kind: 'question',
       id: 'question',
-      text: 'On an Internet overwhelmed with similar content, what do we remember, and why?',
+      text: 'On an Internet overwhelmed with similar content,',
+      payoff: 'what do we remember, and why?',
       subhead: 'Previously, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
       copy: [
         'Industries have become experts at optimizing creative work for engagement metrics. New tools have made it easier to recreate what already works, leaving an Internet culture that is fragmented but flat. Work on the Internet feels similar and more forgettable.',
@@ -234,7 +235,8 @@ export const content: MapContent = {
     {
       kind: 'field',
       id: 'what-sticks',
-      headline: 'Two out of three memories came down to meaning.',
+      headline: 'Two out of three memories came down to',
+      payoff: 'meaning.',
       meaning: { name: 'Meaning', definition: 'The human insight, emotion, or point of view that makes work worth remembering.' },
       form: { name: 'Form', definition: 'A shape that helps people hold onto a meaningful idea, and carry it forward into their lives.' },
       caption: "Share of 376 coded answers, by each answer's first reason. Judges and the public agree: 65% and 63%.",
