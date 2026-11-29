@@ -15,14 +15,16 @@ export function Method({ s }: { s: MethodSection }) {
         ))}
       </dl>
       <div className="map-method-copy">{s.copy.map((p) => <p key={p}>{p}</p>)}</div>
-      <ul className="map-method-answers">
-        {s.answers.map((a) => (
-          <li key={a.project}>
-            <strong>{a.project}</strong>
-            <span>“{a.why}”</span>
-          </li>
-        ))}
-      </ul>
+      {s.answers?.length ? (
+        <ul className="map-method-answers">
+          {s.answers.map((a) => (
+            <li key={a.project}>
+              <strong>{a.project}</strong>
+              <span>“{a.why}”</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   )
 }

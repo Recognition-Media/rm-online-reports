@@ -69,3 +69,7 @@ test('method stats: 285 + 115 shown as one 400, no separate Webby Judges stat', 
   assert.equal(Number(stats[0].value), 285 + 115)
   assert.equal(stats[0].label, 'Memories shared')
 })
+
+test('the method section has no answer wall', () => {
+  assert.equal(content.sections.find((x) => x.id === 'method').answers, undefined)
+})

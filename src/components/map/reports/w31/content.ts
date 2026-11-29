@@ -82,15 +82,6 @@ export const content: MapContent = {
         "The content of this report is the result of insights gathered during a community event tour and research done between July–November 2026. Participants contributed to 'By Popular Demand' either by being interviewed, attending one of 35 Community Talks across seven cities, or answering survey questions. 285 people and 115 Webby Judges answered one overlapping question: what is something from the Internet you still remember, and why?",
         "We then did a sentiment analysis of each answer, assigning one to three distinct themes from a set of 18, the most important first; themes sit in eight families and two groups, Meaning (what made the work matter) and Form (the shape that carried it). Percentages use each answer's first theme, so every answer counts once. This is an editorialized framework, not a measurement, so shares show direction rather than precision. The judge survey and six expert interviews supply the data and perspectives.",
       ],
-      // Real answers from themes.ts (one per top theme). Edit freely.
-      answers: [
-        { project: "Jimmy Kimmel's Erewhon hose-water prank", why: 'Hilarious, smart, showed how gullible consumers can be.' },
-        { project: 'GTA 6 gameplay special on Netflix', why: "I've never seen a game with it's own special on a streaming platform." },
-        { project: "Yung Lean, 'Storm' music video", why: 'The swag, the quality of execution, the unapologetic nature' },
-        { project: 'World Cup 2026', why: 'Camaraderie with strangers, national pride, different approach each brand took to be part of the conversation.' },
-        { project: 'M&S store deep-dives', why: 'So fun to see the behind the scenes of grocery store curation.' },
-        { project: 'Drake the musical', why: "Sooo catchy can't stop singing it" },
-      ],
     },
     {
       kind: 'trend',

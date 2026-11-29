@@ -177,7 +177,8 @@ export interface MethodSection extends SectionBase {
   stats: { value: string; label: string; detail?: string }[]
   /** One entry per paragraph. */
   copy: string[]
-  answers: { project: string; why: string }[]
+  /** Optional wall of real answers under the copy. */
+  answers?: { project: string; why: string }[]
 }
 
 /** Opens Part 1 or Part 2. */
