@@ -4,7 +4,6 @@ import { content } from './content'
 import { MemoryField } from './MemoryField'
 import { FieldList } from './FieldList'
 import { ThemePanel } from './ThemePanel'
-import { summary } from './summary'
 import { assertValidSections } from '../../modules/validate'
 
 // Throws on survey-number typos in content.ts (e.g. 690 for 69) so they can't ship.
@@ -16,5 +15,4 @@ export const w31: MapReportConfig = {
   Center: MemoryField,
   CenterCompact: FieldList,
   Panel: ThemePanel,
-  poleShares: { meaning: summary.poles.meaning.share, form: summary.poles.form.share },
 }

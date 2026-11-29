@@ -54,11 +54,6 @@ test('each theme family has its own color, and no two families share one', () =>
   assert.equal(new Set(all).size, 8, `families sharing a color: ${all}`)
 })
 
-test('"Two out of three" stays true: Meaning leads 60–70% of coded answers', () => {
-  const share = computeThemeStats(themes).poles.meaning.share
-  assert.ok(share >= 0.6 && share < 0.7, `Meaning is ${(share * 100).toFixed(1)}%. Update the Beat 1 headline in content.ts before shipping.`)
-})
-
 test('every theme drawer has 2–3 real answers', () => {
   for (const t of themes) assert.ok(t.answers.length >= 2 && t.answers.length <= 3, `${t.id} has ${t.answers.length}`)
 })

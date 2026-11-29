@@ -75,8 +75,6 @@ export interface MapReportConfig {
   CenterCompact: ComponentType<CenterProps>
   /** Part 2 Beat 3: the drawer for a selected theme or pole. */
   Panel: ComponentType<PanelProps>
-  /** Beat 1 numbers, calculated from the data (0–1). */
-  poleShares: { meaning: number; form: number }
 }
 
 export interface Quote {
@@ -189,6 +187,8 @@ export interface PartSection extends SectionBase {
   /** Optional name after the eyebrow, e.g. "Part 1 · <name>". */
   name?: string
   intro: string[]
+  /** Optional pull quote in the right column. */
+  quote?: Quote
 }
 
 /** One problem/turn section; the headline is the insight. */
@@ -207,17 +207,9 @@ export interface TrendSection extends SectionBase {
 
 export interface QuoteSection extends SectionBase { kind: 'quote'; quote: Quote }
 
-/** Part 2: Beat 1 split, Beat 2 field, Beat 3 drawers. */
+/** The IMP field (themes in family clouds) with insights underneath; shapes open the theme drawers. */
 export interface FieldSection extends SectionBase {
   kind: 'field'
-  /** Lead-in, GT Standard. */
-  headline: string
-  /** Payoff word(s) after the lead-in, Terminal Grotesque caps. */
-  payoff?: string
-  meaning: { name: string; definition: string }
-  form: { name: string; definition: string }
-  /** Small line under the split (what the numbers count). */
-  caption: string
   /** Tells readers the shapes open. */
   hint: string
   insights: { headline: string; line: string }[]

@@ -84,6 +84,29 @@ export const content: MapContent = {
       ],
     },
     {
+      kind: 'part',
+      id: 'part-2',
+      rail: 'What Makes Something Stick?',
+      eyebrow: 'Internet Memory Project',
+      title: 'What makes something stick?',
+      intro: [
+        'All work that sticks requires a strong meaning and form. Meaning is the human insight, emotion, or point of view that makes work worth remembering. Form is a shape that helps people hold onto a meaningful idea, and carry it forward into their lives.',
+        'We asked 400 participants what they remembered and why. Here are their answers, categorized by a few patterns kept stood out about what audiences find most meaningful, and what forms encode.',
+      ],
+      // Right column. To confirm: outline credits Sherri Green, Sundance Institute; if it is a judge answer, naming needs permission.
+      quote: { text: "Memorable work doesn't just hold my attention while I'm consuming it. I carry some part of it into my life afterward.", name: 'Sherri Green', role: 'Sundance Institute' },
+    },
+    {
+      kind: 'field',
+      id: 'what-sticks',
+      hint: 'Tap any shape to see why it sticks.',
+      insights: [
+        { headline: 'People remember people.', line: 'The second-biggest family is Presence, a real voice or a person you can feel behind the work, at 14%.' },
+        { headline: 'Form carries meaning; it rarely replaces it.', line: 'Half of Form-led answers (49%) also named a Meaning reason, versus 35% the other way round. The most common pairing is Humour + Stickiness: a joke people can repeat.' },
+        { headline: 'The public and judges remember differently.', line: 'The public led with Feeling (29%). Judges led with Substance, insight and real-world stakes (20%), then Feeling (18%) and Execution, craft (17%).' },
+      ],
+    },
+    {
       kind: 'trend',
       id: 'too-many-tabs',
       rail: 'The Attention Trap',
@@ -129,13 +152,11 @@ export const content: MapContent = {
       ],
       voice: { kind: 'quote', quote: { text: 'Craft and effectiveness are not two sides of the same coin anymore.', name: 'Matheus Faustino', role: 'Creative Director, Monks' } },
       module: {
-        type: 'split',
-        headline: 57,
-        headlineLabel: 'of Webby Judges have stopped treating views or likes as proof that work is good.',
-        parts: [
+        type: 'bars',
+        bars: [
           { label: 'Stopped, but still report on it', value: 34 },
-          { label: 'Stopped, and changed how I work', value: 23 },
           { label: 'Still read it as evidence', value: 29 },
+          { label: 'Stopped, and changed how I work', value: 23 },
           { label: 'I never did', value: 14 },
         ],
       },
@@ -205,38 +226,6 @@ export const content: MapContent = {
         },
       },
       module: { type: 'case', title: 'Case study: Vaseline Verified', body: '[TK] Listening to culture to build memory with an audience.' },
-    },
-    {
-      kind: 'quote',
-      id: 'transition',
-      // To confirm: outline credits Sherri Green, Sundance Institute. If it is a judge answer, naming needs permission.
-      quote: { text: "Memorable work doesn't just hold my attention while I'm consuming it. I carry some part of it into my life afterward.", name: 'Sherri Green', role: 'Sundance Institute' },
-    },
-    {
-      kind: 'part',
-      id: 'part-2',
-      rail: 'Part 2',
-      eyebrow: 'Part 2',
-      title: 'What makes something stick?',
-      intro: [
-        'All work that sticks requires a strong meaning and form. Meaning is the human insight, emotion, or point of view that makes work worth remembering. Form is a shape that helps people hold onto a meaningful idea, and carry it forward into their lives.',
-        'We asked 400 participants what they remembered and why. Here are their answers, categorized by a few patterns kept stood out about what audiences find most meaningful, and what forms encode.',
-      ],
-    },
-    {
-      kind: 'field',
-      id: 'what-sticks',
-      headline: 'Two out of three memories came down to',
-      payoff: 'meaning.',
-      meaning: { name: 'Meaning', definition: 'The human insight, emotion, or point of view that makes work worth remembering.' },
-      form: { name: 'Form', definition: 'A shape that helps people hold onto a meaningful idea, and carry it forward into their lives.' },
-      caption: "Share of 376 coded answers, by each answer's first reason. Judges and the public agree: 65% and 63%.",
-      hint: 'Tap any shape to see why it sticks.',
-      insights: [
-        { headline: 'People remember people.', line: 'The second-biggest family is Presence, a real voice or a person you can feel behind the work, at 14%.' },
-        { headline: 'Form carries meaning; it rarely replaces it.', line: 'Half of Form-led answers (49%) also named a Meaning reason, versus 35% the other way round. The most common pairing is Humour + Stickiness: a joke people can repeat.' },
-        { headline: 'The public and judges remember differently.', line: 'The public led with Feeling (29%). Judges led with Substance, insight and real-world stakes (20%), then Feeling (18%) and Execution, craft (17%).' },
-      ],
     },
     {
       kind: 'takeaways',

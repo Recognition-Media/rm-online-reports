@@ -12,4 +12,7 @@ const SPREAD = 1.15
 export const summary = spreadPositions(computeThemeStats(themes), SPREAD)
 
 /** The field's 8 family clouds: size = share of answers led by the family; themes inside sized by how often they're named. */
-export const families = layoutFamilies(familyStats(themes, summary.total))
+/** Biggest cloud radius on the 1440×900 canvas (was 150; enlarged 2026-11-29 so the shapes read well). */
+export const FAMILY_MAX_R = 190
+
+export const families = layoutFamilies(familyStats(themes, summary.total), FAMILY_MAX_R)

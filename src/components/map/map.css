@@ -176,9 +176,9 @@
 
 
 .map-root .map-trend h2:focus { outline: none; }
-.map-root .map-trend-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
-.map-root .map-trend-left { display: grid; gap: 16px; align-content: start; }
-.map-root .map-trend-left p { margin: 0; line-height: 1.6; }
+
+
+
 .map-root .map-trend-eyebrow { margin: 0; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
 .map-root .map-trend h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: 48px; line-height: 0.95; text-transform: uppercase; }
 .map-root .map-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -204,10 +204,10 @@
 
 
 
-.map-root .map-trend-panels { gap: 0; }
-.map-root .map-trend-left { padding: 56px 56px 48px; gap: 22px; background: var(--map-stop-paper); }
-.map-root .map-trend-left p { font-size: 18px; }
-.map-root .map-trend-right { padding: 96px 56px 48px; border-left: 1px solid color-mix(in srgb, var(--map-ink) 12%, transparent); }
+
+
+
+
 
 .map-root .map-trend h2 { font-size: 56px; line-height: 1; text-transform: none; }
 .map-root .map-trend .map-voice-quote, .map-root .map-trend .map-voice-video > blockquote { padding-top: 20px; border-top: 1.5px solid var(--map-ink); }
@@ -240,16 +240,11 @@
 
 
 
-.map-root .map-trend-panels { height: 100%; }
-.map-root .map-trend-left {
-  display: flex; flex-direction: column; gap: 16px; padding: 40px; background: var(--map-stop-left);
-  border-right: 1.5px solid color-mix(in srgb, var(--map-ink) 10%, transparent);
-}
-.map-root .map-trend-left p { font-size: 15px; line-height: 1.6; }
-.map-root .map-trend-left .map-voice { margin-top: auto; }
-.map-root .map-trend-right {
-  display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px; background: var(--map-stop-paper); border-left: 0;
-}
+
+
+
+
+
 
 .map-root .map-trend-eyebrow, .map-root .map-trend .map-mod-source {
   font-family: var(--map-font-display); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
@@ -300,15 +295,15 @@
 
 
 /* Square video at the top of the data panel (stop 01 preview) */
-.map-root .map-trend-right:has(.map-feature-video) { justify-content: flex-start; gap: 20px; }
+
 .map-root .map-feature-video { margin: 0; display: grid; gap: 8px; }
 .map-root .map-feature-video video { width: min(100%, 300px); aspect-ratio: 1 / 1; object-fit: cover; background: var(--map-ink); display: block; }
 .map-root .map-feature-video figcaption { font-size: 12px; }
 .map-root .map-feature-video strong { font-family: var(--map-font-display); font-weight: 400; font-size: 16px; }
 
 /* Feature-video stops: data module under the copy on the left; quote under the video on the right */
-.map-root .map-trend-left .map-mod { margin-top: auto; }
-.map-root .map-trend-right:has(.map-feature-video) .map-voice-quote { padding-top: 14px; }
+.map-root .map-trend-data .map-mod { margin-top: auto; }
+
 
 /* Slider question: bold, one size up */
 .map-root .map-trend .map-mod-slider .map-mod-question { font-weight: 700; font-size: 16px; line-height: 1.4; }
@@ -318,12 +313,12 @@
 .map-root .map-feature-video { position: relative; width: min(100%, 300px); }
 .map-root .map-feature-video video { cursor: pointer; }
 /* Revealed answer, compact when the module sits in the left panel under the copy */
-.map-root .map-trend-left .map-mod { gap: 12px; }
-.map-root .map-trend-left .map-mod-reveal { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: end; }
-.map-root .map-trend-left .map-mod-big { grid-row: span 2; font-size: 88px; }
-.map-root .map-trend-left .map-mod-big span { font-size: 22px; }
-.map-root .map-trend-left .map-mod-label, .map-root .map-trend-left .map-mod-guess { font-size: 13px; }
-.map-root .map-trend-left .map-mod-lines { grid-column: 1 / -1; gap: 2px; font-size: 13px; line-height: 1.45; }
+.map-root .map-trend-data .map-mod { gap: 12px; }
+.map-root .map-trend-data .map-mod-reveal { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: end; }
+.map-root .map-trend-data .map-mod-big { grid-row: span 2; font-size: 88px; }
+.map-root .map-trend-data .map-mod-big span { font-size: 22px; }
+.map-root .map-trend-data .map-mod-label, .map-root .map-trend-data .map-mod-guess { font-size: 13px; }
+.map-root .map-trend-data .map-mod-lines { grid-column: 1 / -1; gap: 2px; font-size: 13px; line-height: 1.45; }
 
 /* Always-open score scale (replaces the guessing slider) */
 .map-root .map-scale { display: grid; gap: 8px; }
@@ -341,22 +336,22 @@
 .map-root .map-voice figcaption:empty { display: none; }
 /* Card uses the full height available between the bars (was capped at 640px) */
 
-.map-root .map-trend-left { gap: 14px; padding: 36px 40px; }
-.map-root .map-trend-right { padding: 64px 40px 36px; }
-.map-root .map-trend-left .map-mod { margin-top: 4px; gap: 6px; }
-.map-root .map-trend-left .map-mod-big { font-size: 64px; }
-.map-root .map-trend-left .map-scale-track { margin: 6px 0; }
+
+
+.map-root .map-trend-data .map-mod { margin-top: 4px; gap: 6px; }
+.map-root .map-trend-data .map-mod-big { font-size: 64px; }
+.map-root .map-trend-data .map-scale-track { margin: 6px 0; }
 /* Speaker on one line under the video */
 .map-root .map-feature-video { width: min(100%, 280px); }
 .map-root .map-feature-video-bar > span { display: block; min-width: 0; font-size: 12px; line-height: 1.3; }
 .map-root .map-feature-video-bar > span > span { display: block; }
-.map-root .map-trend-left p { line-height: 1.5; }
+
 /* Feature video side: video, speaker and Watch button centered in the right panel */
-.map-root .map-trend-right:has(.map-feature-video) { align-items: center; }
+
 .map-root .map-feature-video { margin-inline: auto; }
 /* Speaker left, Watch button right, spanning the video's width (the block itself stays centered) */
 .map-root .map-feature-video-bar { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
-.map-root .map-trend-right:has(.map-feature-video) > .map-voice { width: 100%; }
+
 
 /* Takeaways finale list (ported from the old pop-up finale, 5 columns) */
 .map-root .map-takeaways .map-mod-takeaways { gap: 26px; }
@@ -389,12 +384,10 @@
 
 /* "Somewhere in between" (Jesse): each trend is the map's stop card floating over a wash of its color, with the data pinned while the copy scrolls. */
 .map-root .map-trend { background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--stop-color) 28%, transparent), transparent 75%); }
-.map-root .map-trend-panels { max-width: 1240px; margin: 0 auto; align-items: start; }
-/* Columns differ in height (align-items: start for the pinned panel), so the paper color comes from the card (gradient below). */
-@media (max-width: 720px) { .map-root .map-trend-panels { background: var(--map-stop-left); } .map-root .map-trend-right { background: var(--map-stop-paper); } }
-.map-root .map-trend-right { position: sticky; top: 40px; }
-.map-root .map-trend-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: linear-gradient(90deg, var(--map-stop-left) 50%, var(--map-stop-paper) 50%); box-shadow: 0 30px 80px color-mix(in srgb, var(--map-ink) 10%, transparent); }
-.map-root .map-trend-left, .map-root .map-trend-right { display: flex; flex-direction: column; gap: 16px; padding: 40px; }
+
+
+
+
 .map-root .map-trend h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(36px, 3.6vw, 56px); line-height: 0.98; text-transform: none; }
 
 .map-root .map-pullquote { text-align: center; }
@@ -433,9 +426,9 @@
   .map-root .map-takeaways .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-    .map-root .map-trend-panels, .map-root .map-insights, .map-root .map-method-answers { grid-template-columns: 1fr; }
-  .map-root .map-trend-right { position: static; }
-  .map-root .map-trend-left, .map-root .map-trend-right, .map-root .map-takeaways-card { padding: 24px; }
+    .map-root .map-insights, .map-root .map-method-answers { grid-template-columns: 1fr; }
+
+  .map-root .map-takeaways-card { padding: 24px; }
   .map-root .map-poles { grid-template-columns: 1fr 1fr; }
   .map-root .map-pole-num { font-size: 56px; }
   .map-root .map-field-wide { display: none; }
@@ -529,10 +522,45 @@
 
 /* ---------- Seamless sections (Jordana: no boxes; flow like Anthem SoSI / Telly Watchlist) ---------- */
 .map-root .map-trend { background: none; }
-.map-root .map-trend-panels { background: none; box-shadow: none; gap: clamp(40px, 6vw, 96px); max-width: 1240px; }
-.map-root .map-trend-left, .map-root .map-trend-right { padding: 0; background: none; border: 0; }
+
+
 .map-root .map-takeaways { background: none; }
 .map-root .map-takeaways-card { padding: 0; background: none; }
-@media (max-width: 720px) {
-  .map-root .map-trend-panels { gap: 40px; }
+
+/* ---------- One column for the whole report (2026-11-29) ----------
+   Every section shares the same left edge and width (max 1240px, centered). */
+.map-root .map-section { padding-inline: max(clamp(16px, 8vw, 120px), calc((100% - 1240px) / 2)); }
+
+/* The opening, left-aligned like Made With Collective Memories. */
+.map-root .map-question { align-items: flex-start; text-align: left; }
+.map-root .map-question h2 { max-width: 22ch; }
+.map-root .map-question .map-payoff { margin-inline: 0; }
+.map-root .map-question-body { max-width: 68ch; margin-inline: 0; }
+
+/* Part opener: text left, optional quote in the right column. */
+.map-root .map-part { max-width: none; }
+.map-root .map-part.has-quote { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.map-root .map-part-main p { max-width: 62ch; }
+.map-root .map-part-quote { margin: 0; padding-top: 20px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-part-quote blockquote { margin: 0 0 16px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.12; }
+.map-root .map-part-quote figcaption { font-size: 15px; }
+
+/* Trends flow top to bottom: pill, headline, copy, chart, voice. */
+.map-root .map-trend h2 { max-width: 22ch; margin: 0 0 24px; }
+.map-root .map-trend-copy { max-width: 68ch; display: grid; gap: 16px; }
+.map-root .map-trend-copy p { margin: 0; font-size: 18px; line-height: 1.65; }
+.map-root .map-trend-data { max-width: 760px; margin-top: 48px; }
+.map-root .map-trend-voice { max-width: 760px; margin-top: 48px; }
+.map-root .map-trend-media { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1000px; margin-top: 56px; }
+.map-root .map-trend-media .map-feature-video { margin: 0; }
+.map-root .map-trend + .map-trend { padding-top: clamp(32px, 6vh, 64px); }
+
+/* The IMP field runs wider than the text column so the shapes read well. */
+.map-root .map-field-wide { position: relative; left: 50%; width: min(calc(100vw - 96px), 1700px); transform: translateX(-50%); }
+
+@media (max-width: 860px) {
+  .map-root .map-part.has-quote, .map-root .map-trend-media { grid-template-columns: 1fr; }
+  .map-root .map-trend-media .map-feature-video { max-width: 300px; }
 }
+/* The wide, zoomed field must never make the page scroll sideways. */
+.map-root .map-report { overflow-x: clip; }

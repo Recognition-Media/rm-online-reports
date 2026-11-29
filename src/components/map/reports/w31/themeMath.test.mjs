@@ -177,3 +177,14 @@ test('missingCities lists confirmed cities no drawer answer comes from', () => {
   assert.deepEqual(missingCities(themes, ['Amsterdam', 'London']), ['London'])
   assert.deepEqual(missingCities(themes, []), [])
 })
+
+test('family clouds still fit at the report size (maxR 190): own side, inside the field, no overlaps', async () => {
+  const { familyStats, layoutFamilies, CANVAS } = await import('./themeMath.ts')
+  const { themes } = await import('./themes.ts')
+  const out = layoutFamilies(familyStats(themes, 376), 190)
+  for (const f of out) {
+    assert.ok(f.pole === 'meaning' ? f.x + f.r <= CANVAS.divider + 1 : f.x - f.r >= CANVAS.divider - 1, `${f.name} crosses the line`)
+    assert.ok(f.y - f.r >= 0 && f.y + f.r <= 900, `${f.name} leaves the field`)
+  }
+  assert.ok(Math.max(...out.map((f) => f.r)) > 160, "clouds actually grew")
+})
