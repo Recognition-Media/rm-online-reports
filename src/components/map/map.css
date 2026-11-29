@@ -376,7 +376,7 @@
   position: sticky; top: var(--map-header-height); z-index: 5; display: flex; justify-content: center; gap: 4px; flex-wrap: wrap;
   padding: 8px 16px; background: var(--map-ground); border-bottom: 1px solid color-mix(in srgb, var(--map-ink) 12%, transparent);
 }
-.map-root .map-rail a { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--map-ink); text-decoration: none; }
+.map-root .map-rail a { flex-shrink: 0; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--map-ink); text-decoration: none; }
 .map-root .map-rail a.is-current { background: var(--map-ink); color: var(--map-ground); }
 .map-root .map-rail a.map-rail-trend { font-family: var(--map-font-display); font-size: 16px; box-shadow: inset 0 0 0 1.5px var(--stop-color); }
 .map-root .map-rail a.map-rail-trend.is-current, .map-root .map-rail a.map-rail-trend:hover { background: var(--stop-color); color: var(--map-ink); }
@@ -402,8 +402,10 @@
 /* "Somewhere in between" (Jesse): each trend is the map's stop card floating over a wash of its color, with the data pinned while the copy scrolls. */
 .map-root .map-trend { background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--stop-color) 28%, transparent), transparent 75%); }
 .map-root .map-trend-panels { max-width: 1240px; margin: 0 auto; align-items: start; }
+/* Columns differ in height (align-items: start for the pinned panel), so the paper color comes from the card (gradient below). */
+@media (max-width: 720px) { .map-root .map-trend-panels { background: var(--map-stop-left); } .map-root .map-trend-right { background: var(--map-stop-paper); } }
 .map-root .map-trend-right { position: sticky; top: calc(var(--map-header-height) + 60px); }
-.map-root .map-trend-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--map-stop-left); box-shadow: 0 30px 80px color-mix(in srgb, var(--map-ink) 10%, transparent); }
+.map-root .map-trend-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: linear-gradient(90deg, var(--map-stop-left) 50%, var(--map-stop-paper) 50%); box-shadow: 0 30px 80px color-mix(in srgb, var(--map-ink) 10%, transparent); }
 .map-root .map-trend-left, .map-root .map-trend-right { display: flex; flex-direction: column; gap: 16px; padding: 40px; }
 .map-root .map-trend-tag { display: inline-block; padding: 2px 8px; margin-right: 6px; background: var(--stop-color); color: var(--map-ink); }
 .map-root .map-trend h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(36px, 3.6vw, 56px); line-height: 0.98; text-transform: none; }
