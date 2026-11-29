@@ -369,8 +369,9 @@
 
 /* ---------- Vertical report ---------- */
 .map-root .map-report { position: relative; isolation: isolate; }
-/* The report art stays on screen behind every section as the reader scrolls (30%). */
-.map-root .map-report::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity, 0.3); }
+/* Report background art: off for now (Jordana, 2026-11-29). To bring it back, restore this rule:
+   .map-root .map-report::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+     background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity, 0.3); } */
 .map-root .map-section { scroll-margin-top: 24px; padding: clamp(64px, 12vh, 140px) clamp(16px, 8vw, 120px); }
 .map-root .map-eyebrow { margin: 0 0 16px; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
 
