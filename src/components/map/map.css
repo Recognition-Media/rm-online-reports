@@ -470,7 +470,7 @@
 .map-root .map-corner a.map-btn { background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text); box-shadow: none; }
 
 /* The opening: centered question (GT Standard Black Oblique) with the copy centered underneath. */
-.map-root .map-question { position: relative; isolation: isolate; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.map-root .map-question { position: relative; isolation: isolate; box-sizing: border-box; padding-block: clamp(110px, 16vh, 170px) clamp(32px, 5vh, 56px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .map-root .map-question h2 { max-width: 24ch; margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
 .map-root .map-question-body { text-align: left; max-width: 880px; margin-top: clamp(40px, 7vh, 72px); display: grid; gap: 18px; }
 .map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-weight: 400; font-style: normal; font-size: 20px; line-height: 1.65; text-wrap: pretty; }
@@ -521,3 +521,6 @@
 .map-root .map-pullquote figure { max-width: 1000px; }
 .map-root .map-pullquote blockquote { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.06; text-wrap: balance; }
 .map-root .map-trend .map-voice blockquote { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 22px; line-height: 1.2; }
+
+/* Opener → "Made With Collective Memories": one tight gap, not two full section paddings. */
+.map-root .map-question + .map-method { padding-top: clamp(32px, 5vh, 56px); }
