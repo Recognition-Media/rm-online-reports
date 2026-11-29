@@ -183,6 +183,7 @@ export const themes: Theme[] = [
     position: { x: 416, y: 668 },
     answers: [
       { project: "Slushy Noobz", why: "They are goofy, local, and sweet. I see my friends reflected in them. They make me proud to be young in Toronto." },
+      { project: "GAP x KATSEYE dance ad", why: "As a dancer myself, the fact it was being spotlighted so heavily in the public eye and was getting such a large response" },
     ],
   },
   {
@@ -318,6 +319,7 @@ export const themes: Theme[] = [
     position: { x: 1088, y: 326 },
     answers: [
       { project: "Kit Kat's reply to the Outlook outage", why: "just smart and spiffy, easy to remember" },
+      { project: "The barcode football field", why: "A simple but great idea that could have been killed by any one of several stakeholders along the way but thankfully survived." },
     ],
   },
 ]

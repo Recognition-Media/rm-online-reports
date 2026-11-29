@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { themes } from './themes.ts'
-import { validateThemes, computeThemeStats } from './themeMath.ts'
+import { validateThemes, computeThemeStats, topThemeIds, missingCities } from './themeMath.ts'
+import { CITIES } from './cities.ts'
 
 test('seed data is valid', () => {
   assert.deepEqual(validateThemes(themes), [])
@@ -56,4 +57,17 @@ test('each theme family has its own color, and no two families share one', () =>
 test('"Two out of three" stays true: Meaning leads 60–70% of coded answers', () => {
   const share = computeThemeStats(themes).poles.meaning.share
   assert.ok(share >= 0.6 && share < 0.7, `Meaning is ${(share * 100).toFixed(1)}%. Update the Beat 1 headline in content.ts before shipping.`)
+})
+
+test('every theme drawer has 2–3 real answers', () => {
+  for (const t of themes) assert.ok(t.answers.length >= 2 && t.answers.length <= 3, `${t.id} has ${t.answers.length}`)
+})
+
+test('case studies only in the top 10 themes (ties included)', () => {
+  const top = topThemeIds(themes, 10)
+  for (const t of themes) if (t.caseStudy) assert.ok(top.has(t.id), `${t.id} is outside the top 10`)
+})
+
+test('every confirmed city is represented in at least one drawer', () => {
+  assert.deepEqual(missingCities(themes, CITIES), [])
 })

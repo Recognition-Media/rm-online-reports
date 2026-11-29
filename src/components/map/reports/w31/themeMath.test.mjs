@@ -7,8 +7,7 @@ import {
   autoPosition,
   validateThemes,
   computeThemeStats,
-  rankPole,
-} from './themeMath.ts'
+  rankPole, topThemeIds, missingCities } from './themeMath.ts'
 
 const t = (id, pole, count, extra = {}) => ({
   id, name: id, pole, count, color: '#000', ink: '#fff', shape: 'none', line: '', answers: [], ...extra,
@@ -165,4 +164,16 @@ test('layoutFamilies keeps every cloud on its own side and inside the field, wit
   }
   const big = out.find((f) => f.name === 'F1'), small = out.find((f) => f.name === 'F8')
   assert.ok(big.r > small.r * 2)
+})
+
+test('topThemeIds keeps ties at the cut-off together', () => {
+  const t = (id, count) => ({ id, count, answers: [] })
+  const ids = topThemeIds([t('a', 9), t('b', 5), t('c', 5), t('d', 1)], 2)
+  assert.deepEqual([...ids].sort(), ['a', 'b', 'c'])
+})
+
+test('missingCities lists confirmed cities no drawer answer comes from', () => {
+  const themes = [{ id: 'x', answers: [{ project: 'p', why: 'w', city: 'Amsterdam' }] }]
+  assert.deepEqual(missingCities(themes, ['Amsterdam', 'London']), ['London'])
+  assert.deepEqual(missingCities(themes, []), [])
 })

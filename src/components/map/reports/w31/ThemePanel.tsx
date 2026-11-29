@@ -54,8 +54,9 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <span className="w31-panel-swatch" style={{ background: t.color, clipPath: t.shape }} />
         <span className="w31-panel-pct">{t.label}</span>
       </div>
-      <h2 className="w31-panel-headline">{t.name}: {t.line}</h2>
+      <h2 className="w31-panel-headline">{t.headline ?? `${t.name}: ${t.line}`}</h2>
       <p className="w31-panel-copy">
+        {t.headline ? `${t.line} ` : ''}
         {t.label} of the {summary.total} coded answers led with this reason.
         {t.copy ? ` ${t.copy}` : ' [Copy TK: what it means for people making work.]'}
       </p>
@@ -64,11 +65,17 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
           <p className="w31-panel-eyebrow">What We Remembered</p>
           {t.answers.map((a) => (
             <figure key={a.project} className="w31-panel-answer">
-              <figcaption>{a.project}</figcaption>
+              <figcaption>{a.project}{a.city ? ` · ${a.city}` : ''}</figcaption>
               <blockquote>“{a.why}”</blockquote>
             </figure>
           ))}
         </>
+      )}
+      {t.caseStudy && (
+        <div className="map-mod map-mod-case">
+          <h3>{t.caseStudy.title}</h3>
+          <p>{t.caseStudy.body}</p>
+        </div>
       )}
     </SidePanel>
   )
