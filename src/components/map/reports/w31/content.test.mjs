@@ -1,47 +1,40 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { content, poleCopy } from './content.ts'
-import { validateStops } from '../../modules/validate.ts'
-import { pillRect } from '../../ringGeometry.ts'
+import { content } from './content.ts'
+import { validateSections } from '../../modules/validate.ts'
 
-const ringStops = content.stops.filter((s) => s.ring !== false)
+const ids = content.sections.map((s) => s.id)
 
-test('eight stops, numbered 01–08 in tour order (06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
-  assert.deepEqual(content.stops.map((s) => s.number), ['01', '02', '03', '04', '05', '06', '07', '08'])
-  assert.deepEqual(content.stops.slice(5, 7).map((s) => s.panel), ['pole:meaning', 'pole:form'])
-  assert.deepEqual(validateStops(content.stops), [])
+test('sections follow the agreed structure, with valid data', () => {
+  assert.deepEqual(ids, ['question', 'method', 'part-1', 'too-many-tabs', 'metrics', 'optimization', 'cache-full', 'core-memories', 'transition', 'part-2', 'what-sticks', 'takeaways'])
+  assert.deepEqual(validateSections(content.sections), [])
 })
 
-test('the Q10 slider uses 69 for now', () => {
-  const slider = content.stops.find((s) => s.module?.type === 'slider')
-  assert.equal(slider.module.value, 69)
+test('the rail links the landmarks and each trend, in order', () => {
+  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['The Question', 'How We Answered', 'Part 1', '01', '02', '03', 'Bridge', 'Turn', 'Part 2', 'Takeaways'])
 })
 
-test('Takeaways is the last stop and is a takeaways module', () => {
-  assert.equal(content.stops.at(-1).module.type, 'takeaways')
-  assert.equal(content.stops.at(-1).number, '08')
+test('no section is still called Permalinks', () => {
+  assert.ok(!JSON.stringify(content.sections).includes('Permalinks'))
 })
 
-test('both poles have copy entries', () => {
-  for (const p of ['meaning', 'form']) assert.ok(poleCopy[p] && poleCopy[p].definition.length > 0, p)
+test('Too Many Tabs keeps the Lea Karam video and the 69/100 scale', () => {
+  const s = content.sections.find((x) => x.id === 'too-many-tabs')
+  assert.equal(s.voice.video.speaker, 'Lea Karam')
+  assert.match(s.voice.video.src, /^https:\/\/cdn\.sanity\.io\//)
+  assert.equal(s.module.value, 69)
 })
 
-test('stop pills never overlap each other', () => {
-  const rects = ringStops.map(pillRect)
-  for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
-    const a = rects[i], b = rects[j]
-    const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y
-    assert.ok(apart, `${ringStops[i].number} overlaps ${ringStops[j].number}`)
-  }
+test('Beat 1 headline is locked', () => {
+  assert.equal(content.sections.find((x) => x.kind === 'field').headline, 'Two out of three memories came down to meaning.')
 })
 
-test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
-  assert.deepEqual(ringStops.map((s) => s.number), ['01', '02', '03', '04', '05', '08'])
+test('five takeaways', () => {
+  assert.equal(content.sections.at(-1).module.items.length, 5)
 })
 
-test('each ring stop has its own brand color; the five lead colors come first', () => {
-  const colors = ringStops.map((s) => s.color)
-  assert.equal(new Set(colors).size, ringStops.length)
+test('trend colors are brand colors and not repeated', () => {
+  const colors = content.sections.filter((s) => s.kind === 'trend').map((s) => s.color)
+  assert.equal(new Set(colors).size, colors.length)
   for (const c of colors) assert.match(c, /^var\(--w31-(pink|orange|yellow|blue|green|watermelon|forest)\)$/)
-  assert.deepEqual(colors.slice(0, 5).sort(), ['var(--w31-blue)', 'var(--w31-green)', 'var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)'])
 })
