@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Turn the W31 "By Popular Demand" report from a ring, pop-up and tour layout into a vertical scroll narrative: landing, the question, how we answered, Part 1, the turn, a quote, Part 2 (three beats) and takeaways.
+**Goal:** Turn the W31 "By Popular Demand" report from a ring, pop-up and tour layout into a vertical scroll narrative: landing, the question, how we answered, Part 1, the turn, a quote, Part 2, "What makes something stick?" (three beats) and takeaways.
 
 **Architecture:** The `map` template keeps its id, landing, top bar, sign-up gate, data modules, video and voice blocks. `MapStage`, the ring, the pop-up and the tour bar are replaced by `ScrollReport`, which renders an ordered `sections` list from `content.ts`, plus a slim sticky progress rail. Part 2 is one template section, `FieldBeats`: Beat 1 is a static 64/36 split, Beat 2 is the report's family-cloud field (with a list version on phones), and Beat 3 is the existing theme drawer. All copy stays in `content.ts` and `themes.ts`.
 
@@ -179,7 +179,7 @@ export interface PartSection extends SectionBase {
   kind: 'part'
   eyebrow: string
   title: string
-  /** Spine name, e.g. "Permalinks". */
+  /** Optional name after the eyebrow, e.g. "Part 1 · <name>". */
   name?: string
   intro: string[]
 }
@@ -293,7 +293,7 @@ git commit -m "feat(map): section types and validation for the vertical W31 repo
 
 **Interfaces:**
 - Consumes: `ReportSection` types and `validateSections` from Task 1.
-- Produces: `content.sections` with ids `question`, `method`, `part-1`, `too-many-tabs`, `metrics`, `optimization`, `cache-full`, `core-memories`, `transition`, `part-2`, `permalinks`, `takeaways`; `poleCopy` (pole drawers only).
+- Produces: `content.sections` with ids `question`, `method`, `part-1`, `too-many-tabs`, `metrics`, `optimization`, `cache-full`, `core-memories`, `transition`, `part-2`, `what-sticks`, `takeaways`; `poleCopy` (pole drawers only).
 
 - [ ] **Step 1: Write the failing test.** Replace `content.test.mjs` with:
 
@@ -306,12 +306,16 @@ import { validateSections } from '../../modules/validate.ts'
 const ids = content.sections.map((s) => s.id)
 
 test('sections follow the agreed structure, with valid data', () => {
-  assert.deepEqual(ids, ['question', 'method', 'part-1', 'too-many-tabs', 'metrics', 'optimization', 'cache-full', 'core-memories', 'transition', 'part-2', 'permalinks', 'takeaways'])
+  assert.deepEqual(ids, ['question', 'method', 'part-1', 'too-many-tabs', 'metrics', 'optimization', 'cache-full', 'core-memories', 'transition', 'part-2', 'what-sticks', 'takeaways'])
   assert.deepEqual(validateSections(content.sections), [])
 })
 
-test('the rail links the five landmarks, in order', () => {
-  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['The Question', 'How We Answered', 'Part 1', 'Part 2', 'Takeaways'])
+test('the rail links the landmarks and each trend, in order', () => {
+  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['The Question', 'How We Answered', 'Part 1', '01', '02', '03', 'Bridge', 'Turn', 'Part 2', 'Takeaways'])
+})
+
+test('no section is still called Permalinks', () => {
+  assert.ok(!JSON.stringify(content.sections).includes('Permalinks'))
 })
 
 test('Too Many Tabs keeps the Lea Karam video and the 69/100 scale', () => {
@@ -405,6 +409,7 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
     {
       kind: 'trend',
       id: 'too-many-tabs',
+      rail: '01',
       eyebrow: '01',
       name: 'Too Many Tabs',
       headline: 'It has never been easier to be seen, or harder to be remembered.',
@@ -437,6 +442,7 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
     {
       kind: 'trend',
       id: 'metrics',
+      rail: '02',
       eyebrow: '02',
       name: 'When Metrics Lose Meaning',
       headline: '57% of Webby Judges are losing trust in views or likes as proof that work is good.',
@@ -460,6 +466,7 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
     {
       kind: 'trend',
       id: 'optimization',
+      rail: '03',
       eyebrow: '03',
       name: 'Optimization-Maxxing',
       headline: 'Immediate audience feedback has moved into the creative process; brands and creators alike are optimization-maxxing.',
@@ -481,6 +488,7 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
     {
       kind: 'trend',
       id: 'cache-full',
+      rail: 'Bridge',
       eyebrow: 'The bridge',
       name: 'Cache Full',
       headline: 'A view count proves distribution, not memory.',
@@ -501,6 +509,7 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
     {
       kind: 'trend',
       id: 'core-memories',
+      rail: 'Turn',
       eyebrow: 'The turn',
       name: 'Core Memories',
       headline: 'Attention is the entry point. Encoding memory is what makes attention matter - it shapes future choices through building a long-term relationship.',
@@ -532,7 +541,6 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
       rail: 'Part 2',
       eyebrow: 'Part 2',
       title: 'What makes something stick?',
-      name: 'Permalinks',
       intro: [
         'All work that sticks requires a strong meaning and form. Meaning is the human insight, emotion, or point of view that makes work worth remembering. Form is a shape that helps people hold onto a meaningful idea, and carry it forward into their lives.',
         'We asked 400 participants what they remembered and why. Here are their answers, categorized by a few patterns kept stood out about what audiences find most meaningful, and what forms encode.',
@@ -540,7 +548,7 @@ Expected: content test FAILS (`content.sections` is undefined). The themes guard
     },
     {
       kind: 'field',
-      id: 'permalinks',
+      id: 'what-sticks',
       headline: 'Two out of three memories came down to meaning.',
       meaning: { name: 'Meaning', definition: 'The human insight, emotion, or point of view that makes work worth remembering.' },
       form: { name: 'Form', definition: 'A shape that helps people hold onto a meaningful idea, and carry it forward into their lives.' },
@@ -696,7 +704,15 @@ export function ProgressRail({ sections, aria }: { sections: ReportSection[]; ar
   return (
     <nav className="map-rail" aria-label={aria}>
       {items.map((s, i) => (
-        <a key={s.id} href={`#${s.id}`} className={i === active ? 'is-current' : undefined} aria-current={i === active ? 'location' : undefined}>
+        <a
+          key={s.id}
+          href={`#${s.id}`}
+          // Trend links are colored chips, like the old map pills ("somewhere in between" the map and a report).
+          className={[s.kind === 'trend' ? 'map-rail-trend' : '', i === active ? 'is-current' : ''].join(' ').trim() || undefined}
+          style={s.kind === 'trend' ? { ['--stop-color' as string]: s.color } : undefined}
+          aria-current={i === active ? 'location' : undefined}
+          aria-label={s.kind === 'trend' ? `${s.rail}: ${s.name}` : undefined}
+        >
           {s.rail}
         </a>
       ))}
@@ -706,7 +722,7 @@ export function ProgressRail({ sections, aria }: { sections: ReportSection[]; ar
 ```
 
 - [ ] **Step 6: Lint and commit.**
-Run: `npx eslint src/components/map/rail.ts src/components/map/ProgressRail.tsx`
+Run: `npx eslint src/components/map/rail.ts src/components/map/ProgressRail.tsx` (the `s.color`/`s.name` reads narrow on `s.kind === 'trend'`)
 Expected: no errors.
 
 ```bash
@@ -1326,6 +1342,8 @@ Expected: no output.
 }
 .map-root .map-rail a { padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--map-ink); text-decoration: none; }
 .map-root .map-rail a.is-current { background: var(--map-ink); color: var(--map-ground); }
+.map-root .map-rail a.map-rail-trend { font-family: var(--map-font-display); font-size: 16px; box-shadow: inset 0 0 0 1.5px var(--stop-color); }
+.map-root .map-rail a.map-rail-trend.is-current, .map-root .map-rail a.map-rail-trend:hover { background: var(--stop-color); color: var(--map-ink); }
 
 .map-root .map-question { min-height: calc(100vh - var(--map-header-height) - 44px); display: grid; place-items: center; text-align: center; box-sizing: border-box; }
 .map-root .map-question h2 { margin: 0; max-width: 16ch; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(44px, 7vw, 104px); line-height: 0.92; text-wrap: balance; }
@@ -1345,6 +1363,10 @@ Expected: no output.
 .map-root .map-part h2 { margin: 0 0 24px; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; }
 .map-root .map-part p { margin: 0 0 16px; font-size: 18px; line-height: 1.6; }
 
+/* "Somewhere in between" (Jesse): each trend is the map's stop card floating over a wash of its color, with the data pinned while the copy scrolls. */
+.map-root .map-trend { background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--stop-color) 28%, transparent), transparent 75%); }
+.map-root .map-trend-panels { max-width: 1240px; margin: 0 auto; align-items: start; }
+.map-root .map-trend-right { position: sticky; top: calc(var(--map-header-height) + 60px); }
 .map-root .map-trend-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--map-stop-left); box-shadow: 0 30px 80px color-mix(in srgb, var(--map-ink) 10%, transparent); }
 .map-root .map-trend-left, .map-root .map-trend-right { display: flex; flex-direction: column; gap: 16px; padding: 40px; }
 .map-root .map-trend-tag { display: inline-block; padding: 2px 8px; margin-right: 6px; background: var(--stop-color); color: var(--map-ink); }
@@ -1389,6 +1411,7 @@ Expected: no output.
 @media (max-width: 720px) {
   .map-root .map-rail { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; }
   .map-root .map-trend-panels, .map-root .map-insights, .map-root .map-method-answers { grid-template-columns: 1fr; }
+  .map-root .map-trend-right { position: static; }
   .map-root .map-trend-left, .map-root .map-trend-right, .map-root .map-takeaways-card { padding: 24px; }
   .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .map-root .map-poles { grid-template-columns: 1fr 1fr; }
@@ -1436,7 +1459,9 @@ Expected: build succeeds and `out/by-popular-demand/index.html` exists. Restart 
 
 - [ ] **Step 3: Browser check at 1440×900** (http://localhost:3000/by-popular-demand/). Confirm each item and screenshot any failure:
   - Clicking "See What Stuck" (gate or signed-up) scrolls to the question. The top bar turns solid once the report starts.
-  - The rail highlights The Question → How We Answered → Part 1 → Part 2 → Takeaways while scrolling. At the very bottom, Takeaways is highlighted. Rail links jump to the section, and its heading isn't hidden under the bar.
+  - The rail highlights The Question → How We Answered → Part 1 → 01 … Turn → Part 2 → Takeaways while scrolling; trend chips are outlined in their color and fill when current.
+  - Each trend card floats over a wash of its color, and the right (data) panel stays pinned while the left copy scrolls.
+  - No "Permalinks" anywhere; Part 2 reads "Part 2 / What makes something stick?". At the very bottom, Takeaways is highlighted. Rail links jump to the section, and its heading isn't hidden under the bar.
   - Too Many Tabs: video plays and pauses, and the score scale shows 69 on the left.
   - Part 2: the headline, the 64/36 bar and numbers are static (no motion). Shapes open drawers. Escape closes a drawer and focus returns to the shape. The Meaning/Form labels open the pole drawers.
   - Takeaways: five items on the landing-art background.
