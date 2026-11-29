@@ -10,8 +10,8 @@ test('sections follow the agreed structure, with valid data', () => {
   assert.deepEqual(validateSections(content.sections), [])
 })
 
-test('the rail links the landmarks and each trend, in order', () => {
-  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['The Question', 'How We Answered', 'Part 1', '01', '02', '03', 'Bridge', 'Turn', 'Part 2', 'Takeaways'])
+test('the side menu lists every section after the question, in order (the question itself is not listed)', () => {
+  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['How We Answered', 'Part 1', 'Too Many Tabs', 'When Metrics Lose Meaning', 'Optimization-Maxxing', 'Cache Full', 'Core Memories', 'Part 2', 'Takeaways'])
 })
 
 test('no section is still called Permalinks', () => {

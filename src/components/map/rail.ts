@@ -12,3 +12,17 @@ export function activeIndex(tops: number[], probe: number, atBottom: boolean): n
   })
   return active
 }
+
+/**
+ * Which rail item to highlight as the "group" for the active item: a trend
+ * belongs to the nearest Part heading above it (so "Part 1" stays lit while
+ * reading 01–03). Everything else is its own group.
+ */
+export function groupIndex(kinds: string[], active: number): number {
+  if (active < 0 || kinds[active] !== 'trend') return active
+  for (let i = active - 1; i >= 0; i--) {
+    if (kinds[i] === 'part') return i
+    if (kinds[i] !== 'trend') break
+  }
+  return active
+}

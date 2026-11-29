@@ -54,7 +54,6 @@ export const content: MapContent = {
     {
       kind: 'question',
       id: 'question',
-      rail: 'The Question',
       text: 'On an Internet overwhelmed with similar content, what do we remember, and why?',
     },
     {
@@ -101,7 +100,7 @@ export const content: MapContent = {
     {
       kind: 'trend',
       id: 'too-many-tabs',
-      rail: '01',
+      rail: 'Too Many Tabs',
       eyebrow: '01',
       name: 'Too Many Tabs',
       headline: 'It has never been easier to be seen, or harder to be remembered.',
@@ -134,7 +133,7 @@ export const content: MapContent = {
     {
       kind: 'trend',
       id: 'metrics',
-      rail: '02',
+      rail: 'When Metrics Lose Meaning',
       eyebrow: '02',
       name: 'When Metrics Lose Meaning',
       headline: '57% of Webby Judges are losing trust in views or likes as proof that work is good.',
@@ -158,7 +157,7 @@ export const content: MapContent = {
     {
       kind: 'trend',
       id: 'optimization',
-      rail: '03',
+      rail: 'Optimization-Maxxing',
       eyebrow: '03',
       name: 'Optimization-Maxxing',
       headline: 'Immediate audience feedback has moved into the creative process; brands and creators alike are optimization-maxxing.',
@@ -180,7 +179,7 @@ export const content: MapContent = {
     {
       kind: 'trend',
       id: 'cache-full',
-      rail: 'Bridge',
+      rail: 'Cache Full',
       eyebrow: 'The bridge',
       name: 'Cache Full',
       headline: 'A view count proves distribution, not memory.',
@@ -201,7 +200,7 @@ export const content: MapContent = {
     {
       kind: 'trend',
       id: 'core-memories',
-      rail: 'Turn',
+      rail: 'Core Memories',
       eyebrow: 'The turn',
       name: 'Core Memories',
       headline: 'Attention is the entry point. Encoding memory is what makes attention matter - it shapes future choices through building a long-term relationship.',

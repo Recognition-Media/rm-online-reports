@@ -20,29 +20,32 @@ export function ReportView({ report }: { report: Report }) {
   const config = getMapReport(report.slug.current)
   const { hasAccess, grantAccess } = useReportAccess(report)
   const [showGate, setShowGate] = useState(false)
-  // Until the reader clicks Explore (and signs up, if needed) the report isn't
-  // on the page at all, so the landing can't be scrolled past (Anthem pattern).
+  // Until the reader clicks Explore (and signs up, if needed) the report isn't on the
+  // page; after that the landing is removed, so neither can be scrolled into the other.
   const [entered, setEntered] = useState(false)
 
-  // Once the report mounts, jump down to it.
+  // Once in, the landing is gone (no scrolling back up to it): start the report at the top.
   useEffect(() => {
-    if (entered) document.getElementById('report')?.scrollIntoView({ behavior: 'smooth' })
+    if (entered) window.scrollTo(0, 0)
   }, [entered])
 
   return (
     <main className={`map-root ${config.className}`}>
       <AnalyticsScripts report={report} />
-      <TopBar content={config.content} />
-      <Landing
-        content={config.content}
-        onExplore={() => {
-          if (!hasAccess) setShowGate(true)
-          else if (entered) document.getElementById('report')?.scrollIntoView({ behavior: 'smooth' })
-          else setEntered(true)
-        }}
-      >
-        <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
-      </Landing>
+      {!entered && (
+        <>
+          <TopBar content={config.content} />
+          <Landing
+            content={config.content}
+            onExplore={() => {
+              if (!hasAccess) setShowGate(true)
+              else setEntered(true)
+            }}
+          >
+            <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
+          </Landing>
+        </>
+      )}
       {entered && <ScrollReport config={config} />}
       {showGate && (
         <SignupGate

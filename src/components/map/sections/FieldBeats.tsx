@@ -35,8 +35,8 @@ export function FieldBeats({ s, config }: { s: FieldSection; config: MapReportCo
   useEffect(() => {
     const el = sectionRef.current
     if (!selectedId || !el) return
-    // "In Part 2" = the section reaches the top 40% of the screen. At the very bottom of the page
-    // the end of Part 2 still shows under Takeaways, so a plain visibility check never fires.
+    // "In Part 2" = the section covers the band 20–40% down the screen. At the very bottom of the
+    // page the end of Part 2 still peeks above Takeaways, so a plain visibility check never fires.
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) {
@@ -44,8 +44,7 @@ export function FieldBeats({ s, config }: { s: FieldSection; config: MapReportCo
           opener.current = null
         }
       },
-      // -140px on top: the part hidden under the top bar and rail doesn't count.
-      { rootMargin: '-140px 0px -60% 0px' },
+      { rootMargin: '-20% 0px -60% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
