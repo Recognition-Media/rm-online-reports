@@ -55,6 +55,11 @@ export const content: MapContent = {
       kind: 'question',
       id: 'question',
       text: 'On an Internet overwhelmed with similar content, what do we remember, and why?',
+      subhead: 'Previously, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
+      copy: [
+        'Industries have become experts at optimizing creative work for engagement metrics. New tools have made it easier to recreate what already works, leaving an Internet culture that is fragmented but flat. Work on the Internet feels similar and more forgettable.',
+        'The industry is now questioning what the numbers they have become experts at optimizing for really mean. So we set out to ask ourselves, and our community, "on an Internet built to capture attention, what does it take to make work that isn\'t just seen but remembered?"',
+      ],
     },
     {
       kind: 'method',
@@ -84,17 +89,6 @@ export const content: MapContent = {
         { project: 'World Cup 2026', why: 'Camaraderie with strangers, national pride, different approach each brand took to be part of the conversation.' },
         { project: 'M&S store deep-dives', why: 'So fun to see the behind the scenes of grocery store curation.' },
         { project: 'Drake the musical', why: "Sooo catchy can't stop singing it" },
-      ],
-    },
-    {
-      kind: 'part',
-      id: 'part-1',
-      rail: 'Part 1',
-      eyebrow: 'Part 1',
-      title: 'The problem',
-      intro: [
-        'Previously, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone; industries have become experts at optimizing creative work for engagement metrics. New tools have made it easier to recreate what already works, leaving an Internet culture that is fragmented but flat. Work on the Internet feels similar and more forgettable.',
-        'The industry is now questioning what the numbers they have become experts at optimizing for really mean. So we set out to ask ourselves, and our community, "on an Internet built to capture attention, what does it take to make work that isn\'t just seen but remembered?"',
       ],
     },
     {

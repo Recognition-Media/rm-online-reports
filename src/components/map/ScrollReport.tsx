@@ -16,7 +16,7 @@ export function ScrollReport({ config }: { config: MapReportConfig }) {
   const { sections, rail } = config.content
   return (
     <div id="report" className="map-report">
-      <ProgressRail sections={sections} aria={rail.aria} title={config.content.reportTitle} />
+      <ProgressRail sections={sections} aria={rail.aria} />
       {/* Anthem-style floating buttons, top right, instead of a top bar. */}
       <NavButtons nav={config.content.landing.nav} className="map-nav map-corner" panelId="map-info-report" />
       <div className="map-report-body">

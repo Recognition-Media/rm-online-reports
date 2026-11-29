@@ -156,8 +156,14 @@ interface SectionBase {
   rail?: string
 }
 
-/** Full-screen question. */
-export interface QuestionSection extends SectionBase { kind: 'question'; text: string }
+/** The report's opening (Anthem intro layout): the question as the header, then a subheader and copy. */
+export interface QuestionSection extends SectionBase {
+  kind: 'question'
+  text: string
+  subhead?: string
+  /** One entry per paragraph. */
+  copy?: string[]
+}
 
 /** How we answered: numbers, method and a wall of real answers. */
 export interface MethodSection extends SectionBase {
