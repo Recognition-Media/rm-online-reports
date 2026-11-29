@@ -11,7 +11,7 @@ test('sections follow the agreed structure, with valid data', () => {
 })
 
 test('the side menu lists every section after the question, in order (the question itself is not listed)', () => {
-  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['How We Answered', 'Too Many Tabs', 'When Metrics Lose Meaning', 'Optimization-Maxxing', 'Cache Full', 'Core Memories', 'Part 2', 'Takeaways'])
+  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['Made With Collective Memories', 'Too Many Tabs', 'When Metrics Lose Meaning', 'Optimization-Maxxing', 'Cache Full', 'Core Memories', 'Part 2', 'Takeaways'])
 })
 
 test('no section is still called Permalinks', () => {
@@ -50,4 +50,8 @@ test('the question opens like Anthem: header, subheader, then the old Part 1 cop
 
 test('the closing question in the opening is bold', () => {
   assert.ok(content.sections[0].copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
+})
+
+test('the method section is titled "Made With Collective Memories"', () => {
+  assert.equal(content.sections.find((x) => x.id === 'method').title, 'Made With Collective Memories')
 })

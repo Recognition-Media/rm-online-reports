@@ -165,7 +165,7 @@ export interface QuestionSection extends SectionBase {
   copy?: string[]
 }
 
-/** How we answered: numbers, method and a wall of real answers. */
+/** Method section ("Made With Collective Memories" in W31): numbers, method and a wall of real answers. */
 export interface MethodSection extends SectionBase {
   kind: 'method'
   title: string

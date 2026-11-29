@@ -376,7 +376,7 @@
 
 
 
-.map-root .map-method-lead { margin: 0 0 40px; max-width: 22ch; font-family: var(--map-font-display); font-size: clamp(36px, 4.5vw, 64px); line-height: 0.95; }
+.map-root .map-method-lead { margin: 0 0 40px; max-width: 46ch; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 20px; line-height: 1.5; }
 .map-root .map-method-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; }
 .map-root .map-method-stats div { display: flex; flex-direction: column-reverse; gap: 6px; padding-top: 12px; border-top: 1.5px solid var(--map-ink); }
 .map-root .map-method-stats dd { margin: 0; font-family: var(--map-font-display); font-size: 56px; line-height: 0.85; }
@@ -483,3 +483,17 @@
   .map-root .map-dots { right: 8px; gap: 12px; }
   .map-root .map-dots-label { display: none; }
 }
+
+/* Section headers: GT Standard L Black Oblique (Jordana, 2026-11-29). Data numbers and small labels stay Terminal Grotesque. */
+.map-root .map-section-title,
+.map-root .map-trend h2,
+.map-root .map-part h2,
+.map-root .map-beat-headline,
+.map-root .map-takeaways .map-mod-takeaways h2 {
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; line-height: 1.02; text-transform: none;
+}
+.map-root .map-section-title { margin: 0 0 20px; max-width: 22ch; font-size: clamp(40px, 5vw, 72px); text-wrap: balance; }
+.map-root .map-trend h2 { font-size: clamp(30px, 3vw, 46px); }
+.map-root .map-part h2 { font-size: clamp(42px, 5.4vw, 80px); }
+.map-root .map-beat-headline { font-size: clamp(40px, 5.4vw, 84px); }
+.map-root .map-takeaways .map-mod-takeaways h2 { font-size: clamp(36px, 4.4vw, 60px); }

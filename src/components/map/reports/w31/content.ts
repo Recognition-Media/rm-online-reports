@@ -64,8 +64,8 @@ export const content: MapContent = {
     {
       kind: 'method',
       id: 'method',
-      rail: 'How We Answered',
-      title: 'How we answered',
+      rail: 'Made With Collective Memories',
+      title: 'Made With Collective Memories',
       lead: '400 people told us what stuck with them online this year, and why.',
       stats: [
         { value: '285', label: 'memories collected at Community Talks' },
