@@ -47,3 +47,7 @@ test('the question opens like Anthem: header, subheader, then the old Part 1 cop
   assert.match(q.copy[1], /^The industry is now questioning/)
   assert.ok(!content.sections.some((s) => s.id === 'part-1'))
 })
+
+test('the closing question in the opening is bold', () => {
+  assert.ok(content.sections[0].copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
+})

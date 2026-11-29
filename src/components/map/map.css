@@ -368,7 +368,9 @@
 @media (max-width: 1100px) { .map-root .map-takeaways .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- Vertical report ---------- */
-.map-root .map-report { position: relative; }
+.map-root .map-report { position: relative; isolation: isolate; }
+/* The report art stays on screen behind every section as the reader scrolls (30%). */
+.map-root .map-report::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity, 0.3); }
 .map-root .map-section { scroll-margin-top: 24px; padding: clamp(64px, 12vh, 140px) clamp(16px, 8vw, 120px); }
 .map-root .map-eyebrow { margin: 0 0 16px; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
 
@@ -468,12 +470,13 @@
 .map-root .map-corner .map-btn { padding: 10px 20px; font-size: 14px; box-shadow: inset 0 0 0 1.5px var(--map-ink); }
 .map-root .map-corner a.map-btn { background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text); box-shadow: none; }
 
-/* The opening: centered question (GT Standard Black Oblique) with the copy centered underneath, over the report art at 30%. */
+/* The opening: centered question (GT Standard Black Oblique) with the copy centered underneath. */
 .map-root .map-question { position: relative; isolation: isolate; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.map-root .map-question::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity, 0.3); }
-.map-root .map-question h2 { max-width: 18ch; margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
-.map-root .map-question-body { max-width: 640px; margin-top: clamp(40px, 7vh, 72px); display: grid; gap: 18px; }
-.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.7; }
+.map-root .map-question h2 { max-width: 24ch; margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.map-root .map-question-body { max-width: 880px; margin-top: clamp(40px, 7vh, 72px); display: grid; gap: 18px; }
+.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.7; text-wrap: pretty; }
+.map-root .map-question-body .map-question-subhead { text-wrap: balance; }
+.map-root .map-question-body .map-question-subhead, .map-root .map-question-body strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 
 @media (max-width: 960px) {
   .map-root .map-corner { top: 16px; }
