@@ -511,7 +511,7 @@
 .map-root .map-beat-headline .map-payoff { font-size: clamp(72px, 11vw, 168px); }
 
 .map-root .map-takeaways .map-mod-takeaways h2 { font-family: var(--map-font-display); font-weight: 400; font-style: normal; letter-spacing: 0; text-transform: uppercase; font-size: clamp(40px, 5vw, 76px); line-height: 0.92; max-width: 16ch; }
-.map-root .map-takeaways .map-mod-takeaways h3 { font-size: 21px; line-height: 1.08; }
+.map-root .map-takeaways .map-mod-takeaways h3 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 21px; line-height: 1.08; }
 .map-root .map-pullquote figure { max-width: 1000px; }
 .map-root .map-pullquote blockquote { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.06; text-wrap: balance; }
 .map-root .map-trend .map-voice blockquote { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 22px; line-height: 1.2; }
@@ -526,3 +526,13 @@
 .map-root .map-method-stats dt { font-size: 14px; }
 @media (max-width: 1100px) { .map-root .map-method-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 720px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Seamless sections (Jordana: no boxes; flow like Anthem SoSI / Telly Watchlist) ---------- */
+.map-root .map-trend { background: none; }
+.map-root .map-trend-panels { background: none; box-shadow: none; gap: clamp(40px, 6vw, 96px); max-width: 1240px; }
+.map-root .map-trend-left, .map-root .map-trend-right { padding: 0; background: none; border: 0; }
+.map-root .map-takeaways { background: none; }
+.map-root .map-takeaways-card { padding: 0; background: none; }
+@media (max-width: 720px) {
+  .map-root .map-trend-panels { gap: 40px; }
+}
