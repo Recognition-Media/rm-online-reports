@@ -62,3 +62,10 @@ test('the method section leads with its finding as the headline, under the "Made
   assert.equal(m.title, 'Made With Collective Memories')
   assert.equal(m.lead, '400 people told us what stuck with them online this year, and why.')
 })
+
+test('method stats: 285 + 115 shown as one 400, no separate Webby Judges stat', () => {
+  const stats = content.sections.find((x) => x.id === 'method').stats
+  assert.deepEqual(stats.map((s) => s.value), ['400', '35', '7', '6', '18'])
+  assert.equal(Number(stats[0].value), 285 + 115)
+  assert.equal(stats[0].label, 'Memories shared')
+})

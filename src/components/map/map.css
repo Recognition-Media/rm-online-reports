@@ -519,8 +519,8 @@
 /* Opener → "Made With Collective Memories": one tight gap, not two full section paddings. */
 .map-root .map-question + .map-method { padding-top: clamp(32px, 5vh, 56px); }
 
-/* Method stats: six numbers in one row, a rule above each. */
-.map-root .map-method-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; }
+/* Method stats: one row of numbers, a rule above each. */
+.map-root .map-method-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; }
 .map-root .map-method-stats div { display: flex; flex-direction: column-reverse; gap: 6px; padding-top: 12px; border-top: 1.5px solid var(--map-ink); }
 .map-root .map-method-stats dd { margin: 0; font-family: var(--map-font-display); font-size: 56px; line-height: 0.85; }
 .map-root .map-method-stats dt { font-size: 14px; }
