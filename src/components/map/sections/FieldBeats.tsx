@@ -12,17 +12,44 @@ export function FieldBeats({ s, config }: { s: FieldSection; config: MapReportCo
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const opener = useRef<HTMLElement | null>(null)
 
-  const select = useCallback((id: string | null) => {
-    if (id && !opener.current) opener.current = document.activeElement as HTMLElement | null
-    setSelectedId(id)
-  }, [])
+  const sectionRef = useRef<HTMLElement>(null)
 
   const close = useCallback(() => {
     setSelectedId(null)
     const back = opener.current
     opener.current = null
-    requestAnimationFrame(() => back?.focus())
+    requestAnimationFrame(() => back?.focus({ preventScroll: true }))
   }, [])
+
+  const select = useCallback(
+    (id: string | null) => {
+      // Clicking the open shape again closes the drawer (same as Back).
+      if (id === null) return close()
+      if (!opener.current) opener.current = document.activeElement as HTMLElement | null
+      setSelectedId(id)
+    },
+    [close],
+  )
+
+  // The drawer belongs to Part 2: scrolling out of the section closes it (without jumping back).
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!selectedId || !el) return
+    // "In Part 2" = the section reaches the top 40% of the screen. At the very bottom of the page
+    // the end of Part 2 still shows under Takeaways, so a plain visibility check never fires.
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          setSelectedId(null)
+          opener.current = null
+        }
+      },
+      // -140px on top: the part hidden under the top bar and rail doesn't count.
+      { rootMargin: '-140px 0px -60% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [selectedId])
 
   useEffect(() => {
     if (!selectedId) return
@@ -34,7 +61,7 @@ export function FieldBeats({ s, config }: { s: FieldSection; config: MapReportCo
   }, [selectedId, close])
 
   return (
-    <section id={s.id} className="map-section map-field-section" aria-labelledby={`${s.id}-h`}>
+    <section id={s.id} ref={sectionRef} className="map-section map-field-section" aria-labelledby={`${s.id}-h`}>
       <div className="map-beat map-beat-split">
         <h2 id={`${s.id}-h`} className="map-beat-headline">{s.headline}</h2>
         <div className="map-split-bar" role="img" aria-label={`${s.meaning.name} ${pct(poleShares.meaning)}, ${s.form.name} ${pct(poleShares.form)}`}>

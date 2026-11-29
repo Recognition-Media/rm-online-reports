@@ -1,4 +1,16 @@
+/* W31 "By Popular Demand": every design value for this report.
+   Change a color, font or size here and it applies everywhere. */
 
+@font-face {
+  font-family: 'W31 Terminal Grotesque';
+  src: url('/map/w31/fonts/terminal-grotesque.ttf') format('truetype');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'W31 Terminal Grotesque Open';
+  src: url('/map/w31/fonts/terminal-grotesque-open.otf') format('opentype');
+  font-display: swap;
+}
 
 .map-root.map-w31 {
   /* Webby 31 brand palette: the only hex values for this report.
