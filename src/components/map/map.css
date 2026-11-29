@@ -519,11 +519,11 @@
 /* Opener → "Made With Collective Memories": one tight gap, not two full section paddings. */
 .map-root .map-question + .map-method { padding-top: clamp(32px, 5vh, 56px); }
 
-/* Method stats (Love in Collaboration pattern): number + phrase + optional detail. */
+/* Method stats (Love in Collaboration pattern): number + phrase + optional detail, each with a rule on the left. */
 .map-root .map-method-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; margin: 0 0 48px; }
-.map-root .map-method-stats div { display: flex; flex-direction: column; }
+.map-root .map-method-stats div { display: flex; flex-direction: column; padding-left: 20px; border-left: 2px solid var(--map-ink); }
 .map-root .map-method-stats dd { order: 1; margin: 0; font-family: var(--map-font-display); font-size: clamp(56px, 6vw, 84px); line-height: 0.9; }
 .map-root .map-method-stats dt { order: 2; margin-top: 8px; font-family: var(--map-font-body); font-size: 20px; line-height: 1.25; }
-.map-root .map-method-stats .map-method-stat-detail { order: 3; align-self: auto; padding: 0; background: none; margin-top: 8px; font-family: var(--map-font-body); font-size: 15px; line-height: 1.4; color: var(--map-ink); }
+.map-root .map-method-stats .map-method-stat-detail { order: 3; margin-top: 8px; font-family: var(--map-font-body); font-size: 15px; line-height: 1.4; color: var(--map-ink); }
 @media (max-width: 960px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .map-root .map-method-stats { grid-template-columns: 1fr; } }
