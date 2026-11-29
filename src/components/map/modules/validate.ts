@@ -1,46 +1,48 @@
-import type { MapStop } from '../types'
+import type { ReportSection, StopModule } from '../types'
 
 // Survey numbers are typed by hand in content.ts; this catches typos
-// (690 for 69, an empty list, a duplicate number) before they ship.
+// (690 for 69, an empty list, a duplicate id) before they ship.
 
 const isPct = (v: number) => Number.isFinite(v) && v >= 0 && v <= 100
-const onCanvas = (p?: { x: number; y: number }) =>
-  !!p && Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= 0 && p.x <= 1440 && p.y >= 0 && p.y <= 900
 
-export function validateStops(stops: MapStop[]): string[] {
+function moduleErrors(id: string, m: StopModule): string[] {
   const errors: string[] = []
-  const ids = new Set<string>()
-  const numbers = new Set<string>()
-  for (const s of stops) {
-    if (ids.has(s.id)) errors.push(`duplicate stop id "${s.id}"`)
-    ids.add(s.id)
-    if (numbers.has(s.number)) errors.push(`duplicate stop number "${s.number}"`)
-    numbers.add(s.number)
-    if (s.ring !== false && !onCanvas(s.position)) errors.push(`stop "${s.id}": position must be on the 1440×900 canvas`)
-    const m = s.module
-    if (!m) {
-      if (!s.panel) errors.push(`stop "${s.id}": needs a module (pop-up content) or a panel (drawer)`)
-      continue
-    }
-    if (m.type === 'slider' && !isPct(m.value)) errors.push(`stop "${s.id}": slider value must be 0–100 (got ${m.value})`)
-    if (m.type === 'split') {
-      const bad = [m.headline, ...m.parts.map((p) => p.value)].filter((v) => !isPct(v))
-      if (bad.length) errors.push(`stop "${s.id}": split values must be 0–100 (got ${bad.join(', ')})`)
-      if (m.parts.length < 1 || m.parts.length > 4) errors.push(`stop "${s.id}": split needs 1–4 parts (got ${m.parts.length})`)
-      const sum = m.parts.reduce((t, p) => t + p.value, 0)
-      if (m.parts.length && Math.abs(sum - 100) > 1) errors.push(`stop "${s.id}": split parts must add up to 100 (got ${sum})`)
-    }
-    if (m.type === 'bars') {
-      if (!m.bars.length) errors.push(`stop "${s.id}": bar list is empty`)
-      const bad = m.bars.map((b) => b.value).filter((v) => !isPct(v))
-      if (bad.length) errors.push(`stop "${s.id}": bar values must be 0–100 (got ${bad.join(', ')})`)
-    }
-    if (m.type === 'takeaways' && !m.items.length) errors.push(`stop "${s.id}": no takeaways listed`)
+  const where = `section "${id}"`
+  if (m.type === 'slider' && !isPct(m.value)) errors.push(`${where}: slider value must be 0–100 (got ${m.value})`)
+  if (m.type === 'split') {
+    const bad = [m.headline, ...m.parts.map((p) => p.value)].filter((v) => !isPct(v))
+    if (bad.length) errors.push(`${where}: split values must be 0–100 (got ${bad.join(', ')})`)
+    if (m.parts.length < 1 || m.parts.length > 4) errors.push(`${where}: split needs 1–4 parts (got ${m.parts.length})`)
+    const sum = m.parts.reduce((t, p) => t + p.value, 0)
+    if (m.parts.length && Math.abs(sum - 100) > 1) errors.push(`${where}: split parts must add up to 100 (got ${sum})`)
   }
+  if (m.type === 'bars') {
+    if (!m.bars.length) errors.push(`${where}: bar list is empty`)
+    const bad = m.bars.map((b) => b.value).filter((v) => !isPct(v))
+    if (bad.length) errors.push(`${where}: bar values must be 0–100 (got ${bad.join(', ')})`)
+  }
+  if (m.type === 'takeaways' && !m.items.length) errors.push(`${where}: no takeaways listed`)
   return errors
 }
 
-export function assertValidStops(stops: MapStop[]): void {
-  const errors = validateStops(stops)
-  if (errors.length) throw new Error(`content.ts stops have mistakes:\n- ${errors.join('\n- ')}`)
+export function validateSections(sections: ReportSection[]): string[] {
+  const errors: string[] = []
+  const ids = new Set<string>()
+  for (const s of sections) {
+    if (ids.has(s.id)) errors.push(`duplicate section id "${s.id}"`)
+    ids.add(s.id)
+    if (s.kind === 'trend') {
+      if (!s.headline.trim()) errors.push(`section "${s.id}": needs an insight headline`)
+      if (s.module) errors.push(...moduleErrors(s.id, s.module))
+    }
+    if (s.kind === 'takeaways') errors.push(...moduleErrors(s.id, s.module))
+  }
+  const fields = sections.filter((s) => s.kind === 'field').length
+  if (fields !== 1) errors.push(`needs exactly one field section (got ${fields})`)
+  return errors
+}
+
+export function assertValidSections(sections: ReportSection[]): void {
+  const errors = validateSections(sections)
+  if (errors.length) throw new Error(`content.ts sections have mistakes:\n- ${errors.join('\n- ')}`)
 }

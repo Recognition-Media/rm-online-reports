@@ -44,12 +44,12 @@ export interface MapContent {
     /** Submit button text if the Studio's "Submit Button Text" field is empty. */
     submit: string
   }
-  /** The stops around the map, in tour order. */
-  stops: MapStop[]
-  /** Bottom navigation bar on the field page. */
-  tour: { hint: string; prev: string; next: string; aria: string }
-  /** Small UI labels used by the map template. */
-  labels: { ringEyebrow: string; ringAria: string; close: string; prevStop: string; nextStop: string; videoSoon: string; playVideo: string; watchVideo: string; pauseVideo: string }
+  /** The report, top to bottom, after the landing. */
+  sections: ReportSection[]
+  /** Sticky section rail under the top bar. */
+  rail: { aria: string }
+  /** Small UI labels used by the template. */
+  labels: { close: string; videoSoon: string; playVideo: string; watchVideo: string; pauseVideo: string }
 }
 
 export interface CenterProps {
@@ -69,8 +69,14 @@ export interface MapReportConfig {
   /** Extra class on .map-root that scopes the report's brand.css. */
   className: string
   content: MapContent
+  /** Part 2 Beat 2 on wide screens (1440×900 canvas). */
   Center: ComponentType<CenterProps>
+  /** Part 2 Beat 2 on phones (under 720px): same selection, as a list. */
+  CenterCompact: ComponentType<CenterProps>
+  /** Part 2 Beat 3: the drawer for a selected theme or pole. */
   Panel: ComponentType<PanelProps>
+  /** Beat 1 numbers, calculated from the data (0–1). */
+  poleShares: { meaning: number; form: number }
 }
 
 export interface Quote {
@@ -140,31 +146,69 @@ export interface TakeawaysModule {
 
 export type StopModule = SliderRevealModule | SplitStatModule | RankedBarsModule | CaseStudyModule | TakeawaysModule
 
-/** One stop on the ring around the map. */
-export interface MapStop {
+/** Data module inside a trend section. */
+export type TrendModule = SliderRevealModule | SplitStatModule | RankedBarsModule | CaseStudyModule
+
+interface SectionBase {
+  /** Anchor id (also the rail link target). */
   id: string
-  /** "01" … */
-  number: string
-  title: string
-  /** Shown on the navigation bar instead of the number, e.g. "06 Takeaways". */
-  tourLabel?: string
-  /** Brand color the stop turns on hover and while open (a CSS color / var). */
-  color: string
-  /** Pill center on the 1440×900 canvas (ring stops only). */
-  position?: { x: number; y: number }
-  /** One entry per paragraph. */
-  copy: string[]
-  voice?: StopVoice
-  /** Content for the centered pop-up. Not used when `panel` is set. */
-  module?: StopModule
-  /** Open the report's side drawer with this id instead of the pop-up (e.g. "pole:meaning"). */
-  panel?: string
-  /** false = no pill on the ring (reached from the nav or the field itself). */
-  ring?: boolean
+  /** Set on sections that get a link in the rail. */
+  rail?: string
 }
 
-/** A stop that shows as a pill on the ring. */
-export type RingStop = MapStop & { position: { x: number; y: number } }
+/** Full-screen question. */
+export interface QuestionSection extends SectionBase { kind: 'question'; text: string }
 
-export const isRingStop = (s: MapStop): s is RingStop => s.ring !== false && !!s.position
+/** How we answered: numbers, method and a wall of real answers. */
+export interface MethodSection extends SectionBase {
+  kind: 'method'
+  title: string
+  lead: string
+  stats: { value: string; label: string }[]
+  /** One entry per paragraph. */
+  copy: string[]
+  answers: { project: string; why: string }[]
+}
 
+/** Opens Part 1 or Part 2. */
+export interface PartSection extends SectionBase {
+  kind: 'part'
+  eyebrow: string
+  title: string
+  /** Optional name after the eyebrow, e.g. "Part 1 · <name>". */
+  name?: string
+  intro: string[]
+}
+
+/** One problem/turn section; the headline is the insight. */
+export interface TrendSection extends SectionBase {
+  kind: 'trend'
+  /** e.g. "01" or "The turn". */
+  eyebrow: string
+  /** Spine name, e.g. "Too Many Tabs". */
+  name: string
+  headline: string
+  color: string
+  copy: string[]
+  voice?: StopVoice
+  module?: TrendModule
+}
+
+export interface QuoteSection extends SectionBase { kind: 'quote'; quote: Quote }
+
+/** Part 2: Beat 1 split, Beat 2 field, Beat 3 drawers. */
+export interface FieldSection extends SectionBase {
+  kind: 'field'
+  headline: string
+  meaning: { name: string; definition: string }
+  form: { name: string; definition: string }
+  /** Small line under the split (what the numbers count). */
+  caption: string
+  /** Tells readers the shapes open. */
+  hint: string
+  insights: { headline: string; line: string }[]
+}
+
+export interface TakeawaysSection extends SectionBase { kind: 'takeaways'; lead: string; module: TakeawaysModule }
+
+export type ReportSection = QuestionSection | MethodSection | PartSection | TrendSection | QuoteSection | FieldSection | TakeawaysSection
