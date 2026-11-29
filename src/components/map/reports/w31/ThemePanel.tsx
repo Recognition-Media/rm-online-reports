@@ -3,7 +3,7 @@
 import type { PanelProps } from '../../types'
 import { SidePanel } from '../../SidePanel'
 import { summary } from './summary'
-import { content, poleCopy } from './content'
+import { poleCopy } from './content'
 import { rankPole, type Pole } from './themeMath'
 
 export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
@@ -11,12 +11,10 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
     const pole = id.slice(5) as Pole
     const info = poleCopy[pole]
     if (!info) return null
-    const number = content.stops.find((st) => st.panel === id)?.number
     return (
       <SidePanel onClose={onClose} closeLabel="Back">
         <div className="w31-pole-drawer">
           <p className="w31-pole-eyebrow">
-            {number ? `${number} · ` : ''}
             {info.name}
           </p>
           <p className="w31-pole-big">{summary.poles[pole].label}</p>

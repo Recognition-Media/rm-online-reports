@@ -2,11 +2,11 @@
 
 import type { CenterProps } from '../../types'
 import { CANVAS, placeThemesInFamily } from './themeMath'
-import { families, fieldZoom, summary } from './summary'
+import { families, summary } from './summary'
 
 export function MemoryField({ selectedId, onSelect }: CenterProps) {
   return (
-    <div className="w31-field" style={{ transform: `scale(${fieldZoom})` }}>
+    <div className="w31-field">
       {/* Faint color washes behind each side */}
       <div className="w31-wash w31-wash-meaning" aria-hidden="true" />
       <div className="w31-wash w31-wash-form" aria-hidden="true" />
