@@ -205,6 +205,8 @@ export interface FieldFraming {
   headline: { number: string; words: string }[]
   explainer: string
   action: string
-  /** Shown in a black pill at the bottom of the screen while the map is in view, until the first click. */
+  /** Second command: what the numbered pills around the map are. */
+  sections: string
+  /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
 }

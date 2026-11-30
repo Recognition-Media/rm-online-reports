@@ -87,7 +87,9 @@ export const content: MapContent = {
       explainer:
         'Every shape is a theme people gave for why something stayed with them. The bigger the shape, the more often it came up. Warm-toned shapes are Meaning, what made the work matter. Cool-toned shapes are Form, the way it was made to hold meaning.',
       action: 'Click a shape to see the memories people shared.',
-      pill: 'Hover a shape to preview memories. Click to see why they stuck.',
+      sections:
+        'Click a number to read the report, and explore how an Internet built to capture attention became harder to remember, and what Webby Judges say makes work last.',
+      pill: 'Click a number to read the report. Click a shape to see why memories stuck.',
     },
   },
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.

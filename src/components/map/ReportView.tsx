@@ -34,12 +34,6 @@ export function ReportView({ report }: { report: Report }) {
     if (entered) window.scrollTo(0, 0)
   }, [entered])
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  // The bottom pill hides for good after the first shape is opened.
-  const [opened, setOpened] = useState(false)
-  const select = (id: string | null) => {
-    if (id) setOpened(true)
-    setSelectedId(id)
-  }
 
   return (
     <main className={`map-root ${config.className}`}>
@@ -62,8 +56,8 @@ export function ReportView({ report }: { report: Report }) {
           <Question s={config.content.intro.question} />
           <Method s={config.content.intro.method} />
           <FieldFraming f={config.content.intro.framing} />
-          <MapStage config={config} selectedId={selectedId} onSelect={select} />
-          <FieldPill text={config.content.intro.framing.pill} done={opened} />
+          <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
+          <FieldPill text={config.content.intro.framing.pill} />
         </>
       )}
       {showGate && (
