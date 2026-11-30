@@ -49,9 +49,14 @@ test('each ring stop has its own brand color; the five lead colors come first', 
 // ---- Context before the map (after sign-up): opening, method, framing ----
 import { themes } from './themes.ts'
 
-test('the opening asks the question, then the copy (first paragraph bold, closing question bold)', () => {
+test('the opening is V3: five GT lines, Sameness in forest green, Memorable in orange, then the copy', () => {
   const q = content.intro.question
-  assert.equal(`${q.text} ${q.payoff}`, 'On an Internet overwhelmed with sameness, what makes something memorable? And why?')
+  assert.deepEqual(q.lines.map((l) => l.text), ['On an Internet', 'Overwhelmed', 'with Sameness,', 'What Makes Something', 'Memorable?'])
+  assert.deepEqual(q.lines.filter((l) => l.accent).map((l) => [l.accent.word, l.accent.color]), [
+    ['Sameness', 'var(--w31-forest)'],
+    ['Memorable', 'var(--w31-orange)'],
+  ])
+  for (const l of q.lines) if (l.accent) assert.ok(l.text.includes(l.accent.word), l.text)
   assert.match(q.subhead, /^Previously, knowing what audiences would respond to was a guessing game\./)
   assert.ok(q.copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
 })

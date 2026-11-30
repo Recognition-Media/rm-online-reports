@@ -403,11 +403,6 @@
 /* ---------- Context before the map (2026-11-30): opening, Made With Collective Memories, framing ----------
    One left edge (max 1240px), no boxes. Headers GT Standard Black Oblique; numbers Terminal; body Aktiv. */
 .map-root .map-section { padding-inline: max(clamp(16px, 8vw, 120px), calc((100% - 1240px) / 2)); padding-block: clamp(56px, 10vh, 112px); background: var(--map-ground); }
-.map-root .map-question { padding-top: calc(var(--map-header-height) + clamp(48px, 8vh, 96px)); }
-.map-root .map-question h2 { margin: 0; max-width: 22ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4.8vw, 72px); line-height: 1.02; text-wrap: balance; }
-.map-root .map-leadin, .map-root .map-payoff { display: block; }
-.map-root .map-question-body { max-width: 68ch; margin-top: clamp(32px, 5vh, 56px); display: grid; gap: 18px; }
-.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.65; text-wrap: pretty; }
 .map-root .map-question-body .map-question-subhead, .map-root .map-question-body strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 
 .map-root .map-pill { display: inline-block; margin: 0 0 20px; padding: 7px 18px; border-radius: 999px; background: var(--w31-yellow); color: var(--map-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; }
@@ -459,3 +454,15 @@
 .map-root .map-float-btn { padding: 10px 20px; font-size: 14px; background: var(--map-ink); color: var(--map-ground); box-shadow: none; transition: background-color 250ms ease, color 250ms ease; }
 .map-root .map-float-nav.is-on-dark .map-float-btn { background: var(--map-ground); color: var(--map-ink); }
 @media (prefers-reduced-motion: reduce) { .map-root .map-float-btn { transition: none; } }
+
+/* The opening (V3): five GT lines, one size, centered, unfurling on scroll; copy centered underneath. */
+.map-root .map-question { padding: 0; background: var(--map-ground); }
+.map-root .map-q-scene { position: relative; height: 260vh; }
+.map-root .map-q-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+.map-root .map-question h2 { margin: 0; width: 100%; text-align: center; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; }
+.map-root .map-q-line { display: block; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; line-height: 0.98; }
+.map-root .map-q-line > span { display: inline-block; will-change: transform, opacity; }
+/* The header sits mid-screen, so it already has space under it: the copy starts close, with more room after it. */
+.map-root .map-question-body { max-width: 68ch; margin: calc(-1 * clamp(64px, 12vh, 120px)) auto 0; padding: 0 16px clamp(96px, 16vh, 180px); position: relative; display: grid; gap: 16px; text-align: center; }
+.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.65; text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) { .map-root .map-q-scene { height: auto; } .map-root .map-q-stage { position: static; min-height: 100vh; } }

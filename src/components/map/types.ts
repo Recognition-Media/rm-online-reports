@@ -178,10 +178,8 @@ export const isRingStop = (s: MapStop): s is RingStop => s.ring !== false && !!s
 /** The report's opening: the question as the header, then a subheader and copy. */
 export interface QuestionSection {
   id: string
-  /** Lead-in, GT Standard. */
-  text: string
-  /** Rest of the question, on its own line. */
-  payoff?: string
+  /** The question, one entry per line (GT Standard, title case). Lines unfurl one at a time on scroll. */
+  lines: { text: string; accent?: { word: string; color: string } }[]
   subhead?: string
   /** One entry per paragraph. **text** marks bold. */
   copy?: string[]

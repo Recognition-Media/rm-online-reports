@@ -39,8 +39,14 @@ export const content: MapContent = {
   intro: {
     question: {
       id: 'question',
-      text: 'On an Internet overwhelmed with sameness,',
-      payoff: 'what makes something memorable? And why?',
+      // V3 (2026-11-30): five lines, one size, centered; key words in brand colors.
+      lines: [
+        { text: 'On an Internet' },
+        { text: 'Overwhelmed' },
+        { text: 'with Sameness,', accent: { word: 'Sameness', color: 'var(--w31-forest)' } },
+        { text: 'What Makes Something' },
+        { text: 'Memorable?', accent: { word: 'Memorable', color: 'var(--w31-orange)' } },
+      ],
       subhead: 'Previously, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
       copy: [
         'Industries have become experts at optimizing creative work for engagement metrics. New tools have made it easier to recreate what already works, leaving an Internet culture that is fragmented but flat. Work on the Internet feels similar and more forgettable.',
