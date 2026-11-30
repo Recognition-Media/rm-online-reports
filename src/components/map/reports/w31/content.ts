@@ -51,6 +51,10 @@ export const content: MapContent = {
       // \n = line break.
       copy: ['Everything we encounter online is optimized to be seen.\nMost of it has become harder to remember.'],
     },
+    statement: {
+      id: 'statement',
+      text: 'Views, likes, and reach can tell you that work is put in front of audiences. They are less reliable signals of what stays with them.',
+    },
     method: {
       id: 'method',
       title: 'Made With Collective Memories',

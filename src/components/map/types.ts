@@ -47,6 +47,8 @@ export interface MapContent {
   /** Context after sign-up, before the map: the question, how we answered, and how to read the field. */
   intro: {
     question: QuestionSection
+    /** Static header after the opening (no scroll effect). */
+    statement: { id: string; text: string }
     method: MethodSection
     framing: FieldFraming
   }
