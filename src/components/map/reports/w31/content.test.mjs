@@ -71,6 +71,10 @@ test('framing block above the map: Lovie-style headline, explainer, bold action,
   assert.equal(Number(f.headline[1].number), themes.length)
   assert.equal(f.explainer, 'Every shape is a theme people gave for why something stayed with them. The bigger the shape, the more often it came up. Warm-toned shapes are Meaning, what made the work matter. Cool-toned shapes are Form, the way it was made to hold meaning.')
   assert.equal(f.action, 'Click a shape to see the memories people shared.')
-  assert.equal(f.sections, 'Click a number to read the report, and explore how an Internet built to capture attention became harder to remember, and what Webby Judges say makes work last.')
-  assert.equal(f.pill, 'Click a number to read the report. Click a shape to see why memories stuck.')
+  assert.equal(f.sections, 'Click a number to read the report, and explore what Webby Judges say makes work last on an Internet built to capture attention.')
+  assert.equal(f.pill, 'Click a number to read the report. Click a shape to explore memories.')
+})
+
+test('the landing and report nav show only "Enter the 31st Webbys" for now', () => {
+  assert.deepEqual(content.landing.nav.map((n) => n.label), ['Enter the 31st Webbys'])
 })

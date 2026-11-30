@@ -1,79 +1,78 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
-import type { InfoPanel, MapContent } from './types'
-import { InfoDropdown } from './InfoDropdown'
+import type { MapContent, NavLink } from './types'
+import { isDark, parseRgb } from './contrast'
 
 /**
- * One bar pinned to the top of the screen: logo + nav buttons. It floats
- * over the landing art, then turns black (beige logo, title and buttons)
- * once the reader has scrolled down into the report.
+ * Landing: logo + nav buttons over the art. In the report there is no bar:
+ * the nav button floats top right and flips light/dark for contrast with
+ * whatever is behind it as the reader scrolls (Anthem pattern).
  */
-export function TopBar({ content }: { content: MapContent }) {
+export function TopBar({ content, entered }: { content: MapContent; entered: boolean }) {
   const { landing } = content
-  const [open, setOpen] = useState<string | null>(null)
-  const close = useCallback(() => setOpen(null), [])
-  const openPanel: InfoPanel | undefined = landing.nav.find((n) => n.label === open)?.panel
-  const [solid, setSolid] = useState(false)
+  if (!entered) {
+    return (
+      <header className="map-topbar">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the other templates */}
+        <img className="map-topbar-logo" src={assetPath(content.logo.src)} alt={content.logo.alt} />
+        <nav className="map-nav">{landing.nav.map((n) => <NavButton key={n.label} n={n} />)}</nav>
+      </header>
+    )
+  }
+  return <FloatingNav nav={landing.nav} />
+}
+
+function NavButton({ n, className = 'map-btn map-btn-secondary' }: { n: NavLink; className?: string }) {
+  return (
+    <a href={n.href} className={className} {...(n.href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      {n.label}
+    </a>
+  )
+}
+
+/** Background color behind a point on screen, skipping `self` (null = no solid color found). */
+function colorBehind(x: number, y: number, self: HTMLElement): [number, number, number] | null {
+  for (const el of document.elementsFromPoint(x, y)) {
+    if (self.contains(el)) continue
+    for (let node: Element | null = el; node; node = node.parentElement) {
+      const rgb = parseRgb(getComputedStyle(node).backgroundColor)
+      if (rgb) return rgb
+    }
+  }
+  return null
+}
+
+function FloatingNav({ nav }: { nav: NavLink[] }) {
+  const ref = useRef<HTMLElement>(null)
+  // Dark pill on light backgrounds (the default beige report); light pill over dark ones.
+  const [onDark, setOnDark] = useState(false)
 
   useEffect(() => {
-    // Solid once the report section reaches the top of the screen.
-    const onScroll = () => {
-      const report = document.getElementById('map')
-      setSolid(!!report && report.getBoundingClientRect().top <= 1)
+    const check = () => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const rgb = colorBehind(r.left + r.width / 2, r.top + r.height / 2, el)
+      setOnDark(rgb ? isDark(rgb) : false)
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    // Pop-ups and drawers change what sits behind the button without a scroll.
+    const mo = new MutationObserver(check)
+    mo.observe(document.body, { childList: true, subtree: true })
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+      mo.disconnect()
     }
   }, [])
 
   return (
-    <header className={`map-topbar${solid ? ' is-solid' : ''}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the other templates */}
-      <img
-        className="map-topbar-logo"
-        src={assetPath(solid ? content.logoOnDark.src : content.logo.src)}
-        alt={content.logo.alt}
-      />
-      <div className="map-header-title" aria-hidden={!solid}>
-        <strong>{content.reportTitle}</strong>
-      </div>
-      <nav className="map-nav">
-        {landing.nav.map((n) => {
-          const cls = 'map-btn map-btn-secondary'
-          if (n.panel) {
-            const isOpen = open === n.label
-            return (
-              <button
-                key={n.label}
-                type="button"
-                className={cls}
-                aria-expanded={isOpen}
-                aria-controls={isOpen ? 'map-info' : undefined}
-                onClick={() => setOpen(isOpen ? null : n.label)}
-              >
-                {n.label}
-              </button>
-            )
-          }
-          return (
-            <a
-              key={n.label}
-              href={n.href}
-              className={cls}
-              {...(n.href?.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            >
-              {n.label}
-            </a>
-          )
-        })}
-        {openPanel && <InfoDropdown id="map-info" panel={openPanel} onClose={close} />}
-      </nav>
-    </header>
+    <nav ref={ref} className={`map-float-nav${onDark ? ' is-on-dark' : ''}`}>
+      {nav.map((n) => <NavButton key={n.label} n={n} className="map-btn map-float-btn" />)}
+    </nav>
   )
 }

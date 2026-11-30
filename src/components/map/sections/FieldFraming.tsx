@@ -13,8 +13,8 @@ export function FieldFraming({ f }: { f: Framing }) {
       </h2>
       <div className="map-framing-copy">
         <p>{f.explainer}</p>
-        <p className="map-framing-action">{f.action}</p>
         <p className="map-framing-action">{f.sections}</p>
+        <p className="map-framing-action">{f.action}</p>
       </div>
     </section>
   )

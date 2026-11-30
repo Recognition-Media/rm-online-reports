@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { MapReportConfig } from './types'
 import { Ring } from './Ring'
 import { StopModal } from './StopModal'
-import { TourBar } from './TourBar'
 import { nextStep, prevStep } from './tour'
 
 const W = 1440
@@ -111,16 +110,6 @@ export function MapStage({
           <Ring stops={content.stops} current={step} visited={visited} ariaLabel={content.labels.ringAria} onOpen={go} />
         </div>
         {selectedId && <Panel id={selectedId} onClose={closePanel} onSelect={select} />}
-      </div>
-      <div className="map-band">
-        <TourBar
-          stops={content.stops}
-          labels={content.tour}
-          current={step}
-          onGo={go}
-          onPrev={prev ? () => go(prev) : undefined}
-          onNext={next ? () => go(next) : undefined}
-        />
       </div>
       {popupStop && (
         <StopModal

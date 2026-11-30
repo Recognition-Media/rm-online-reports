@@ -12,20 +12,7 @@ export const content: MapContent = {
     subtitle: 'A report on what makes work memorable on the Internet in 2026, by The Webby Awards',
     cta: 'See What Stuck',
     nav: [
-      {
-        label: 'About the Report',
-        panel: {
-          title: 'About the Report',
-          body: [
-            'TKTK: what the report is and why The Webby Awards made it.',
-            'TKTK: who we asked (Internet Memory Project events and Webby Judges) and how the answers were read.',
-            'TKTK: how to explore the report.',
-            // How to read the field (moved here from the old tour intro).
-            'How to read the field: each shape is one reason people gave for why something stuck. Its size shows how many answers led with that reason.',
-            'Warm colors are Meaning, the human insight, feeling or point of view behind the work; cool colors are Form, the shape and execution that carry it. Shapes in the same color belong to the same family of reasons.',
-          ],
-        },
-      },
+      // "About the Report" removed for now (2026-11-30). Its copy is in git history (ef640e2).
       { label: 'Enter the 31st Webbys', href: 'https://www.webbyawards.com/' },
     ],
   },
@@ -87,9 +74,8 @@ export const content: MapContent = {
       explainer:
         'Every shape is a theme people gave for why something stayed with them. The bigger the shape, the more often it came up. Warm-toned shapes are Meaning, what made the work matter. Cool-toned shapes are Form, the way it was made to hold meaning.',
       action: 'Click a shape to see the memories people shared.',
-      sections:
-        'Click a number to read the report, and explore how an Internet built to capture attention became harder to remember, and what Webby Judges say makes work last.',
-      pill: 'Click a number to read the report. Click a shape to see why memories stuck.',
+      sections: 'Click a number to read the report, and explore what Webby Judges say makes work last on an Internet built to capture attention.',
+      pill: 'Click a number to read the report. Click a shape to explore memories.',
     },
   },
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.

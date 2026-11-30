@@ -36,9 +36,9 @@ export function ReportView({ report }: { report: Report }) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
   return (
-    <main className={`map-root ${config.className}`}>
+    <main className={`map-root ${config.className}${entered ? ' is-entered' : ''}`}>
       <AnalyticsScripts report={report} />
-      <TopBar content={config.content} />
+      <TopBar content={config.content} entered={entered} />
       {!entered && (
         <Landing
           content={config.content}

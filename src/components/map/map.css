@@ -432,20 +432,30 @@
 
 /* Black instruction pill at the bottom while the map is in view (above the tour bar). */
 .map-root .map-field-pill {
-  position: fixed; left: var(--map-gutter); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
   margin: 0; padding: 12px 24px; border-radius: 999px; background: var(--map-ink); color: var(--map-ground);
   font-family: var(--map-font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
-  transform: translateY(12px); opacity: 0; pointer-events: none; transition: opacity 300ms ease, transform 300ms ease;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity 300ms ease, transform 300ms ease;
 }
-.map-root .map-field-pill.is-shown { opacity: 1; transform: none; }
-/* While the pill shows, it stands in for the tour bar's hint (same spot, bottom left). */
-.map-root:has(.map-field-pill.is-shown) .map-tour-hint { visibility: hidden; }
+.map-root .map-field-pill.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
 @media (prefers-reduced-motion: reduce) { .map-root .map-field-pill { transition: none; } }
 
 @media (max-width: 860px) {
   .map-root .map-method-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .map-root .map-framing { grid-template-columns: 1fr; }
-  .map-root .map-field-pill { left: 16px; right: 16px; white-space: normal; text-align: center; }
+  .map-root .map-field-pill { width: calc(100vw - 32px); white-space: normal; text-align: center; }
   .map-root .map-framing-line { white-space: normal; }
 }
 @media (max-width: 520px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- No bars in the report (2026-11-30) ----------
+   The top bar shows on the landing only; the tour bar is gone. "Enter the 31st Webbys" floats top right
+   and flips between a dark pill (on light backgrounds) and a beige pill (on dark ones) as the reader scrolls. */
+/* No bars, but the map keeps a clear band at the top (for the floating button) and the bottom (for the instruction pill). */
+.map-root.is-entered { --map-tour-height: 96px; }
+.map-root.is-entered .map-stage-wrap { padding-bottom: var(--map-tour-height); }
+.map-root .map-float-nav { position: fixed; top: calc(20px + env(safe-area-inset-top, 0px)); right: clamp(16px, 4vw, 56px); z-index: 60; display: flex; gap: 12px; }
+.map-root .map-float-btn { padding: 10px 20px; font-size: 14px; background: var(--map-ink); color: var(--map-ground); box-shadow: none; transition: background-color 250ms ease, color 250ms ease; }
+.map-root .map-float-nav.is-on-dark .map-float-btn { background: var(--map-ground); color: var(--map-ink); }
+@media (prefers-reduced-motion: reduce) { .map-root .map-float-btn { transition: none; } }
