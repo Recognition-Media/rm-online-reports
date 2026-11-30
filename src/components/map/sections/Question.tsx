@@ -62,7 +62,13 @@ export function Question({ s }: { s: QuestionSection }) {
       })
       // Keep the lines that are showing centered on screen, so there's no block of empty space below them.
       if (heading) heading.style.transform = `translateY(${hidden / 2}px)`
-      if (cue) cue.style.opacity = p > 0.8 ? '0' : '1'
+      if (cue) {
+        // Fade the cue out as the last line arrives, and never let the copy scroll into it.
+        const lastLine = 1 - Math.min(1, Math.max(0, (p - 0.5) / 0.2))
+        const body = scene.parentElement?.querySelector('.map-question-body')
+        const clear = body ? body.getBoundingClientRect().top - cue.getBoundingClientRect().bottom > 40 : true
+        cue.style.opacity = clear ? String(lastLine) : '0'
+      }
     }
     const onResize = () => {
       fit()
