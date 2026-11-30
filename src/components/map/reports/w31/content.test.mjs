@@ -57,8 +57,10 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
     ['Memorable?', 'var(--w31-blue)'],
   ])
   for (const l of q.lines) if (l.accent) assert.ok(l.text.includes(l.accent.word), l.text)
-  assert.match(q.subhead, /^Previously, knowing what audiences would respond to was a guessing game\./)
-  assert.ok(q.copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
+  assert.equal(q.subhead, 'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.')
+  assert.ok(q.copy[1].includes(`{{"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"}}`))
+  assert.ok(!q.copy[1].includes('**'))
+  assert.equal(q.copyAccent, 'var(--w31-blue)')
 })
 
 test('Made With Collective Memories: headline, five stats (400 = 285 + 115), method copy', () => {

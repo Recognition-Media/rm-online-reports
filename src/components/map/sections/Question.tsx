@@ -105,7 +105,11 @@ export function Question({ s }: { s: QuestionSection }) {
         <div className="map-question-body">
           {s.subhead && <p className="map-question-subhead">{s.subhead}</p>}
           {s.copy?.map((p) => (
-            <p key={p}>{splitBold(p).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}</p>
+            <p key={p}>
+              {splitBold(p).map((part, i) =>
+                part.bold ? <strong key={i}>{part.text}</strong> : part.accent ? <span key={i} style={{ color: s.copyAccent }}>{part.text}</span> : part.text,
+              )}
+            </p>
           ))}
         </div>
       )}

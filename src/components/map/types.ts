@@ -181,8 +181,10 @@ export interface QuestionSection {
   /** The question, one entry per line (GT Standard, title case). Lines unfurl one at a time on scroll. */
   lines: { text: string; accent?: { word: string; color: string } }[]
   subhead?: string
-  /** One entry per paragraph. **text** marks bold. */
+  /** One entry per paragraph. **text** marks bold; {{text}} marks the accent color. */
   copy?: string[]
+  /** Color for {{accent}} text in the copy (a brand color var). */
+  copyAccent?: string
 }
 
 /** "Made With Collective Memories": headline, numbers and method copy. */

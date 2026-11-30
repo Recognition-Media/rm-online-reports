@@ -16,3 +16,11 @@ test('plain text is one plain part', () => {
 test('an unclosed marker stays as plain text', () => {
   assert.deepEqual(splitBold('Price **is'), [{ text: 'Price **is', bold: false }])
 })
+
+test('text between {{ }} comes back as an accent (brand color), separate from bold', () => {
+  assert.deepEqual(splitBold('Ask {{"what sticks?"}} now'), [
+    { text: 'Ask ', bold: false },
+    { text: '"what sticks?"', bold: false, accent: true },
+    { text: ' now', bold: false },
+  ])
+})
