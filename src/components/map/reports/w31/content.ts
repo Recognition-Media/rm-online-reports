@@ -40,7 +40,7 @@ export const content: MapContent = {
     question: {
       id: 'question',
       text: 'On an Internet overwhelmed with sameness,',
-      payoff: 'what do we remember, and why?',
+      payoff: 'what makes something memorable? And why?',
       subhead: 'Previously, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
       copy: [
         'Industries have become experts at optimizing creative work for engagement metrics. New tools have made it easier to recreate what already works, leaving an Internet culture that is fragmented but flat. Work on the Internet feels similar and more forgettable.',

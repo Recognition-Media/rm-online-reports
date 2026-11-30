@@ -29,9 +29,9 @@ export function ReportView({ report }: { report: Report }) {
   // on the page at all, so the landing can't be scrolled past (Anthem pattern).
   const [entered, setEntered] = useState(false)
 
-  // Once in, the landing is gone (no scrolling back up to it): start at the opening question.
+  // Once in, scroll down to the opening question (the landing stays above it, so readers can scroll back up).
   useEffect(() => {
-    if (entered) window.scrollTo(0, 0)
+    if (entered) document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
   }, [entered])
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
@@ -39,17 +39,16 @@ export function ReportView({ report }: { report: Report }) {
     <main className={`map-root ${config.className}${entered ? ' is-entered' : ''}`}>
       <AnalyticsScripts report={report} />
       <TopBar content={config.content} entered={entered} />
-      {!entered && (
-        <Landing
-          content={config.content}
-          onExplore={() => {
-            if (!hasAccess) setShowGate(true)
-            else setEntered(true)
-          }}
-        >
-          <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
-        </Landing>
-      )}
+      <Landing
+        content={config.content}
+        onExplore={() => {
+          if (!hasAccess) setShowGate(true)
+          else if (entered) document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
+          else setEntered(true)
+        }}
+      >
+        <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
+      </Landing>
       {entered && (
         <>
           {/* Context first (thesis, how we answered, how to read the field), then the map. */}

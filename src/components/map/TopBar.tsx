@@ -12,7 +12,22 @@ import { isDark, parseRgb } from './contrast'
  */
 export function TopBar({ content, entered }: { content: MapContent; entered: boolean }) {
   const { landing } = content
-  if (!entered) {
+  // Over the landing (top of the page) the full bar shows; once the reader scrolls into the report, only the floating button.
+  const [overLanding, setOverLanding] = useState(true)
+  useEffect(() => {
+    const check = () => {
+      const q = document.getElementById('question')
+      setOverLanding(!q || q.getBoundingClientRect().top > 80)
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [entered])
+  if (!entered || overLanding) {
     return (
       <header className="map-topbar">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the other templates */}
