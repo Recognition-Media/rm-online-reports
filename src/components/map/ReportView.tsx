@@ -7,46 +7,65 @@ import { getMapReport } from './reports'
 import { Landing } from './Landing'
 import { TopBar } from './TopBar'
 import { Ticker } from './Ticker'
-import { ScrollReport } from './ScrollReport'
+import { MapStage } from './MapStage'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
+import { Question } from './sections/Question'
+import { Method } from './sections/Method'
+import { FieldFraming } from './sections/FieldFraming'
+import { FieldPill } from './sections/FieldPill'
 import './map.css'
 
 /**
- * Interactive Map template: landing, then the report as a vertical scroll of
- * sections. Report-specific pieces live in ./reports/<key>/.
+ * Interactive Map template. Reusable layout: a central visual with the
+ * report's sections as stops around it. Report-specific pieces live in
+ * ./reports/<key>/.
  */
 export function ReportView({ report }: { report: Report }) {
   const config = getMapReport(report.slug.current)
   const { hasAccess, grantAccess } = useReportAccess(report)
   const [showGate, setShowGate] = useState(false)
-  // Until the reader clicks Explore (and signs up, if needed) the report isn't on the
-  // page; after that the landing is removed, so neither can be scrolled into the other.
+  // Until the reader clicks Explore (and signs up, if needed) the report isn't
+  // on the page at all, so the landing can't be scrolled past (Anthem pattern).
   const [entered, setEntered] = useState(false)
 
-  // Once in, the landing is gone (no scrolling back up to it): start the report at the top.
+  // Once in, the landing is gone (no scrolling back up to it): start at the opening question.
   useEffect(() => {
     if (entered) window.scrollTo(0, 0)
   }, [entered])
+  const [selectedId, setSelectedId] = useState<string | null>(null)
+  // The bottom pill hides for good after the first shape is opened.
+  const [opened, setOpened] = useState(false)
+  const select = (id: string | null) => {
+    if (id) setOpened(true)
+    setSelectedId(id)
+  }
 
   return (
     <main className={`map-root ${config.className}`}>
       <AnalyticsScripts report={report} />
+      <TopBar content={config.content} />
       {!entered && (
+        <Landing
+          content={config.content}
+          onExplore={() => {
+            if (!hasAccess) setShowGate(true)
+            else setEntered(true)
+          }}
+        >
+          <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
+        </Landing>
+      )}
+      {entered && (
         <>
-          <TopBar content={config.content} />
-          <Landing
-            content={config.content}
-            onExplore={() => {
-              if (!hasAccess) setShowGate(true)
-              else setEntered(true)
-            }}
-          >
-            <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
-          </Landing>
+          {/* Context first (thesis, how we answered, how to read the field), then the map. */}
+          <Question s={config.content.intro.question} />
+          <Method s={config.content.intro.method} />
+          <FieldFraming f={config.content.intro.framing} />
+          <MapStage config={config} selectedId={selectedId} onSelect={select} />
+          <FieldPill text={config.content.intro.framing.pill} done={opened} />
         </>
       )}
-      {entered && <ScrollReport config={config} />}
       {showGate && (
         <SignupGate
           report={report}

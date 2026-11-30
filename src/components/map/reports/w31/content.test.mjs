@@ -1,95 +1,75 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { content } from './content.ts'
-import { validateSections } from '../../modules/validate.ts'
+import { content, poleCopy } from './content.ts'
+import { validateStops } from '../../modules/validate.ts'
+import { pillRect } from '../../ringGeometry.ts'
 
-const ids = content.sections.map((s) => s.id)
+const ringStops = content.stops.filter((s) => s.ring !== false)
 
-test('sections follow the agreed structure, with valid data', () => {
-  assert.deepEqual(ids, ['question', 'method', 'part-2', 'what-sticks', 'too-many-tabs', 'metrics', 'optimization', 'cache-full', 'core-memories', 'takeaways'])
-  assert.deepEqual(validateSections(content.sections), [])
+test('eight stops, numbered 01–08 in tour order (06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
+  assert.deepEqual(content.stops.map((s) => s.number), ['01', '02', '03', '04', '05', '06', '07', '08'])
+  assert.deepEqual(content.stops.slice(5, 7).map((s) => s.panel), ['pole:meaning', 'pole:form'])
+  assert.deepEqual(validateStops(content.stops), [])
 })
 
-test('the side menu lists every section after the question, in order (the question itself is not listed)', () => {
-  assert.deepEqual(content.sections.filter((s) => s.rail).map((s) => s.rail), ['Made With Collective Memories', 'What Makes Something Stick?', 'The Attention Trap', 'When Metrics Lose Meaning', 'Optimization-Maxxing', 'Cache Full', 'Core Memories', 'Takeaways'])
+test('the Q10 slider uses 69 for now', () => {
+  const slider = content.stops.find((s) => s.module?.type === 'slider')
+  assert.equal(slider.module.value, 69)
 })
 
-test('no section is still called Permalinks', () => {
-  assert.ok(!JSON.stringify(content.sections).includes('Permalinks'))
+test('Takeaways is the last stop and is a takeaways module', () => {
+  assert.equal(content.stops.at(-1).module.type, 'takeaways')
+  assert.equal(content.stops.at(-1).number, '08')
 })
 
-test('Too Many Tabs keeps the Lea Karam video and the 69/100 scale', () => {
-  const s = content.sections.find((x) => x.id === 'too-many-tabs')
-  assert.equal(s.voice.video.speaker, 'Lea Karam')
-  assert.match(s.voice.video.src, /^https:\/\/cdn\.sanity\.io\//)
-  assert.equal(s.module.value, 69)
+test('both poles have copy entries', () => {
+  for (const p of ['meaning', 'form']) assert.ok(poleCopy[p] && poleCopy[p].definition.length > 0, p)
 })
 
-
-test('five takeaways', () => {
-  assert.equal(content.sections.at(-1).module.items.length, 5)
+test('stop pills never overlap each other', () => {
+  const rects = ringStops.map(pillRect)
+  for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+    const a = rects[i], b = rects[j]
+    const apart = a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y
+    assert.ok(apart, `${ringStops[i].number} overlaps ${ringStops[j].number}`)
+  }
 })
 
-test('trend colors are brand colors and not repeated', () => {
-  const colors = content.sections.filter((s) => s.kind === 'trend').map((s) => s.color)
-  assert.equal(new Set(colors).size, colors.length)
+test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
+  assert.deepEqual(ringStops.map((s) => s.number), ['01', '02', '03', '04', '05', '08'])
+})
+
+test('each ring stop has its own brand color; the five lead colors come first', () => {
+  const colors = ringStops.map((s) => s.color)
+  assert.equal(new Set(colors).size, ringStops.length)
   for (const c of colors) assert.match(c, /^var\(--w31-(pink|orange|yellow|blue|green|watermelon|forest)\)$/)
+  assert.deepEqual(colors.slice(0, 5).sort(), ['var(--w31-blue)', 'var(--w31-green)', 'var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)'])
 })
 
-test('the question opens like Anthem: header, subheader, then the old Part 1 copy', () => {
-  const q = content.sections[0]
+// ---- Context before the map (after sign-up): opening, method, framing ----
+import { themes } from './themes.ts'
+
+test('the opening asks the question, then the copy (first paragraph bold, closing question bold)', () => {
+  const q = content.intro.question
   assert.equal(`${q.text} ${q.payoff}`, 'On an Internet overwhelmed with similar content, what do we remember, and why?')
   assert.match(q.subhead, /^Previously, knowing what audiences would respond to was a guessing game\./)
-  assert.equal(q.copy.length, 2)
-  assert.match(q.copy[1], /^The industry is now questioning/)
-  assert.ok(!content.sections.some((s) => s.id === 'part-1'))
+  assert.ok(q.copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
 })
 
-test('the closing question in the opening is bold', () => {
-  assert.ok(content.sections[0].copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
-})
-
-test('the method section is titled "Made With Collective Memories"', () => {
-  assert.equal(content.sections.find((x) => x.id === 'method').title, 'Made With Collective Memories')
-})
-
-test('the method section leads with its finding as the headline, under the "Made With Collective Memories" label', () => {
-  const m = content.sections.find((x) => x.id === 'method')
+test('Made With Collective Memories: headline, five stats (400 = 285 + 115), method copy', () => {
+  const m = content.intro.method
   assert.equal(m.title, 'Made With Collective Memories')
   assert.equal(m.lead, '400 people told us what stuck with them online this year, and why.')
+  assert.deepEqual(m.stats.map((s) => s.value), ['400', '35', '7', '6', '18'])
+  assert.equal(Number(m.stats[0].value), 285 + 115)
+  assert.equal(m.copy.length, 2)
 })
 
-test('method stats: 285 + 115 shown as one 400, no separate Webby Judges stat', () => {
-  const stats = content.sections.find((x) => x.id === 'method').stats
-  assert.deepEqual(stats.map((s) => s.value), ['400', '35', '7', '6', '18'])
-  assert.equal(Number(stats[0].value), 285 + 115)
-  assert.equal(stats[0].label, 'Memories shared')
-})
-
-test('the method section has no answer wall', () => {
-  assert.equal(content.sections.find((x) => x.id === 'method').answers, undefined)
-})
-
-test('trend 1 is "1. The Attention Trap" (numbers without a leading zero)', () => {
-  const trends = content.sections.filter((x) => x.kind === 'trend')
-  assert.deepEqual(trends.slice(0, 3).map((t) => t.eyebrow), ['1', '2', '3'])
-  assert.equal(trends[0].name, 'The Attention Trap')
-})
-
-test('the field comes right after Made With Collective Memories, with the Sherri Green quote in Part 2', () => {
-  const part = content.sections.find((x) => x.id === 'part-2')
-  assert.match(part.quote.text, /^Memorable work doesn't just hold my attention/)
-  assert.ok(!content.sections.some((x) => x.kind === 'quote'))
-})
-
-test('When Metrics Lose Meaning uses ranked bars like the other trends', () => {
-  const m = content.sections.find((x) => x.id === 'metrics').module
-  assert.equal(m.type, 'bars')
-  assert.deepEqual(m.bars.map((b) => b.value), [34, 29, 23, 14])
-})
-
-test('Beat 1 (two out of three / 64-36 bar) is gone from the field section', () => {
-  const f = content.sections.find((x) => x.kind === 'field')
-  assert.equal(f.headline, undefined)
-  assert.equal(f.payoff, undefined)
+test('framing block above the map: Lovie-style headline, explainer, bold action, pill', () => {
+  const f = content.intro.framing
+  assert.deepEqual(f.headline, [{ number: '400', words: 'memories.' }, { number: '18', words: 'reasons they stuck.' }])
+  assert.equal(Number(f.headline[1].number), themes.length)
+  assert.equal(f.explainer, 'Every shape is a theme people gave for why something stayed with them. The bigger the shape, the more often it came up. Warm-toned shapes are Meaning, what made the work matter. Cool-toned shapes are Form, the way it was made to hold meaning.')
+  assert.equal(f.action, 'Click a shape to see the memories people shared.')
+  assert.equal(f.pill, 'Hover a shape to preview memories. Click to see why they stuck.')
 })

@@ -52,9 +52,6 @@
   --map-data-3: var(--w31-yellow);
   --map-data-4: var(--w31-blue);
   --map-data-5: var(--w31-green);
-  --map-meaning: var(--w31-orange);
-  --map-pill-bg: var(--w31-yellow); /* labels without a trend color (Webby Talks "Chapter" pill) */
-  --map-form: var(--w31-blue);
   /* Stop drawers (mockup style) */
   --map-stop-left: var(--w31-white);
   --map-stop-paper: color-mix(in srgb, var(--w31-beige) 45%, var(--w31-white));
@@ -75,7 +72,7 @@
      subhead = subheaders (e.g. About the Report) → Aktiv Grotesk Bold
      body    = body copy, labels, buttons, ticker → Aktiv Grotesk */
   --map-font-display: 'W31 Terminal Grotesque', 'Aktiv Grotesk', monospace;
-  /* GT Standard L Standard Black Oblique: only the opening question header (Jordana, 2026-11-29). */
+  /* GT Standard L Standard Black Oblique: headers in the context sections before the map. */
   --map-font-intro: 'W31 GT Standard', 'Aktiv Grotesk', -apple-system, sans-serif;
   --map-font-display-open: 'W31 Terminal Grotesque Open', 'W31 Terminal Grotesque', monospace;
   /* 'aktiv-grotesk' (Adobe Fonts kit in the site layout) has real Bold;
@@ -93,6 +90,7 @@
   --map-size-title: 18px;
   --map-size-header-title: 30px;
   /* Nudges the whole field (blobs + ring) up inside the space between the bars. */
+  --map-canvas-shift: -20px;
   --map-size-lead: clamp(22px, 2.3vw, 44px);
   --map-size-button: 16px;
   --map-cta-padding-y: 20px;
@@ -110,6 +108,7 @@
   --map-gutter: 56px;
   --map-blob-blur: 14px;
   --map-wash-opacity: 0.45;
+  --map-tour-height: 60px;
   --map-header-height: 72px; /* the top bar: same height over the landing and the report */
   --map-ticker-height: 56px;
 
@@ -208,17 +207,19 @@
 
 /* While a stop is open, MEANING / FORM and the center line fade back (as in the mockup) */
 .map-root.map-w31 .w31-pole, .map-root.map-w31 .w31-divider { transition: opacity 600ms ease; }
-
+.map-root.map-w31 .has-stop .w31-pole, .map-root.map-w31 .has-stop .w31-divider { opacity: 0.15; }
 
 /* 06 Meaning / 07 Form (from the "tour stop Meaning" export): the field zooms into that half,
    the other half and the ring fade, and the drawer opens on the right. */
-
-
-
-
-
-
-
+.map-root.map-w31 .map-center { position: absolute; inset: 0; transition: transform 800ms ease; }
+.map-root.map-w31 [data-stop='meaning'] .map-center { transform-origin: 520px 480px; transform: translate(-60px, 0) scale(1.18); }
+.map-root.map-w31 [data-stop='form'] .map-center { transform-origin: 900px 480px; transform: translate(-460px, 0) scale(1.18); }
+.map-root.map-w31 .map-ring { transition: opacity 600ms ease; }
+.map-root.map-w31 .has-panel-stop .map-ring { opacity: 0; pointer-events: none; }
+.map-root.map-w31 .has-panel-stop .w31-blob.is-dimmed { opacity: 0.12; }
+.map-root.map-w31 [data-stop='meaning'] .w31-pole-form, .map-root.map-w31 [data-stop='form'] .w31-pole-meaning,
+.map-root.map-w31 .has-panel-stop .w31-divider { opacity: 0.15; }
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .map-center { transition: none; } }
 
 /* Drawer, export values: 560px, paper background, ink rule on the left */
 .map-root.map-w31 .map-panel { width: min(560px, 42%); padding: 36px 40px; background: var(--map-stop-paper); }
@@ -259,9 +260,14 @@
 .map-root.map-w31 .w31-wash { opacity: calc(var(--map-wash-opacity) * 0.45); }
 .map-root.map-w31 .w31-blob-in-family .w31-blob-name { font-size: 14px; }
 
-/* Part 2 on phones: the field as a list */
-.map-root.map-w31 .w31-field-list { display: grid; gap: 12px; }
-.map-root.map-w31 .w31-fl-family { padding: 14px 16px; background: color-mix(in srgb, var(--fam) 22%, var(--w31-beige)); }
-.map-root.map-w31 .w31-fl-family h3 { display: flex; justify-content: space-between; margin: 0 0 10px; font-family: var(--map-font-display); font-weight: 400; font-size: 24px; text-transform: uppercase; }
-.map-root.map-w31 .w31-fl-family ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.map-root.map-w31 .w31-fl-family button { padding: 8px 14px; border: 0; border-radius: 999px; background: var(--fam); color: var(--w31-ink); font: inherit; font-weight: 700; cursor: pointer; }
+/* Hover preview of a theme's memories (canvas units; the field is scaled down on screen). */
+.map-root.map-w31 .w31-family.is-hovered { z-index: 6; }
+.map-root.map-w31 .w31-preview {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); z-index: 7; width: max-content; max-width: 320px;
+  display: grid; gap: 6px; padding: 14px 18px; border-radius: 14px; background: var(--w31-ink); color: var(--w31-beige);
+  text-align: left; pointer-events: none; box-shadow: 0 10px 30px color-mix(in srgb, var(--w31-ink) 25%, transparent);
+}
+.map-root.map-w31 .w31-preview-theme { font-family: var(--map-font-display); font-size: 22px; line-height: 1; text-transform: uppercase; }
+.map-root.map-w31 .w31-preview-memory { font-family: var(--map-font-body); font-size: 17px; line-height: 1.3; white-space: normal; }
+.map-root.map-w31 .w31-preview-memory::before { content: '“'; }
+.map-root.map-w31 .w31-preview-memory::after { content: '”'; }

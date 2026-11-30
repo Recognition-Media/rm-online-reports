@@ -10,8 +10,6 @@ export type Pole = 'meaning' | 'form'
 export interface ThemeAnswer {
   project: string
   why: string
-  /** City of the Community Talk (from EVENT_CITY in cities.ts). Judges have none. */
-  city?: string
 }
 
 export interface Theme {
@@ -27,10 +25,6 @@ export interface Theme {
   shape: string
   line: string
   copy?: string
-  /** Drawer headline. Falls back to "Name: line" until written. */
-  headline?: string
-  /** Top 10 themes only (Jordana picks). */
-  caseStudy?: { title: string; body: string }
   /** Theme family (8 families group the 18 themes). */
   family?: string
   /** Coded answers that name this theme at all (first, second or third). */
@@ -219,19 +213,6 @@ export function rankPole(summary: ThemeSummary, pole: Pole): ThemeStat[] {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 }
 
-
-/** Ids of the n themes that lead the most answers; a tie at the cut-off keeps every tied theme. */
-export function topThemeIds(themes: Pick<Theme, 'id' | 'count'>[], n: number): Set<string> {
-  const sorted = [...themes].sort((a, b) => b.count - a.count)
-  const cut = sorted[Math.min(n, sorted.length) - 1]?.count ?? Infinity
-  return new Set(sorted.filter((t) => t.count >= cut).map((t) => t.id))
-}
-
-/** Confirmed cities that no drawer answer comes from yet. */
-export function missingCities(themes: Pick<Theme, 'answers'>[], cities: string[]): string[] {
-  const seen = new Set(themes.flatMap((t) => t.answers.map((a) => a.city).filter(Boolean)))
-  return cities.filter((c) => !seen.has(c))
-}
 
 // ---------- Families (field organised by lead family) ----------
 

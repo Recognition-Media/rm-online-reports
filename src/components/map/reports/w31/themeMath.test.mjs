@@ -7,7 +7,8 @@ import {
   autoPosition,
   validateThemes,
   computeThemeStats,
-  rankPole, topThemeIds, missingCities } from './themeMath.ts'
+  rankPole,
+} from './themeMath.ts'
 
 const t = (id, pole, count, extra = {}) => ({
   id, name: id, pole, count, color: '#000', ink: '#fff', shape: 'none', line: '', answers: [], ...extra,
@@ -164,27 +165,4 @@ test('layoutFamilies keeps every cloud on its own side and inside the field, wit
   }
   const big = out.find((f) => f.name === 'F1'), small = out.find((f) => f.name === 'F8')
   assert.ok(big.r > small.r * 2)
-})
-
-test('topThemeIds keeps ties at the cut-off together', () => {
-  const t = (id, count) => ({ id, count, answers: [] })
-  const ids = topThemeIds([t('a', 9), t('b', 5), t('c', 5), t('d', 1)], 2)
-  assert.deepEqual([...ids].sort(), ['a', 'b', 'c'])
-})
-
-test('missingCities lists confirmed cities no drawer answer comes from', () => {
-  const themes = [{ id: 'x', answers: [{ project: 'p', why: 'w', city: 'Amsterdam' }] }]
-  assert.deepEqual(missingCities(themes, ['Amsterdam', 'London']), ['London'])
-  assert.deepEqual(missingCities(themes, []), [])
-})
-
-test('family clouds still fit at the report size (maxR 190): own side, inside the field, no overlaps', async () => {
-  const { familyStats, layoutFamilies, CANVAS } = await import('./themeMath.ts')
-  const { themes } = await import('./themes.ts')
-  const out = layoutFamilies(familyStats(themes, 376), 190)
-  for (const f of out) {
-    assert.ok(f.pole === 'meaning' ? f.x + f.r <= CANVAS.divider + 1 : f.x - f.r >= CANVAS.divider - 1, `${f.name} crosses the line`)
-    assert.ok(f.y - f.r >= 0 && f.y + f.r <= 900, `${f.name} leaves the field`)
-  }
-  assert.ok(Math.max(...out.map((f) => f.r)) > 160, "clouds actually grew")
 })

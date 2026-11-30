@@ -103,12 +103,12 @@
 @media (prefers-reduced-motion: reduce) { .map-root .map-ticker-track { animation: none; } }
 
 /* Stage: a fixed 1440×900 design canvas scaled to fit */
-
-
+.map-root .map-stage-wrap { position: relative; padding-top: var(--map-header-height); overflow: hidden; background: var(--map-ground); }
+.map-root .map-stage { position: relative; height: calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px)); overflow: hidden; }
 /* Background art, bled slightly past the edges so the artwork's soft corners never show. */
-
-
-
+.map-root .map-stage-wrap::before { content: ''; position: absolute; top: var(--map-header-height); left: -2%; right: -2%; bottom: -2%; background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity); pointer-events: none; }
+.map-root .map-canvas { z-index: 1; }
+.map-root .map-canvas { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform-origin: center; }
 
 /* Side panel */
 .map-root .map-panel {
@@ -163,56 +163,89 @@
 .map-root .map-video-placeholder { display: flex; align-items: center; justify-content: center; color: var(--map-ground); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* Ring of stops (on the canvas, above the field) */
-
-
+.map-root .map-ring { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.map-root .map-ring-stop {
+  position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px;
+  border: 0; border-radius: var(--map-radius-pill); background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text);
+  font-family: var(--map-font-body); font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden;
+  cursor: pointer; pointer-events: auto; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
 /* Hover / open: the stop's own brand color, black text for contrast. */
-
-
+.map-root .map-ring-stop:hover, .map-root .map-ring-stop:focus-visible, .map-root .map-ring-stop.is-current {
+  background: var(--stop-color); color: var(--map-ink); transform: translateY(-2px);
+}
+.map-root .map-ring-num { font-family: var(--map-font-display); font-size: 19px; }
 
 /* Stop pop-up: sits between the top bar and the bottom navigation, over a dim layer on the field only */
-
-
-
-
-
-.map-root .map-trend h2:focus { outline: none; }
-
-
-
-.map-root .map-trend-eyebrow { margin: 0; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
-.map-root .map-trend h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: 48px; line-height: 0.95; text-transform: uppercase; }
+.map-root .map-stop-scrim {
+  position: fixed; left: 0; right: 0; top: var(--map-header-height); bottom: var(--map-tour-height, 0px); z-index: 30;
+  background: var(--map-gate-overlay);
+}
+.map-root .map-stop {
+  position: fixed; z-index: 31; left: 50%; transform: translateX(-50%); width: min(1200px, 94vw);
+  top: calc(var(--map-header-height) + 16px); bottom: calc(var(--map-tour-height, 0px) + 16px);
+  border: 1.5px solid var(--map-ink); border-top: 8px solid var(--stop-color); background: var(--map-ground); color: var(--map-ink);
+  font-family: var(--map-font-body);
+}
+.map-root .map-stop-card { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 20px 56px 48px; }
+.map-root .map-stop-controls {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; gap: 8px;
+  margin: 0 -36px 16px 0; padding: 0 0 8px; background: var(--map-ground);
+}
+.map-root .map-stop-controls .map-btn[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+.map-root .map-stop h2:focus { outline: none; }
+.map-root .map-stop-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+.map-root .map-stop-left { display: grid; gap: 16px; align-content: start; }
+.map-root .map-stop-left p { margin: 0; line-height: 1.6; }
+.map-root .map-stop-eyebrow { margin: 0; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.map-root .map-stop h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: 48px; line-height: 0.95; text-transform: uppercase; }
 .map-root .map-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* Bottom navigation on the field page (stays usable while a stop is open) */
 /* No band color: the nav sits on the field's own background, so the field reads full-height. */
-
-
-
-
-
-
-
-
+.map-root .map-band { position: relative; z-index: 32; color: var(--map-ink); }
+.map-root .map-tour { display: flex; align-items: center; gap: 12px; height: var(--map-tour-height); padding: 0 var(--map-gutter); }
+.map-root .map-tour-hint { flex: 1; margin: 0; font-weight: var(--map-subhead-weight); font-size: 15px; }
+.map-root .map-tour-arrow {
+  width: 40px; height: 40px; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 18px; cursor: pointer;
+}
+.map-root .map-tour-arrow[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+.map-root .map-tour-steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.map-root .map-tour-pill {
+  height: 36px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: var(--map-radius-pill); background: transparent;
+  color: inherit; font-family: var(--map-font-display); font-size: 17px; cursor: pointer; transition: background-color 150ms ease, color 150ms ease;
+}
+.map-root .map-tour-pill:hover, .map-root .map-tour-pill:focus-visible, .map-root .map-tour-pill.is-current {
+  background: var(--stop-color); border-color: var(--stop-color); color: var(--map-ink);
+}
 /* Buttons inside modules keep their natural width; arrow buttons on the beige card get an outline. */
 .map-root .map-mod > .map-btn { align-self: flex-start; }
-
+.map-root .map-stop-controls .map-btn-secondary { box-shadow: inset 0 0 0 1.5px var(--map-ink); }
 
 /* Stop drawer, mockup style: smaller centered card over a soft blur of the field,
    two tinted panels, Terminal title + quote, compact video row, gradient slider. */
-
-
-
-
-
-
-
-
-
-
-.map-root .map-trend h2 { font-size: 56px; line-height: 1; text-transform: none; }
-.map-root .map-trend .map-voice-quote, .map-root .map-trend .map-voice-video > blockquote { padding-top: 20px; border-top: 1.5px solid var(--map-ink); }
-.map-root .map-trend .map-voice blockquote { font-family: var(--map-font-display); font-weight: 400; font-size: 22px; line-height: 1.25; }
-.map-root .map-trend .map-voice-quote figcaption { font-size: 14px; }
+.map-root .map-stop-scrim { background: color-mix(in srgb, var(--map-ground) 40%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.map-root .map-stop {
+  width: min(1080px, 72vw); height: fit-content; margin: auto 0;
+  max-height: calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px) - 48px);
+  top: calc(var(--map-header-height) + 24px); bottom: calc(var(--map-tour-height, 0px) + 24px);
+  border: 1px solid color-mix(in srgb, var(--map-ink) 18%, transparent);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--map-ink) 16%, transparent);
+}
+.map-root .map-stop-card { height: auto; max-height: inherit; padding: 0; }
+.map-root .map-stop-controls { position: absolute; top: 20px; right: 20px; margin: 0; padding: 0; background: none; float: none; }
+.map-root .map-stop-close {
+  padding: 6px 14px; font-size: 14px; background: transparent; color: var(--map-ink); box-shadow: inset 0 0 0 1.5px var(--map-ink);
+}
+.map-root .map-stop-panels { gap: 0; }
+.map-root .map-stop-left { padding: 56px 56px 48px; gap: 22px; background: var(--map-stop-paper); }
+.map-root .map-stop-left p { font-size: 18px; }
+.map-root .map-stop-right { padding: 96px 56px 48px; border-left: 1px solid color-mix(in srgb, var(--map-ink) 12%, transparent); }
+.map-root .map-stop-full { padding: 56px; }
+.map-root .map-stop h2 { font-size: 56px; line-height: 1; text-transform: none; }
+.map-root .map-stop .map-voice-quote, .map-root .map-stop .map-voice-video > blockquote { padding-top: 20px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop .map-voice blockquote { font-family: var(--map-font-display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.map-root .map-stop .map-voice-quote figcaption { font-size: 14px; }
 .map-root .map-video-row { display: flex; align-items: center; gap: 24px; }
 .map-root .map-video-thumb {
   position: relative; flex-shrink: 0; width: 220px; height: 140px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
@@ -237,38 +270,46 @@
 
 /* Exact values from the 11.23 "outer ring node open" export (design/State · outer ring node open-html):
    no dim/blur over the field; white + cream panels; Terminal eyebrows/title/quote/close. */
-
-
-
-
-
-
-
-
-
-.map-root .map-trend-eyebrow, .map-root .map-trend .map-mod-source {
+.map-root .map-stop-scrim { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.map-root .map-stop {
+  width: min(900px, 60vw); height: min(640px, calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px) - 48px));
+  border: 0; background: var(--map-stop-left); box-shadow: 0 30px 80px color-mix(in srgb, var(--map-ink) 16%, transparent);
+}
+.map-root .map-stop-card { height: 100%; }
+.map-root .map-stop-panels { height: 100%; }
+.map-root .map-stop-left {
+  display: flex; flex-direction: column; gap: 16px; padding: 40px; background: var(--map-stop-left);
+  border-right: 1.5px solid color-mix(in srgb, var(--map-ink) 10%, transparent);
+}
+.map-root .map-stop-left p { font-size: 15px; line-height: 1.6; }
+.map-root .map-stop-left .map-voice { margin-top: auto; }
+.map-root .map-stop-right {
+  display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px; background: var(--map-stop-paper); border-left: 0;
+}
+.map-root .map-stop-full { padding: 40px; }
+.map-root .map-stop-eyebrow, .map-root .map-stop .map-mod-source {
   font-family: var(--map-font-display); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
 }
-.map-root .map-trend h2 { font-size: 46px; line-height: 0.95; }
-.map-root .map-trend .map-voice-quote, .map-root .map-trend .map-voice-video > blockquote { padding-top: 14px; }
-.map-root .map-trend .map-voice blockquote { font-size: 21px; line-height: 1.18; }
-.map-root .map-trend .map-voice-quote figcaption { margin-top: 8px; font-size: 12px; }
-
-
+.map-root .map-stop h2 { font-size: 46px; line-height: 0.95; }
+.map-root .map-stop .map-voice-quote, .map-root .map-stop .map-voice-video > blockquote { padding-top: 14px; }
+.map-root .map-stop .map-voice blockquote { font-size: 21px; line-height: 1.18; }
+.map-root .map-stop .map-voice-quote figcaption { margin-top: 8px; font-size: 12px; }
+.map-root .map-stop-close { font-family: var(--map-font-display); font-size: 15px; top: 16px; right: 16px; }
+.map-root .map-stop-controls { top: 16px; right: 16px; }
 .map-root .map-video-row { gap: 16px; }
 .map-root .map-video-thumb { width: 170px; height: 106px; background: var(--map-video-thumb); }
 .map-root .map-video-play { width: 44px; height: 44px; }
 .map-root .map-video-row figcaption { font-size: 13px; line-height: 1.45; }
 .map-root .map-video-row strong { font-size: 18px; }
-.map-root .map-trend .map-mod-question, .map-root .map-trend .map-mod-label { font-size: 13px; line-height: 1.5; }
-.map-root .map-trend .map-mod-big { font-size: 150px; line-height: 0.8; }
-.map-root .map-trend .map-mod-big span { font-size: 30px; }
+.map-root .map-stop .map-mod-question, .map-root .map-stop .map-mod-label { font-size: 13px; line-height: 1.5; }
+.map-root .map-stop .map-mod-big { font-size: 150px; line-height: 0.8; }
+.map-root .map-stop .map-mod-big span { font-size: 30px; }
 .map-root .map-slider input[type='range'] { height: 12px; border-radius: 0; }
 .map-root .map-slider input[type='range']::-webkit-slider-thumb { width: 32px; height: 32px; border: 0; box-shadow: 0 0 0 4px var(--map-stop-paper); }
 .map-root .map-slider input[type='range']::-moz-range-thumb { width: 32px; height: 32px; border: 0; box-shadow: 0 0 0 4px var(--map-stop-paper); }
 .map-root .map-slider-scale { font-size: 12px; }
 /* "Trend 0N" takes its stop's color */
-.map-root .map-trend .map-trend-eyebrow { color: var(--stop-color, var(--map-ink)); }
+.map-root .map-stop .map-stop-eyebrow { color: var(--stop-color, var(--map-ink)); }
 
 /* Ranked bars, Anthem-style: thin rounded bars, each in its own brand color (cycles through the data palette) */
 .map-root .map-bars-track { height: 8px; border-radius: var(--map-radius-pill); overflow: hidden; }
@@ -281,44 +322,50 @@
 
 /* 06 Takeaways = full-screen finale (11.23 "takeaways" export): colorwash fills the area between
    the bars, a beige panel inset 120/70px holds the title and four takeaways in a row. */
-
-
-
-
-
-
-
-
-
-
-
-
+.map-root .map-stop.is-finale {
+  left: 0; right: 0; transform: none; width: auto; height: auto; margin: 0;
+  top: var(--map-header-height); bottom: var(--map-tour-height, 0px); max-height: none;
+  padding: clamp(32px, 7.8vh, 70px) clamp(32px, 8.3vw, 120px);
+  border: 0; box-shadow: none; background: var(--map-finale-bg) center / cover no-repeat, var(--map-accent);
+}
+.map-root .map-stop.is-finale .map-stop-card { height: 100%; max-height: none; overflow-y: auto; background: var(--map-ground); }
+.map-root .map-stop.is-finale .map-stop-full { display: flex; flex-direction: column; gap: 26px; min-height: 100%; padding: 48px 56px; box-sizing: border-box; }
+.map-root .map-stop.is-finale .map-stop-eyebrow { color: var(--map-ink); }
+.map-root .map-stop.is-finale .map-stop-controls { top: 24px; right: 24px; }
+.map-root .map-stop.is-finale .map-mod-takeaways { gap: 26px; }
+.map-root .map-stop.is-finale .map-mod-takeaways h2 { font-size: 64px; line-height: 0.9; text-transform: none; max-width: 14em; margin: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.map-root .map-stop.is-finale .map-mod-takeaways li { flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop.is-finale .map-mod-takeaways .map-mod-num { font-size: 48px; line-height: 0.8; min-width: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways h3 { font-family: var(--map-font-display); font-weight: 400; font-size: 24px; line-height: 1; margin: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways p { font-size: 13px; line-height: 1.5; }
+@media (max-width: 1100px) { .map-root .map-stop.is-finale .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Square video at the top of the data panel (stop 01 preview) */
-
+.map-root .map-stop-right:has(.map-feature-video) { justify-content: flex-start; gap: 20px; }
 .map-root .map-feature-video { margin: 0; display: grid; gap: 8px; }
 .map-root .map-feature-video video { width: min(100%, 300px); aspect-ratio: 1 / 1; object-fit: cover; background: var(--map-ink); display: block; }
 .map-root .map-feature-video figcaption { font-size: 12px; }
 .map-root .map-feature-video strong { font-family: var(--map-font-display); font-weight: 400; font-size: 16px; }
 
 /* Feature-video stops: data module under the copy on the left; quote under the video on the right */
-.map-root .map-trend-data .map-mod { margin-top: auto; }
-
+.map-root .map-stop-left .map-mod { margin-top: auto; }
+.map-root .map-stop-right:has(.map-feature-video) .map-voice-quote { padding-top: 14px; }
 
 /* Slider question: bold, one size up */
-.map-root .map-trend .map-mod-slider .map-mod-question { font-weight: 700; font-size: 16px; line-height: 1.4; }
+.map-root .map-stop .map-mod-slider .map-mod-question { font-weight: 700; font-size: 16px; line-height: 1.4; }
 .map-root .map-mod-reveal:empty { display: none; }
 
 /* Feature video: our own Watch / Pause buttons */
 .map-root .map-feature-video { position: relative; width: min(100%, 300px); }
 .map-root .map-feature-video video { cursor: pointer; }
 /* Revealed answer, compact when the module sits in the left panel under the copy */
-.map-root .map-trend-data .map-mod { gap: 12px; }
-.map-root .map-trend-data .map-mod-reveal { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: end; }
-.map-root .map-trend-data .map-mod-big { grid-row: span 2; font-size: 88px; }
-.map-root .map-trend-data .map-mod-big span { font-size: 22px; }
-.map-root .map-trend-data .map-mod-label, .map-root .map-trend-data .map-mod-guess { font-size: 13px; }
-.map-root .map-trend-data .map-mod-lines { grid-column: 1 / -1; gap: 2px; font-size: 13px; line-height: 1.45; }
+.map-root .map-stop-left .map-mod { gap: 12px; }
+.map-root .map-stop-left .map-mod-reveal { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: end; }
+.map-root .map-stop-left .map-mod-big { grid-row: span 2; font-size: 88px; }
+.map-root .map-stop-left .map-mod-big span { font-size: 22px; }
+.map-root .map-stop-left .map-mod-label, .map-root .map-stop-left .map-mod-guess { font-size: 13px; }
+.map-root .map-stop-left .map-mod-lines { grid-column: 1 / -1; gap: 2px; font-size: 13px; line-height: 1.45; }
 
 /* Always-open score scale (replaces the guessing slider) */
 .map-root .map-scale { display: grid; gap: 8px; }
@@ -335,232 +382,70 @@
 
 .map-root .map-voice figcaption:empty { display: none; }
 /* Card uses the full height available between the bars (was capped at 640px) */
-
-
-
-.map-root .map-trend-data .map-mod { margin-top: 4px; gap: 6px; }
-.map-root .map-trend-data .map-mod-big { font-size: 64px; }
-.map-root .map-trend-data .map-scale-track { margin: 6px 0; }
+.map-root .map-stop:not(.is-finale) { height: calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px) - 40px); top: calc(var(--map-header-height) + 20px); bottom: calc(var(--map-tour-height, 0px) + 20px); }
+.map-root .map-stop-left { gap: 14px; padding: 36px 40px; }
+.map-root .map-stop-right { padding: 64px 40px 36px; }
+.map-root .map-stop-left .map-mod { margin-top: 4px; gap: 6px; }
+.map-root .map-stop-left .map-mod-big { font-size: 64px; }
+.map-root .map-stop-left .map-scale-track { margin: 6px 0; }
 /* Speaker on one line under the video */
 .map-root .map-feature-video { width: min(100%, 280px); }
 .map-root .map-feature-video-bar > span { display: block; min-width: 0; font-size: 12px; line-height: 1.3; }
 .map-root .map-feature-video-bar > span > span { display: block; }
-
+.map-root .map-stop-left p { line-height: 1.5; }
 /* Feature video side: video, speaker and Watch button centered in the right panel */
-
+.map-root .map-stop-right:has(.map-feature-video) { align-items: center; }
 .map-root .map-feature-video { margin-inline: auto; }
 /* Speaker left, Watch button right, spanning the video's width (the block itself stays centered) */
 .map-root .map-feature-video-bar { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+.map-root .map-stop-right:has(.map-feature-video) > .map-voice { width: 100%; }
 
-
-/* Takeaways finale list (ported from the old pop-up finale, 5 columns) */
-.map-root .map-takeaways .map-mod-takeaways { gap: 26px; }
-.map-root .map-takeaways .map-mod-takeaways ol { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
-.map-root .map-takeaways .map-mod-takeaways li { flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
-.map-root .map-takeaways .map-mod-takeaways .map-mod-num { font-size: 48px; line-height: 0.8; min-width: 0; }
-.map-root .map-takeaways .map-mod-takeaways h3 { font-family: var(--map-font-display); font-weight: 400; font-size: 24px; line-height: 1; margin: 0; }
-.map-root .map-takeaways .map-mod-takeaways p { font-size: 13px; line-height: 1.5; }
-@media (max-width: 1100px) { .map-root .map-takeaways .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* ---------- Vertical report ---------- */
-.map-root .map-report { position: relative; isolation: isolate; }
-/* Report background art: off for now (Jordana, 2026-11-29). To bring it back, restore this rule:
-   .map-root .map-report::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-     background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity, 0.3); } */
-.map-root .map-section { scroll-margin-top: 24px; padding: clamp(64px, 12vh, 140px) clamp(16px, 8vw, 120px); }
-.map-root .map-eyebrow { margin: 0 0 16px; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
-
-
-
-.map-root .map-method-copy { max-width: 68ch; display: grid; gap: 16px; line-height: 1.6; }
-.map-root .map-method-copy p { margin: 0; }
-.map-root .map-method-answers { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.map-root .map-method-answers li { display: grid; gap: 8px; padding: 20px; background: var(--map-stop-paper); }
-.map-root .map-method-answers strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
-
-.map-root .map-part { max-width: 900px; }
-.map-root .map-part h2 { margin: 0 0 24px; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(48px, 6vw, 88px); line-height: 0.92; }
-.map-root .map-part p { margin: 0 0 16px; font-size: 18px; line-height: 1.6; }
-
-/* "Somewhere in between" (Jesse): each trend is the map's stop card floating over a wash of its color, with the data pinned while the copy scrolls. */
-.map-root .map-trend { background: radial-gradient(60% 70% at 50% 50%, color-mix(in srgb, var(--stop-color) 28%, transparent), transparent 75%); }
-
-
-
-
-.map-root .map-trend h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(36px, 3.6vw, 56px); line-height: 0.98; text-transform: none; }
-
-.map-root .map-pullquote { text-align: center; }
-.map-root .map-pullquote figure { margin: 0 auto; max-width: 22ch; }
-.map-root .map-pullquote blockquote { margin: 0 0 20px; font-family: var(--map-font-display); font-size: clamp(36px, 4.6vw, 72px); line-height: 0.98; }
-.map-root .map-pullquote figcaption { font-size: 15px; }
-
-.map-root .map-beat { margin-bottom: clamp(64px, 12vh, 140px); }
-.map-root .map-beat-headline { margin: 0 auto 40px; max-width: 16ch; text-align: center; font-family: var(--map-font-display); font-weight: 400; font-size: clamp(44px, 6vw, 96px); line-height: 0.92; text-wrap: balance; }
-.map-root .map-split-bar { display: flex; height: 28px; max-width: 1000px; margin: 0 auto 24px; }
-.map-root .map-split-bar .is-meaning { background: var(--map-meaning); }
-.map-root .map-split-bar .is-form { background: var(--map-form); }
-.map-root .map-poles { display: grid; grid-template-columns: 64fr 36fr; gap: 24px; max-width: 1000px; margin: 0 auto; }
-.map-root .map-pole-form { text-align: right; }
-.map-root .map-pole-num { margin: 0; font-family: var(--map-font-display); font-size: 88px; line-height: 0.85; }
-.map-root .map-pole h3 { margin: 4px 0 8px; font-family: var(--map-font-display); font-weight: 400; font-size: 32px; text-transform: uppercase; }
-.map-root .map-pole p:last-child { margin: 0; max-width: 34ch; line-height: 1.5; }
-.map-root .map-pole-form p:last-child { margin-left: auto; }
-.map-root .map-beat-caption { max-width: 1000px; margin: 24px auto 0; font-size: 13px; color: var(--map-ink); text-align: center; }
-
-.map-root .map-field-hint { margin: 0 0 16px; text-align: center; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
-.map-root .map-field-stage { position: relative; width: 100%; }
-.map-root .map-field-canvas { position: absolute; top: 0; left: 50%; width: 1440px; height: 900px; transform-origin: top center; }
-.map-root .map-field-compact { display: none; }
-.map-root .map-insights { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-.map-root .map-insights li { padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
-.map-root .map-insights h3 { margin: 0 0 8px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 20px; }
-.map-root .map-insights p { margin: 0; line-height: 1.5; }
-
-.map-root .map-takeaways { background: var(--map-finale-bg) center / cover no-repeat, var(--map-accent); }
-.map-root .map-takeaways-card { padding: 48px 56px; background: var(--map-ground); display: grid; gap: 26px; }
-.map-root .map-takeaways-lead { margin: 0; max-width: 60ch; font-size: 18px; line-height: 1.5; }
-.map-root .map-takeaways .map-mod-takeaways h2 { font-size: 64px; line-height: 0.9; text-transform: none; max-width: 14em; margin: 0 0 26px; }
-
-@media (max-width: 1100px) {
-  .map-root .map-takeaways .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 720px) {
-    .map-root .map-insights, .map-root .map-method-answers { grid-template-columns: 1fr; }
-
-  .map-root .map-takeaways-card { padding: 24px; }
-  .map-root .map-poles { grid-template-columns: 1fr 1fr; }
-  .map-root .map-pole-num { font-size: 56px; }
-  .map-root .map-field-wide { display: none; }
-  .map-root .map-field-compact { display: block; }
-  .map-root .map-takeaways .map-mod-takeaways ol { grid-template-columns: 1fr; }
-  .map-root .map-takeaways .map-mod-takeaways h2 { font-size: 40px; }
-}
-
-/* Theme drawer: fixed on screen while the reader is in Part 2; closes when they scroll out (FieldBeats). */
-.map-root .map-field-section .map-panel { position: fixed; top: 0; bottom: 0; right: 0; z-index: 40; }
-@media (max-width: 720px) { .map-root .map-field-section .map-panel { width: 100%; padding: 24px; } }
-
-/* ---------- Edge dots + corner buttons (no top bar in the report) ---------- */
-.map-root .map-dots { position: fixed; right: clamp(12px, 2.5vw, 36px); top: 50%; transform: translateY(-50%); z-index: 30; display: grid; gap: 14px; justify-items: end; }
-.map-root .map-dots-item { display: flex; align-items: center; gap: 10px; color: var(--map-ink); text-decoration: none; }
-.map-root .map-dots-label {
-  padding: 5px 10px; border-radius: 999px; background: var(--map-ink); color: var(--map-ground); font-size: 12px; white-space: nowrap;
-  opacity: 0; transform: translateX(6px); transition: opacity 200ms ease, transform 200ms ease; pointer-events: none;
-}
-.map-root .map-dots-item:hover .map-dots-label, .map-root .map-dots-item:focus-visible .map-dots-label, .map-root .map-dots-item[aria-current] .map-dots-label { opacity: 1; transform: none; }
-.map-root .map-dots-dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--stop-color, var(--map-ink)); box-shadow: 0 0 0 3px var(--map-ground); transition: transform 200ms ease; }
-.map-root .map-dots-item.is-part .map-dots-dot { width: 6px; height: 6px; margin-inline: 2px; background: var(--map-muted); }
-.map-root .map-dots-item[aria-current] .map-dots-dot { transform: scale(1.5); }
-.map-root .map-corner { position: fixed; top: 24px; right: clamp(16px, 4vw, 60px); z-index: 35; }
-.map-root .map-corner .map-btn { padding: 10px 20px; font-size: 14px; box-shadow: inset 0 0 0 1.5px var(--map-ink); }
-.map-root .map-corner a.map-btn { background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text); box-shadow: none; }
-
-/* The opening: centered question (GT Standard Black Oblique) with the copy centered underneath. */
-.map-root .map-question { position: relative; isolation: isolate; box-sizing: border-box; padding-block: clamp(110px, 16vh, 170px) clamp(32px, 5vh, 56px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.map-root .map-question h2 { max-width: 24ch; margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: clamp(40px, 5.4vw, 80px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
-.map-root .map-question-body { text-align: left; max-width: 880px; margin-top: clamp(40px, 7vh, 72px); display: grid; gap: 18px; }
-.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-weight: 400; font-style: normal; font-size: 20px; line-height: 1.65; text-wrap: pretty; }
+/* ---------- Context before the map (2026-11-30): opening, Made With Collective Memories, framing ----------
+   One left edge (max 1240px), no boxes. Headers GT Standard Black Oblique; numbers Terminal; body Aktiv. */
+.map-root .map-section { padding-inline: max(clamp(16px, 8vw, 120px), calc((100% - 1240px) / 2)); padding-block: clamp(56px, 10vh, 112px); background: var(--map-ground); }
+.map-root .map-question { padding-top: calc(var(--map-header-height) + clamp(48px, 8vh, 96px)); }
+.map-root .map-question h2 { margin: 0; max-width: 22ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4.8vw, 72px); line-height: 1.02; text-wrap: balance; }
+.map-root .map-leadin, .map-root .map-payoff { display: block; }
+.map-root .map-question-body { max-width: 68ch; margin-top: clamp(32px, 5vh, 56px); display: grid; gap: 18px; }
+.map-root .map-question-body p { margin: 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.65; text-wrap: pretty; }
 .map-root .map-question-body .map-question-subhead, .map-root .map-question-body strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 
-@media (max-width: 960px) {
-  .map-root .map-corner { top: 16px; }
-  .map-root .map-corner button.map-btn { display: none; }
-  .map-root .map-dots { right: 8px; gap: 12px; }
-  .map-root .map-dots-label { display: none; }
-}
-
-/* ---------- Type system (Webby Talks deck) ----------
-   Terminal Grotesque, CAPS  = payoff statements (one per section at most) + data numbers.
-   GT Standard L Black Oblique, sentence case = lead-ins, headlines, labels (pills), quotes.
-   Aktiv Grotesk = subheads (Bold, upright) and body. */
-.map-root .map-pill {
-  display: inline-block; width: fit-content; margin: 0 0 20px; padding: 7px 18px; border-radius: 999px;
-  background: var(--map-pill-bg); color: var(--map-ink);
-  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; letter-spacing: -0.01em; text-transform: none;
-}
-.map-root .map-pill-trend { background: var(--stop-color); }
-.map-root .map-leadin, .map-root .map-headline,
-.map-root .map-trend h2, .map-root .map-part h2,
-.map-root .map-mod-takeaways h3,
-.map-root .map-pullquote blockquote, .map-root .map-voice blockquote {
-  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; text-transform: none;
-}
-.map-root .map-leadin { display: block; }
-.map-root .map-payoff { display: block; margin-top: 0.12em; font-family: var(--map-font-display); font-weight: 400; font-style: normal; letter-spacing: 0; text-transform: uppercase; line-height: 0.92; }
-.map-root .map-payoff-open { font-family: var(--map-font-display-open); }
-
-.map-root .map-question h2 { max-width: none; font-family: inherit; font-weight: 400; font-style: normal; letter-spacing: 0; }
-/* The opening question is GT Standard only (both lines); the line break after the comma stays. */
-.map-root .map-question .map-leadin,
-.map-root .map-question .map-payoff { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; text-transform: none; font-size: clamp(36px, 4.8vw, 72px); line-height: 1.02; margin: 0; text-wrap: balance; }
-
-.map-root .map-headline { margin: 0 0 32px; max-width: 22ch; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; text-wrap: balance; }
-.map-root .map-trend h2 { font-size: clamp(30px, 3vw, 46px); line-height: 1.02; }
-.map-root .map-part h2 { font-size: clamp(42px, 5.4vw, 80px); line-height: 1.02; }
-
-.map-root .map-beat-headline { font-family: inherit; font-weight: 400; font-style: normal; letter-spacing: 0; max-width: none; }
-.map-root .map-beat-headline .map-leadin { font-size: clamp(30px, 3.6vw, 54px); line-height: 1.05; }
-.map-root .map-beat-headline .map-payoff { font-size: clamp(72px, 11vw, 168px); }
-
-.map-root .map-takeaways .map-mod-takeaways h2 { font-family: var(--map-font-display); font-weight: 400; font-style: normal; letter-spacing: 0; text-transform: uppercase; font-size: clamp(40px, 5vw, 76px); line-height: 0.92; max-width: 16ch; }
-.map-root .map-takeaways .map-mod-takeaways h3 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 21px; line-height: 1.08; }
-.map-root .map-pullquote figure { max-width: 1000px; }
-.map-root .map-pullquote blockquote { font-size: clamp(32px, 3.8vw, 56px); line-height: 1.06; text-wrap: balance; }
-.map-root .map-trend .map-voice blockquote { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 22px; line-height: 1.2; }
-
-/* Opener → "Made With Collective Memories": one tight gap, not two full section paddings. */
-.map-root .map-question + .map-method { padding-top: clamp(32px, 5vh, 56px); }
-
-/* Method stats: one row of numbers, a rule above each. */
+.map-root .map-pill { display: inline-block; margin: 0 0 20px; padding: 7px 18px; border-radius: 999px; background: var(--w31-yellow); color: var(--map-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; }
+.map-root .map-headline { margin: 0 0 32px; max-width: 22ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; text-wrap: balance; }
+.map-root .map-method { padding-top: clamp(24px, 4vh, 48px); }
 .map-root .map-method-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; }
 .map-root .map-method-stats div { display: flex; flex-direction: column-reverse; gap: 6px; padding-top: 12px; border-top: 1.5px solid var(--map-ink); }
 .map-root .map-method-stats dd { margin: 0; font-family: var(--map-font-display); font-size: 56px; line-height: 0.85; }
 .map-root .map-method-stats dt { font-size: 14px; }
-@media (max-width: 1100px) { .map-root .map-method-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.map-root .map-method-copy { max-width: 68ch; display: grid; gap: 16px; }
+.map-root .map-method-copy p { margin: 0; font-size: 18px; line-height: 1.65; }
 
-/* ---------- Seamless sections (Jordana: no boxes; flow like Anthem SoSI / Telly Watchlist) ---------- */
-.map-root .map-trend { background: none; }
+/* Framing (Lovie Winner Experience pattern): headline left, explainer + bold action right. */
+.map-root .map-framing { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+.map-root .map-framing-headline { margin: 0; font-weight: 400; line-height: 0.95; }
+.map-root .map-framing-line { display: block; white-space: nowrap; }
+.map-root .map-framing-num { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(48px, 6.4vw, 96px); }
+.map-root .map-framing-words { margin-left: 0.18em; font-family: var(--map-font-display); font-size: clamp(30px, 3.9vw, 58px); text-transform: none; }
+.map-root .map-framing-copy { display: grid; gap: 16px; max-width: 46ch; }
+.map-root .map-framing-copy p { margin: 0; font-size: 18px; line-height: 1.6; }
+.map-root .map-framing-action { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 
-
-.map-root .map-takeaways { background: none; }
-.map-root .map-takeaways-card { padding: 0; background: none; }
-
-/* ---------- One column for the whole report (2026-11-29) ----------
-   Every section shares the same left edge and width (max 1240px, centered). */
-.map-root .map-section { padding-inline: max(clamp(16px, 8vw, 120px), calc((100% - 1240px) / 2)); }
-
-/* The opening, left-aligned like Made With Collective Memories. */
-.map-root .map-question { align-items: flex-start; text-align: left; }
-.map-root .map-question h2 { max-width: 22ch; }
-.map-root .map-question .map-payoff { margin-inline: 0; }
-.map-root .map-question-body { max-width: 68ch; margin-inline: 0; }
-
-/* Part opener: text left, optional quote in the right column. */
-.map-root .map-part { max-width: none; }
-.map-root .map-part.has-quote { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.map-root .map-part-main p { max-width: 62ch; }
-.map-root .map-part-quote { margin: 0; padding-top: 20px; border-top: 1.5px solid var(--map-ink); }
-.map-root .map-part-quote blockquote { margin: 0 0 16px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.12; }
-.map-root .map-part-quote figcaption { font-size: 15px; }
-
-/* Trends flow top to bottom: pill, headline, copy, chart, voice. */
-.map-root .map-trend h2 { max-width: 22ch; margin: 0 0 24px; }
-.map-root .map-trend-copy { max-width: 68ch; display: grid; gap: 16px; }
-.map-root .map-trend-copy p { margin: 0; font-size: 18px; line-height: 1.65; }
-.map-root .map-trend-data { max-width: 760px; margin-top: 48px; }
-.map-root .map-trend-voice { max-width: 760px; margin-top: 48px; }
-.map-root .map-trend-media { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1000px; margin-top: 56px; }
-.map-root .map-trend-media .map-feature-video { margin: 0; }
-.map-root .map-trend + .map-trend { padding-top: clamp(32px, 6vh, 64px); }
-
-/* The IMP field runs wider than the text column so the shapes read well. */
-.map-root .map-field-wide { position: relative; left: 50%; width: min(calc(100vw - 96px), 1700px); transform: translateX(-50%); }
+/* Black instruction pill at the bottom while the map is in view (above the tour bar). */
+.map-root .map-field-pill {
+  position: fixed; left: var(--map-gutter); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  margin: 0; padding: 12px 24px; border-radius: 999px; background: var(--map-ink); color: var(--map-ground);
+  font-family: var(--map-font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  transform: translateY(12px); opacity: 0; pointer-events: none; transition: opacity 300ms ease, transform 300ms ease;
+}
+.map-root .map-field-pill.is-shown { opacity: 1; transform: none; }
+/* While the pill shows, it stands in for the tour bar's hint (same spot, bottom left). */
+.map-root:has(.map-field-pill.is-shown) .map-tour-hint { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .map-root .map-field-pill { transition: none; } }
 
 @media (max-width: 860px) {
-  .map-root .map-part.has-quote, .map-root .map-trend-media { grid-template-columns: 1fr; }
-  .map-root .map-trend-media .map-feature-video { max-width: 300px; }
+  .map-root .map-method-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .map-root .map-framing { grid-template-columns: 1fr; }
+  .map-root .map-field-pill { left: 16px; right: 16px; white-space: normal; text-align: center; }
+  .map-root .map-framing-line { white-space: normal; }
 }
-/* The wide, zoomed field must never make the page scroll sideways. */
-.map-root .map-report { overflow-x: clip; }
+@media (max-width: 520px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

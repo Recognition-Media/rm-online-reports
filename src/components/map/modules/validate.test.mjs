@@ -1,45 +1,57 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { validateSections, assertValidSections } from './validate.ts'
+import { validateStops, assertValidStops } from './validate.ts'
 
-const bars = (values) => ({ type: 'bars', bars: values.map((value) => ({ label: 'x', value })) })
-const trend = (id, module, headline = 'An insight.') => ({ kind: 'trend', id, eyebrow: '01', name: id, headline, color: 'red', copy: [], module })
-const field = { kind: 'field', id: 'field', headline: 'h', meaning: { name: 'Meaning', definition: 'd' }, form: { name: 'Form', definition: 'd' }, caption: '', hint: '', insights: [] }
-const takeaways = (items) => ({ kind: 'takeaways', id: 'takeaways', lead: '', module: { type: 'takeaways', title: 't', items } })
+const stop = (id, number, module) => ({ id, number, title: id, position: { x: 0, y: 0 }, copy: [], module })
+const bars = (values) => ({ type: 'bars', source: '', bars: values.map((value) => ({ label: 'x', value })) })
 
-test('a valid report passes', () => {
-  assert.deepEqual(validateSections([trend('a', bars([10, 20])), field, takeaways([{ headline: 'h', line: 'l' }])]), [])
+test('valid stops pass', () => {
+  assert.deepEqual(validateStops([stop('a', '01', bars([10, 20])), stop('b', '02', { type: 'takeaways', title: '', items: [{ headline: 'h', line: 'l' }] })]), [])
 })
 
-test('catches duplicate section ids', () => {
-  const errs = validateSections([trend('a'), trend('a'), field])
-  assert.ok(errs.some((e) => e.includes('duplicate section id "a"')))
+test('catches duplicate ids and numbers', () => {
+  const errs = validateStops([stop('a', '01', bars([1])), stop('a', '01', bars([1]))])
+  assert.ok(errs.some((e) => e.includes('duplicate stop id "a"')))
+  assert.ok(errs.some((e) => e.includes('duplicate stop number "01"')))
 })
 
-test('every trend needs an insight headline', () => {
-  const errs = validateSections([trend('a', undefined, '  '), field])
-  assert.ok(errs.some((e) => e.includes('section "a": needs an insight headline')))
-})
-
-test('catches percentages outside 0–100, bad splits and empty lists', () => {
-  const errs = validateSections([
-    trend('s', { type: 'slider', question: '', minLabel: '', maxLabel: '', value: 690, valueLabel: '', lines: [] }),
-    trend('p', { type: 'split', headline: 57, headlineLabel: '', parts: [{ label: 'a', value: 34 }, { label: 'b', value: 23 }] }),
-    trend('b', bars([])),
-    field,
-    takeaways([]),
+test('catches percentages outside 0–100 and empty lists', () => {
+  const errs = validateStops([
+    stop('s', '01', { type: 'slider', source: '', question: '', minLabel: '', maxLabel: '', value: 690, valueLabel: '', lines: [], revealButton: '', guessLabel: '' }),
+    stop('p', '02', { type: 'split', source: '', headline: 57, headlineLabel: '', parts: [{ label: 'x', value: -3 }] }),
+    stop('b', '03', bars([])),
+    stop('t', '04', { type: 'takeaways', title: '', items: [] }),
   ])
-  assert.ok(errs.some((e) => e.includes('section "s": slider value must be 0–100 (got 690)')))
-  assert.ok(errs.some((e) => e.includes('section "p": split parts must add up to 100 (got 57)')))
-  assert.ok(errs.some((e) => e.includes('section "b": bar list is empty')))
-  assert.ok(errs.some((e) => e.includes('section "takeaways": no takeaways listed')))
+  // 5: the split's single -3% part is out of range AND doesn't add up to 100
+  assert.equal(errs.length, 5)
+  for (const id of ['s', 'p', 'b', 't']) assert.ok(errs.some((e) => e.includes(`stop "${id}"`)), id)
 })
 
-test('needs exactly one field section', () => {
-  assert.ok(validateSections([trend('a')]).some((e) => e.includes('exactly one field section (got 0)')))
-  assert.ok(validateSections([field, { ...field, id: 'f2' }]).some((e) => e.includes('exactly one field section (got 2)')))
+test('assertValidStops throws with every mistake listed', () => {
+  assert.throws(() => assertValidStops([stop('a', '01', bars([101]))]), /content\.ts[\s\S]*stop "a"/)
 })
 
-test('assertValidSections throws with every mistake listed', () => {
-  assert.throws(() => assertValidSections([trend('a'), trend('a')]), /duplicate section id "a"[\s\S]*exactly one field section/)
+test('split parts must add up to ~100 and have 1–4 parts', () => {
+  const split = (parts) => stop('s', '01', { type: 'split', source: '', headline: 57, headlineLabel: '', parts: parts.map((value) => ({ label: 'x', value })) })
+  assert.deepEqual(validateStops([split([34, 23, 29, 14])]), [])
+  assert.ok(validateStops([split([43, 23, 29, 14])]).some((e) => e.includes('add up')), 'sum 109')
+  assert.ok(validateStops([split([])]).some((e) => e.includes('1–4 parts')), 'empty')
+  assert.ok(validateStops([split([20, 20, 20, 20, 20])]).some((e) => e.includes('1–4 parts')), 'five')
+})
+
+test('a stop needs a position on the canvas', () => {
+  const ok = stop('a', '01', bars([1]))
+  const errs = validateStops([
+    { ...ok, id: 'b', number: '03', position: { x: NaN, y: 10 } },
+    { ...ok, id: 'c', number: '04', position: { x: 1600, y: 10 } },
+  ])
+  assert.ok(errs.some((e) => e.includes('stop "b"') && e.includes('position')))
+  assert.ok(errs.some((e) => e.includes('stop "c"') && e.includes('position')))
+})
+
+test('a drawer stop (panel) needs no module or position; other stops need both', () => {
+  const panelStop = { id: 'm', number: '06', title: 'Meaning', color: 'x', copy: [], panel: 'pole:meaning', ring: false }
+  assert.deepEqual(validateStops([panelStop]), [])
+  const errs = validateStops([{ id: 'z', number: '07', title: 'Z', color: 'x', copy: [] }])
+  assert.ok(errs.some((e) => e.includes('stop "z"') && e.includes('module')))
 })

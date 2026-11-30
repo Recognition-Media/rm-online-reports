@@ -21,8 +21,8 @@ export const content: MapContent = {
             'TKTK: who we asked (Internet Memory Project events and Webby Judges) and how the answers were read.',
             'TKTK: how to explore the report.',
             // How to read the field (moved here from the old tour intro).
-            'How to read the field: each cloud is a family of reasons people gave for why something stuck, sized by how many answers led with it. The shapes inside are the 18 themes, sized by how often they were named at all.',
-            'Warm colors are Meaning, the human insight, feeling or point of view behind the work; cool colors are Form, the shape and execution that carry it.',
+            'How to read the field: each shape is one reason people gave for why something stuck. Its size shows how many answers led with that reason.',
+            'Warm colors are Meaning, the human insight, feeling or point of view behind the work; cool colors are Form, the shape and execution that carry it. Shapes in the same color belong to the same family of reasons.',
           ],
         },
       },
@@ -48,11 +48,9 @@ export const content: MapContent = {
     subhead: "What people remembered from this year's Internet, why, and what Webby Judges think makes work last.",
     submit: 'See What Stuck',
   },
-  // THE REPORT, TOP TO BOTTOM. Copy from the narrative spine (Claude Doc, rev 3849).
-  // [TK] marks copy still to write. Headlines are each section's insight.
-  sections: [
-    {
-      kind: 'question',
+  // Context after sign-up, before the map. Copy from the narrative spine.
+  intro: {
+    question: {
       id: 'question',
       text: 'On an Internet overwhelmed with similar content,',
       payoff: 'what do we remember, and why?',
@@ -62,10 +60,8 @@ export const content: MapContent = {
         'The industry is now questioning what the numbers they have become experts at optimizing for really mean. So we set out to ask ourselves, and our community, **"on an Internet built to capture attention, what does it take to make work that isn\'t just seen but remembered?"**',
       ],
     },
-    {
-      kind: 'method',
+    method: {
       id: 'method',
-      rail: 'Made With Collective Memories',
       title: 'Made With Collective Memories',
       lead: '400 people told us what stuck with them online this year, and why.',
       stats: [
@@ -83,36 +79,24 @@ export const content: MapContent = {
         "We then did a sentiment analysis of each answer, assigning one to three distinct themes from a set of 18, the most important first; themes sit in eight families and two groups, Meaning (what made the work matter) and Form (the shape that carried it). Percentages use each answer's first theme, so every answer counts once. This is an editorialized framework, not a measurement, so shares show direction rather than precision. The judge survey and six expert interviews supply the data and perspectives.",
       ],
     },
-    {
-      kind: 'part',
-      id: 'part-2',
-      rail: 'What Makes Something Stick?',
-      eyebrow: 'Internet Memory Project',
-      title: 'What makes something stick?',
-      intro: [
-        'All work that sticks requires a strong meaning and form. Meaning is the human insight, emotion, or point of view that makes work worth remembering. Form is a shape that helps people hold onto a meaningful idea, and carry it forward into their lives.',
-        'We asked 400 participants what they remembered and why. Here are their answers, categorized by a few patterns kept stood out about what audiences find most meaningful, and what forms encode.',
+    framing: {
+      headline: [
+        { number: '400', words: 'memories.' },
+        { number: '18', words: 'reasons they stuck.' },
       ],
-      // Right column. To confirm: outline credits Sherri Green, Sundance Institute; if it is a judge answer, naming needs permission.
-      quote: { text: "Memorable work doesn't just hold my attention while I'm consuming it. I carry some part of it into my life afterward.", name: 'Sherri Green', role: 'Sundance Institute' },
+      explainer:
+        'Every shape is a theme people gave for why something stayed with them. The bigger the shape, the more often it came up. Warm-toned shapes are Meaning, what made the work matter. Cool-toned shapes are Form, the way it was made to hold meaning.',
+      action: 'Click a shape to see the memories people shared.',
+      pill: 'Hover a shape to preview memories. Click to see why they stuck.',
     },
+  },
+  // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
+  stops: [
     {
-      kind: 'field',
-      id: 'what-sticks',
-      hint: 'Tap any shape to see why it sticks.',
-      insights: [
-        { headline: 'People remember people.', line: 'The second-biggest family is Presence, a real voice or a person you can feel behind the work, at 14%.' },
-        { headline: 'Form carries meaning; it rarely replaces it.', line: 'Half of Form-led answers (49%) also named a Meaning reason, versus 35% the other way round. The most common pairing is Humour + Stickiness: a joke people can repeat.' },
-        { headline: 'The public and judges remember differently.', line: 'The public led with Feeling (29%). Judges led with Substance, insight and real-world stakes (20%), then Feeling (18%) and Execution, craft (17%).' },
-      ],
-    },
-    {
-      kind: 'trend',
-      id: 'too-many-tabs',
-      rail: 'The Attention Trap',
-      eyebrow: '1',
-      name: 'The Attention Trap',
-      headline: 'It has never been easier to be seen, or harder to be remembered.',
+      id: 'attention',
+      number: '01',
+      title: 'The Attention Trap',
+      position: { x: 132, y: 300 },
       color: 'var(--w31-pink)',
       copy: [
         'It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Culture is fragmented but flat, with attention split across platforms, niches, formats, and fandoms. Entire industries have optimized around engagement, reach, and virality.',
@@ -125,6 +109,7 @@ export const content: MapContent = {
           role: 'Founder & CEO, Mindscope',
           length: '03:37',
           // Hosted in the reports Sanity project (uploaded via Studio: By Popular Demand → Trends → "W31 video upload (Trend 01)").
+          // 480×480 web version. Swap for Vimeo/YouTube before launch if traffic warrants.
           src: 'https://cdn.sanity.io/files/za6m18kc/production/d673a4de309ca27b2764f61f3bf869e1e43baa0b.mp4',
           quote: "Because of this cognitive overload that we're all exposed to, humans have built sharper filters.",
         },
@@ -140,38 +125,32 @@ export const content: MapContent = {
       },
     },
     {
-      kind: 'trend',
       id: 'metrics',
-      rail: 'When Metrics Lose Meaning',
-      eyebrow: '2',
-      name: 'When Metrics Lose Meaning',
-      headline: '57% of Webby Judges are losing trust in views or likes as proof that work is good.',
+      number: '02',
+      title: 'When Metrics Lose Meaning',
+      position: { x: 720, y: 110 },
       color: 'var(--w31-orange)',
-      copy: [
-        'View and like metrics have long been a signal that something is working well. That is less trustworthy now; metrics even keep shifting, i.e. YouTube counting views from the first frame in Aug 2026, and now, counting co-viewers in public view points.',
-      ],
+      copy: ['Metrics were a gift to creative work. But once everyone optimizes for views, the view count says less and less. [Copy TK]'],
       voice: { kind: 'quote', quote: { text: 'Craft and effectiveness are not two sides of the same coin anymore.', name: 'Matheus Faustino', role: 'Creative Director, Monks' } },
       module: {
-        type: 'bars',
-        bars: [
+        type: 'split',
+        headline: 57,
+        headlineLabel: 'of Webby Judges have stopped treating views or likes as proof that work is good.',
+        parts: [
           { label: 'Stopped, but still report on it', value: 34 },
-          { label: 'Still read it as evidence', value: 29 },
           { label: 'Stopped, and changed how I work', value: 23 },
+          { label: 'Still read it as evidence', value: 29 },
           { label: 'I never did', value: 14 },
         ],
       },
     },
     {
-      kind: 'trend',
       id: 'optimization',
-      rail: 'Optimization-Maxxing',
-      eyebrow: '3',
-      name: 'Optimization-Maxxing',
-      headline: 'Immediate audience feedback has moved into the creative process; brands and creators alike are optimization-maxxing.',
+      number: '03',
+      title: 'Optimization-Maxxing',
+      position: { x: 1299, y: 300 },
       color: 'var(--w31-yellow)',
-      copy: [
-        'New tools and AI-driven integrations have made it easier to recreate what has already found success. When brands optimize with similar tactics to reach the same numbers, brands make similar work. AI slop (27%) and formulaic voice and look (23%) top the list of tactics judges are tired of seeing.',
-      ],
+      copy: ['When everyone optimizes toward the same numbers, everyone arrives at the same work. [Copy TK]'],
       voice: { kind: 'quote', quote: { text: "We've gotten incredibly good at optimizing for what performs, which can also mean optimizing toward sameness.", name: 'Kaare Wesnaes', role: 'Head of Innovation, Ogilvy' } },
       module: {
         type: 'bars',
@@ -184,14 +163,12 @@ export const content: MapContent = {
       },
     },
     {
-      kind: 'trend',
-      id: 'cache-full',
-      rail: 'Cache Full',
-      eyebrow: 'The bridge',
-      name: 'Cache Full',
-      headline: 'A view count proves distribution, not memory.',
+      id: 'signals',
+      number: '04',
+      title: 'What Are the Signals?',
+      position: { x: 1295, y: 610 },
       color: 'var(--w31-blue)',
-      copy: ['69% of leaders say a high view count proves the work was put in front of people. Only 9% say it proves people will remember it.'],
+      copy: ['Judges agree a high view count proves one thing: the work was put in front of people. [Copy TK]'],
       voice: { kind: 'quote', quote: { text: 'The comment section has become one of the most valuable spaces in social.', name: 'Wangari Nderi', role: 'Group Brand, Digital & Communications Lead, Live54 Plus' } },
       module: {
         type: 'bars',
@@ -205,18 +182,12 @@ export const content: MapContent = {
       },
     },
     {
-      kind: 'trend',
-      id: 'core-memories',
-      rail: 'Core Memories',
-      eyebrow: 'The turn',
-      name: 'Core Memories',
-      headline: 'Attention is the entry point. Encoding memory is what makes attention matter - it shapes future choices through building a long-term relationship.',
+      id: 'listening',
+      number: '05',
+      title: 'Listening vs. Experimenting',
+      position: { x: 720, y: 858 },
       color: 'var(--w31-green)',
-      copy: [
-        // To confirm: "two-thirds" against the Q5 export.
-        "If views don't signal memory, listen for what people do unprompted: two-thirds of judges put people searching for it by name in their top three signals. Create distinct work and touchpoints that encode into your audience's memories. Audience feedback is useful when it tells you what moved people, not what to recreate.",
-        '[TK] Research on what memory gets you.',
-      ],
+      copy: ['Audience feedback still matters. The line to draw is between experimentation and optimization. [Copy TK]'],
       voice: {
         kind: 'video',
         video: {
@@ -228,26 +199,54 @@ export const content: MapContent = {
       module: { type: 'case', title: 'Case study: Vaseline Verified', body: '[TK] Listening to culture to build memory with an audience.' },
     },
     {
-      kind: 'takeaways',
+      id: 'meaning',
+      number: '06',
+      title: 'Meaning',
+      color: 'var(--w31-orange)',
+      ring: false,
+      panel: 'pole:meaning',
+      copy: [],
+    },
+    {
+      id: 'form',
+      number: '07',
+      title: 'Form',
+      color: 'var(--w31-blue)',
+      ring: false,
+      panel: 'pole:form',
+      copy: [],
+    },
+    {
       id: 'takeaways',
-      rail: 'Takeaways',
-      lead: 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.',
+      number: '08',
+      title: 'Takeaways',
+      position: { x: 91, y: 610 },
+      color: 'var(--w31-watermelon)',
+      copy: [],
       module: {
         type: 'takeaways',
         title: 'How to make memorable work in an attention economy',
         items: [
-          { headline: 'Attention matters but being remembered takes more.', line: 'A view proves the work was shown, not that it stayed; only 9% of judges think it means people will remember.' },
-          { headline: 'Metrics and feedback help us understand audiences.', line: "Optimizing only for attention risks sameness. Creative leaders are tired of formulaic tactics, similar brand voice, and AI for AI's sake." },
-          { headline: 'Start with meaning.', line: 'Think about what is worth saying and what you want people to take away. Participants found the most meaning in Humor, Feeling, Representation and Learning.' },
-          { headline: 'Give meaning a form.', line: 'Think through how people will experience that idea—a format, a character, or a ritual are examples, but form alone rarely sticks.' },
-          { headline: 'Listen, learn, and refine.', line: 'Measure what your audience does unprompted to learn what sticks. Searching for it by name, sharing it, and leaving comments are signals of encoded memory.' },
+          { headline: 'Stop treating reach as memory.', line: 'Views prove distribution, not that anyone will remember.' },
+          { headline: 'Listen for meaning, not formats.', line: "Use feedback to find what moves people, not to copy last week's winner." },
+          { headline: 'Lead with a feeling.', line: "A laugh, a feeling, a new way of seeing: that's what people carry with them." },
+          { headline: 'Give it a shape people can hold.', line: 'A ritual, a character, a world makes meaning easy to return to.' },
         ],
       },
     },
   ],
-  rail: { aria: 'Report sections' },
+  tour: {
+    hint: 'Click a section to explore',
+    prev: 'Previous section',
+    next: 'Next section',
+    aria: 'Report sections',
+  },
   labels: {
+    ringEyebrow: 'Trend',
+    ringAria: 'Report sections',
     close: 'Close',
+    prevStop: 'Previous',
+    nextStop: 'Next',
     videoSoon: 'Video coming soon',
     playVideo: 'Play video',
     watchVideo: 'Watch video',
@@ -260,7 +259,8 @@ export const poleCopy = {
   meaning: {
     name: 'Meaning',
     headline: 'Meaning: people remember what moved them.',
-    copy: 'A laugh, a voice that felt real, a moment everyone shared. Tap any reason to open it. [Copy TK]',
+    definition: 'The human insight, emotion or point of view that makes the work matter.',
+    copy: 'A laugh, a voice that felt real, a moment everyone shared. Tap any shape on the left to open it. [Copy TK]',
     listLabel: 'Reasons on this side',
     // Placeholder from the mockup. Judge answers are anonymous: confirm permission before printing a judge's name.
     quote: { text: 'What is harder to replicate is a clear understanding of people.', name: 'Vaishnavi Ramamoorthy, Webby Judge' },
@@ -268,7 +268,8 @@ export const poleCopy = {
   form: {
     name: 'Form',
     headline: 'Form: a shape people can hold onto.',
-    copy: 'Novelty, craft, things built to spread. Tap any reason to open it. [Copy TK]',
+    definition: 'A shape that helps people hold on to a meaningful idea, and the execution that carries it.',
+    copy: 'Novelty, craft, things built to spread. Tap any shape on the left to open it. [Copy TK]',
     listLabel: 'Reasons on this side',
     quote: { text: "Quite often it's the thing that stops you when you are browsing, or feels like there was a decision to buck a trend.", name: 'Richard Foster, SVP Creative, Leftfield Labs' },
   },
