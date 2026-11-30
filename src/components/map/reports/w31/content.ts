@@ -52,7 +52,7 @@ export const content: MapContent = {
   intro: {
     question: {
       id: 'question',
-      text: 'On an Internet overwhelmed with similar content,',
+      text: 'On an Internet overwhelmed with sameness,',
       payoff: 'what do we remember, and why?',
       subhead: 'Previously, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
       copy: [

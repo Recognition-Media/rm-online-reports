@@ -51,7 +51,7 @@ import { themes } from './themes.ts'
 
 test('the opening asks the question, then the copy (first paragraph bold, closing question bold)', () => {
   const q = content.intro.question
-  assert.equal(`${q.text} ${q.payoff}`, 'On an Internet overwhelmed with similar content, what do we remember, and why?')
+  assert.equal(`${q.text} ${q.payoff}`, 'On an Internet overwhelmed with sameness, what do we remember, and why?')
   assert.match(q.subhead, /^Previously, knowing what audiences would respond to was a guessing game\./)
   assert.ok(q.copy[1].includes(`**"on an Internet built to capture attention, what does it take to make work that isn't just seen but remembered?"**`))
 })
