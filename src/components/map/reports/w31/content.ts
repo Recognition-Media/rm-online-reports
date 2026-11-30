@@ -43,7 +43,7 @@ export const content: MapContent = {
       lines: [
         { text: 'On an Internet' },
         { text: 'Overwhelmed' },
-        { text: 'with Sameness,', accent: { word: 'Sameness,', color: 'var(--w31-green)' } },
+        { text: 'with Sameness,', accent: { word: 'Sameness,', color: 'var(--w31-forest)' } },
         { text: 'What Makes Something' },
         { text: 'Memorable?', accent: { word: 'Memorable?', color: 'var(--w31-blue)' } },
       ],

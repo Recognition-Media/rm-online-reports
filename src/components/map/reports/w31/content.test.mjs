@@ -49,11 +49,11 @@ test('each ring stop has its own brand color; the five lead colors come first', 
 // ---- Context before the map (after sign-up): opening, method, framing ----
 import { themes } from './themes.ts'
 
-test('the opening is V3: five GT lines, Sameness, in green, Memorable? in blue, then the copy', () => {
+test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in blue, then the copy', () => {
   const q = content.intro.question
   assert.deepEqual(q.lines.map((l) => l.text), ['On an Internet', 'Overwhelmed', 'with Sameness,', 'What Makes Something', 'Memorable?'])
   assert.deepEqual(q.lines.filter((l) => l.accent).map((l) => [l.accent.word, l.accent.color]), [
-    ['Sameness,', 'var(--w31-green)'],
+    ['Sameness,', 'var(--w31-forest)'],
     ['Memorable?', 'var(--w31-blue)'],
   ])
   for (const l of q.lines) if (l.accent) assert.ok(l.text.includes(l.accent.word), l.text)
