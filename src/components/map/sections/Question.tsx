@@ -20,8 +20,8 @@ function Line({ text, accent }: QuestionSection['lines'][number]) {
 }
 
 /**
- * The report's opening: the question unfurls one line at a time as you scroll
- * (all lines one size, centered), then the copy follows underneath.
+ * The report's opening (3C): the question unfurls one line at a time as you scroll
+ * (all lines one size, kept centered as they build, with a Scroll cue), then the copy follows underneath.
  */
 export function Question({ s }: { s: QuestionSection }) {
   const sceneRef = useRef<HTMLDivElement>(null)
@@ -30,6 +30,8 @@ export function Question({ s }: { s: QuestionSection }) {
     const scene = sceneRef.current
     if (!scene) return
     const rows = [...scene.querySelectorAll<HTMLElement>('.map-q-line')]
+    const heading = scene.querySelector<HTMLElement>('h2')
+    const cue = scene.querySelector<HTMLElement>('.map-q-cue')
     const inner = rows.map((r) => r.firstElementChild as HTMLElement)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -49,13 +51,18 @@ export function Question({ s }: { s: QuestionSection }) {
     const render = () => {
       const r = scene.getBoundingClientRect()
       const p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, scene.offsetHeight - window.innerHeight)))
-      const step = 0.8 / inner.length
+      // The first line is already up; the rest arrive over the first 75% of a short scroll.
+      const step = 0.75 / Math.max(1, inner.length - 1)
+      let hidden = 0
       inner.forEach((el, i) => {
-        // The first line is already up when the reader arrives.
-        const t = i === 0 ? 1 : ease((p - (0.04 + (i - 1) * step)) / (step * 0.8))
+        const t = i === 0 ? 1 : ease((p - (i - 1) * step) / (step * 0.9))
         el.style.transform = `translateY(${(1 - t) * 105}%)`
         el.style.opacity = String(t)
+        hidden += (1 - t) * rows[i].getBoundingClientRect().height
       })
+      // Keep the lines that are showing centered on screen, so there's no block of empty space below them.
+      if (heading) heading.style.transform = `translateY(${hidden / 2}px)`
+      if (cue) cue.style.opacity = p > 0.8 ? '0' : '1'
     }
     const onResize = () => {
       fit()
@@ -82,6 +89,10 @@ export function Question({ s }: { s: QuestionSection }) {
               </span>
             ))}
           </h2>
+          <p className="map-q-cue" aria-hidden="true">
+            <span className="map-q-cue-text">Scroll</span>
+            <span className="map-q-cue-arrow">↓</span>
+          </p>
         </div>
       </div>
       {(s.subhead || s.copy?.length) && (
