@@ -48,7 +48,8 @@ export const content: MapContent = {
         { text: 'Memorable?', accent: { word: 'Memorable?', color: 'var(--w31-blue)' } },
       ],
       subhead: 'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
-      copy: ['Everything we encounter online is optimized to be seen. Most of it has become harder to remember.'],
+      // \n = line break.
+      copy: ['Everything we encounter online is optimized to be seen.\nMost of it has become harder to remember.'],
     },
     method: {
       id: 'method',

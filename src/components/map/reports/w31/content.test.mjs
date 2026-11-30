@@ -58,7 +58,7 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
   ])
   for (const l of q.lines) if (l.accent) assert.ok(l.text.includes(l.accent.word), l.text)
   assert.equal(q.subhead, 'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.')
-  assert.deepEqual(q.copy, ['Everything we encounter online is optimized to be seen. Most of it has become harder to remember.'])
+  assert.deepEqual(q.copy, ['Everything we encounter online is optimized to be seen.\nMost of it has become harder to remember.'])
 })
 
 test('Made With Collective Memories: headline, five stats (400 = 285 + 115), method copy', () => {
