@@ -466,7 +466,7 @@
 .map-root .map-question-body { max-width: 840px; margin: 0 auto; padding: 0 16px clamp(96px, 16vh, 180px); position: relative; display: grid; gap: 16px; text-align: center; }
 .map-root .map-question-body p { margin: 0 auto; max-width: 840px; font-family: var(--map-font-body); font-size: 24px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
 /* Lead (standfirst): the hook, 24px Aktiv Medium, a little wider than the context paragraphs. */
-.map-root .map-question-body .map-question-subhead { max-width: 840px; margin-bottom: 8px; font-size: 24px; line-height: 1.4; font-family: var(--map-font-body); font-weight: 500; }
+.map-root .map-question-body .map-question-subhead { max-width: 840px; margin-bottom: 8px; font-size: 30px; line-height: 1.35; font-family: var(--map-font-body); font-weight: 500; }
 /* Scroll cue at the bottom of the opening; fades once the question is complete. */
 .map-root .map-q-cue { position: absolute; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
 .map-root .map-q-cue-text { font-family: var(--map-font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
