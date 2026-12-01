@@ -510,10 +510,16 @@
 @media (prefers-reduced-motion: reduce) { .map-root .map-memory { transition: none; } }
 .map-root .map-method-copy strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 
-/* Framing before the map (2026-12-01): same system as the opening and Collective Memories. */
-.map-root .map-framing { padding: clamp(56px, 8vh, 80px) 16px clamp(72px, 11vh, 120px); background: var(--map-ground); }
-.map-root .map-framing-headline { margin: 0 auto; max-width: 16ch; text-align: center; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; text-wrap: balance; }
-.map-root .map-framing-copy { max-width: min(840px, 88vw); margin: clamp(40px, 7vh, 72px) auto 0; display: grid; gap: 24px; }
-.map-root .map-framing-copy p { margin: 0; font-family: var(--map-font-body); font-size: 28px; line-height: 1.38; text-wrap: pretty; }
+/* Framing before the map (Lovie Winner Experience pattern): a compact intro sitting right on top of the map —
+   headline left, short explainer + Explore lines right — so the intro and the map share one screen. */
+.map-root .map-framing {
+  max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vh, 80px) 16px 0; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: end; background: var(--map-ground);
+}
+.map-root .map-framing-headline { margin: 0; text-align: left; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4vw, 60px); line-height: 1.02; text-wrap: balance; }
+.map-root .map-framing-copy { display: grid; gap: 12px; }
+.map-root .map-framing-copy p { margin: 0; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 .map-root .map-framing-explore strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
-@media (max-width: 520px) { .map-root .map-framing-copy p { font-size: 22px; } }
+/* The map follows right under the intro. */
+.map-root.is-entered .map-framing + .map-stage-wrap { padding-top: 0; }
+@media (max-width: 860px) { .map-root .map-framing { grid-template-columns: 1fr; gap: 20px; } }
