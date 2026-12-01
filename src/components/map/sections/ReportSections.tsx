@@ -33,7 +33,7 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
         </div>
       )
     case 'stat':
-      return <Stat m={m} />
+      return <Stat m={m} labels={labels} />
     case 'quote':
       return (
         <div className={`w31-sec-quotes${m.quotes.length > 1 ? ' is-pair' : ' w31-sec-col'}`}>
@@ -115,7 +115,8 @@ function useStatReveal(big: string) {
   return { ref, liveRef }
 }
 
-function Stat({ m }: { m: StatModule }) {
+/** Stat break: the Judges' finding leads, then the meter or rows, then the survey question as a small source line. */
+function Stat({ m, labels }: { m: StatModule; labels: Labels }) {
   const { ref, liveRef } = useStatReveal(m.big)
   return (
     <div className="w31-sec-col">
@@ -130,7 +131,7 @@ function Stat({ m }: { m: StatModule }) {
           {m.unit && <p className="w31-sec-unit" aria-hidden="true">{m.unit}</p>}
         </div>
         <div>
-          <p className="w31-sec-q">{m.question}</p>
+          <p className="w31-sec-cap">{m.caption}</p>
           {m.variant === 'meter' && (
             <>
               <div className="w31-sec-meter" role="img" aria-label={`${m.value} out of 100`}>
@@ -152,7 +153,7 @@ function Stat({ m }: { m: StatModule }) {
               ))}
             </ul>
           )}
-          <p className="w31-sec-cap">{m.caption}</p>
+          <p className="w31-sec-q">{labels.surveyQuestion} {m.question}</p>
         </div>
       </div>
     </div>

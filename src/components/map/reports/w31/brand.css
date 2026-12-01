@@ -319,8 +319,8 @@
 /* stat break */
 .map-root.map-w31 .w31-sec-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; padding: 40px 0; border-block: 1.5px solid var(--w31-ink); }
 .map-root.map-w31 .w31-sec-big { font-family: var(--map-font-display); font-size: clamp(120px, 14vw, 210px); line-height: 0.78; }
-.map-root.map-w31 .w31-sec-q { font-family: var(--map-font-body); font-weight: 700; font-size: 17px; line-height: 1.45; }
-.map-root.map-w31 .w31-sec-cap { margin-top: 12px !important; font-family: var(--map-font-body); font-size: 17px; line-height: 1.45; }
+.map-root.map-w31 .w31-sec-q { margin-top: 16px !important; font-family: var(--map-font-body); font-size: 14px; line-height: 1.45; }
+.map-root.map-w31 .w31-sec-cap { font-family: var(--map-font-body); font-weight: 700; font-size: 20px; line-height: 1.4; }
 .map-root.map-w31 .w31-sec-meter { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: 18px 0 10px; }
 .map-root.map-w31 .w31-sec-meter i { height: 26px; background: color-mix(in srgb, var(--w31-ink) 12%, transparent); }
 .map-root.map-w31 .w31-sec-meter i.is-on { background: var(--w31-ink); }
