@@ -64,7 +64,7 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
     'Views, likes, and reach are signals that work was seen by an audience. Increasingly, they have become less reliable signals that it has stayed with them.',
     '{{So we turned to our community to learn what makes something stick on the Internet.}}',
   ])
-  assert.equal(q.copyAccent, 'var(--w31-blue)')
+  assert.equal(q.copyAccent, 'var(--w31-orange)')
 })
 
 test('Made With Collective Memories: headline, five stats (400 = 285 + 115), method copy', () => {

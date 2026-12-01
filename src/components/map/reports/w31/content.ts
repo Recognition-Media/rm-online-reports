@@ -54,7 +54,7 @@ export const content: MapContent = {
         // {{ }} = highlighted in copyAccent.
         '{{So we turned to our community to learn what makes something stick on the Internet.}}',
       ],
-      copyAccent: 'var(--w31-blue)',
+      copyAccent: 'var(--w31-orange)',
     },
     method: {
       id: 'method',
