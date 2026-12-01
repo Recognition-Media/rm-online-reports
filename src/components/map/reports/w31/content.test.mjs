@@ -39,11 +39,23 @@ test('Meaning and Form are not on the ring (they open from the field labels and 
   assert.deepEqual(ringStops.map((s) => s.number), ['01', '02', '03', '04', '05', '08'])
 })
 
-test('each ring stop has its own brand color; the five lead colors come first', () => {
+test('each ring stop has its own brand color; 03 green, 08 yellow', () => {
   const colors = ringStops.map((s) => s.color)
   assert.equal(new Set(colors).size, ringStops.length)
   for (const c of colors) assert.match(c, /^var\(--w31-(pink|orange|yellow|blue|green|watermelon|forest)\)$/)
-  assert.deepEqual(colors.slice(0, 5).sort(), ['var(--w31-blue)', 'var(--w31-green)', 'var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)'])
+  const by = Object.fromEntries(ringStops.map((s) => [s.number, s.color]))
+  assert.equal(by['03'], 'var(--w31-green)')
+  assert.equal(by['08'], 'var(--w31-yellow)')
+})
+
+test('ring order (clockwise from bottom left): 01, 02, 03, 04, 05, then Takeaways in the bottom middle', () => {
+  const at = Object.fromEntries(ringStops.map((s) => [s.number, s.position]))
+  assert.deepEqual(at['08'], { x: 720, y: 858 })
+  assert.ok(at['01'].x < 400 && at['01'].y > 500, '01 bottom left')
+  assert.ok(at['02'].x < 400 && at['02'].y < 400, '02 top left')
+  assert.deepEqual(at['03'], { x: 720, y: 110 })
+  assert.ok(at['04'].x > 1040 && at['04'].y < 400, '04 top right')
+  assert.ok(at['05'].x > 1040 && at['05'].y > 500, '05 bottom right')
 })
 
 // ---- Context before the map (after sign-up): opening, method, framing ----

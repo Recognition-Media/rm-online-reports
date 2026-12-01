@@ -273,3 +273,7 @@
 
 /* Percentages removed from the map (2026-12-01); they stay in the drawers. */
 .map-root.map-w31 .w31-pole-pct, .map-root.map-w31 .w31-family-pct { display: none; }
+/* MEANING / FORM sit inward so they clear the 02 / 04 pills at the top corners (2026-12-01 ring). */
+.map-root.map-w31 .w31-pole { top: 158px; }
+.map-root.map-w31 .w31-pole-meaning { left: 340px; }
+.map-root.map-w31 .w31-pole-form { right: 340px; }
