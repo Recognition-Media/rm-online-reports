@@ -48,7 +48,7 @@ export interface MapContent {
   intro: {
     question: QuestionSection
     /** Static header after the opening (no scroll effect). */
-    statement: { id: string; text: string; sub?: string }
+    statement: { id: string; text: string }
     method: MethodSection
     framing: FieldFraming
   }
