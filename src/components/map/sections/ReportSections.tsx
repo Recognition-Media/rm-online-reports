@@ -120,12 +120,15 @@ function Stat({ m }: { m: StatModule }) {
   return (
     <div className="w31-sec-col">
       <div ref={ref} className="w31-sec-stat" style={{ ['--count-ms' as string]: `${COUNT_MS}ms` }}>
-        <p className="w31-sec-big">
-          {/* The final value holds the width so the counting digits don't shift the layout. */}
-          <span className="w31-sec-big-hold" aria-hidden="true">{m.big}</span>
-          <span ref={liveRef} className="w31-sec-big-live" aria-hidden="true">{m.big}</span>
-          <span className="map-visually-hidden">{m.big}</span>
-        </p>
+        <div className="w31-sec-figure">
+          <p className="w31-sec-big">
+            {/* The final value holds the width so the counting digits don't shift the layout. */}
+            <span className="w31-sec-big-hold" aria-hidden="true">{m.big}</span>
+            <span ref={liveRef} className="w31-sec-big-live" aria-hidden="true">{m.big}</span>
+            <span className="map-visually-hidden">{m.big}{m.unit && ` ${m.unit}`}</span>
+          </p>
+          {m.unit && <p className="w31-sec-unit" aria-hidden="true">{m.unit}</p>}
+        </div>
         <div>
           <p className="w31-sec-q">{m.question}</p>
           {m.variant === 'meter' && (

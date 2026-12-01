@@ -366,3 +366,4 @@
 .map-root.map-w31 .w31-sec-big-hold { visibility: hidden; }
 .map-root.map-w31 .w31-sec-stat.is-waiting .w31-sec-meter i { background: color-mix(in srgb, var(--w31-ink) 12%, transparent); }
 .map-root.map-w31 .w31-sec-stat.is-playing .w31-sec-meter i { transition: background-color 120ms ease-out; transition-delay: var(--d, 0ms); }
+.map-root.map-w31 .w31-sec-unit { margin-top: 18px !important; font-family: var(--map-font-display); font-size: 32px; line-height: 1; }

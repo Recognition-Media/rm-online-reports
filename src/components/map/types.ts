@@ -230,7 +230,7 @@ export interface ReportSection {
 }
 
 /** Stat break: big Terminal number + question, then a meter, ranked rows, or nothing, then a caption. */
-export type StatModule = { type: 'stat'; big: string; question: string; caption: string } & (
+export type StatModule = { type: 'stat'; big: string; /** Small line under the big number, e.g. "/100". */ unit?: string; question: string; caption: string } & (
   | { variant: 'meter'; value: number; minLabel: string; maxLabel: string }
   | { variant: 'rows'; rows: { value: string; label: string; detail?: string; highlight?: boolean }[] }
   | { variant: 'plain' }
