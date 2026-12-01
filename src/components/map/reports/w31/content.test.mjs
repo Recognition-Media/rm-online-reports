@@ -76,8 +76,8 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
   assert.equal(m.stats[2].list.length, Number(m.stats[2].value))
   assert.equal(m.stats[3].color, 'var(--w31-green)')
   for (const st of m.stats) assert.match(st.color, /^var\(--w31-/)
-  assert.equal(m.intro[1], 'We looked across their answers to find common themes behind what makes creative work stick. We organized those themes into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.')
-  assert.equal(m.intro[2], 'We also asked Webby Jurors to weigh in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.')
+  assert.equal(m.intro[1], 'We analyzed their answers to find common themes behind what makes creative work stick. Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.')
+  assert.equal(m.intro[2], 'Webby Jurors also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.')
   assert.deepEqual(m.outro, [])
 })
 

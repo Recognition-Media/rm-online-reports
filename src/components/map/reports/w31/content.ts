@@ -63,8 +63,8 @@ export const content: MapContent = {
       intro: [
         'We asked 400+ creative professionals around the world to share one thing they saw on the Internet that they still remember, and why. We gathered their responses from interviews, conversations at Webby Community Talks, and survey submissions.',
         // **text** = heavier weight.
-        'We looked across their answers to find common themes behind what makes creative work stick. We organized those themes into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.',
-        'We also asked Webby Jurors to weigh in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.',
+        'We analyzed their answers to find common themes behind what makes creative work stick. Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.',
+        'Webby Jurors also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.',
       ],
       stats: [
         { value: '400+', label: 'Contributors', color: 'var(--w31-orange)' },
