@@ -39,12 +39,13 @@ export const content: MapContent = {
   intro: {
     question: {
       id: 'question',
-      // V3 (2026-11-30): five lines, one size, centered; key words in brand colors.
+      // V3 (2026-11-30, six lines since 2026-12-01), one size, centered; key words in brand colors.
       lines: [
         { text: 'On an Internet' },
         { text: 'Overwhelmed' },
         { text: 'with Sameness,', accent: { word: 'Sameness,', color: 'var(--w31-pink)' } },
-        { text: 'What Makes Something' },
+        { text: 'What Makes' },
+        { text: 'Something' },
         { text: 'Memorable?', accent: { word: 'Memorable?', color: 'var(--w31-orange)' } },
       ],
       copy: [

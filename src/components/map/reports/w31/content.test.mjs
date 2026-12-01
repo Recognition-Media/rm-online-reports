@@ -51,7 +51,7 @@ import { themes } from './themes.ts'
 
 test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in blue, then the copy', () => {
   const q = content.intro.question
-  assert.deepEqual(q.lines.map((l) => l.text), ['On an Internet', 'Overwhelmed', 'with Sameness,', 'What Makes Something', 'Memorable?'])
+  assert.deepEqual(q.lines.map((l) => l.text), ['On an Internet', 'Overwhelmed', 'with Sameness,', 'What Makes', 'Something', 'Memorable?'])
   assert.deepEqual(q.lines.filter((l) => l.accent).map((l) => [l.accent.word, l.accent.color]), [
     ['Sameness,', 'var(--w31-pink)'],
     ['Memorable?', 'var(--w31-orange)'],

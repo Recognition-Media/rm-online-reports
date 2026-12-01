@@ -462,8 +462,8 @@
 .map-root .map-question h2 { margin: 0; width: 100%; text-align: center; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; }
 .map-root .map-q-line { display: block; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; line-height: 0.98; }
 .map-root .map-q-line > span { display: inline-block; will-change: transform, opacity; }
-/* Body: 28px Aktiv Regular in a wide ~1000px column (Readymag-style big text block, ~70 characters per line). The header sits mid-screen, so it already has space under it: the copy starts close, with more room after it. */
-.map-root .map-question-body { max-width: min(1000px, 88vw); margin: 0 auto; padding: 0 16px clamp(96px, 16vh, 180px); position: relative; display: grid; gap: 24px; text-align: left; }
+/* Body: 28px Aktiv Regular in an 840px column (Readymag width, ~60 characters per line). The header sits mid-screen, so it already has space under it: the copy starts close, with more room after it. */
+.map-root .map-question-body { max-width: min(840px, 88vw); margin: 0 auto; padding: 0 16px clamp(96px, 16vh, 180px); position: relative; display: grid; gap: 24px; text-align: left; }
 .map-root .map-question-body p { margin: 0 auto; max-width: none; font-family: var(--map-font-body); font-size: 28px; font-weight: 400; line-height: 1.38; text-wrap: pretty; white-space: pre-line; }
 /* Lead (standfirst): the hook, 24px Aktiv Medium, a little wider than the context paragraphs. */
 .map-root .map-question-body .map-question-subhead { max-width: 840px; margin-bottom: 8px; font-size: 28px; line-height: 1.38; font-family: var(--map-font-body); font-weight: 500; }
