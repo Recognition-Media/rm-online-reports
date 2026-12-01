@@ -107,8 +107,8 @@ export const content: MapContent = {
         {
           type: 'stat',
           variant: 'meter',
-          big: '69',
-          value: 69,
+          big: '70',
+          value: 70,
           question: 'Compared with a few years ago, how hard is it to remember specific things you’ve encountered online?',
           minLabel: 'Easier',
           maxLabel: 'Much harder',

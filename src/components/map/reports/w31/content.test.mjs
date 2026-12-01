@@ -12,9 +12,10 @@ test('seven stops, 02–08 in tour order (01 is now a report section; 06 Meaning
   assert.deepEqual(validateStops(content.stops), [])
 })
 
-test('the Q10 stat (Section 1 meter) uses 69 for now', () => {
+test('the Q10 stat (Section 1 meter) is rounded to 70', () => {
   const meter = content.sections[0].modules.find((m) => m.type === 'stat')
-  assert.equal(meter.value, 69)
+  assert.equal(meter.value, 70)
+  assert.equal(meter.big, '70')
 })
 
 test('Takeaways is the last stop and is a takeaways module', () => {
@@ -178,7 +179,7 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
   assert.deepEqual(s1.modules.map((m) => m.type), ['copy', 'stat', 'copy', 'video'])
   const stat = s1.modules[1]
   assert.equal(stat.variant, 'meter')
-  assert.equal(stat.value, 69)
+  assert.equal(stat.value, 70)
   assert.equal(s1.modules[2].emphasis, true)
   const video = s1.modules[3]
   assert.equal(video.name, 'Lea Karam')
