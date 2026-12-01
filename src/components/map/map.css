@@ -473,7 +473,3 @@
 .map-root .map-q-cue-arrow { font-size: 22px; line-height: 1; animation: map-q-bob 1.6s ease-in-out infinite; }
 @keyframes map-q-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .map-root .map-q-scene { height: auto; } .map-root .map-q-stage { position: static; min-height: 100vh; } .map-root .map-q-cue { display: none; } }
-
-/* Statement: static GT header after the opening (70px on desktop, smaller than the opening lines). */
-.map-root .map-statement { padding: clamp(48px, 9vh, 96px) 16px clamp(64px, 11vh, 120px); text-align: center; background: var(--map-ground); }
-.map-root .map-statement h2 { margin: 0 auto; max-width: 1120px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4.9vw, 70px); line-height: 1.04; text-wrap: balance; }

@@ -12,7 +12,6 @@ import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
 import { Question } from './sections/Question'
 import { Method } from './sections/Method'
-import { Statement } from './sections/Statement'
 import { FieldFraming } from './sections/FieldFraming'
 import { FieldPill } from './sections/FieldPill'
 import './map.css'
@@ -54,7 +53,6 @@ export function ReportView({ report }: { report: Report }) {
         <>
           {/* Context first (thesis, how we answered, how to read the field), then the map. */}
           <Question s={config.content.intro.question} />
-          <Statement s={config.content.intro.statement} />
           <Method s={config.content.intro.method} />
           <FieldFraming f={config.content.intro.framing} />
           <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
