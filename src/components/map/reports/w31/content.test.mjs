@@ -16,6 +16,7 @@ test('the Q10 stat (Section 1 meter) is rounded to 70', () => {
   const meter = content.sections[0].modules.find((m) => m.type === 'stat')
   assert.equal(meter.value, 70)
   assert.equal(meter.big, '70')
+  assert.equal(meter.caption, 'Webby Judges rated the difficulty of remembering things they’ve encountered online at 70 out of 100, compared with a few years ago.')
 })
 
 test('Takeaways is the last stop and is a takeaways module', () => {

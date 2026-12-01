@@ -112,7 +112,7 @@ export const content: MapContent = {
           question: 'Compared with a few years ago, how hard is it to remember specific things you’ve encountered online?',
           minLabel: 'Easier',
           maxLabel: 'Much harder',
-          caption: 'Webby Judges’ rating, out of 100. 79% say it is at least moderately harder; 54% say significantly harder.',
+          caption: 'Webby Judges rated the difficulty of remembering things they’ve encountered online at 70 out of 100, compared with a few years ago.',
         },
         { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
         {
