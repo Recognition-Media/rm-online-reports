@@ -56,9 +56,14 @@ export function Method({ s }: { s: MethodSection }) {
   return (
     <section id={s.id} ref={sectionRef} className="map-method" aria-labelledby={`${s.id}-h`}>
       {memory('headline')}
-      {/* Soft brand-color glows down the left and right edges (design team frame, 2026-12-01). */}
-      <div className="map-method-glow is-left" aria-hidden="true"><i /><i /><i /></div>
-      <div className="map-method-glow is-right" aria-hidden="true"><i /><i /><i /><i /></div>
+      {/* The multicolor brand shape down both edges (design team frame, 2026-12-01): its pink/lavender side shows on the
+          left, its yellow/blue side on the right; the rest runs off-screen. */}
+      {(['left', 'right'] as const).map((side) => (
+        <div key={side} className={`map-method-glow is-${side}`} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
+          <img src={assetPath('/map/w31/glow-multi.webp')} alt="" loading="lazy" />
+        </div>
+      ))}
       <h2 id={`${s.id}-h`} className="map-method-head" ref={headRef}>
         {headline.lines.map((l) => (
           <span key={l} className="map-method-gt">{l}</span>
