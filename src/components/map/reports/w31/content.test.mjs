@@ -77,7 +77,7 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
   assert.equal(m.stats[3].color, 'var(--w31-green)')
   for (const st of m.stats) assert.match(st.color, /^var\(--w31-/)
   assert.equal(m.intro[1], 'We analyzed their answers to find common themes behind what makes creative work stick. Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.')
-  assert.equal(m.intro[2], 'Webby Jurors also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.')
+  assert.equal(m.intro[2], 'Webby Judges also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.')
   assert.deepEqual(m.outro, [])
 })
 
@@ -109,4 +109,8 @@ test('the landing ticker calls it ‘Punch’ the Monkey', () => {
 test('no theme drawer answer still says ‘baby monkey’', async () => {
   const { themes } = await import('./themes.ts')
   assert.ok(!JSON.stringify(themes).includes('baby monkey'))
+})
+
+test('the report says Webby Judges, never Jurors', () => {
+  assert.ok(!JSON.stringify(content).includes('Juror'))
 })
