@@ -78,7 +78,13 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                     aria-hidden="true"
                     style={{ background: t.color, clipPath: t.shape, ['--fade' as string]: `${fadeAngle}deg` }}
                   />
-                  <span className="w31-blob-name">{t.name}</span>
+                  <span
+                    className="w31-blob-name"
+                    // Nudge the label away from the family's center (toward this shape's open side), so a neighbouring shape drawn on top can't cover it.
+                    style={{ transform: `translate(${Math.round((dx / (Math.hypot(dx, dy) || 1)) * size * 0.07)}px, ${Math.round((dy / (Math.hypot(dx, dy) || 1)) * size * 0.05)}px)` }}
+                  >
+                    {t.name}
+                  </span>
                   {hoverId === t.id && selectedId !== t.id && t.answers.length > 0 && (
                     <span className="w31-preview" aria-hidden="true">
                       <span className="w31-preview-theme">{t.name}</span>

@@ -277,3 +277,5 @@
 .map-root.map-w31 .w31-pole { top: 158px; }
 .map-root.map-w31 .w31-pole-meaning { left: 340px; }
 .map-root.map-w31 .w31-pole-form { right: 340px; }
+/* Two-word theme names wrap onto two short lines (e.g. Shared / Moment) so they stay inside their shape. */
+.map-root.map-w31 .w31-blob-in-family .w31-blob-name { max-width: 8ch; }
