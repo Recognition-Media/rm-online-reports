@@ -87,8 +87,8 @@ test('framing block above the map: centered headline, explainer, two colored Exp
   assert.equal(f.headline, 'What Makes Something Stay With Us?')
   assert.equal(f.explainer, 'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.')
   assert.deepEqual(f.explore, [
-    { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', color: 'var(--w31-orange)' },
-    { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', color: 'var(--w31-blue)' },
+    { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', short: 'Click a number', color: 'var(--w31-orange)' },
+    { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },
   ])
   assert.equal(f.pill, 'Click a number to read the report. Click a shape to explore memories.')
 })

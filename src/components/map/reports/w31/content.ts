@@ -84,9 +84,10 @@ export const content: MapContent = {
       headline: 'What Makes Something Stay With Us?',
       explainer:
         'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.',
+      // Control row above the rule (Lovie pattern): label + short instruction; `text` is the full sentence (screen readers).
       explore: [
-        { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', color: 'var(--w31-orange)' },
-        { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', color: 'var(--w31-blue)' },
+        { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', short: 'Click a number', color: 'var(--w31-orange)' },
+        { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },
       ],
       pill: 'Click a number to read the report. Click a shape to explore memories.',
     },

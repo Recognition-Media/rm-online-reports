@@ -206,8 +206,8 @@ export interface MethodSection {
 export interface FieldFraming {
   headline: string
   explainer: string
-  /** Each line: bold label in `color`, then the instruction. */
-  explore: { label: string; text: string; color: string }[]
+  /** Control row above the rule: dot + bold label in `color`, then `short` (full `text` for screen readers). */
+  explore: { label: string; text: string; short?: string; color: string }[]
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
 }
