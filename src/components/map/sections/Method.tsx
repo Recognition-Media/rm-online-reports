@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 import type { MethodSection } from '../types'
+import { splitBold } from './inline'
 
 /** Dot colors for pop-up lists: the W31 brand colors, repeating (forest is left out — too dark on the black pop-up). */
 const DOTS = ['var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)', 'var(--w31-blue)', 'var(--w31-green)', 'var(--w31-watermelon)']
@@ -48,7 +49,9 @@ export function Method({ s }: { s: MethodSection }) {
       </h2>
       <div className="map-method-copy">
         {memory('copy')}
-        {s.intro.map((p) => <p key={p}>{p}</p>)}
+        {s.intro.map((p) => (
+          <p key={p}>{splitBold(p).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}</p>
+        ))}
       </div>
       <ul className="map-method-stats">
         {s.stats.map((st) => (
