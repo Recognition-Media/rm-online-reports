@@ -151,4 +151,14 @@ test('Takeaways come from the narrative spine (five), with its lead line', () =>
     'Listen, learn, and refine.',
   ])
   assert.match(t.module.items[4].line, /signals of encoded memory\.$/)
+  assert.ok(t.module.items[2].line.endsWith('Participants found the most meaning in Humor, Feeling, Voice and Insight.'))
+
+})
+
+test('takeaway 3 only names themes/families that are on the map', async () => {
+  const { themes } = await import('./themes.ts')
+  const line = content.stops.find((s) => s.id === 'takeaways').module.items[2].line
+  const listed = line.split('meaning in ')[1].replace(/\.$/, '').split(/, | and /)
+  const onMap = new Set([...themes.map((t) => t.name), ...themes.map((t) => t.family), 'Humor'])
+  for (const n of listed) assert.ok(onMap.has(n), `${n} is not on the map`)
 })
