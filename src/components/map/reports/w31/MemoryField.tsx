@@ -5,6 +5,9 @@ import type { CenterProps } from '../../types'
 import { CANVAS, placeThemesInFamily } from './themeMath'
 import { families, fieldZoom, summary } from './summary'
 
+/** Theme blob size factor (default 330; enlarged with the clouds on 2026-12-01). */
+const THEME_SIZE_K = 420
+
 export function MemoryField({ selectedId, onSelect }: CenterProps) {
   // Shape under the pointer (or keyboard focus): shows a preview of its memories.
   const [hoverId, setHoverId] = useState<string | null>(null)
@@ -40,7 +43,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
               <span className="w31-family-name">{f.name}</span>
               <span className="w31-family-pct">{f.label}</span>
             </span>
-            {placeThemesInFamily(f).map(({ theme: t, dx, dy, size }, ti) => {
+            {placeThemesInFamily(f, THEME_SIZE_K).map(({ theme: t, dx, dy, size }, ti) => {
               const i = fi * 4 + ti
               const fadeAngle = (i * 67 + 20) % 360
               const dimmed = !familyDimmed && selectedId !== null && !selectedPole && selectedId !== t.id

@@ -8,6 +8,8 @@ import { nextStep, prevStep } from './tour'
 
 const W = 1440
 const H = 900
+/** Upper limit for the map's scale on very wide screens. */
+const MAX_SCALE = 1.2
 
 export function MapStage({
   config,
@@ -61,7 +63,8 @@ export function MapStage({
   useEffect(() => {
     const el = stageRef.current
     if (!el) return
-    const fit = () => setScale(Math.min(el.clientWidth / W, el.clientHeight / H))
+    // Width-driven: the map spans the content width (the stage's height follows via aspect-ratio). Capped so it doesn't balloon on very wide screens.
+    const fit = () => setScale(Math.min(el.clientWidth / W, MAX_SCALE))
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)

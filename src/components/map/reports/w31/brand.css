@@ -86,7 +86,7 @@
   --map-hero-gap: clamp(32px, 5vh, 72px);
   --map-header-logo-height: 40px;
   --map-subtitle-width: 22em;
-  --map-size-pole: 44px;
+  --map-size-pole: 72px;
   --map-size-title: 18px;
   --map-size-header-title: 30px;
   /* Nudges the whole field (blobs + ring) up inside the space between the bars. */
@@ -270,3 +270,6 @@
 .map-root.map-w31 .w31-preview-memory { font-family: var(--map-font-body); font-size: 17px; line-height: 1.3; white-space: normal; }
 .map-root.map-w31 .w31-preview-memory::before { content: '“'; }
 .map-root.map-w31 .w31-preview-memory::after { content: '”'; }
+
+/* Percentages removed from the map (2026-12-01); they stay in the drawers. */
+.map-root.map-w31 .w31-pole-pct, .map-root.map-w31 .w31-family-pct { display: none; }

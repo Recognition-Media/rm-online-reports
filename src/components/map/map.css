@@ -540,3 +540,6 @@
 
 /* No background art behind the map (2026-12-01). */
 .map-root .map-stage-wrap::before { content: none; }
+
+/* Map sized by width (2026-12-01): the stage keeps the canvas's 16:10 shape instead of fitting the screen height. */
+.map-root.is-entered .map-stage { height: auto; aspect-ratio: 1440 / 900; max-height: calc(900px * 1.2); }
