@@ -104,3 +104,8 @@ test('the landing ticker calls it ‘Punch’ the Monkey', () => {
   assert.ok(content.ticker.some((t) => t.text === "'Punch' the Monkey"))
   assert.ok(!JSON.stringify(content).includes('baby monkey'))
 })
+
+test('no theme drawer answer still says ‘baby monkey’', async () => {
+  const { themes } = await import('./themes.ts')
+  assert.ok(!JSON.stringify(themes).includes('baby monkey'))
+})

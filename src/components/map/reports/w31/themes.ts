@@ -80,7 +80,7 @@ export const themes: Theme[] = [
     line: "It made me feel something.",
     position: { x: 450, y: 469 },
     answers: [
-      { project: "'Punch' the baby monkey", why: "I love him and his little ikea monkey and the bully monkeys filled me with rage." },
+      { project: "'Punch' the Monkey", why: "I love him and his little ikea monkey and the bully monkeys filled me with rage." },
       { project: "Bad Bunny's Super Bowl halftime show", why: "Symbolism, Emotions, Community" },
     ],
   },
@@ -97,7 +97,7 @@ export const themes: Theme[] = [
     line: "Small joys stick.",
     position: { x: 538, y: 518 },
     answers: [
-      { project: "'Punch' the baby monkey", why: "He was adorable and I was invested in his journey to be accepted by the other monkeys." },
+      { project: "'Punch' the Monkey", why: "He was adorable and I was invested in his journey to be accepted by the other monkeys." },
       { project: "Jimothy the raccoon", why: "It left me with whimsy" },
     ],
   },
