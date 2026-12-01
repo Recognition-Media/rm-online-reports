@@ -104,6 +104,7 @@ export const content: MapContent = {
           type: 'copy',
           paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Culture is fragmented but flat, with attention split across platforms, niches, formats, and fandoms. Entire industries have optimized around engagement, reach, and virality.'],
         },
+        { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
         {
           type: 'stat',
           variant: 'meter',
@@ -114,7 +115,6 @@ export const content: MapContent = {
           maxLabel: 'Much harder',
           caption: 'Webby Judges rated the difficulty of remembering things they’ve encountered online at 70 out of 100, compared with a few years ago.',
         },
-        { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
         {
           type: 'video',
           quote: 'Because of this cognitive overload that we’re all exposed to, humans have built sharper filters. We got better at filtering information in and out.',
