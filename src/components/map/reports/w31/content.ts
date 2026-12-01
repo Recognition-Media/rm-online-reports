@@ -65,6 +65,7 @@ export const content: MapContent = {
         // **text** = heavier weight.
         'We analyzed their answers to find common themes behind what makes creative work stick.',
         'Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.',
+        'Webby Judges also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.',
       ],
       stats: [
         { value: '400+', label: 'Contributors', color: 'var(--w31-orange)' },
@@ -73,9 +74,7 @@ export const content: MapContent = {
         { value: '9', label: 'Cities', list: ['New York', 'Chicago', 'Toronto', 'Boston', 'Los Angeles', 'San Francisco', 'Berlin', 'Amsterdam', 'London'], color: 'var(--w31-blue)' },
         { value: '160', label: 'Webby Judges surveyed', color: 'var(--w31-green)' },
       ],
-      outro: [
-        'Webby Judges also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.',
-      ],
+      outro: [],
       memories: [
         { src: '/map/w31/memories/yung-lean-storm.jpg', alt: 'A crowd of schoolboys in Yung Lean’s ‘Storm’ music video', caption: 'Yung Lean ‘Storm’', color: 'var(--w31-pink)', place: 'headline' },
         { src: '/map/w31/memories/punch.jpg', alt: 'Punch the Monkey dragging a stuffed orange toy', caption: '‘Punch’ the Monkey', color: 'var(--w31-orange)', place: 'copy' },

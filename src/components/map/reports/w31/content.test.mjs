@@ -78,8 +78,8 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
   for (const st of m.stats) assert.match(st.color, /^var\(--w31-/)
   assert.equal(m.intro[1], 'We analyzed their answers to find common themes behind what makes creative work stick.')
   assert.equal(m.intro[2], 'Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.')
-  assert.equal(m.intro.length, 3)
-  assert.deepEqual(m.outro, ['Webby Judges also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.'])
+  assert.equal(m.intro[3], 'Webby Judges also weighed in on why the industry should move beyond attention metrics, and what makes creative work last on an Internet built to capture attention.')
+  assert.deepEqual(m.outro, [])
 })
 
 test('framing block above the map: centered headline, explainer, two colored Explore lines, black pill kept', () => {

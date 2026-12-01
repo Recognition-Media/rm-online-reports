@@ -523,3 +523,6 @@
 /* The map follows right under the intro. */
 .map-root.is-entered .map-framing + .map-stage-wrap { padding-top: 0; }
 @media (max-width: 860px) { .map-root .map-framing { grid-template-columns: 1fr; gap: 20px; } }
+/* Collective Memories ends on the numbers: keep the break into the map intro the same size as the other section breaks. */
+.map-root .map-method-stats:last-child { margin-bottom: 0; }
+.map-root .map-method:has(.map-method-stats:last-child) { padding-bottom: clamp(48px, 7vh, 64px); }
