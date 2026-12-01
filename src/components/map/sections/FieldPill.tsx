@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from 'react'
 
-/** Black instruction pill at the bottom of the screen while the map is in view; gone once the reader opens a shape or a section. */
+/** How long the pill stays up once the map is in view. */
+const SHOW_MS = 6000
+
+/** Black instruction pill at the bottom of the screen while the map is in view. Fades away after a few seconds, or as soon as the reader opens a shape or a section. */
 export function FieldPill({ text }: { text: string }) {
   const [inView, setInView] = useState(false)
   const [done, setDone] = useState(false)
@@ -23,9 +26,15 @@ export function FieldPill({ text }: { text: string }) {
     }
   }, [])
 
-  if (done) return null
+  // Once it has been on screen for SHOW_MS, retire it (the timer pauses while the map is out of view).
+  useEffect(() => {
+    if (!inView || done) return
+    const t = window.setTimeout(() => setDone(true), SHOW_MS)
+    return () => window.clearTimeout(t)
+  }, [inView, done])
+
   return (
-    <p className={`map-field-pill${inView ? ' is-shown' : ''}`} aria-hidden={!inView}>
+    <p className={`map-field-pill${inView && !done ? ' is-shown' : ''}`} aria-hidden={!inView || done}>
       {text}
     </p>
   )

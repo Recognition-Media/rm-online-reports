@@ -537,3 +537,6 @@
 .map-root .map-framing-bar strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 .map-root .map-framing-bar li span { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 @media (max-width: 860px) { .map-root .map-framing { row-gap: 20px; } .map-root .map-framing-bar { margin-top: 8px; } }
+
+/* No background art behind the map (2026-12-01). */
+.map-root .map-stage-wrap::before { content: none; }
