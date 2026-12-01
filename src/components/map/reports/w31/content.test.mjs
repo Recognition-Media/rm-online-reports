@@ -85,5 +85,6 @@ test('the landing and report nav show only "Enter the 31st Webbys" for now', () 
 })
 
 test('a static statement section follows the opening (Jordana’s wording)', () => {
-  assert.equal(content.intro.statement.text, 'Views, likes, and reach can tell you that work is put in front of audiences. They are less reliable signals of what stays with them.')
+  assert.equal(content.intro.statement.text, 'Views, likes, and reach can tell you that work is put in front of audiences.')
+  assert.equal(content.intro.statement.sub, 'They are less reliable signals of what stays with them.')
 })

@@ -477,3 +477,4 @@
 /* Statement: static GT header after the opening (70px on desktop, smaller than the opening lines). */
 .map-root .map-statement { padding: clamp(48px, 9vh, 96px) 16px clamp(64px, 11vh, 120px); text-align: center; background: var(--map-ground); }
 .map-root .map-statement h2 { margin: 0 auto; max-width: 1120px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4.9vw, 70px); line-height: 1.04; text-wrap: balance; }
+.map-root .map-statement p { margin: clamp(20px, 3vh, 32px) auto 0; max-width: 840px; font-family: var(--map-font-body); font-weight: 500; font-size: 28px; line-height: 1.38; text-wrap: balance; }

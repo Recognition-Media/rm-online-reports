@@ -53,7 +53,8 @@ export const content: MapContent = {
     },
     statement: {
       id: 'statement',
-      text: 'Views, likes, and reach can tell you that work is put in front of audiences. They are less reliable signals of what stays with them.',
+      text: 'Views, likes, and reach can tell you that work is put in front of audiences.',
+      sub: 'They are less reliable signals of what stays with them.',
     },
     method: {
       id: 'method',
