@@ -1,8 +1,9 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 import type { MapContent, ReportSection, SectionModule, StatModule } from '../types'
+import { countAt, parseCount, stepDelay } from './countUp'
 
 type Labels = MapContent['labels']
 
@@ -68,11 +69,63 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
   }
 }
 
+const COUNT_MS = 1200
+
+/**
+ * Plays once when the stat scrolls into view: the number counts up from 0 while the meter fills step by step.
+ * Skipped (final state shown) for reduced motion, and if the stat is already on screen when it mounts.
+ * Drives the DOM directly (a class on the stat, the counting text), so the animation causes no re-renders.
+ */
+function useStatReveal(big: string) {
+  const ref = useRef<HTMLDivElement>(null)
+  const liveRef = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    const live = liveRef.current
+    if (!el || !live || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    const count = parseCount(big)
+    let raf = 0
+    el.classList.add('is-waiting')
+    if (count) live.textContent = `0${count.suffix}`
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        el.classList.replace('is-waiting', 'is-playing')
+        if (!count) return
+        const start = performance.now()
+        const tick = (now: number) => {
+          const p = (now - start) / COUNT_MS
+          live.textContent = `${countAt(count.to, p)}${count.suffix}`
+          if (p < 1) raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+      },
+      { threshold: 0.5 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+      el.classList.remove('is-waiting', 'is-playing')
+      live.textContent = big
+    }
+  }, [big])
+  return { ref, liveRef }
+}
+
 function Stat({ m }: { m: StatModule }) {
+  const { ref, liveRef } = useStatReveal(m.big)
   return (
     <div className="w31-sec-col">
-      <div className="w31-sec-stat">
-        <p className="w31-sec-big">{m.big}</p>
+      <div ref={ref} className="w31-sec-stat" style={{ ['--count-ms' as string]: `${COUNT_MS}ms` }}>
+        <p className="w31-sec-big">
+          {/* The final value holds the width so the counting digits don't shift the layout. */}
+          <span className="w31-sec-big-hold" aria-hidden="true">{m.big}</span>
+          <span ref={liveRef} className="w31-sec-big-live" aria-hidden="true">{m.big}</span>
+          <span className="map-visually-hidden">{m.big}</span>
+        </p>
         <div>
           <p className="w31-sec-q">{m.question}</p>
           {m.variant === 'meter' && (
@@ -80,7 +133,7 @@ function Stat({ m }: { m: StatModule }) {
               <div className="w31-sec-meter" role="img" aria-label={`${m.value} out of 100`}>
                 {Array.from({ length: 20 }, (_, k) => {
                   const on = Math.round(m.value / 5)
-                  return <i key={k} className={k === on - 1 ? 'is-hi' : k < on ? 'is-on' : undefined} />
+                  return <i key={k} style={k < on ? { ['--d' as string]: `${Math.round(stepDelay(k, on) * COUNT_MS)}ms` } : undefined} className={k === on - 1 ? 'is-hi' : k < on ? 'is-on' : undefined} />
                 })}
               </div>
               <div className="w31-sec-ends"><span>{m.minLabel}</span><span>{m.maxLabel}</span></div>

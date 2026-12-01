@@ -360,3 +360,9 @@
 @media (max-width: 860px) {
   .map-root.map-w31 .w31-sec-stat, .map-root.map-w31 .w31-sec-voice, .map-root.map-w31 .w31-sec-case, .map-root.map-w31 .w31-sec-quotes.is-pair { grid-template-columns: 1fr; }
 }
+/* Stat reveal: the number counts up while the meter fills one step at a time (see useReveal). */
+.map-root.map-w31 .w31-sec-big { display: grid; }
+.map-root.map-w31 .w31-sec-big > [aria-hidden] { grid-area: 1 / 1; }
+.map-root.map-w31 .w31-sec-big-hold { visibility: hidden; }
+.map-root.map-w31 .w31-sec-stat.is-waiting .w31-sec-meter i { background: color-mix(in srgb, var(--w31-ink) 12%, transparent); }
+.map-root.map-w31 .w31-sec-stat.is-playing .w31-sec-meter i { transition: background-color 120ms ease-out; transition-delay: var(--d, 0ms); }
