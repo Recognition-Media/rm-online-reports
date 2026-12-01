@@ -184,5 +184,6 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
   assert.equal(s1.modules[1].emphasis, true)
   const video = s1.modules[3]
   assert.equal(video.name, 'Lea Karam')
+  assert.equal(video.length, '01:01')
   assert.match(video.src, /^https:\/\/cdn\.sanity\.io\/files\/za6m18kc\//)
 })

@@ -120,7 +120,7 @@ export const content: MapContent = {
           quote: 'Because of this cognitive overload that we’re all exposed to, humans have built sharper filters. We got better at filtering information in and out.',
           name: 'Lea Karam',
           role: 'Founder & CEO, Mindscope',
-          length: '03:37',
+          length: '01:01',
           src: 'https://cdn.sanity.io/files/za6m18kc/production/d673a4de309ca27b2764f61f3bf869e1e43baa0b.mp4',
           poster: '/map/w31/sections/lea-karam.jpg',
         },
