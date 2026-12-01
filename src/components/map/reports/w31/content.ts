@@ -47,9 +47,14 @@ export const content: MapContent = {
         { text: 'What Makes Something' },
         { text: 'Memorable?', accent: { word: 'Memorable?', color: 'var(--w31-blue)' } },
       ],
-      subhead: 'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
-      // \n = line break.
-      copy: ['Everything we encounter online is optimized to be seen.\nMost of it has become harder to remember.'],
+      copy: [
+        'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
+        'Brands and creators have become experts at optimizing their work for audience response, views, and reach. New tools have made it easier to replicate formats that have found success. But while it is easier than ever to capture attention, it has never been harder to be remembered online.',
+        'Views, likes, and reach are signals that work was seen by an audience. Increasingly, they have become less reliable signals that it has stayed with them.',
+        // {{ }} = highlighted in copyAccent.
+        '{{So we turned to our community to learn what makes something stick on the Internet.}}',
+      ],
+      copyAccent: 'var(--w31-blue)',
     },
     method: {
       id: 'method',

@@ -57,8 +57,14 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
     ['Memorable?', 'var(--w31-blue)'],
   ])
   for (const l of q.lines) if (l.accent) assert.ok(l.text.includes(l.accent.word), l.text)
-  assert.equal(q.subhead, 'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.')
-  assert.deepEqual(q.copy, ['Everything we encounter online is optimized to be seen.\nMost of it has become harder to remember.'])
+  assert.equal(q.subhead, undefined)
+  assert.deepEqual(q.copy, [
+    'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',
+    'Brands and creators have become experts at optimizing their work for audience response, views, and reach. New tools have made it easier to replicate formats that have found success. But while it is easier than ever to capture attention, it has never been harder to be remembered online.',
+    'Views, likes, and reach are signals that work was seen by an audience. Increasingly, they have become less reliable signals that it has stayed with them.',
+    '{{So we turned to our community to learn what makes something stick on the Internet.}}',
+  ])
+  assert.equal(q.copyAccent, 'var(--w31-blue)')
 })
 
 test('Made With Collective Memories: headline, five stats (400 = 285 + 115), method copy', () => {
