@@ -6,15 +6,15 @@ import { pillRect } from '../../ringGeometry.ts'
 
 const ringStops = content.stops.filter((s) => s.ring !== false)
 
-test('eight stops, numbered 01–08 in tour order (06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
-  assert.deepEqual(content.stops.map((s) => s.number), ['01', '02', '03', '04', '05', '06', '07', '08'])
-  assert.deepEqual(content.stops.slice(5, 7).map((s) => s.panel), ['pole:meaning', 'pole:form'])
+test('seven stops, 02–08 in tour order (01 is now a report section; 06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
+  assert.deepEqual(content.stops.map((s) => s.number), ['02', '03', '04', '05', '06', '07', '08'])
+  assert.deepEqual(content.stops.slice(4, 6).map((s) => s.panel), ['pole:meaning', 'pole:form'])
   assert.deepEqual(validateStops(content.stops), [])
 })
 
-test('the Q10 slider uses 69 for now', () => {
-  const slider = content.stops.find((s) => s.module?.type === 'slider')
-  assert.equal(slider.module.value, 69)
+test('the Q10 stat (Section 1 meter) uses 69 for now', () => {
+  const meter = content.sections[0].modules.find((m) => m.type === 'stat')
+  assert.equal(meter.value, 69)
 })
 
 test('Takeaways is the last stop and is a takeaways module', () => {
@@ -36,7 +36,7 @@ test('stop pills never overlap each other', () => {
 })
 
 test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
-  assert.deepEqual(ringStops.map((s) => s.number), ['01', '02', '03', '04', '05', '08'])
+  assert.deepEqual(ringStops.map((s) => s.number), ['02', '03', '04', '05', '08'])
 })
 
 test('each ring stop has its own brand color; 03 green, 08 yellow', () => {
@@ -48,10 +48,10 @@ test('each ring stop has its own brand color; 03 green, 08 yellow', () => {
   assert.equal(by['08'], 'var(--w31-yellow)')
 })
 
-test('ring order (clockwise from bottom left): 01, 02, 03, 04, 05, then Takeaways in the bottom middle', () => {
+test('ring order (clockwise from top left): 02, 03, 04, 05, then Takeaways in the bottom middle; 01 is now Section 1', () => {
   const at = Object.fromEntries(ringStops.map((s) => [s.number, s.position]))
   assert.deepEqual(at['08'], { x: 720, y: 858 })
-  assert.ok(at['01'].x < 400 && at['01'].y > 500, '01 bottom left')
+  assert.equal(at['01'], undefined, '01 is off the map')
   assert.ok(at['02'].x < 400 && at['02'].y < 400, '02 top left')
   assert.deepEqual(at['03'], { x: 720, y: 110 })
   assert.ok(at['04'].x > 1040 && at['04'].y < 400, '04 top right')
@@ -131,7 +131,7 @@ test('the report says Webby Judges, never Jurors', () => {
 
 test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
   const heads = Object.fromEntries(content.stops.filter((s) => s.module && s.module.type !== 'takeaways').map((s) => [s.number, s.headline]))
-  assert.equal(heads['01'], 'It has never been easier to be seen, or harder to be remembered.')
+  assert.equal(content.sections[0].headline, 'It has never been easier to be seen, or harder to be remembered.')
   assert.equal(heads['02'], 'Views and likes are losing their meaning.')
   assert.equal(heads['03'], 'Immediate audience feedback has moved into the creative process.')
   assert.equal(heads['04'], 'A view count proves distribution, not memory.')

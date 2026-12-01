@@ -130,39 +130,6 @@ export const content: MapContent = {
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [
     {
-      id: 'attention',
-      number: '01',
-      title: 'The Attention Trap',
-      headline: 'It has never been easier to be seen, or harder to be remembered.',
-      position: { x: 132, y: 560 },
-      color: 'var(--w31-pink)',
-      copy: [
-        'It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Culture is fragmented but flat, with attention split across platforms, niches, formats, and fandoms. Entire industries have optimized around engagement, reach, and virality.',
-        'And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.',
-      ],
-      voice: {
-        kind: 'video',
-        video: {
-          speaker: 'Lea Karam',
-          role: 'Founder & CEO, Mindscope',
-          length: '03:37',
-          // Hosted in the reports Sanity project (uploaded via Studio: By Popular Demand → Trends → "W31 video upload (Trend 01)").
-          // 480×480 web version. Swap for Vimeo/YouTube before launch if traffic warrants.
-          src: 'https://cdn.sanity.io/files/za6m18kc/production/d673a4de309ca27b2764f61f3bf869e1e43baa0b.mp4',
-          quote: "Because of this cognitive overload that we're all exposed to, humans have built sharper filters.",
-        },
-      },
-      module: {
-        type: 'slider',
-        question: 'Compared with a few years ago, how hard is it to remember what you see online?',
-        minLabel: 'Easier',
-        maxLabel: 'Much harder',
-        value: 69,
-        valueLabel: 'Webby Judges rated it 69 out of 100.',
-        lines: ['79% say it has become at least moderately harder.', '54% say significantly harder.'],
-      },
-    },
-    {
       id: 'metrics',
       number: '02',
       title: 'When Metrics Lose Meaning',

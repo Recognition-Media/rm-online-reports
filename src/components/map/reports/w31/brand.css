@@ -308,7 +308,8 @@
 .map-root.map-w31 .w31-sec { max-width: 1240px; margin: 0 auto; padding: clamp(96px, 14vh, 140px) 16px 0; color: var(--w31-ink); }
 .map-root.map-w31 .w31-sec > * + * { margin-top: 56px; }
 .map-root.map-w31 .w31-sec > .w31-sec-head + .w31-sec-copy { margin-top: 28px; }
-.map-root.map-w31 .w31-sec-col { max-width: 760px; margin-inline: auto; }
+/* Same reading width as the Collective Memories copy above it. */
+.map-root.map-w31 .w31-sec-col { max-width: min(840px, 88vw); margin-inline: auto; }
 .map-root.map-w31 .w31-sec p, .map-root.map-w31 .w31-sec h2, .map-root.map-w31 .w31-sec h3, .map-root.map-w31 .w31-sec figure, .map-root.map-w31 .w31-sec blockquote { margin: 0; }
 .map-root.map-w31 .w31-sec-pill { display: inline-block; margin-bottom: 20px !important; padding: 7px 18px; border-radius: 999px; background: var(--sec); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; }
 .map-root.map-w31 .w31-sec-head h2 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(38px, 4.8vw, 66px); line-height: 1.02; text-wrap: balance; }
