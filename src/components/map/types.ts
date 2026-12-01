@@ -141,6 +141,8 @@ export interface CaseStudyModule {
 export interface TakeawaysModule {
   type: 'takeaways'
   title: string
+  /** One-line summary under the title. */
+  lead?: string
   items: { headline: string; line: string }[]
 }
 

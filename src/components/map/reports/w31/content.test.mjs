@@ -138,3 +138,17 @@ test('every trend pop-up has an insight headline (spine), separate from its pill
   assert.equal(heads['05'], 'Attention is the entry point. Encoding memory is what makes attention matter.')
   assert.match(content.stops.find((s) => s.id === 'metrics').copy[0], /^View and like metrics have long been a signal/)
 })
+
+test('Takeaways come from the narrative spine (five), with its lead line', () => {
+  const t = content.stops.find((s) => s.id === 'takeaways')
+  assert.equal(t.module.title, 'How to make memorable work in an attention economy')
+  assert.equal(t.module.lead, 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.')
+  assert.deepEqual(t.module.items.map((i) => i.headline), [
+    'Attention matters but being remembered takes more.',
+    'Metrics and feedback help us understand audiences.',
+    'Start with meaning.',
+    'Give meaning a form.',
+    'Listen, learn, and refine.',
+  ])
+  assert.match(t.module.items[4].line, /signals of encoded memory\.$/)
+})

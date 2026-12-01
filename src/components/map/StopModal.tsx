@@ -51,8 +51,8 @@ export function StopModal({
 
           {isTakeaways ? (
             <div className="map-stop-full">
-              <p className="map-stop-eyebrow" id="map-stop-title" ref={titleRef as unknown as RefObject<HTMLParagraphElement>} tabIndex={-1}>
-                {stop.title}
+              <p className="map-stop-pill" id="map-stop-title" ref={titleRef as unknown as RefObject<HTMLParagraphElement>} tabIndex={-1}>
+                {stop.number} · {stop.title}
               </p>
               {stop.module && <StopModule module={stop.module} />}
             </div>
