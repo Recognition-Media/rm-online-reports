@@ -152,6 +152,8 @@ export interface MapStop {
   /** "01" … */
   number: string
   title: string
+  /** Insight headline in the pop-up (GT); the title goes in the pill above it. */
+  headline?: string
   /** Shown on the navigation bar instead of the number, e.g. "06 Takeaways". */
   tourLabel?: string
   /** Brand color the stop turns on hover and while open (a CSS color / var). */

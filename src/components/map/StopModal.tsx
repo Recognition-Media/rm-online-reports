@@ -59,11 +59,11 @@ export function StopModal({
           ) : (
             <div className="map-stop-panels">
               <div className="map-stop-left">
-                <p className="map-stop-eyebrow">
-                  {labels.ringEyebrow} {stop.number}
+                <p className="map-stop-pill">
+                  {stop.number} · {stop.title}
                 </p>
                 <h2 id="map-stop-title" ref={titleRef} tabIndex={-1}>
-                  {stop.title}
+                  {stop.headline ?? stop.title}
                 </h2>
                 {stop.copy.map((p) => <p key={p}>{p}</p>)}
                 {featureVideo ? (

@@ -543,3 +543,55 @@
 
 /* Map sized by width (2026-12-01): the stage keeps the canvas's 16:10 shape instead of fitting the screen height. */
 .map-root.is-entered .map-stage { height: auto; aspect-ratio: 1440 / 900; max-height: calc(900px * 1.2); }
+
+/* ---------- Trend pop-ups in the report's type system (2026-12-01) ----------
+   One beige card split by a black line; GT pill + headline + quote; Aktiv copy; Terminal numbers; dot captions/rows. */
+.map-root .map-stop:not(.is-finale) { background: var(--map-ground); border: 0; }
+.map-root .map-stop:not(.is-finale) .map-stop-left, .map-root .map-stop:not(.is-finale) .map-stop-right { background: var(--map-ground); padding: 44px 48px; }
+.map-root .map-stop:not(.is-finale) .map-stop-right { border-left: 1.5px solid var(--map-ink); }
+.map-root .map-stop-close { background: var(--map-ink); color: var(--map-ground); border: 0; padding: 8px 18px; font-family: var(--map-font-body); font-weight: 700; font-size: 14px; box-shadow: none; }
+.map-root .map-stop-pill { align-self: flex-start; margin: 0; padding: 7px 18px; border-radius: 999px; background: var(--stop-color); color: var(--map-ink);
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.map-root .map-stop:not(.is-finale) h2 { margin: 4px 0 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 44px; line-height: 1.03; text-transform: none; text-wrap: balance; }
+.map-root .map-stop:not(.is-finale) .map-stop-left > p:not(.map-stop-pill) { font-family: var(--map-font-body); font-size: 20px; line-height: 1.55; }
+.map-root .map-stop .map-voice-quote, .map-root .map-stop .map-voice-video > blockquote { padding-top: 18px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop .map-voice blockquote { margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 24px; line-height: 1.15; }
+.map-root .map-stop .map-voice-quote figcaption { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-family: var(--map-font-body); font-size: 15px; }
+.map-root .map-stop .map-voice-quote figcaption::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--stop-color); }
+.map-root .map-stop .map-voice-quote figcaption:not(:has(strong)) { display: none; }
+.map-root .map-stop .map-voice-quote figcaption strong { font-weight: 700; }
+/* Data: Terminal numbers, Aktiv labels, list rows with dots in the data colors. */
+.map-root .map-stop .map-mod-big { font-family: var(--map-font-display); font-size: 132px; line-height: 0.82; }
+.map-root .map-stop .map-mod-label { margin-top: 14px; font-family: var(--map-font-body); font-size: 18px; line-height: 1.45; letter-spacing: 0; text-transform: none; }
+.map-root .map-stop .map-mod-list { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.map-root .map-stop .map-mod-list li { display: grid; grid-template-columns: 14px 64px 1fr; align-items: baseline; gap: 10px; font-family: var(--map-font-body); font-size: 18px; }
+.map-root .map-stop .map-mod-list li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; align-self: center; background: var(--map-data-1); }
+.map-root .map-stop .map-mod-list li:nth-child(2)::before { background: var(--map-data-2); }
+.map-root .map-stop .map-mod-list li:nth-child(3)::before { background: var(--map-data-3); }
+.map-root .map-stop .map-mod-list li:nth-child(4)::before { background: var(--map-data-4); }
+.map-root .map-stop .map-mod-list .map-mod-num { font-family: var(--map-font-display); font-size: 26px; min-width: 0; }
+/* Wider card so headlines don't stack; the left side scrolls if the copy is long. */
+.map-root .map-stop:not(.is-finale) { width: min(1180px, calc(100vw - 48px)); top: 72px; bottom: 24px; height: auto; max-height: calc(100dvh - 96px); }
+.map-root .map-stop:not(.is-finale) .map-stop-card, .map-root .map-stop:not(.is-finale) .map-stop-panels { height: 100%; }
+.map-root .map-stop:not(.is-finale) .map-stop-panels { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.map-root .map-stop:not(.is-finale) .map-stop-left { overflow-y: auto; }
+.map-root .map-stop:not(.is-finale) .map-stop-right { justify-content: center; }
+/* Video speaker caption + the quote under it: no stray dot, Aktiv, ink. */
+.map-root .map-stop .map-voice-quote:has(figcaption:not(:has(strong))) figcaption { display: none; }
+.map-root .map-stop .map-feature-video-bar, .map-root .map-stop .map-feature-video-bar strong, .map-root .map-stop .map-feature-video-bar span { font-family: var(--map-font-body); color: var(--map-ink); }
+.map-root .map-stop .map-feature-video-bar strong { font-weight: 700; font-size: 16px; }
+.map-root .map-stop .map-video-toggle { background: var(--map-ink); color: var(--map-ground); border: 0; font-family: var(--map-font-body); font-weight: 700; letter-spacing: 0; text-transform: none; }
+/* Bar charts: Terminal numbers, Aktiv labels. */
+.map-root .map-stop .map-bars-label { font-family: var(--map-font-body); font-size: 18px; }
+.map-root .map-stop .map-bars li .map-mod-num { font-family: var(--map-font-display); font-size: 26px; }
+/* Case study: no box (no-boxes rule) — Terminal caps label line + GT title, like the drawers. */
+.map-root .map-stop .map-mod-case { padding: 0; background: none; border: 0; }
+.map-root .map-stop .map-mod-case h3 { margin: 0; padding-bottom: 12px; border-bottom: 1.5px solid var(--map-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 28px; line-height: 1.1; }
+.map-root .map-stop .map-mod-case p { margin-top: 14px; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; }
+/* Older video row (Gerde): match the new buttons and type. */
+.map-root .map-stop .map-video-row figcaption, .map-root .map-stop .map-video-row strong { font-family: var(--map-font-body); color: var(--map-ink); }
+.map-root .map-stop .map-video-soon { color: var(--map-ink); opacity: 1; }
+/* Long titles: caption wraps as text (name stays together), dot stays at the start. */
+.map-root .map-stop .map-voice-quote figcaption { display: block; }
+.map-root .map-stop .map-voice-quote figcaption::before { display: inline-block; margin-right: 10px; vertical-align: 1px; }
+.map-root .map-stop .map-voice-quote figcaption strong { white-space: nowrap; }

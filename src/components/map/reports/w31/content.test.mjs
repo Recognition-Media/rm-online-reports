@@ -128,3 +128,13 @@ test('no theme drawer answer still says ‘baby monkey’', async () => {
 test('the report says Webby Judges, never Jurors', () => {
   assert.ok(!JSON.stringify(content).includes('Juror'))
 })
+
+test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
+  const heads = Object.fromEntries(content.stops.filter((s) => s.module && s.module.type !== 'takeaways').map((s) => [s.number, s.headline]))
+  assert.equal(heads['01'], 'It has never been easier to be seen, or harder to be remembered.')
+  assert.equal(heads['02'], 'Views and likes are losing their meaning.')
+  assert.equal(heads['03'], 'Immediate audience feedback has moved into the creative process.')
+  assert.equal(heads['04'], 'A view count proves distribution, not memory.')
+  assert.equal(heads['05'], 'Attention is the entry point. Encoding memory is what makes attention matter.')
+  assert.match(content.stops.find((s) => s.id === 'metrics').copy[0], /^View and like metrics have long been a signal/)
+})

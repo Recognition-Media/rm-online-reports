@@ -11,10 +11,12 @@ export function VoiceBlock({ voice, labels }: { voice: StopVoice; labels: MapCon
     return (
       <figure className="map-voice map-voice-quote">
         <blockquote>“{q.text}”</blockquote>
-        <figcaption>
-          {q.name}
-          {q.role ? `, ${q.role}` : ''}
-        </figcaption>
+        {q.name && (
+          <figcaption>
+            <strong>{q.name}</strong>
+            {q.role ? <span> · {q.role}</span> : null}
+          </figcaption>
+        )}
       </figure>
     )
   }
