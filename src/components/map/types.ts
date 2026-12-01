@@ -202,14 +202,12 @@ export interface MethodSection {
   memories?: { src: string; alt: string; caption: string; color: string; place: 'headline' | 'copy' }[]
 }
 
-/** How to read the field (Lovie Winner Experience pattern): headline, explainer, bold action, floating pill. */
+/** Framing before the map: centered headline, explainer, colored "Explore" lines, and a black pill on the map. */
 export interface FieldFraming {
-  /** One line each: number in GT Standard, words in Terminal. */
-  headline: { number: string; words: string }[]
+  headline: string
   explainer: string
-  action: string
-  /** Second command: what the numbered pills around the map are. */
-  sections: string
+  /** Each line: bold label in `color`, then the instruction. */
+  explore: { label: string; text: string; color: string }[]
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
 }

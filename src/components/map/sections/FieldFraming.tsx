@@ -1,20 +1,17 @@
 import type { FieldFraming as Framing } from '../types'
 
-/** How to read the field (Lovie Winner Experience pattern): big headline left, explainer and bold action right. */
+/** Framing before the map, in the same system as the sections above: centered headline, then left-aligned copy. */
 export function FieldFraming({ f }: { f: Framing }) {
   return (
-    <section className="map-section map-framing" aria-labelledby="map-framing-h">
-      <h2 id="map-framing-h" className="map-framing-headline">
-        {f.headline.map((line) => (
-          <span key={line.number} className="map-framing-line">
-            <span className="map-framing-num">{line.number}</span> <span className="map-framing-words">{line.words}</span>
-          </span>
-        ))}
-      </h2>
+    <section className="map-framing" aria-labelledby="map-framing-h">
+      <h2 id="map-framing-h" className="map-framing-headline">{f.headline}</h2>
       <div className="map-framing-copy">
         <p>{f.explainer}</p>
-        <p className="map-framing-action">{f.sections}</p>
-        <p className="map-framing-action">{f.action}</p>
+        {f.explore.map((e) => (
+          <p key={e.label} className="map-framing-explore">
+            <strong style={{ color: e.color }}>{e.label}</strong> {e.text}
+          </p>
+        ))}
       </div>
     </section>
   )

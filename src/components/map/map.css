@@ -409,14 +409,6 @@
 .map-root .map-headline { margin: 0 0 32px; max-width: 22ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; text-wrap: balance; }
 
 /* Framing (Lovie Winner Experience pattern): headline left, explainer + bold action right. */
-.map-root .map-framing { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-.map-root .map-framing-headline { margin: 0; font-weight: 400; line-height: 0.95; }
-.map-root .map-framing-line { display: block; white-space: nowrap; }
-.map-root .map-framing-num { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(48px, 6.4vw, 96px); }
-.map-root .map-framing-words { margin-left: 0.18em; font-family: var(--map-font-display); font-size: clamp(30px, 3.9vw, 58px); text-transform: none; }
-.map-root .map-framing-copy { display: grid; gap: 16px; max-width: 46ch; }
-.map-root .map-framing-copy p { margin: 0; font-size: 18px; line-height: 1.6; }
-.map-root .map-framing-action { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
 
 /* Black instruction pill at the bottom while the map is in view (above the tour bar). */
 .map-root .map-field-pill {
@@ -430,10 +422,8 @@
 @media (prefers-reduced-motion: reduce) { .map-root .map-field-pill { transition: none; } }
 
 @media (max-width: 860px) {
-    .map-root .map-framing { grid-template-columns: 1fr; }
-  .map-root .map-field-pill { width: calc(100vw - 32px); white-space: normal; text-align: center; }
-  .map-root .map-framing-line { white-space: normal; }
-}
+      .map-root .map-field-pill { width: calc(100vw - 32px); white-space: normal; text-align: center; }
+  }
 
 /* ---------- No bars in the report (2026-11-30) ----------
    The top bar shows on the landing only; the tour bar is gone. "Enter the 31st Webbys" floats top right
@@ -519,3 +509,11 @@
 @media (max-width: 1279px) { .map-root .map-memory { display: none; } }
 @media (prefers-reduced-motion: reduce) { .map-root .map-memory { transition: none; } }
 .map-root .map-method-copy strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+
+/* Framing before the map (2026-12-01): same system as the opening and Collective Memories. */
+.map-root .map-framing { padding: clamp(56px, 8vh, 80px) 16px clamp(72px, 11vh, 120px); background: var(--map-ground); }
+.map-root .map-framing-headline { margin: 0 auto; max-width: 16ch; text-align: center; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; text-wrap: balance; }
+.map-root .map-framing-copy { max-width: min(840px, 88vw); margin: clamp(40px, 7vh, 72px) auto 0; display: grid; gap: 24px; }
+.map-root .map-framing-copy p { margin: 0; font-family: var(--map-font-body); font-size: 28px; line-height: 1.38; text-wrap: pretty; }
+.map-root .map-framing-explore strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+@media (max-width: 520px) { .map-root .map-framing-copy p { font-size: 22px; } }

@@ -82,14 +82,13 @@ export const content: MapContent = {
       ],
     },
     framing: {
-      headline: [
-        { number: '400', words: 'memories.' },
-        { number: '18', words: 'reasons they stuck.' },
-      ],
+      headline: 'What Makes Something Stay With Us?',
       explainer:
-        'Every shape is a theme people gave for why something stayed with them. The bigger the shape, the more often it came up. Warm-toned shapes are Meaning, what made the work matter. Cool-toned shapes are Form, the way it was made to hold meaning.',
-      action: 'Click a shape to see the memories people shared.',
-      sections: 'Click a number to read the report, and explore what Webby Judges say makes work last on an Internet built to capture attention.',
+        'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.',
+      explore: [
+        { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', color: 'var(--w31-orange)' },
+        { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', color: 'var(--w31-blue)' },
+      ],
       pill: 'Click a number to read the report. Click a shape to explore memories.',
     },
   },
