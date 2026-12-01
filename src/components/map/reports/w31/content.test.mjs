@@ -162,3 +162,9 @@ test('takeaway 3 only names themes/families that are on the map', async () => {
   const onMap = new Set([...themes.map((t) => t.name), ...themes.map((t) => t.family), 'Humor'])
   for (const n of listed) assert.ok(onMap.has(n), `${n} is not on the map`)
 })
+
+test('reader-facing copy uses American spelling (Humor, not Humour)', async () => {
+  const { themes } = await import('./themes.ts')
+  assert.ok(!/Humour/.test(JSON.stringify(themes) + JSON.stringify(content)))
+  assert.equal(themes.find((t) => t.id === 'humour').name, 'Humor')
+})

@@ -18,7 +18,7 @@ import type { Theme } from './themeMath'
 export const themes: Theme[] = [
   {
     id: 'humour',
-    name: "Humour",
+    name: "Humor",
     pole: 'meaning',
     count: 47,
     family: 'Feeling',
