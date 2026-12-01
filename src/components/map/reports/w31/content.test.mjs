@@ -72,9 +72,12 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
   assert.deepEqual(m.headline, { lines: ['This Report Was', 'Made With'], open: 'Collective', circled: 'Memories' })
   assert.match(m.intro[0], /^We asked 400\+ creative professionals around the world/)
   assert.deepEqual(m.stats.map((s) => [s.value, s.label]), [['400+', 'Contributors'], ['35', 'Community Talks'], ['9', 'Cities'], ['160', 'Webby Judges surveyed']])
-  assert.equal(m.stats[2].detail, 'New York, Chicago, Toronto, Boston, Los Angeles, San Francisco, Berlin, Amsterdam, and London')
+  assert.deepEqual(m.stats[2].list, ['New York', 'Chicago', 'Toronto', 'Boston', 'Los Angeles', 'San Francisco', 'Berlin', 'Amsterdam', 'London'])
+  assert.equal(m.stats[2].list.length, Number(m.stats[2].value))
+  assert.equal(m.stats[3].color, 'var(--w31-green)')
   for (const st of m.stats) assert.match(st.color, /^var\(--w31-/)
-  assert.match(m.outro[0], /^We looked across their answers for common themes/)
+  assert.match(m.intro[1], /^We looked across their answers for common themes/)
+  assert.deepEqual(m.outro, [])
 })
 
 test('framing block above the map: Lovie-style headline, explainer, bold action, pill', () => {

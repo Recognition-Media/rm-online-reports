@@ -62,16 +62,16 @@ export const content: MapContent = {
       headline: { lines: ['This Report Was', 'Made With'], open: 'Collective', circled: 'Memories' },
       intro: [
         'We asked 400+ creative professionals around the world to share one thing they saw on the Internet that they still remember, and why. We gathered their responses from interviews, conversations at Webby Community Talks, and survey submissions.',
+        'We looked across their answers for common themes and insights into what makes creative work stick. We also asked Webby Judges to share their perspectives on what makes work last in an Internet built to capture attention.',
       ],
       stats: [
         { value: '400+', label: 'Contributors', color: 'var(--w31-orange)' },
         { value: '35', label: 'Community Talks', color: 'var(--w31-pink)' },
-        { value: '9', label: 'Cities', detail: 'New York, Chicago, Toronto, Boston, Los Angeles, San Francisco, Berlin, Amsterdam, and London', color: 'var(--w31-blue)' },
-        { value: '160', label: 'Webby Judges surveyed', color: 'var(--w31-forest)' },
+        // list = shown in a pop-up on hover/tap, each city with a ticker-style dot.
+        { value: '9', label: 'Cities', list: ['New York', 'Chicago', 'Toronto', 'Boston', 'Los Angeles', 'San Francisco', 'Berlin', 'Amsterdam', 'London'], color: 'var(--w31-blue)' },
+        { value: '160', label: 'Webby Judges surveyed', color: 'var(--w31-green)' },
       ],
-      outro: [
-        'We looked across their answers for common themes and insights into what makes creative work stick. We also asked Webby Judges to share their perspectives on what makes work last in an Internet built to capture attention.',
-      ],
+      outro: [],
     },
     framing: {
       headline: [

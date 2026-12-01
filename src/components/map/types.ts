@@ -194,8 +194,8 @@ export interface MethodSection {
   headline: { lines: string[]; open: string; circled: string }
   /** One entry per paragraph, before the numbers. */
   intro: string[]
-  /** Big Terminal number on a brand-color stroke (`color`), label, optional detail line. */
-  stats: { value: string; label: string; detail?: string; color: string }[]
+  /** Big Terminal number on a brand-color stroke (`color`), label, optional detail line, optional `list` shown in a hover/tap pop-up. */
+  stats: { value: string; label: string; detail?: string; list?: string[]; color: string }[]
   /** One entry per paragraph, after the numbers. */
   outro: string[]
 }
