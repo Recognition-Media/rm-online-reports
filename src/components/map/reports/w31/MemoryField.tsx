@@ -7,6 +7,8 @@ import { families, fieldZoom, summary } from './summary'
 
 /** Theme blob size factor (default 330; enlarged with the clouds on 2026-12-01). */
 const THEME_SIZE_K = 420
+/** Extra growth for the shapes inside each cloud (2026-12-01: +30% so every label fits inside its shape). Doesn't affect the stop pills. */
+const THEME_GROW = 1.3
 
 export function MemoryField({ selectedId, onSelect }: CenterProps) {
   // Shape under the pointer (or keyboard focus): shows a preview of its memories.
@@ -32,6 +34,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
       {families.map((f, fi) => {
         const selectedPole = selectedId?.startsWith('pole:') ? selectedId.slice(5) : null
         const familyDimmed = selectedPole ? f.pole !== selectedPole : false
+        const placed = placeThemesInFamily(f, THEME_SIZE_K, THEME_GROW)
         return (
           <div
             key={f.name}
@@ -43,7 +46,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
               <span className="w31-family-name">{f.name}</span>
               <span className="w31-family-pct">{f.label}</span>
             </span>
-            {placeThemesInFamily(f, THEME_SIZE_K).map(({ theme: t, dx, dy, size }, ti) => {
+            {placed.map(({ theme: t, dx, dy, size }, ti) => {
               const i = fi * 4 + ti
               const fadeAngle = (i * 67 + 20) % 360
               const dimmed = !familyDimmed && selectedId !== null && !selectedPole && selectedId !== t.id
@@ -78,13 +81,6 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                     aria-hidden="true"
                     style={{ background: t.color, clipPath: t.shape, ['--fade' as string]: `${fadeAngle}deg` }}
                   />
-                  <span
-                    className="w31-blob-name"
-                    // Nudge the label away from the family's center (toward this shape's open side), so a neighbouring shape drawn on top can't cover it.
-                    style={{ transform: `translate(${Math.round((dx / (Math.hypot(dx, dy) || 1)) * size * 0.07)}px, ${Math.round((dy / (Math.hypot(dx, dy) || 1)) * size * 0.05)}px)` }}
-                  >
-                    {t.name}
-                  </span>
                   {hoverId === t.id && selectedId !== t.id && t.answers.length > 0 && (
                     <span className="w31-preview" aria-hidden="true">
                       <span className="w31-preview-theme">{t.name}</span>
@@ -94,6 +90,31 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                     </span>
                   )}
                 </button>
+              )
+            })}
+            {/* Labels in their own layer above every shape, so an overlapping neighbour can't cover them. They float with their shape. */}
+            {placed.map(({ theme: t, dx, dy, size }, ti) => {
+              const i = fi * 4 + ti
+              const dimmed = familyDimmed || (selectedId !== null && !selectedPole && selectedId !== t.id)
+              return (
+                <span
+                  key={`${t.id}-label`}
+                  className={`w31-blob-label${dimmed ? ' is-dimmed' : ''}`}
+                  aria-hidden="true"
+                  style={{
+                    left: f.r + dx - size / 2,
+                    top: f.r + dy - size / 2,
+                    width: size,
+                    height: size,
+                    color: t.ink,
+                    ['--float-dur' as string]: `${9 + ((i * 37) % 7)}s`,
+                    ['--float-delay' as string]: `-${(i * 53) % 11}s`,
+                    ['--float-x' as string]: `${((i * 29) % 9) - 4}px`,
+                    ['--float-y' as string]: `${i % 2 ? 6 : -6}px`,
+                  }}
+                >
+                  <span className="w31-blob-name">{t.name}</span>
+                </span>
               )
             })}
           </div>

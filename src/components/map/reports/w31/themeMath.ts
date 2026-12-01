@@ -312,14 +312,15 @@ export function layoutFamilies(fams: FamilyStat[], maxR = 150): PlacedFamily[] {
 }
 
 /** Where each theme sits inside its cloud (offset from the cloud centre) and how big it is. */
-export function placeThemesInFamily(f: PlacedFamily, k = 330): { theme: FamilyTheme; dx: number; dy: number; size: number }[] {
+/** `grow` scales every shape (and its cap) and spreads them with it; the family circle (and so the stop pills) stays put. */
+export function placeThemesInFamily(f: PlacedFamily, k = 330, grow = 1): { theme: FamilyTheme; dx: number; dy: number; size: number }[] {
   const n = f.themes.length
   const angles: Record<number, number[]> = { 1: [0], 2: [200, 20], 3: [-90, 30, 150], 4: [225, 315, 45, 135] }
   const angs = angles[n] ?? f.themes.map((_, i) => (360 / n) * i)
-  const d = n === 1 ? 0 : f.r * (n >= 4 ? 0.46 : 0.4)
+  const d = n === 1 ? 0 : f.r * (n >= 4 ? 0.46 : 0.4) * Math.sqrt(grow)
   return f.themes.map((theme, i) => {
     const a = (angs[i] * Math.PI) / 180
-    const size = Math.round(Math.min(k * Math.sqrt(theme.mentionShare), f.r * (n === 1 ? 1.4 : n >= 4 ? 0.95 : 1.15)))
+    const size = Math.round(grow * Math.min(k * Math.sqrt(theme.mentionShare), f.r * (n === 1 ? 1.4 : n >= 4 ? 0.95 : 1.15)))
     return { theme, dx: Math.round(Math.cos(a) * d), dy: Math.round(Math.sin(a) * d), size: Math.max(40, size) }
   })
 }

@@ -166,3 +166,15 @@ test('layoutFamilies keeps every cloud on its own side and inside the field, wit
   const big = out.find((f) => f.name === 'F1'), small = out.find((f) => f.name === 'F8')
   assert.ok(big.r > small.r * 2)
 })
+
+test('placeThemesInFamily: a grow factor scales every shape (and its cap) without moving the family', async () => {
+  const { familyStats, layoutFamilies, placeThemesInFamily } = await import('./themeMath.ts')
+  const { themes } = await import('./themes.ts')
+  const f = layoutFamilies(familyStats(themes, 376), 190)[0]
+  const base = placeThemesInFamily(f, 420)
+  const big = placeThemesInFamily(f, 420, 1.3)
+  base.forEach((b, i) => {
+    assert.ok(big[i].size >= Math.round(b.size * 1.29), `${b.theme.id} grew`)
+    assert.ok(Math.hypot(big[i].dx, big[i].dy) >= Math.hypot(b.dx, b.dy), `${b.theme.id} spread with it`)
+  })
+})
