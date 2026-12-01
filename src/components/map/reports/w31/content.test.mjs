@@ -70,7 +70,7 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
 test('Collective Memories: three-line headline (circled Memories), intro, four stats, outro', () => {
   const m = content.intro.method
   assert.deepEqual(m.headline, { lines: ['This Report Was', 'Made With'], open: 'Collective', circled: 'Memories' })
-  assert.match(m.intro[0], /^We asked 400\+ creative professionals around the world/)
+  assert.equal(m.intro[0], 'We asked 400+ creative professionals around the world to share one thing they saw on the Internet that they still remember, and why. Participants contributed through interviews, conversations at Webby community talks, and survey submissions.')
   assert.deepEqual(m.stats.map((s) => [s.value, s.label]), [['400+', 'Contributors'], ['35', 'Community Talks'], ['9', 'Cities'], ['160', 'Webby Judges surveyed']])
   assert.deepEqual(m.stats[2].list, ['New York', 'Chicago', 'Toronto', 'Boston', 'Los Angeles', 'San Francisco', 'Berlin', 'Amsterdam', 'London'])
   assert.equal(m.stats[2].list.length, Number(m.stats[2].value))
