@@ -96,6 +96,11 @@ test('the landing and report nav show only "Enter the 31st Webbys" for now', () 
 
 test('two memory images appear around the Collective Memories headline (no Bad Bunny)', () => {
   const mm = content.intro.method.memories
-  assert.deepEqual(mm.map((x) => [x.caption, x.place]), [["Yung Lean ‘Storm’", 'headline'], ["‘Punch’ the baby monkey", 'copy']])
+  assert.deepEqual(mm.map((x) => [x.caption, x.place]), [["Yung Lean ‘Storm’", 'headline'], ["‘Punch’ the Monkey", 'copy']])
   for (const x of mm) assert.match(x.src, /^\/map\/w31\/memories\/.+\.jpg$/)
+})
+
+test('the landing ticker calls it ‘Punch’ the Monkey', () => {
+  assert.ok(content.ticker.some((t) => t.text === "'Punch' the Monkey"))
+  assert.ok(!JSON.stringify(content).includes('baby monkey'))
 })

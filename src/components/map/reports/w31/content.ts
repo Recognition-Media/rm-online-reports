@@ -18,7 +18,7 @@ export const content: MapContent = {
   },
   tickerLabel: 'What Stuck on the Internet This Year?',
   ticker: [
-    { text: "'Punch' the baby monkey", color: 'var(--w31-orange)' },
+    { text: "'Punch' the Monkey", color: 'var(--w31-orange)' },
     { text: "Bad Bunny's Super Bowl halftime", color: 'var(--w31-blue)' },
     { text: 'GAP x KATSEYE', color: 'var(--w31-yellow)' },
     { text: 'Jimothy the raccoon', color: 'var(--w31-forest)' },
@@ -74,7 +74,7 @@ export const content: MapContent = {
       outro: [],
       memories: [
         { src: '/map/w31/memories/yung-lean-storm.jpg', alt: 'A crowd of schoolboys in Yung Lean’s ‘Storm’ music video', caption: 'Yung Lean ‘Storm’', color: 'var(--w31-pink)', place: 'headline' },
-        { src: '/map/w31/memories/punch.jpg', alt: 'Punch the baby monkey dragging a stuffed orange toy', caption: '‘Punch’ the baby monkey', color: 'var(--w31-orange)', place: 'copy' },
+        { src: '/map/w31/memories/punch.jpg', alt: 'Punch the Monkey dragging a stuffed orange toy', caption: '‘Punch’ the Monkey', color: 'var(--w31-orange)', place: 'copy' },
       ],
     },
     framing: {
