@@ -526,3 +526,7 @@
 /* Collective Memories ends on the numbers: keep the break into the map intro the same size as the other section breaks. */
 .map-root .map-method-stats:last-child { margin-bottom: 0; }
 .map-root .map-method:has(.map-method-stats:last-child) { padding-bottom: clamp(48px, 7vh, 64px); }
+/* Option A (Lovie): one thin rule between the map intro and the map. Explore lines fully bold. */
+.map-root .map-framing { row-gap: 32px; }
+.map-root .map-framing::after { content: ''; grid-column: 1 / -1; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-framing-copy .map-framing-explore { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
