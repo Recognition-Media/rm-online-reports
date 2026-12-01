@@ -43,9 +43,9 @@ export const content: MapContent = {
       lines: [
         { text: 'On an Internet' },
         { text: 'Overwhelmed' },
-        { text: 'with Sameness,', accent: { word: 'Sameness,', color: 'var(--w31-forest)' } },
+        { text: 'with Sameness,', accent: { word: 'Sameness,', color: 'var(--w31-pink)' } },
         { text: 'What Makes Something' },
-        { text: 'Memorable?', accent: { word: 'Memorable?', color: 'var(--w31-blue)' } },
+        { text: 'Memorable?', accent: { word: 'Memorable?', color: 'var(--w31-orange)' } },
       ],
       copy: [
         'For most of creative history, knowing what audiences would respond to was a guessing game. Today, the guesswork is gone.',

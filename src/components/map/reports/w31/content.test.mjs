@@ -53,8 +53,8 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
   const q = content.intro.question
   assert.deepEqual(q.lines.map((l) => l.text), ['On an Internet', 'Overwhelmed', 'with Sameness,', 'What Makes Something', 'Memorable?'])
   assert.deepEqual(q.lines.filter((l) => l.accent).map((l) => [l.accent.word, l.accent.color]), [
-    ['Sameness,', 'var(--w31-forest)'],
-    ['Memorable?', 'var(--w31-blue)'],
+    ['Sameness,', 'var(--w31-pink)'],
+    ['Memorable?', 'var(--w31-orange)'],
   ])
   for (const l of q.lines) if (l.accent) assert.ok(l.text.includes(l.accent.word), l.text)
   assert.equal(q.subhead, undefined)
