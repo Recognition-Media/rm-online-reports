@@ -243,6 +243,6 @@ export type SectionModule =
   /** One quote, or two side by side. */
   | { type: 'quote'; quotes: Quote[] }
   /** Video interview: big quote on the left, square video on the right. */
-  | { type: 'video'; quote: string; name: string; role?: string; src?: string; poster?: string; length?: string }
+  | { type: 'video'; quote: string; name: string; /** Profile link on the name (opens in a new tab). */ link?: string; role?: string; src?: string; poster?: string; length?: string }
   /** Case study: wide video, title and a short write-up. */
   | { type: 'case'; title: string; line: string; src?: string; poster?: string }

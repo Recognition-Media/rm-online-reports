@@ -51,7 +51,10 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
           <blockquote>“{m.quote}”</blockquote>
           <figure>
             <Player src={m.src} poster={m.poster} length={m.length} label={m.name} labels={labels} shape="square" />
-            <figcaption className="w31-sec-by"><strong>{m.name}</strong>{m.role && <span>{m.role}</span>}</figcaption>
+            <figcaption className="w31-sec-by">
+              <strong>{m.link ? <a href={m.link} target="_blank" rel="noopener noreferrer">{m.name}</a> : m.name}</strong>
+              {m.role && <span>{m.role}</span>}
+            </figcaption>
           </figure>
         </div>
       )
