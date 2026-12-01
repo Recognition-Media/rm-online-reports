@@ -33,7 +33,7 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
         </div>
       )
     case 'stat':
-      return <Stat m={m} labels={labels} />
+      return <Stat m={m} />
     case 'quote':
       return (
         <div className={`w31-sec-quotes${m.quotes.length > 1 ? ' is-pair' : ' w31-sec-col'}`}>
@@ -115,8 +115,8 @@ function useStatReveal(big: string) {
   return { ref, liveRef }
 }
 
-/** Stat break: the Judges' finding leads, then the meter or rows, then the survey question as a small source line. */
-function Stat({ m, labels }: { m: StatModule; labels: Labels }) {
+/** Stat break: the Judges' finding leads, then the meter or rows, then the survey question in quotes as a small source line. */
+function Stat({ m }: { m: StatModule }) {
   const { ref, liveRef } = useStatReveal(m.big)
   return (
     <div className="w31-sec-col">
@@ -153,7 +153,7 @@ function Stat({ m, labels }: { m: StatModule; labels: Labels }) {
               ))}
             </ul>
           )}
-          <p className="w31-sec-q">{labels.surveyQuestion} {m.question}</p>
+          <p className="w31-sec-q">“{m.question}”</p>
         </div>
       </div>
     </div>

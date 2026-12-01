@@ -262,7 +262,6 @@ export const content: MapContent = {
     prevStop: 'Previous',
     nextStop: 'Next',
     videoSoon: 'Video coming soon',
-    surveyQuestion: 'Survey question:',
     playVideo: 'Play video',
     watchVideo: 'Watch video',
     pauseVideo: 'Pause',
