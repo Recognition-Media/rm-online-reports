@@ -59,21 +59,18 @@ export const content: MapContent = {
     },
     method: {
       id: 'method',
-      title: 'Made With Collective Memories',
-      lead: '400 people told us what stuck with them online this year, and why.',
-      stats: [
-        // 285 at Community Talks + 115 Webby Judges.
-        { value: '400', label: 'Memories shared' },
-        { value: '35', label: 'Community Talks' },
-        // To confirm: city count (answers carry event names only).
-        { value: '7', label: 'Cities' },
-        // To confirm: Karam, Gerde, Lopez, Nderi, Wesnaes, Green.
-        { value: '6', label: 'Expert Interviews' },
-        { value: '18', label: 'Themes' },
+      headline: { lines: ['This Report Was', 'Made With'], open: 'Collective', circled: 'Memories' },
+      intro: [
+        'We asked 400+ creative professionals around the world to share one thing they saw on the Internet that they still remember, and why. We gathered their responses from interviews, conversations at Webby Community Talks, and survey submissions.',
       ],
-      copy: [
-        "The content of this report is the result of insights gathered during a community event tour and research done between July–November 2026. Participants contributed to 'By Popular Demand' either by being interviewed, attending one of 35 Community Talks across seven cities, or answering survey questions. 285 people and 115 Webby Judges answered one overlapping question: what is something from the Internet you still remember, and why?",
-        "We then did a sentiment analysis of each answer, assigning one to three distinct themes from a set of 18, the most important first; themes sit in eight families and two groups, Meaning (what made the work matter) and Form (the shape that carried it). Percentages use each answer's first theme, so every answer counts once. This is an editorialized framework, not a measurement, so shares show direction rather than precision. The judge survey and six expert interviews supply the data and perspectives.",
+      stats: [
+        { value: '400+', label: 'Contributors', color: 'var(--w31-orange)' },
+        { value: '35', label: 'Community Talks', color: 'var(--w31-pink)' },
+        { value: '9', label: 'Cities', detail: 'New York, Chicago, Toronto, Boston, Los Angeles, San Francisco, Berlin, Amsterdam, and London', color: 'var(--w31-blue)' },
+        { value: '160', label: 'Webby Judges surveyed', color: 'var(--w31-forest)' },
+      ],
+      outro: [
+        'We looked across their answers for common themes and insights into what makes creative work stick. We also asked Webby Judges to share their perspectives on what makes work last in an Internet built to capture attention.',
       ],
     },
     framing: {

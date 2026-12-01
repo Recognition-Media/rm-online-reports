@@ -187,16 +187,17 @@ export interface QuestionSection {
   copyAccent?: string
 }
 
-/** "Made With Collective Memories": headline, numbers and method copy. */
+/** "This Report Was Made With Collective Memories": headline, intro, numbers, outro. */
 export interface MethodSection {
   id: string
-  title: string
-  lead: string
-  stats: { value: string; label: string; detail?: string }[]
-  /** One entry per paragraph. */
-  copy: string[]
-  /** Optional wall of real answers under the copy. */
-  answers?: { project: string; why: string }[]
+  /** GT lines, then one Terminal Open line: `open` + the `circled` word (hand-drawn circle). */
+  headline: { lines: string[]; open: string; circled: string }
+  /** One entry per paragraph, before the numbers. */
+  intro: string[]
+  /** Big Terminal number on a brand-color stroke (`color`), label, optional detail line. */
+  stats: { value: string; label: string; detail?: string; color: string }[]
+  /** One entry per paragraph, after the numbers. */
+  outro: string[]
 }
 
 /** How to read the field (Lovie Winner Experience pattern): headline, explainer, bold action, floating pill. */

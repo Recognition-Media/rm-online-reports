@@ -67,13 +67,14 @@ test('the opening is V3: five GT lines, Sameness, in forest green, Memorable? in
   assert.equal(q.copyAccent, 'var(--w31-orange)')
 })
 
-test('Made With Collective Memories: headline, five stats (400 = 285 + 115), method copy', () => {
+test('Collective Memories: three-line headline (circled Memories), intro, four stats, outro', () => {
   const m = content.intro.method
-  assert.equal(m.title, 'Made With Collective Memories')
-  assert.equal(m.lead, '400 people told us what stuck with them online this year, and why.')
-  assert.deepEqual(m.stats.map((s) => s.value), ['400', '35', '7', '6', '18'])
-  assert.equal(Number(m.stats[0].value), 285 + 115)
-  assert.equal(m.copy.length, 2)
+  assert.deepEqual(m.headline, { lines: ['This Report Was', 'Made With'], open: 'Collective', circled: 'Memories' })
+  assert.match(m.intro[0], /^We asked 400\+ creative professionals around the world/)
+  assert.deepEqual(m.stats.map((s) => [s.value, s.label]), [['400+', 'Contributors'], ['35', 'Community Talks'], ['9', 'Cities'], ['160', 'Webby Judges surveyed']])
+  assert.equal(m.stats[2].detail, 'New York, Chicago, Toronto, Boston, Los Angeles, San Francisco, Berlin, Amsterdam, and London')
+  for (const st of m.stats) assert.match(st.color, /^var\(--w31-/)
+  assert.match(m.outro[0], /^We looked across their answers for common themes/)
 })
 
 test('framing block above the map: Lovie-style headline, explainer, bold action, pill', () => {

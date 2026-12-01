@@ -407,13 +407,6 @@
 
 .map-root .map-pill { display: inline-block; margin: 0 0 20px; padding: 7px 18px; border-radius: 999px; background: var(--w31-yellow); color: var(--map-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; }
 .map-root .map-headline { margin: 0 0 32px; max-width: 22ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; text-wrap: balance; }
-.map-root .map-method { padding-top: clamp(24px, 4vh, 48px); }
-.map-root .map-method-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0 0 40px; }
-.map-root .map-method-stats div { display: flex; flex-direction: column-reverse; gap: 6px; padding-top: 12px; border-top: 1.5px solid var(--map-ink); }
-.map-root .map-method-stats dd { margin: 0; font-family: var(--map-font-display); font-size: 56px; line-height: 0.85; }
-.map-root .map-method-stats dt { font-size: 14px; }
-.map-root .map-method-copy { max-width: 68ch; display: grid; gap: 16px; }
-.map-root .map-method-copy p { margin: 0; font-size: 18px; line-height: 1.65; }
 
 /* Framing (Lovie Winner Experience pattern): headline left, explainer + bold action right. */
 .map-root .map-framing { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
@@ -437,12 +430,10 @@
 @media (prefers-reduced-motion: reduce) { .map-root .map-field-pill { transition: none; } }
 
 @media (max-width: 860px) {
-  .map-root .map-method-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .map-root .map-framing { grid-template-columns: 1fr; }
+    .map-root .map-framing { grid-template-columns: 1fr; }
   .map-root .map-field-pill { width: calc(100vw - 32px); white-space: normal; text-align: center; }
   .map-root .map-framing-line { white-space: normal; }
 }
-@media (max-width: 520px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------- No bars in the report (2026-11-30) ----------
    The top bar shows on the landing only; the tour bar is gone. "Enter the 31st Webbys" floats top right
@@ -473,3 +464,26 @@
 .map-root .map-q-cue-arrow { font-size: 22px; line-height: 1; animation: map-q-bob 1.6s ease-in-out infinite; }
 @keyframes map-q-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .map-root .map-q-scene { height: auto; } .map-root .map-q-stage { position: static; min-height: 100vh; } .map-root .map-q-cue { display: none; } }
+
+/* "This Report Was Made With Collective Memories" (2026-12-01): same system as the opening —
+   static centered headline (GT lines + Terminal Open line, forest-green hand-drawn circle), 840px left-aligned 28px copy,
+   four big Terminal numbers on brand-color strokes. */
+.map-root .map-method { padding: clamp(96px, 16vh, 160px) 16px; background: var(--map-ground); }
+.map-root .map-method-head { margin: 0 auto; max-width: 1200px; text-align: center; font-weight: 400; }
+.map-root .map-method-gt { display: block; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; }
+.map-root .map-method-open { display: block; margin-top: 0.12em; font-family: var(--map-font-display-open); text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(40px, 6.6vw, 100px); line-height: 1; }
+.map-root .map-circled { position: relative; display: inline-block; white-space: nowrap; }
+.map-root .map-circled::after {
+  content: ''; position: absolute; left: -9%; right: -9%; top: -18%; bottom: -26%; pointer-events: none; background: var(--w31-forest);
+  -webkit-mask: var(--circle) center / 100% 100% no-repeat; mask: var(--circle) center / 100% 100% no-repeat;
+}
+.map-root .map-method-copy { max-width: min(840px, 88vw); margin: clamp(48px, 8vh, 80px) auto 0; display: grid; gap: 24px; }
+.map-root .map-method-copy p { margin: 0; font-family: var(--map-font-body); font-size: 28px; line-height: 1.38; text-wrap: pretty; }
+.map-root .map-method-stats { max-width: 1200px; margin: clamp(56px, 9vh, 96px) auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.map-root .map-method-stats li { position: relative; z-index: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.map-root .map-method-num { position: relative; display: inline-block; padding: 0 0.08em 0.12em; font-family: var(--map-font-display); font-size: clamp(72px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.02em; }
+.map-root .map-method-num::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 0.16em; border-radius: 999px; background: var(--c); z-index: -1; }
+.map-root .map-method-lab { margin-top: 8px; font-family: var(--map-font-body); font-weight: 500; font-size: 22px; }
+.map-root .map-method-det { max-width: 24ch; font-size: 15px; line-height: 1.45; }
+@media (max-width: 900px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } }
+@media (max-width: 520px) { .map-root .map-method-copy p { font-size: 22px; } }
