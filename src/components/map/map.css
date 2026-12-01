@@ -492,12 +492,12 @@
 
 /* Pop-up list on a stat (e.g. the 9 cities): opens on hover, tap or keyboard focus. Each item has a ticker-style dot. */
 .map-root .map-method-stats li.has-list { cursor: default; outline: none; }
-.map-root .map-method-stats li.has-list .map-method-lab { text-decoration: underline dotted 2px; text-underline-offset: 6px; }
+.map-root .map-method-stats li.has-list .map-method-lab { padding-bottom: 3px; background: linear-gradient(var(--c), var(--c)) left bottom / 100% 3px no-repeat; }
 .map-root .map-method-stats li.has-list:focus-visible .map-method-lab { outline: 2px solid var(--w31-blue); outline-offset: 4px; }
 .map-root .map-method-pop {
   position: absolute; left: 50%; top: calc(100% + 12px); z-index: 5; width: max-content; margin: 0; padding: 16px 22px; list-style: none;
-  display: grid; grid-template-columns: repeat(3, auto); gap: 10px 24px; text-align: left; background: var(--map-ground); border-radius: 14px;
-  box-shadow: 0 14px 40px color-mix(in srgb, var(--map-ink) 18%, transparent), 0 0 0 1px color-mix(in srgb, var(--map-ink) 10%, transparent);
+  display: grid; grid-template-columns: repeat(3, auto); gap: 10px 24px; text-align: left; background: var(--map-ink); color: var(--map-ground); border-radius: 14px;
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--map-ink) 22%, transparent);
   opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
 }
 .map-root .map-method-stats .map-method-pop li { display: flex; flex-direction: row; align-items: center; gap: 12px; text-align: left; font-family: var(--map-font-body); font-size: 18px; line-height: 1.2; white-space: nowrap; }

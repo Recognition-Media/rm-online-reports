@@ -1,8 +1,8 @@
 import { assetPath } from '@/lib/assetPath'
 import type { MethodSection } from '../types'
 
-/** Dot colors for pop-up lists, in the ticker's order. */
-const DOTS = ['var(--w31-orange)', 'var(--w31-blue)', 'var(--w31-yellow)', 'var(--w31-forest)', 'var(--w31-pink)', 'var(--w31-blue-light)', 'var(--w31-green)']
+/** Dot colors for pop-up lists: the W31 brand colors, repeating (forest is left out — too dark on the black pop-up). */
+const DOTS = ['var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)', 'var(--w31-blue)', 'var(--w31-green)', 'var(--w31-watermelon)']
 
 /** "This Report Was Made With Collective Memories": static headline (GT + circled Terminal Open), copy, numbers, copy. */
 export function Method({ s }: { s: MethodSection }) {
