@@ -458,9 +458,36 @@
 /* "This Report Was Made With Collective Memories" (2026-12-01): same system as the opening —
    static centered headline (GT lines + Terminal Open line, forest-green hand-drawn circle), 840px left-aligned 28px copy,
    four big Terminal numbers on brand-color strokes. */
-.map-root .map-method { position: relative; padding: clamp(120px, 17vh, 160px) 16px clamp(96px, 16vh, 160px); background: var(--map-ground); }
-/* Section marker between the opening and Collective Memories: the multicolor W31 brand shape peeking in from the left edge (80%). */
-.map-root .map-method-shape { position: absolute; left: -110px; top: -80px; width: min(340px, 34vw); height: auto; opacity: 0.8; transform: scaleX(-1) rotate(-6deg); pointer-events: none; }
+.map-root .map-method { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(120px, 17vh, 160px) 16px clamp(96px, 16vh, 160px); background: var(--map-ground); }
+/* Edge glows (design team frame): a pink/lavender column down the left, yellow/orange with blue and green down the right.
+   Blurred blobs, faded toward the page; they sit behind the copy (z-index -1 in the isolated section). */
+.map-root .map-method-glow { position: absolute; z-index: -1; pointer-events: none; filter: blur(34px); }
+.map-root .map-method-glow i { position: absolute; border-radius: 48% 52% 46% 54% / 40% 44% 56% 60%; }
+.map-root .map-method-glow.is-left {
+  left: -60px; top: -40px; width: clamp(200px, 22vw, 340px); height: 74%;
+  -webkit-mask: linear-gradient(to right, #000 45%, transparent), linear-gradient(to bottom, #000 70%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, #000 45%, transparent) intersect, linear-gradient(to bottom, #000 70%, transparent);
+}
+.map-root .map-method-glow.is-left i:nth-child(1) { inset: 0 10% 0 0; background: linear-gradient(to bottom, #EE6F8E, var(--w31-pink) 38%, #F3B3CF 75%, transparent); }
+.map-root .map-method-glow.is-left i:nth-child(2) { left: 0; top: 42%; width: 70%; height: 26%; background: #C98BF2; }
+.map-root .map-method-glow.is-left i:nth-child(3) { left: 30%; top: 8%; width: 55%; height: 30%; background: #F28CB2; opacity: 0.8; }
+.map-root .map-method-glow.is-right {
+  right: -60px; top: 30%; bottom: 0; width: clamp(150px, 15vw, 240px);
+  /* Fades toward the page and out at the bottom, so it never meets the section edge with a hard line. */
+  -webkit-mask: linear-gradient(to left, #000 50%, transparent), linear-gradient(to bottom, #000 72%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to left, #000 50%, transparent) intersect, linear-gradient(to bottom, #000 72%, transparent);
+}
+.map-root .map-method-glow.is-right i:nth-child(1) { inset: 6% 0 0 8%; background: linear-gradient(to bottom, transparent, var(--w31-yellow) 22%, #F7C044 70%, #F9A23A); }
+.map-root .map-method-glow.is-right i:nth-child(2) { left: 20%; bottom: 0; width: 80%; height: 34%; background: var(--w31-orange); opacity: 0.7; }
+.map-root .map-method-glow.is-right i:nth-child(3) { right: 0; top: 4%; width: 34%; height: 30%; background: var(--w31-blue); opacity: 0.85; }
+.map-root .map-method-glow.is-right i:nth-child(4) { right: 0; top: 30%; width: 30%; height: 26%; background: var(--w31-green); opacity: 0.75; }
+/* Slide in from the edges as the section comes into view (classes set in Method.tsx). */
+.map-root .map-method.is-glow-waiting .map-method-glow { opacity: 0; }
+.map-root .map-method.is-glow-waiting .map-method-glow.is-left { transform: translateX(-70%); }
+.map-root .map-method.is-glow-waiting .map-method-glow.is-right { transform: translateX(70%); }
+.map-root .map-method.is-glow-in .map-method-glow { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s ease-out; }
+.map-root .map-method.is-glow-in .map-method-glow.is-right { transition-delay: 0.15s; }
+@media (max-width: 700px) { .map-root .map-method-glow.is-left { width: 120px; left: -50px; } .map-root .map-method-glow.is-right { width: 100px; right: -50px; } }
 .map-root .map-method-head { margin: 0 auto; max-width: 1200px; text-align: center; font-weight: 400; }
 .map-root .map-method-gt { display: block; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; }
 .map-root .map-method-open { display: block; margin-top: 0.12em; font-family: var(--map-font-display-open); text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(40px, 6.6vw, 100px); line-height: 1; }

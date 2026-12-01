@@ -21,6 +21,28 @@ export function Method({ s }: { s: MethodSection }) {
     io.observe(el)
     return () => io.disconnect()
   }, [shown])
+  // The edge glows slide in from both sides once the section starts to come into view (once; skipped for reduced motion
+  // or if the section is already on screen). Driven by classes on the section so it costs no re-renders.
+  const sectionRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return
+    el.classList.add('is-glow-waiting')
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        io.disconnect()
+        el.classList.replace('is-glow-waiting', 'is-glow-in')
+      },
+      { rootMargin: '0px 0px -20% 0px' },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      el.classList.remove('is-glow-waiting', 'is-glow-in')
+    }
+  }, [])
   const memory = (place: 'headline' | 'copy') =>
     s.memories
       ?.filter((m) => m.place === place)
@@ -32,10 +54,11 @@ export function Method({ s }: { s: MethodSection }) {
         </figure>
       ))
   return (
-    <section id={s.id} className="map-method" aria-labelledby={`${s.id}-h`}>
+    <section id={s.id} ref={sectionRef} className="map-method" aria-labelledby={`${s.id}-h`}>
       {memory('headline')}
-      {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
-      <img className="map-method-shape" src={assetPath('/map/w31/shape-multi.png')} alt="" aria-hidden="true" />
+      {/* Soft brand-color glows down the left and right edges (design team frame, 2026-12-01). */}
+      <div className="map-method-glow is-left" aria-hidden="true"><i /><i /><i /></div>
+      <div className="map-method-glow is-right" aria-hidden="true"><i /><i /><i /><i /></div>
       <h2 id={`${s.id}-h`} className="map-method-head" ref={headRef}>
         {headline.lines.map((l) => (
           <span key={l} className="map-method-gt">{l}</span>
