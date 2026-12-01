@@ -168,3 +168,19 @@ test('reader-facing copy uses American spelling (Humor, not Humour)', async () =
   assert.ok(!/Humour/.test(JSON.stringify(themes) + JSON.stringify(content)))
   assert.equal(themes.find((t) => t.id === 'humour').name, 'Humor')
 })
+
+test('Section 1 is a vertical report section built from modules (Story layout)', () => {
+  const s1 = content.sections?.[0]
+  assert.ok(s1, 'content.sections[0] exists')
+  assert.equal(s1.id, 'attention')
+  assert.equal(s1.pill, '1 · The Attention Trap')
+  assert.equal(s1.headline, 'It has never been easier to be seen, or harder to be remembered.')
+  assert.deepEqual(s1.modules.map((m) => m.type), ['copy', 'stat', 'copy', 'video'])
+  const stat = s1.modules[1]
+  assert.equal(stat.variant, 'meter')
+  assert.equal(stat.value, 69)
+  assert.equal(s1.modules[2].emphasis, true)
+  const video = s1.modules[3]
+  assert.equal(video.name, 'Lea Karam')
+  assert.match(video.src, /^https:\/\/cdn\.sanity\.io\/files\/za6m18kc\//)
+})

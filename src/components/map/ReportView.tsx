@@ -13,6 +13,7 @@ import { useReportAccess } from './useReportAccess'
 import { Question } from './sections/Question'
 import { Method } from './sections/Method'
 import { FieldFraming } from './sections/FieldFraming'
+import { ReportSections } from './sections/ReportSections'
 import { FieldPill } from './sections/FieldPill'
 import './map.css'
 
@@ -54,6 +55,7 @@ export function ReportView({ report }: { report: Report }) {
           {/* Context first (thesis, how we answered, how to read the field), then the map. */}
           <Question s={config.content.intro.question} />
           <Method s={config.content.intro.method} />
+          {config.content.sections && <ReportSections sections={config.content.sections} labels={config.content.labels} />}
           <FieldFraming f={config.content.intro.framing} />
           <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
           <FieldPill text={config.content.intro.framing.pill} />

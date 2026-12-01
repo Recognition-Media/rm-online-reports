@@ -50,6 +50,8 @@ export interface MapContent {
     method: MethodSection
     framing: FieldFraming
   }
+  /** Vertical report sections between the intro and the map (Story layout), in reading order. */
+  sections?: ReportSection[]
   /** The stops around the map, in tour order. */
   stops: MapStop[]
   /** Bottom navigation bar on the field page. */
@@ -215,3 +217,32 @@ export interface FieldFraming {
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
 }
+
+/** A vertical report section (Story layout): pill + headline, then its modules in order. */
+export interface ReportSection {
+  id: string
+  /** e.g. "1 · The Attention Trap" */
+  pill: string
+  headline: string
+  /** Brand color var: pill fill, meter highlight, dots. */
+  color: string
+  modules: SectionModule[]
+}
+
+/** Stat break: big Terminal number + question, then a meter, ranked rows, or nothing, then a caption. */
+export type StatModule = { type: 'stat'; big: string; question: string; caption: string } & (
+  | { variant: 'meter'; value: number; minLabel: string; maxLabel: string }
+  | { variant: 'rows'; rows: { value: string; label: string; detail?: string; highlight?: boolean }[] }
+  | { variant: 'plain' }
+)
+
+/** The reusable module set for report sections. */
+export type SectionModule =
+  | { type: 'copy'; paragraphs: string[]; /** Bold kicker line(s). */ emphasis?: boolean }
+  | StatModule
+  /** One quote, or two side by side. */
+  | { type: 'quote'; quotes: Quote[] }
+  /** Video interview: big quote on the left, square video on the right. */
+  | { type: 'video'; quote: string; name: string; role?: string; src?: string; poster?: string; length?: string }
+  /** Case study: wide video, title and a short write-up. */
+  | { type: 'case'; title: string; line: string; src?: string; poster?: string }

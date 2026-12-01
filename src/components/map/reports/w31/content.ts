@@ -92,6 +92,41 @@ export const content: MapContent = {
       pill: 'Click a number to read the report. Click a shape to explore memories.',
     },
   },
+  // Vertical report sections, read between the intro and the map. Same modules in every section.
+  sections: [
+    {
+      id: 'attention',
+      pill: '1 · The Attention Trap',
+      headline: 'It has never been easier to be seen, or harder to be remembered.',
+      color: 'var(--w31-pink)',
+      modules: [
+        {
+          type: 'copy',
+          paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Culture is fragmented but flat, with attention split across platforms, niches, formats, and fandoms. Entire industries have optimized around engagement, reach, and virality.'],
+        },
+        {
+          type: 'stat',
+          variant: 'meter',
+          big: '69',
+          value: 69,
+          question: 'Compared with a few years ago, how hard is it to remember specific things you’ve encountered online?',
+          minLabel: 'Easier',
+          maxLabel: 'Much harder',
+          caption: 'Webby Judges’ rating, out of 100. 79% say it is at least moderately harder; 54% say significantly harder.',
+        },
+        { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
+        {
+          type: 'video',
+          quote: 'Because of this cognitive overload that we’re all exposed to, humans have built sharper filters. We got better at filtering information in and out.',
+          name: 'Lea Karam',
+          role: 'Founder & CEO, Mindscope',
+          length: '03:37',
+          src: 'https://cdn.sanity.io/files/za6m18kc/production/d673a4de309ca27b2764f61f3bf869e1e43baa0b.mp4',
+          poster: '/map/w31/sections/lea-karam.jpg',
+        },
+      ],
+    },
+  ],
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [
     {
