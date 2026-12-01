@@ -198,6 +198,8 @@ export interface MethodSection {
   stats: { value: string; label: string; detail?: string; list?: string[]; color: string }[]
   /** One entry per paragraph, after the numbers. */
   outro: string[]
+  /** Remembered moments that fade in beside the headline / first paragraph (wide screens only; they take no space). */
+  memories?: { src: string; alt: string; caption: string; color: string; place: 'headline' | 'copy' }[]
 }
 
 /** How to read the field (Lovie Winner Experience pattern): headline, explainer, bold action, floating pill. */

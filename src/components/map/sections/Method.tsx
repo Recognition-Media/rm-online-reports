@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 import type { MethodSection } from '../types'
 
@@ -7,11 +10,32 @@ const DOTS = ['var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)', 'var(
 /** "This Report Was Made With Collective Memories": static headline (GT + circled Terminal Open), copy, numbers, copy. */
 export function Method({ s }: { s: MethodSection }) {
   const { headline } = s
+  // The memory images fade in once the headline reaches the middle of the screen.
+  const headRef = useRef<HTMLHeadingElement>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = headRef.current
+    if (!el || shown) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { rootMargin: '0px 0px -40% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [shown])
+  const memory = (place: 'headline' | 'copy') =>
+    s.memories
+      ?.filter((m) => m.place === place)
+      .map((m) => (
+        <figure key={m.src} className={`map-memory map-memory-${place}${shown ? ' is-shown' : ''}`} style={{ ['--dot' as string]: m.color }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
+          <img src={assetPath(m.src)} alt={m.alt} loading="lazy" />
+          <figcaption>{m.caption}</figcaption>
+        </figure>
+      ))
   return (
     <section id={s.id} className="map-method" aria-labelledby={`${s.id}-h`}>
+      {memory('headline')}
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
       <img className="map-method-shape" src={assetPath('/map/w31/shape-multi.png')} alt="" aria-hidden="true" />
-      <h2 id={`${s.id}-h`} className="map-method-head">
+      <h2 id={`${s.id}-h`} className="map-method-head" ref={headRef}>
         {headline.lines.map((l) => (
           <span key={l} className="map-method-gt">{l}</span>
         ))}
@@ -22,7 +46,10 @@ export function Method({ s }: { s: MethodSection }) {
           </span>
         </span>
       </h2>
-      <div className="map-method-copy">{s.intro.map((p) => <p key={p}>{p}</p>)}</div>
+      <div className="map-method-copy">
+        {memory('copy')}
+        {s.intro.map((p) => <p key={p}>{p}</p>)}
+      </div>
       <ul className="map-method-stats">
         {s.stats.map((st) => (
           <li

@@ -504,3 +504,17 @@
 .map-root .map-method-stats .map-method-pop li::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
 .map-root .map-method-stats li.has-list:hover .map-method-pop, .map-root .map-method-stats li.has-list:focus .map-method-pop, .map-root .map-method-stats li.has-list:focus-within .map-method-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .map-root .map-method-pop { transition: none; } }
+
+/* Memory images around "Collective Memories": absolutely positioned in the empty margins, so they add no height and move nothing.
+   One beside/above the headline (top left), one right of the first paragraph. Fade in once; hidden where there's no margin. */
+.map-root .map-method-copy { position: relative; }
+.map-root .map-memory { position: absolute; z-index: 1; width: clamp(120px, 11vw, 160px); margin: 0; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
+.map-root .map-memory.is-shown { opacity: 1; }
+.map-root .map-memory-copy.is-shown { transition-delay: 160ms; }
+.map-root .map-memory img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.map-root .map-memory figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: var(--map-font-body); font-weight: 500; font-size: 13px; line-height: 1.2; }
+.map-root .map-memory figcaption::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.map-root .map-memory-headline { left: 18%; top: calc(clamp(120px, 17vh, 160px) - 110px); }
+.map-root .map-memory-copy { left: calc(100% + 64px); top: 0; }
+@media (max-width: 1279px) { .map-root .map-memory { display: none; } }
+@media (prefers-reduced-motion: reduce) { .map-root .map-memory { transition: none; } }

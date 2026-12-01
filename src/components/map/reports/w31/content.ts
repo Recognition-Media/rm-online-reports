@@ -72,6 +72,10 @@ export const content: MapContent = {
         { value: '160', label: 'Webby Judges surveyed', color: 'var(--w31-green)' },
       ],
       outro: [],
+      memories: [
+        { src: '/map/w31/memories/yung-lean-storm.jpg', alt: 'A crowd of schoolboys in Yung Lean’s ‘Storm’ music video', caption: 'Yung Lean ‘Storm’', color: 'var(--w31-pink)', place: 'headline' },
+        { src: '/map/w31/memories/punch.jpg', alt: 'Punch the baby monkey dragging a stuffed orange toy', caption: '‘Punch’ the baby monkey', color: 'var(--w31-orange)', place: 'copy' },
+      ],
     },
     framing: {
       headline: [

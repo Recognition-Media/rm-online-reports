@@ -93,3 +93,9 @@ test('framing block above the map: Lovie-style headline, explainer, bold action,
 test('the landing and report nav show only "Enter the 31st Webbys" for now', () => {
   assert.deepEqual(content.landing.nav.map((n) => n.label), ['Enter the 31st Webbys'])
 })
+
+test('two memory images appear around the Collective Memories headline (no Bad Bunny)', () => {
+  const mm = content.intro.method.memories
+  assert.deepEqual(mm.map((x) => [x.caption, x.place]), [["Yung Lean ‘Storm’", 'headline'], ["‘Punch’ the baby monkey", 'copy']])
+  for (const x of mm) assert.match(x.src, /^\/map\/w31\/memories\/.+\.jpg$/)
+})
