@@ -284,3 +284,22 @@
   animation: w31-float var(--float-dur, 10s) ease-in-out var(--float-delay, 0s) infinite alternate; transition: opacity 300ms ease; }
 .map-root.map-w31 .w31-blob-label.is-dimmed { opacity: 0.35; }
 @media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-blob-label { animation: none; } }
+
+/* ---------- Drawers (2026-12-01): same system as the sections above; no percentages ---------- */
+.map-root.map-w31 .map-panel { background: var(--map-ground); border-left: 1.5px solid var(--map-ink); padding: 40px 44px 56px; }
+.map-root.map-w31 .map-panel-close { float: none; padding: 8px 18px; font-family: var(--map-font-body); font-weight: 700; font-size: 14px; }
+.map-root.map-w31 .w31-drawer-pill { display: inline-block; margin: 36px 0 16px; padding: 7px 18px; border-radius: 999px; background: var(--fam); color: var(--map-ink);
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; }
+.map-root.map-w31 .w31-drawer-headline { margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 48px; line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-drawer-copy { margin: 22px 0 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.55; }
+.map-root.map-w31 .w31-drawer-label { margin: 44px 0 0; padding-bottom: 12px; border-bottom: 1.5px solid var(--map-ink); font-family: var(--map-font-display); font-size: 22px; line-height: 1; text-transform: uppercase; }
+.map-root.map-w31 .w31-drawer-mem { margin: 0; padding: 22px 0 0; }
+.map-root.map-w31 .w31-drawer-mem blockquote { margin: 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.4; }
+.map-root.map-w31 .w31-drawer-mem figcaption { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 16px; }
+.map-root.map-w31 .w31-drawer-mem figcaption::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--fam); }
+.map-root.map-w31 .w31-drawer-themes { margin: 0; padding: 16px 0 0; list-style: none; display: grid; gap: 4px; }
+.map-root.map-w31 .w31-drawer-themes button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 0; border: 0; background: none; color: var(--map-ink); cursor: pointer; text-align: left;
+  font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 18px; }
+.map-root.map-w31 .w31-drawer-themes button::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.map-root.map-w31 .w31-drawer-themes button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.map-root.map-w31 .w31-drawer > .w31-drawer-mem:last-child { margin-top: 24px; }
