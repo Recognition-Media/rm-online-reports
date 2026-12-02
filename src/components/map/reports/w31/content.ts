@@ -235,18 +235,8 @@ export const content: MapContent = {
           paragraphs: ['Avoid the trap; once something performs, creatives can feel pressure to keep making it, even when it is not the work they want to make. Listen to your audience but be clear on what you are listening for.'],
         },
         {
-          type: 'quote',
-          quotes: [
-            {
-              text: 'There absolutely is that audience feedback loop that does influence things. But luckily, I’ve never put myself in the position where I make something just because I think it will do well.',
-              name: 'James Gerde',
-              role: 'Artist & Filmmaker',
-            },
-          ],
-        },
-        {
           type: 'video',
-          quote: 'It’s okay to do some optimization to help yourself get a leg up in trying to be a career artist…',
+          quote: 'There absolutely is that audience feedback loop that does influence things. But luckily, I’ve never put myself in the position where I make something just because I think it will do well.',
           name: 'James Gerde',
           role: 'Artist & Filmmaker',
           length: '00:22',

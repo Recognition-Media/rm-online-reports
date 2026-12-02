@@ -235,11 +235,11 @@ test('Section 4 (Still, Read the Room): spine copy, the 72% stat, Gerde quote an
   assert.equal(s4.id, 'listening')
   assert.equal(s4.pill, '4 · Still, Read the Room')
   assert.equal(s4.headline, 'There is still merit in audience feedback; it tells you what’s landing.')
-  assert.deepEqual(s4.modules.map((m) => m.type), ['copy', 'stat', 'copy', 'quote', 'video'])
+  assert.deepEqual(s4.modules.map((m) => m.type), ['copy', 'stat', 'copy', 'video'])
   assert.equal(s4.modules[1].big, '72%')
   assert.match(s4.modules[2].paragraphs[0], /^Avoid the trap;/)
-  assert.equal(s4.modules[3].quotes[0].name, 'James Gerde')
-  const v = s4.modules[4]
+  const v = s4.modules[3]
+  assert.match(v.quote, /^There absolutely is that audience feedback loop/)
   assert.equal(v.name, 'James Gerde')
   assert.equal(v.length, '00:22')
   assert.equal(v.src, '/map/w31/video/04-james-gerde.mp4')
