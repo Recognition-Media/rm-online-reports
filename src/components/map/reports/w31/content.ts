@@ -151,7 +151,7 @@ export const content: MapContent = {
         {
           type: 'copy',
           paragraphs: [
-            'Metrics were a gift to creative industries. Views and likes offered visible signals of what audiences responded to. Today, those signals are targets to hit, with brands driving towards them.',
+            'Real-time engagement metrics completely changed the creative industry as visible signals of what audiences responded to. Today, those metrics have become targets to optimize towards.',
             'That shift has a name: **Goodhart’s Law**. When a measure becomes a target, it stops being a good measure. The more creative work is optimized for views, the less those views tell us about its quality. Take the view count: 30 seconds was the industry benchmark, and lowered to 3 seconds in 2016. This year, the [definition of a view count](https://www.forbes.com/sites/gabrielalinzainescu/2026/08/17/youtube-changes-how-it-counts-views-handing-marketers-two-numbers-instead-of-one/) shifted again, with YouTube announcing it will count a public view from the first frame.',
             '**The industry is beginning to question that distinction.** About **57%** of Webby Judges are losing trust in the number of views or likes as proof that creative work is good.',
           ],
