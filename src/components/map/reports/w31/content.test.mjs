@@ -211,7 +211,7 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
 test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and a quote pair (Jason Kwon, Nicolle Lopez)', () => {
   const s3 = content.sections[2]
   assert.equal(s3.id, 'optimization')
-  assert.equal(s3.pill, '3 · The Era of Optimization-Maxxing')
+  assert.equal(s3.pill, '3 · An Era of Optimization-Maxxing')
   assert.equal(s3.headline, 'When we optimize for the same numbers, work begins to look the same.')
   assert.deepEqual(s3.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
   assert.equal(s3.modules[0].paragraphs.length, 3)

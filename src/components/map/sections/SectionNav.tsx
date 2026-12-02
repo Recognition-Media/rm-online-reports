@@ -6,7 +6,7 @@ import { currentStop, navStops } from './navStops'
 
 /**
  * Report navigation (option C, 2026-12-02): one black pill at the bottom centre showing where the reader is
- * ("3 / 8 · The Era of Optimization-Maxxing"). It opens a black menu of every stop, with "Enter the 31st Webbys"
+ * ("3 / 8 · An Era of Optimization-Maxxing"). It opens a black menu of every stop, with "Enter the 31st Webbys"
  * as its last line (replacing the floating Enter button). Shows from Section 1 on; steps aside for the map's
  * instruction pill and while a drawer is open.
  */

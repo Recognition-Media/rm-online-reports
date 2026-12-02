@@ -185,7 +185,7 @@ export const content: MapContent = {
     },
     {
       id: 'optimization',
-      pill: '3 · The Era of Optimization-Maxxing',
+      pill: '3 · An Era of Optimization-Maxxing',
       headline: 'When we optimize for the same numbers, work begins to look the same.',
       color: 'var(--w31-green)',
       modules: [
