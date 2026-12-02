@@ -81,14 +81,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                     aria-hidden="true"
                     style={{ background: t.color, clipPath: t.shape, ['--fade' as string]: `${fadeAngle}deg` }}
                   />
-                  {hoverId === t.id && selectedId !== t.id && t.answers.length > 0 && (
-                    <span className="w31-preview" aria-hidden="true">
-                      <span className="w31-preview-theme">{t.name}</span>
-                      {t.answers.slice(0, 2).map((a) => (
-                        <span key={a.project} className="w31-preview-memory">{a.project}</span>
-                      ))}
-                    </span>
-                  )}
+                  {/* Hover preview removed (2026-12-02); memory / case-study images on hover come later. */}
                 </button>
               )
             })}
