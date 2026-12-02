@@ -584,3 +584,11 @@
 .map-root.map-w31 .w31-drawer-case-len { padding-left: 10px; margin-left: 2px; border-left: 1px solid rgba(240, 235, 223, 0.35); }
 /* Memories follow each other with one even gap (the second used to add the old item padding on top). */
 .map-root.map-w31 .w31-drawer-mem + .w31-drawer-mem { margin-top: 0; padding-top: 28px; }
+
+/* Quote → name (designer, 2026-12-02): the name sits at the top of its headshot, so it reads with the quote above it
+   (about 28px from the quote, not 52+). Quote groups in the staggered layout keep ~60px between them. */
+.map-root.map-w31 .w31-sec-by.has-photo { align-items: flex-start; margin-top: 20px; }
+.map-root.map-w31 .w31-sec-by.has-photo .w31-sec-who { padding-top: 6px; }
+.map-root.map-w31 .w31-sec-stagger-quote { margin-top: 28px !important; }
+.map-root.map-w31 .w31-sec-quotes .w31-sec-by.has-photo { align-items: flex-start; margin-top: 20px; }
+.map-root.map-w31 .w31-sec-stagger-quote { margin-top: 0 !important; }
