@@ -61,7 +61,7 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
               )}
               {q.cta && (
                 <a className="w31-sec-cta" href={q.cta.href} target="_blank" rel="noopener noreferrer">
-                  {q.cta.label} <span aria-hidden="true">→</span>
+                  {q.cta.label}
                 </a>
               )}
             </figure>
