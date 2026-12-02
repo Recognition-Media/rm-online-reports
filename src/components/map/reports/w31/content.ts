@@ -414,8 +414,8 @@ export const poleCopy = {
     definition: 'The human insight, emotion or point of view that makes the work matter.',
     copy: 'A laugh, a voice that felt real, a moment everyone shared. Tap any shape on the left to open it. [Copy TK]',
     listLabel: 'Reasons on this side',
-    // Placeholder from the mockup. Judge answers are anonymous: confirm permission before printing a judge's name.
-    quote: { text: 'What is harder to replicate is a clear understanding of people.', name: 'Vaishnavi Ramamoorthy, Webby Judge' },
+    // From James Gerde's interview (cleaned transcript).
+    quote: { text: 'That’s what’s special about art, I think: it’s about the memories and the special place it holds, whether that’s from the viewer’s point of view or all of the people who worked on it. The longer that chain can be of recorded memory, the more special it is.', name: 'James Gerde, Artist & Filmmaker' },
   },
   form: {
     name: 'Form',
@@ -423,6 +423,7 @@ export const poleCopy = {
     definition: 'A shape that helps people hold on to a meaningful idea, and the execution that carries it.',
     copy: 'Novelty, craft, things built to spread. Tap any shape on the left to open it. [Copy TK]',
     listLabel: 'Reasons on this side',
-    quote: { text: "Quite often it's the thing that stops you when you are browsing, or feels like there was a decision to buck a trend.", name: 'Richard Foster, SVP Creative, Leftfield Labs' },
+    // Placeholder until a better quote is found. From Jordan Chiles's interview.
+    quote: { text: 'I want to feel a clear point of view. Who made this, what are they trying to say, and why was this the right way to say it? … You can have an amazing message, but how you bring people into it matters.', name: 'Jordan Chiles, Two-Time Olympian and Gold Medalist' },
   },
 }

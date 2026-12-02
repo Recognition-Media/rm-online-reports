@@ -286,3 +286,10 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
   const v = s6.modules[1].items[1]
   assert.deepEqual([v.name, v.role, v.src, v.length], ['Max Zavidow', 'Creator', '/map/w31/video/06-max-zavidow.mp4', '00:43'])
 })
+
+test('drawer quotes: James Gerde in Meaning (his interview), Jordan Chiles in Form (placeholder)', () => {
+  assert.match(poleCopy.meaning.quote.text, /The longer that chain can be of recorded memory, the more special it is\.$/)
+  assert.equal(poleCopy.meaning.quote.name, 'James Gerde, Artist & Filmmaker')
+  assert.match(poleCopy.form.quote.text, /how you bring people into it matters\.$/)
+  assert.equal(poleCopy.form.quote.name, 'Jordan Chiles, Two-Time Olympian and Gold Medalist')
+})
