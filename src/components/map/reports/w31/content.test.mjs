@@ -196,8 +196,10 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
   const copy = s2.modules[0].paragraphs
   assert.match(copy[0], /^Metrics were a gift to creative industries\./)
   assert.match(copy[1], /\*\*Goodhart’s Law\*\*/)
-  assert.match(copy[2], /\[definition of a view count\]\(https:\/\/www\.forbes\.com\//)
-  assert.match(copy[3], /^\*\*Our research suggests the industry is beginning to question that distinction\.\*\* About 57% of Webby Judges/)
+  assert.equal(copy.length, 3)
+  assert.match(copy[0], /Today, those signals are targets to hit, with brands driving towards them\.$/)
+  assert.match(copy[1], /\[definition of a view count\]\(https:\/\/www\.forbes\.com\/.+\) shifted again, with YouTube announcing it will count a public view from the first frame\.$/)
+  assert.equal(copy[2], '**The industry is beginning to question that distinction.** About **57%** of Webby Judges are losing trust in the number of views or likes as proof that creative work is good.')
   const stat = s2.modules[1]
   assert.equal(stat.big, '57%')
   assert.equal(stat.question, 'Have you stopped treating a high number of views or likes as evidence that work is good or effective?')

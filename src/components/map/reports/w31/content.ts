@@ -138,10 +138,9 @@ export const content: MapContent = {
         {
           type: 'copy',
           paragraphs: [
-            'Metrics were a gift to creative industries. Views and likes offered visible signals of what audiences responded to. Today, those signals have become targets to hit, with brands focused on meeting them.',
-            'That shift has a name: **Goodhart’s Law**. When a measure becomes a target, it stops being a good measure. The more we optimize creative work for a number, the less that number tells us about the quality of the work.',
-            'Take the view count: 30 seconds was the industry benchmark until Facebook lowered the threshold for a public view to three seconds in 2016. This year alone, the [definition of a view count](https://www.forbes.com/sites/gabrielalinzainescu/2026/08/17/youtube-changes-how-it-counts-views-handing-marketers-two-numbers-instead-of-one/) has shifted twice, with YouTube announcing that a public view will count from the first frame of a video.',
-            '**Our research suggests the industry is beginning to question that distinction.** About 57% of Webby Judges are losing trust in views and likes as evidence that work is good.',
+            'Metrics were a gift to creative industries. Views and likes offered visible signals of what audiences responded to. Today, those signals are targets to hit, with brands driving towards them.',
+            'That shift has a name: **Goodhart’s Law**. When a measure becomes a target, it stops being a good measure. The more creative work is optimized for views, the less those views tell us about its quality. Take the view count: 30 seconds was the industry benchmark, and lowered to 3 seconds in 2016. This year, the [definition of a view count](https://www.forbes.com/sites/gabrielalinzainescu/2026/08/17/youtube-changes-how-it-counts-views-handing-marketers-two-numbers-instead-of-one/) shifted again, with YouTube announcing it will count a public view from the first frame.',
+            '**The industry is beginning to question that distinction.** About **57%** of Webby Judges are losing trust in the number of views or likes as proof that creative work is good.',
           ],
         },
         {
