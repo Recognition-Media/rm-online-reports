@@ -29,3 +29,7 @@ test('emphasis inside body copy is Aktiv Grotesk Medium (500); bold is kept for 
 test('Meaning and Form are Bold in the map intro explainer (an exception to Medium body emphasis)', () => {
   assert.match(css, /\.map-root\.map-w31 \.map-framing-copy strong \{[^}]*font-weight:\s*700/)
 })
+
+test('theme drawers fill with their theme color and use its contrast ink (art director feedback, option A)', () => {
+  assert.match(css, /\.map-panel\.is-color \{[^}]*background:\s*var\(--panel-bg\)[^}]*color:\s*var\(--panel-ink\)/)
+})

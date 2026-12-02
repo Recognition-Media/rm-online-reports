@@ -52,3 +52,11 @@ test('each theme family has its own color, and no two families share one', () =>
   const all = Object.values(byFamily).map((c) => [...c][0])
   assert.equal(new Set(all).size, 8, `families sharing a color: ${all}`)
 })
+
+test('drawer text color reads on the theme color: beige on forest green, black on the lighter brand colors', async () => {
+  const { themes } = await import('./themes.ts')
+  for (const t of themes) {
+    const expected = t.color === 'var(--w31-forest)' ? 'var(--w31-beige)' : 'var(--w31-ink)'
+    assert.equal(t.ink, expected, `${t.name} drawer text`)
+  }
+})

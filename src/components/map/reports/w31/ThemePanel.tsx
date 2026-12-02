@@ -46,7 +46,13 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
   if (!t) return null
 
   return (
-    <SidePanel onClose={onClose} closeLabel="← Back">
+    // Full-color drawer in the theme's color (art director feedback, 2026-12-02); text in the theme's contrast ink.
+    <SidePanel
+      onClose={onClose}
+      closeLabel="← Back"
+      className="is-color"
+      style={{ ['--panel-bg' as string]: t.color, ['--panel-ink' as string]: t.ink }}
+    >
       <div className="w31-drawer" style={{ ['--fam' as string]: t.color }}>
         <p className="w31-drawer-pill">{t.family ? `${t.family} · ${t.name}` : t.name}</p>
         <h2 className="w31-drawer-headline">{t.line}</h2>

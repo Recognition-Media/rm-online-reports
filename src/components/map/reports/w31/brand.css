@@ -480,3 +480,10 @@
 @media (max-width: 700px) {
   .map-root.map-w31 .map-panel { left: 0; width: 100%; border-left: 0; padding: 96px 20px 48px; }
 }
+
+/* Theme drawers in full color (art director, option A): the theme's color as the ground, its contrast ink for text.
+   On color, the pill turns beige and the dots and rules follow the text color so nothing disappears. */
+.map-root.map-w31 .map-panel.is-color { background: var(--panel-bg); color: var(--panel-ink); border-left: 0; }
+.map-root.map-w31 .map-panel.is-color .w31-drawer-pill { background: var(--w31-beige); color: var(--w31-ink); }
+.map-root.map-w31 .map-panel.is-color .w31-drawer-label { border-bottom-color: currentColor; }
+.map-root.map-w31 .map-panel.is-color .w31-drawer-mem figcaption::before { background: currentColor; }
