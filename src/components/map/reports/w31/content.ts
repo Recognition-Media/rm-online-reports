@@ -161,7 +161,7 @@ export const content: MapContent = {
           variant: 'rows',
           big: '57%',
           question: 'Have you stopped treating a high number of views or likes as evidence that work is good or effective?',
-          caption: '57% of Webby Judges have stopped treating views and likes as evidence that work is good.',
+          caption: '57% of Webby Judges don’t consider views and likes as evidence that work is good.',
           rows: [
             { value: '34%', label: 'Yes, but I still have to report on it', highlight: true },
             { value: '23%', label: 'Yes, and it changed how I work', highlight: true },
