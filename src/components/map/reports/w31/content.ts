@@ -221,7 +221,7 @@ export const content: MapContent = {
           paragraphs: [
             'The risk is letting it determine what you say next without finding your voice.',
             'Knowing what resonates is part of the job for brands, creators, and social teams alike. But experimenting and optimizing are different. Experimentation incorporates audience feedback to create something new, while optimization uses it to scale what already worked.',
-            'Even among the creative leaders, the pull is real: **72%** of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
+            'Even among the creative leaders, the pull is real.',
           ],
         },
         {
