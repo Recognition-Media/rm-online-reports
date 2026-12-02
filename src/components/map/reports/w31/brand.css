@@ -504,3 +504,8 @@
 
 /* Section pill text follows the section (beige on forest). */
 .map-root.map-w31 .w31-sec-pill { color: var(--sec-ink, var(--w31-ink)); }
+/* Video interview (designer, 2026-12-02): the quote is centred on the video itself, not on the video + caption,
+   so it sits in the middle of the frame rather than dropping to its bottom edge. */
+.map-root.map-w31 .w31-sec-voice { align-items: start; }
+.map-root.map-w31 .w31-sec-voice > blockquote { align-self: center; margin-bottom: 36px !important; }
+@media (max-width: 860px) { .map-root.map-w31 .w31-sec-voice > blockquote { margin-bottom: 0 !important; } }
