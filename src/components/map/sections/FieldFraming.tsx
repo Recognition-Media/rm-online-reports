@@ -13,9 +13,11 @@ export function FieldFraming({ f }: { f: Framing }) {
       </div>
       <ul className="map-framing-bar">
         {f.explore.map((e) => (
-          <li key={e.label} style={{ ['--dot' as string]: e.color }}>
-            <strong style={{ color: e.color }}>{e.label}</strong>{' '}
-            <span aria-hidden={e.short ? true : undefined}>{e.short ?? e.text}</span>
+          <li key={e.label ?? e.text} style={{ ['--dot' as string]: e.color }}>
+            {e.label && <><strong style={{ color: e.color }}>{e.label}</strong>{' '}</>}
+            <span aria-hidden={e.short ? true : undefined}>
+              {e.short ?? splitBold(e.text).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}
+            </span>
             {e.short && <span className="map-visually-hidden">{e.text}</span>}
           </li>
         ))}

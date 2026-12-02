@@ -88,7 +88,7 @@ export const content: MapContent = {
       ],
       // Control row above the rule (Lovie pattern): label + short instruction; `text` is the full sentence (screen readers).
       explore: [
-        { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },
+        { text: '**Click a shape** to explore the themes, memories, and case studies that stuck with Webby Judges this year.', color: 'var(--w31-blue)' },
       ],
       pill: 'Click a shape to explore the memories.',
     },
