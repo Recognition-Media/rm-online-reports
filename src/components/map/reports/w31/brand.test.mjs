@@ -15,3 +15,13 @@ test('brand.css loads both Terminal Grotesque font files (display font for heade
 test('brand.css loads GT Standard Black Oblique for the question header', () => {
   assert.match(css, /@font-face\s*\{[^}]*font-family:\s*'W31 GT Standard';[^}]*\/map\/w31\/fonts\/gt-standard-black-oblique\.otf/)
 })
+
+test('emphasis inside body copy is Aktiv Grotesk Medium (500); bold is kept for data modules', () => {
+  const rule = css.match(/\/\* Body-copy emphasis[^*]*\*\/\s*([^{]+)\{([^}]*)\}/)
+  assert.ok(rule, 'missing the body-copy emphasis rule')
+  for (const sel of ['.map-question-body strong', '.map-method-copy strong', '.map-framing-copy strong', '.w31-sec-copy strong', '.w31-sec-copy.is-emphasis p']) {
+    assert.ok(rule[1].includes(sel), `${sel} should be Medium`)
+  }
+  assert.match(rule[2], /font-weight:\s*500/)
+  assert.match(rule[2], /font-family:\s*'Aktiv Grotesk'/)
+})
