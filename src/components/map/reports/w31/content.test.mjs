@@ -308,3 +308,8 @@ test('Meaning drawer copy (Map Copy)', () => {
   assert.equal(poleCopy.meaning.headline, 'Meaning: Audiences remember what moved them.')
   assert.equal(poleCopy.meaning.copy, 'This is the foundation of memorable work: the human insight, emotion or point of view that makes the work matter.')
 })
+
+test('Form drawer copy (Map Copy)', () => {
+  assert.equal(poleCopy.form.headline, 'Form: A shape your audience can hold onto.')
+  assert.equal(poleCopy.form.copy, 'Form gives life to your idea. It is a shape that helps people hold on to a meaningful idea, and the execution that carries it.')
+})

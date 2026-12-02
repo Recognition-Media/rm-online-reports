@@ -431,9 +431,9 @@ export const poleCopy = {
   },
   form: {
     name: 'Form',
-    headline: 'Form: a shape people can hold onto.',
+    headline: 'Form: A shape your audience can hold onto.',
     definition: 'A shape that helps people hold on to a meaningful idea, and the execution that carries it.',
-    copy: 'Novelty, craft, things built to spread. Tap any shape on the left to open it. [Copy TK]',
+    copy: 'Form gives life to your idea. It is a shape that helps people hold on to a meaningful idea, and the execution that carries it.',
     listLabel: 'Reasons on this side',
     // Placeholder until a better quote is found. From Jordan Chiles's interview.
     quote: { text: 'I want to feel a clear point of view. Who made this, what are they trying to say, and why was this the right way to say it? … You can have an amazing message, but how you bring people into it matters.', name: 'Jordan Chiles, Two-Time Olympian and Gold Medalist' },
