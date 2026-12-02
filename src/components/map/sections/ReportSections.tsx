@@ -161,7 +161,26 @@ function Name({ name, link }: { name: string; link?: string }) {
 }
 
 function Stat({ m }: { m: StatModule }) {
-  const { ref, liveRef } = useStatReveal(m.variant === 'split' ? undefined : m.big)
+  const { ref, liveRef } = useStatReveal(m.variant === 'split' || m.variant === 'bars' ? undefined : m.big)
+  if (m.variant === 'bars') {
+    return (
+      <div className="w31-sec-col">
+        <div ref={ref} className="w31-sec-stat is-bars">
+          <p className="w31-sec-cap">{m.caption}</p>
+          <ol className="w31-sec-bars">
+            {m.bars.map((b, i) => (
+              <li key={b.label} style={{ ['--v' as string]: `${b.value}%`, ['--d' as string]: `${i * 110}ms` }}>
+                <span className="w31-sec-bars-label">{b.label}</span>
+                <span className="w31-sec-bars-track" aria-hidden="true"><i /></span>
+                <b className="w31-sec-bars-val">{b.value}%</b>
+              </li>
+            ))}
+          </ol>
+          {m.question && <p className="w31-sec-q">“{m.question}”</p>}
+        </div>
+      </div>
+    )
+  }
   if (m.variant === 'split') {
     return (
       <div className="w31-sec-col">

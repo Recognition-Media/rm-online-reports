@@ -6,9 +6,9 @@ import { pillRect } from '../../ringGeometry.ts'
 
 const ringStops = content.stops.filter((s) => s.ring !== false)
 
-test('four stops: 05 (Right Signals), 06 Meaning, 07 Form, 08 Takeaways (01–04 are report sections), with valid data', () => {
-  assert.deepEqual(content.stops.map((s) => s.number), ['05', '06', '07', '08'])
-  assert.deepEqual(content.stops.slice(1, 3).map((s) => s.panel), ['pole:meaning', 'pole:form'])
+test('three stops: 06 Meaning, 07 Form, 08 Takeaways (01–05 are report sections), with valid data', () => {
+  assert.deepEqual(content.stops.map((s) => s.number), ['06', '07', '08'])
+  assert.deepEqual(content.stops.slice(0, 2).map((s) => s.panel), ['pole:meaning', 'pole:form'])
   assert.deepEqual(validateStops(content.stops), [])
 })
 
@@ -39,7 +39,7 @@ test('stop pills never overlap each other', () => {
 })
 
 test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
-  assert.deepEqual(ringStops.map((s) => s.number), ['05', '08'])
+  assert.deepEqual(ringStops.map((s) => s.number), ['08'])
 })
 
 test('each ring stop has its own brand color; 08 yellow (Section 3 keeps 03’s green)', () => {
@@ -51,14 +51,14 @@ test('each ring stop has its own brand color; 08 yellow (Section 3 keeps 03’s 
   assert.equal(by['08'], 'var(--w31-yellow)')
 })
 
-test('ring: 05 bottom right, Takeaways bottom middle; 01–04 are now Sections 1–4', () => {
+test('ring: only Takeaways, bottom middle; 01–05 are now Sections 1–5', () => {
   const at = Object.fromEntries(ringStops.map((s) => [s.number, s.position]))
   assert.deepEqual(at['08'], { x: 720, y: 858 })
   assert.equal(at['01'], undefined, '01 is off the map')
   assert.equal(at['02'], undefined, '02 is off the map')
   assert.equal(at['03'], undefined, '03 is off the map')
   assert.equal(at['04'], undefined, '04 is off the map')
-  assert.ok(at['05'].x > 1040 && at['05'].y > 500, '05 bottom right')
+  assert.equal(at['05'], undefined, '05 is off the map')
 })
 
 // ---- Context before the map (after sign-up): opening, method, framing ----
@@ -135,7 +135,6 @@ test('the report says Webby Judges, never Jurors', () => {
 test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
   const heads = Object.fromEntries(content.stops.filter((s) => s.module && s.module.type !== 'takeaways').map((s) => [s.number, s.headline]))
   assert.equal(content.sections[0].headline, 'It has never been easier to be seen, or harder to be remembered.')
-  assert.equal(heads['05'], 'A view count proves distribution, not memory.')
 })
 
 test('Takeaways come from the narrative spine (five), with its lead line', () => {
@@ -243,4 +242,19 @@ test('Section 4 (Still, Read the Room): spine copy, the 72% stat, Gerde quote an
   assert.equal(v.name, 'James Gerde')
   assert.equal(v.length, '00:22')
   assert.equal(v.src, '/map/w31/video/04-james-gerde.mp4')
+})
+
+test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kicker, Josué quote, Q5 bars out of 100', () => {
+  const s5 = content.sections[4]
+  assert.equal(s5.id, 'signals')
+  assert.equal(s5.pill, '5 · If Metrics Aren’t the Signal, What Is?')
+  assert.equal(s5.headline, 'The signals worth trusting move beyond the view.')
+  assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'video', 'copy', 'quote', 'stat'])
+  assert.equal(s5.modules[1].name, 'Lea Karam')
+  assert.equal(s5.modules[2].emphasis, true)
+  assert.equal(s5.modules[3].quotes[0].name, 'Josué González Hernández')
+  const q5 = s5.modules[4]
+  assert.equal(q5.variant, 'bars')
+  assert.deepEqual(q5.bars.map((b) => b.value), [85, 75, 66, 39, 34])
+  assert.equal(q5.question, 'Of these metrics, which are the best signals of quality work? Rank your top three.')
 })

@@ -246,29 +246,56 @@ export const content: MapContent = {
         },
       ],
     },
+    {
+      id: 'signals',
+      pill: '5 · If Metrics Aren’t the Signal, What Is?',
+      headline: 'The signals worth trusting move beyond the view.',
+      color: 'var(--w31-blue)',
+      modules: [
+        {
+          type: 'copy',
+          paragraphs: [
+            'A view count proves distribution, not memory. About 70% of Webby Judges say a high view count proves work was put in front of people. Only 9% say it proves anyone will remember it. Yet most of those who’ve stopped trusting views still have to report them.',
+            'So what do they trust instead? The strongest signals go beyond exposure. A share means someone thought the work was worth passing on. A search by name means it stayed with them long enough to seek it out. Both are signs that memory is starting to form.',
+          ],
+        },
+        {
+          type: 'video',
+          quote: 'It’s the mere exposure effect. It’s when you are encountered in several places that also can develop or have the same meaning inherently. It gets more processed in a way that encodes, because you’re able to be present in moments where they need you.',
+          name: 'Lea Karam',
+          link: 'https://uk.linkedin.com/in/lea-karam',
+          role: 'Founder & CEO, Mindscope',
+          // Clip TK: the Descript share (https://share.descript.com/view/9LWjVVnjvLE) needs exporting as an MP4.
+        },
+        { type: 'copy', emphasis: true, paragraphs: ['Attention creates a moment. Memory is what makes it something more.'] },
+        {
+          type: 'quote',
+          quotes: [
+            {
+              text: 'A specific place and a specific person. Work that only that maker could have made in that room. Not a format — a point of view you can still feel after the metric is gone.',
+              name: 'Josué González Hernández',
+              role: 'Country Director, X Mexico; President, Comité Ejecutivo, IAB México',
+            },
+          ],
+        },
+        {
+          type: 'stat',
+          variant: 'bars',
+          question: 'Of these metrics, which are the best signals of quality work? Rank your top three.',
+          caption: 'Saves and shares are the signal Webby Judges trust most.',
+          bars: [
+            { value: 85, label: 'Saves and shares' },
+            { value: 75, label: 'Completion or watch time' },
+            { value: 66, label: 'People searching for it by name' },
+            { value: 39, label: 'Subscribers or followers' },
+            { value: 34, label: 'Comments' },
+          ],
+        },
+      ],
+    },
   ],
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [
-    {
-      id: 'signals',
-      number: '05',
-      title: 'What Are the Right Signals?',
-      headline: 'A view count proves distribution, not memory.',
-      position: { x: 1250, y: 560 },
-      color: 'var(--w31-blue)',
-      copy: ['Judges agree a high view count proves one thing: the work was put in front of people. [Copy TK]'],
-      voice: { kind: 'quote', quote: { text: 'The comment section has become one of the most valuable spaces in social.', name: 'Wangari Nderi', role: 'Group Brand, Digital & Communications Lead, Live54 Plus' } },
-      module: {
-        type: 'bars',
-        bars: [
-          { label: 'It was put in front of people', value: 69 },
-          { label: 'People chose to watch it', value: 36 },
-          { label: 'People stayed with it', value: 26 },
-          { label: 'People got something out of it', value: 12 },
-          { label: 'People will remember it', value: 9 },
-        ],
-      },
-    },
     {
       id: 'meaning',
       number: '06',

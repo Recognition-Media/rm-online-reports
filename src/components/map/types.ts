@@ -243,6 +243,8 @@ export type StatModule = StatBase &
     | (BigNumber & { variant: 'plain' })
     /** No big number: one full-width bar split into brand-color segments sized by share, each labeled underneath. */
     | { variant: 'split'; parts: { value: number; label: string; detail?: string; color: string }[] }
+    /** No big number: one square bar per answer, each out of 100 (for questions where answers don't add up to one whole). #1 in the section color. */
+    | { variant: 'bars'; bars: { value: number; label: string }[] }
   )
 
 /** The reusable module set for report sections. */
