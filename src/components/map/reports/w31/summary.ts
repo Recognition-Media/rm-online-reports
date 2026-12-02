@@ -21,7 +21,7 @@ export const MAX_FIELD_ZOOM = 1.0
 
 /** The field's 8 family clouds: size = share of answers led by the family; themes inside sized by how often they're named. */
 /** Biggest cloud radius on the canvas (was 150; enlarged 2026-12-01 — 190 is the largest that keeps every cloud clear of the stop pills). */
-export const FAMILY_MAX_R = 190
+export const FAMILY_MAX_R = 225
 
 export const families = layoutFamilies(familyStats(themes, summary.total), FAMILY_MAX_R)
 

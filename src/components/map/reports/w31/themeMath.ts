@@ -266,7 +266,10 @@ export function familyStats(themes: Theme[], total: number): FamilyStat[] {
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
 }
 
-const FAMILY_FIELD = { top: 250, bottom: 805, left: 140, right: 1300 }
+// Field bounds widened 2026-12-02 once the ring pills came off (they used the top, bottom and side bands).
+const FAMILY_FIELD = { top: 245, bottom: 860, left: 70, right: 1370 }
+/** Space between a family cloud and the centre line (shapes spill a little past their cloud). */
+const DIVIDER_GAP = 34
 const POLE_CENTER: Record<Pole, { x: number; y: number }> = { meaning: { x: 440, y: 530 }, form: { x: 1000, y: 530 } }
 /** Starting spots around each side's centre (biggest first), mirrored for Form. */
 const SEEDS = [{ x: 0, y: -40 }, { x: 170, y: -150 }, { x: -170, y: 170 }, { x: 160, y: 190 }, { x: -170, y: -170 }]
@@ -284,8 +287,8 @@ export function layoutFamilies(fams: FamilyStat[], maxR = 150): PlacedFamily[] {
       placed.push({ ...f, x: c.x + seed.x * dir, y: c.y + seed.y, r: Math.max(55, maxR * scale * Math.sqrt(f.share / maxShare)) })
     }
     const clamp = (p: PlacedFamily) => {
-      if (p.pole === 'meaning') p.x = Math.min(Math.max(p.x, FAMILY_FIELD.left + p.r), CANVAS.divider - p.r - 8)
-      else p.x = Math.max(Math.min(p.x, FAMILY_FIELD.right - p.r), CANVAS.divider + p.r + 8)
+      if (p.pole === 'meaning') p.x = Math.min(Math.max(p.x, FAMILY_FIELD.left + p.r), CANVAS.divider - p.r - DIVIDER_GAP)
+      else p.x = Math.max(Math.min(p.x, FAMILY_FIELD.right - p.r), CANVAS.divider + p.r + DIVIDER_GAP)
       p.y = Math.min(Math.max(p.y, FAMILY_FIELD.top + p.r), FAMILY_FIELD.bottom - p.r)
     }
     placed.forEach(clamp)

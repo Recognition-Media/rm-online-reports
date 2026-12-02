@@ -8,7 +8,7 @@ import { families, fieldZoom, summary } from './summary'
 /** Theme blob size factor (default 330; enlarged with the clouds on 2026-12-01). */
 const THEME_SIZE_K = 420
 /** Extra growth for the shapes inside each cloud (2026-12-01: +30% so every label fits inside its shape). Doesn't affect the stop pills. */
-const THEME_GROW = 1.3
+const THEME_GROW = 1.42
 
 export function MemoryField({ selectedId, onSelect }: CenterProps) {
   // Shape under the pointer (or keyboard focus): shows a preview of its memories.
