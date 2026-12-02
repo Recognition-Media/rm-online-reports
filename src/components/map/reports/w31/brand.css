@@ -551,4 +551,4 @@
 .map-root.map-w31 .w31-about-cta { margin-top: 32px; padding: 16px 34px; border-radius: 999px; background: var(--w31-beige); color: var(--w31-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 18px; letter-spacing: 0.02em; text-decoration: none; transition: background-color 200ms ease; }
 .map-root.map-w31 .w31-about-cta:hover { background: var(--w31-yellow); }
 .map-root.map-w31 .w31-about-cta:focus-visible { outline: 2px solid var(--w31-yellow); outline-offset: 4px; }
-.map-root.map-w31 .w31-about-foot { max-width: 1240px; margin: clamp(80px, 12vh, 120px) auto 0 !important; padding-top: 20px; border-top: 1px solid rgba(240, 235, 223, 0.2); font-family: var(--map-font-body); font-size: 13px; opacity: 0.7; text-align: left; }
+.map-root.map-w31 .w31-about-foot { max-width: 1240px; margin: clamp(80px, 12vh, 120px) auto 0 !important; padding-top: 20px; border-top: 1px solid rgba(240, 235, 223, 0.2); font-family: var(--map-font-body); font-size: 13px; opacity: 0.7; text-align: center; }
