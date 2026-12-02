@@ -240,7 +240,7 @@ test('Section 4 (Still, Read the Room): spine copy, the 72% stat, Gerde quote an
   const v = s4.modules[3]
   assert.match(v.quote, /^There absolutely is that audience feedback loop/)
   assert.equal(v.name, 'James Gerde')
-  assert.equal(v.length, '00:22')
+  assert.equal(v.length, '00:43')
   assert.equal(v.src, '/map/w31/video/04-james-gerde.mp4')
 })
 
@@ -251,6 +251,9 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   assert.equal(s5.headline, 'The signals worth trusting move beyond the view.')
   assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'video', 'copy'])
   assert.equal(s5.modules[2].name, 'Lea Karam')
+  assert.equal(s5.modules[2].src, '/map/w31/video/05-lea-karam.mp4')
+  assert.equal(s5.modules[2].length, '00:49')
+  assert.match(s5.modules[0].paragraphs[1], /^So what do they trust instead\? \*\*Creative leaders say the strongest signals go beyond exposure\.\*\* A share/)
   assert.equal(s5.modules[3].emphasis, true)
   const q5 = s5.modules[1]
   assert.equal(q5.variant, 'bars')

@@ -239,8 +239,7 @@ export const content: MapContent = {
           quote: 'There absolutely is that audience feedback loop that does influence things. Luckily, I’ve never put myself in the position where I make something just because I think it will do well.',
           name: 'James Gerde',
           role: 'Artist & Filmmaker',
-          length: '00:22',
-          // Local file for now; move to the Sanity CDN (like Lea's) before launch.
+          length: '00:43',
           src: '/map/w31/video/04-james-gerde.mp4',
           poster: '/map/w31/sections/james-gerde.jpg',
         },
@@ -256,7 +255,7 @@ export const content: MapContent = {
           type: 'copy',
           paragraphs: [
             'A view count proves distribution, not memory. About 70% of Webby Judges say a high view count proves work was put in front of people. Only 9% say it proves anyone will remember it. Yet most of those who’ve stopped trusting views still have to report them.',
-            'So what do they trust instead? The strongest signals go beyond exposure. A share means someone thought the work was worth passing on. A search by name means it stayed with them long enough to seek it out. Both are signs that memory is starting to form.',
+            'So what do they trust instead? **Creative leaders say the strongest signals go beyond exposure.** A share means someone thought the work was worth passing on. A search by name means it stayed with them long enough to seek it out. Both are signs that memory is starting to form.',
           ],
         },
         {
@@ -278,7 +277,9 @@ export const content: MapContent = {
           name: 'Lea Karam',
           link: 'https://uk.linkedin.com/in/lea-karam',
           role: 'Founder & CEO, Mindscope',
-          // Clip TK: the Descript share (https://share.descript.com/view/9LWjVVnjvLE) needs exporting as an MP4.
+          length: '00:49',
+          src: '/map/w31/video/05-lea-karam.mp4',
+          poster: '/map/w31/sections/lea-karam-05.jpg',
         },
         { type: 'copy', emphasis: true, paragraphs: ['Attention creates a moment. Memory is what makes it something more.'] },
       ],
