@@ -96,13 +96,13 @@ export const content: MapContent = {
   sections: [
     {
       id: 'attention',
-      pill: '1 · The Attention Trap',
+      pill: '1 · Too Many Tabs',
       headline: 'It has never been easier to be seen, or harder to be remembered.',
       color: 'var(--w31-pink)',
       modules: [
         {
           type: 'copy',
-          paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Culture is fragmented but flat, with attention split across platforms, niches, formats, and fandoms. Entire industries have optimized around engagement, reach, and virality.'],
+          paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Today’s consumer has too many tabs open. Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures. Entire industries have optimized around engagement, reach, and virality.'],
         },
         { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
         {
@@ -130,7 +130,7 @@ export const content: MapContent = {
     },
     {
       id: 'metrics',
-      pill: '2 · When Metrics Lose Meaning',
+      pill: '2 · The Numbers Game',
       // Placeholder insight headline (the spine has none for Section 2 yet).
       headline: 'Views and likes are losing their meaning.',
       color: 'var(--w31-orange)',

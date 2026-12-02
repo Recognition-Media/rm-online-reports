@@ -174,7 +174,8 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
   const s1 = content.sections?.[0]
   assert.ok(s1, 'content.sections[0] exists')
   assert.equal(s1.id, 'attention')
-  assert.equal(s1.pill, '1 · The Attention Trap')
+  assert.equal(s1.pill, '1 · Too Many Tabs')
+  assert.match(s1.modules[0].paragraphs[0], /Today’s consumer has too many tabs open\. Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures\. Entire industries have optimized around engagement, reach, and virality\.$/)
   assert.equal(s1.headline, 'It has never been easier to be seen, or harder to be remembered.')
   assert.deepEqual(s1.modules.map((m) => m.type), ['copy', 'copy', 'stat', 'video'])
   const stat = s1.modules[2]
@@ -191,7 +192,7 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
 test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% stat, and Matheus Faustino with headshot and link', () => {
   const s2 = content.sections[1]
   assert.equal(s2.id, 'metrics')
-  assert.equal(s2.pill, '2 · When Metrics Lose Meaning')
+  assert.equal(s2.pill, '2 · The Numbers Game')
   assert.deepEqual(s2.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
   const copy = s2.modules[0].paragraphs
   assert.match(copy[0], /^Metrics were a gift to creative industries\./)

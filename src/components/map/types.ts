@@ -225,7 +225,7 @@ export interface FieldFraming {
 /** A vertical report section (Story layout): pill + headline, then its modules in order. */
 export interface ReportSection {
   id: string
-  /** e.g. "1 · The Attention Trap" */
+  /** e.g. "1 · Too Many Tabs" */
   pill: string
   headline: string
   /** Brand color var: pill fill, meter highlight, dots. */
