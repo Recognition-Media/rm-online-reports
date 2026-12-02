@@ -13,7 +13,7 @@ export const content: MapContent = {
     cta: 'See What Stuck',
     nav: [
       // "About the Report" removed for now (2026-11-30). Its copy is in git history (ef640e2).
-      { label: 'Enter the 31st Webbys', href: 'https://www.webbyawards.com/' },
+      { label: 'Enter The Webby Awards', href: 'https://www.webbyawards.com/' },
     ],
   },
   tickerLabel: 'What Stuck on the Internet This Year?',

@@ -109,8 +109,8 @@ test('framing block above the map: headline, explainer, one Explore line (shapes
   assert.equal(f.pill, 'Click a shape to explore the memories.')
 })
 
-test('the landing and report nav show only "Enter the 31st Webbys" for now', () => {
-  assert.deepEqual(content.landing.nav.map((n) => n.label), ['Enter the 31st Webbys'])
+test('the landing and report nav show only "Enter The Webby Awards" for now', () => {
+  assert.deepEqual(content.landing.nav.map((n) => n.label), ['Enter The Webby Awards'])
 })
 
 test('two memory images appear around the Collective Memories headline (no Bad Bunny)', () => {
