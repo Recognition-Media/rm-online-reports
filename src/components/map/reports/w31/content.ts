@@ -210,15 +210,61 @@ export const content: MapContent = {
         },
       ],
     },
+    {
+      id: 'listening',
+      pill: '4 · Still, Read the Room',
+      headline: 'There is still merit in audience feedback; it tells you what’s landing.',
+      color: 'var(--w31-watermelon)',
+      modules: [
+        {
+          type: 'copy',
+          paragraphs: [
+            'The risk is letting it determine what you say next without finding your voice.',
+            'Knowing what resonates is part of the job for brands, creators, and social teams alike. But experimenting and optimizing are different. Experimentation incorporates audience feedback to create something new, while optimization uses it to scale what already worked.',
+            'Even among the creative leaders, the pull is real: **72%** of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
+          ],
+        },
+        {
+          type: 'stat',
+          variant: 'plain',
+          big: '72%',
+          caption: '72% of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
+        },
+        {
+          type: 'copy',
+          paragraphs: ['Avoid the trap; once something performs, creatives can feel pressure to keep making it, even when it is not the work they want to make. Listen to your audience but be clear on what you are listening for.'],
+        },
+        {
+          type: 'quote',
+          quotes: [
+            {
+              text: 'There absolutely is that audience feedback loop that does influence things. But luckily, I’ve never put myself in the position where I make something just because I think it will do well.',
+              name: 'James Gerde',
+              role: 'Artist & Filmmaker',
+            },
+          ],
+        },
+        {
+          type: 'video',
+          quote: 'It’s okay to do some optimization to help yourself get a leg up in trying to be a career artist…',
+          name: 'James Gerde',
+          role: 'Artist & Filmmaker',
+          length: '00:22',
+          // Local file for now; move to the Sanity CDN (like Lea's) before launch.
+          src: '/map/w31/video/04-james-gerde.mp4',
+          poster: '/map/w31/sections/james-gerde.jpg',
+        },
+      ],
+    },
   ],
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [
     {
       id: 'signals',
-      number: '04',
-      title: 'What Are the Signals?',
+      number: '05',
+      title: 'What Are the Right Signals?',
       headline: 'A view count proves distribution, not memory.',
-      position: { x: 1294, y: 190 },
+      position: { x: 1250, y: 560 },
       color: 'var(--w31-blue)',
       copy: ['Judges agree a high view count proves one thing: the work was put in front of people. [Copy TK]'],
       voice: { kind: 'quote', quote: { text: 'The comment section has become one of the most valuable spaces in social.', name: 'Wangari Nderi', role: 'Group Brand, Digital & Communications Lead, Live54 Plus' } },
@@ -232,24 +278,6 @@ export const content: MapContent = {
           { label: 'People will remember it', value: 9 },
         ],
       },
-    },
-    {
-      id: 'listening',
-      number: '05',
-      title: 'Listening vs. Experimenting',
-      headline: 'Attention is the entry point. Encoding memory is what makes attention matter.',
-      position: { x: 1267, y: 560 },
-      color: 'var(--w31-watermelon)',
-      copy: ['Audience feedback still matters. The line to draw is between experimentation and optimization. [Copy TK]'],
-      voice: {
-        kind: 'video',
-        video: {
-          speaker: 'James Gerde',
-          role: 'Artist & Filmmaker',
-          quote: 'Everything I make starts from something that I like, and it always ends somewhere that I like.',
-        },
-      },
-      module: { type: 'case', title: 'Case study: Vaseline Verified', body: '[TK] Listening to culture to build memory with an audience.' },
     },
     {
       id: 'meaning',

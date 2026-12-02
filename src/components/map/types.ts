@@ -234,7 +234,7 @@ export interface ReportSection {
 }
 
 /** Stat break: big Terminal number + question, then a meter, ranked rows, or nothing, then a caption. */
-type StatBase = { type: 'stat'; question: string; caption: string }
+type StatBase = { type: 'stat'; /** The survey question, shown small in quotes. */ question?: string; caption: string }
 type BigNumber = { big: string; /** Small line under the big number, e.g. "/100". */ unit?: string }
 export type StatModule = StatBase &
   (

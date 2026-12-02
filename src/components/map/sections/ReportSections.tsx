@@ -187,7 +187,7 @@ function Stat({ m }: { m: StatModule }) {
               </li>
             ))}
           </ol>
-          <p className="w31-sec-q">“{m.question}”</p>
+          {m.question && <p className="w31-sec-q">“{m.question}”</p>}
         </div>
       </div>
     )
@@ -227,7 +227,7 @@ function Stat({ m }: { m: StatModule }) {
               ))}
             </ul>
           )}
-          <p className="w31-sec-q">“{m.question}”</p>
+          {m.question && <p className="w31-sec-q">“{m.question}”</p>}
         </div>
       </div>
     </div>
