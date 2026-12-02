@@ -273,14 +273,16 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
   const s6 = content.sections[5]
   assert.equal(s6.id, 'why-memorable')
   assert.equal(s6.pill, '6 · Why Being Memorable Matters')
-  assert.deepEqual(s6.modules.map((m) => m.type), ['copy', 'quote', 'video'])
+  // Jason's quote and Max's video in the staggered pair layout, like Section 5.
+  assert.deepEqual(s6.modules.map((m) => m.type), ['copy', 'pair'])
   const copy = s6.modules[0].paragraphs
   assert.match(copy[1], /\[analysis of 4,300\+ brand observations\]\(https:\/\/tolunacorporate\.com\//)
   assert.match(copy[1], /\[contributed 42% of income\]\(https:\/\/www\.midiaresearch\.com\//)
   assert.equal(copy[2], 'So what makes work memorable? Our community points to the feelings and experiences people carry with them.')
-  const q = s6.modules[1].quotes[0]
+  const q = s6.modules[1].items[0].quotes[0]
+  assert.equal(q.text, 'Do they remember the idea and who it came from? Do they share it… talk about it with friends or do something differently because of it? Cultural resonance becomes visible when people carry the work beyond its original placement and make it part of their lives.')
   assert.equal(q.name, 'Jason Kwon')
   assert.equal(q.photo, '/map/w31/sections/jason-kwon.jpg')
-  const v = s6.modules[2]
+  const v = s6.modules[1].items[1]
   assert.deepEqual([v.name, v.role, v.src, v.length], ['Max Zavidow', 'Creator', '/map/w31/video/06-max-zavidow.mp4', '00:43'])
 })

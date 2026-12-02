@@ -338,25 +338,30 @@ export const content: MapContent = {
           ],
         },
         {
-          type: 'quote',
-          quotes: [
+          type: 'pair',
+          items: [
             {
-              text: 'Do they remember the idea and who it came from? Do they share it for a personal reason, talk about it with friends or do something differently because of it?… Cultural resonance becomes visible when people carry the work beyond its original placement and make it part of their lives.',
-              name: 'Jason Kwon',
-              link: 'https://www.linkedin.com/in/jason-k-212454',
-              role: 'Chief Strategy Officer, OpenAI',
-              photo: '/map/w31/sections/jason-kwon.jpg',
+              type: 'quote',
+              quotes: [
+                {
+                  text: 'Do they remember the idea and who it came from? Do they share it… talk about it with friends or do something differently because of it? Cultural resonance becomes visible when people carry the work beyond its original placement and make it part of their lives.',
+                  name: 'Jason Kwon',
+                  link: 'https://www.linkedin.com/in/jason-k-212454',
+                  role: 'Chief Strategy Officer, OpenAI',
+                  photo: '/map/w31/sections/jason-kwon.jpg',
+                },
+              ],
+            },
+            {
+              type: 'video',
+              quote: 'The algorithm is people… they will remember how you made them feel.',
+              name: 'Max Zavidow',
+              role: 'Creator',
+              length: '00:43',
+              src: '/map/w31/video/06-max-zavidow.mp4',
+              poster: '/map/w31/sections/max-zavidow.jpg',
             },
           ],
-        },
-        {
-          type: 'video',
-          quote: 'The algorithm is people… they will remember how you made them feel.',
-          name: 'Max Zavidow',
-          role: 'Creator',
-          length: '00:43',
-          src: '/map/w31/video/06-max-zavidow.mp4',
-          poster: '/map/w31/sections/max-zavidow.jpg',
         },
       ],
     },
