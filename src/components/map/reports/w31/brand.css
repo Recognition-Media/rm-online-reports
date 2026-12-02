@@ -472,3 +472,11 @@
   /* The intro stays above the stage so its instruction line and rule aren't painted over. */
   .map-root.map-w31 .map-framing { position: relative; z-index: 1; }
 }
+
+/* Drawer is pinned to the screen (not the map, which is taller than the screen), scrolls on its own, and stops
+   at the screen edge; the page is locked behind it while open (MapStage). */
+.map-root.map-w31 .map-panel { position: fixed; top: 0; right: 0; bottom: 0; height: 100dvh; overscroll-behavior: contain; }
+/* Phones: the drawer takes the whole screen (a side strip is too narrow to read); room at the top for the floating Enter button. */
+@media (max-width: 700px) {
+  .map-root.map-w31 .map-panel { left: 0; width: 100%; border-left: 0; padding: 96px 20px 48px; }
+}

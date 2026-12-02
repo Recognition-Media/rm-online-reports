@@ -71,6 +71,31 @@ export function MapStage({
     return () => ro.disconnect()
   }, [])
 
+  // While a drawer is open the map holds still: it's brought into view, and the page behind it can't scroll
+  // (the drawer scrolls on its own). Scrolling comes back when the drawer closes.
+  const drawerOpen = selectedId !== null
+  useEffect(() => {
+    if (!drawerOpen) return
+    const section = stageRef.current?.closest('section')
+    section?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    const html = document.documentElement
+    const before = html.style.overflow
+    // Lock once the scroll into view has settled, so the smooth scroll isn't cut short.
+    const t = window.setTimeout(() => { html.style.overflow = 'hidden' }, 450)
+    // Wheel and touch outside the drawer do nothing (some browsers still scroll a locked page on trackpads).
+    const block = (e: Event) => {
+      if (!(e.target as Element | null)?.closest?.('.map-panel')) e.preventDefault()
+    }
+    window.addEventListener('wheel', block, { passive: false })
+    window.addEventListener('touchmove', block, { passive: false })
+    return () => {
+      window.clearTimeout(t)
+      html.style.overflow = before
+      window.removeEventListener('wheel', block)
+      window.removeEventListener('touchmove', block)
+    }
+  }, [drawerOpen])
+
   const prev = prevStep(steps, step)
   const next = nextStep(steps, step)
 
