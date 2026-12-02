@@ -225,6 +225,7 @@ export const content: MapContent = {
               link: 'https://www.linkedin.com/in/jason-k-212454',
               role: 'Chief Strategy Officer, OpenAI',
               photo: '/map/w31/sections/jason-kwon.jpg',
+              cta: { label: 'Read his interview', href: 'https://www.webbyawards.com/openais-jason-kwons-take-on-future-forward-work' },
             },
           ],
         },

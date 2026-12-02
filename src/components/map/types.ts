@@ -91,6 +91,8 @@ export interface Quote {
   link?: string
   /** Round headshot beside the name and role (public path). */
   photo?: string
+  /** Optional button under the caption, e.g. a link to the full interview (opens in a new tab). */
+  cta?: { label: string; href: string }
 }
 
 export interface Video {

@@ -228,6 +228,7 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   assert.equal(new Set(stat.parts.map((p) => p.color)).size, 5, 'each tactic its own brand color')
   assert.deepEqual(s3.modules[2].quotes.map((q) => q.name), ['Nicolle Lopez', 'Jason Kwon'])
   assert.equal(s3.modules[2].quotes[1].photo, '/map/w31/sections/jason-kwon.jpg')
+  assert.deepEqual(s3.modules[2].quotes[1].cta, { label: 'Read his interview', href: 'https://www.webbyawards.com/openais-jason-kwons-take-on-future-forward-work' })
   assert.equal(s3.modules[2].quotes[0].photo, '/map/w31/sections/nicolle-lopez.jpg')
 })
 
