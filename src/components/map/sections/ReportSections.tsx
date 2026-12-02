@@ -45,10 +45,18 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
                 <figcaption className={`w31-sec-by${q.photo ? ' has-photo' : ''}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
                   {q.photo && <img className="w31-sec-photo" src={assetPath(q.photo)} alt="" loading="lazy" />}
-                  <span>
-                    <strong><Name name={q.name} link={q.link} /></strong>
-                    {q.role && <span> · {q.role}</span>}
-                  </span>
+                  {q.photo ? (
+                    // With a headshot, the name and role stack beside it.
+                    <span className="w31-sec-who">
+                      <strong><Name name={q.name} link={q.link} /></strong>
+                      {q.role && <span>{q.role}</span>}
+                    </span>
+                  ) : (
+                    <span>
+                      <strong><Name name={q.name} link={q.link} /></strong>
+                      {q.role && <span> · {q.role}</span>}
+                    </span>
+                  )}
                 </figcaption>
               )}
             </figure>
