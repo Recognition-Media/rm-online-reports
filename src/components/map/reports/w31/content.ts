@@ -86,11 +86,22 @@ export const content: MapContent = {
         'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.',
       // Control row above the rule (Lovie pattern): label + short instruction; `text` is the full sentence (screen readers).
       explore: [
-        { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', short: 'Click a number', color: 'var(--w31-orange)' },
         { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },
       ],
-      pill: 'Click a number to read the report. Click a shape to explore memories.',
+      pill: 'Click a shape to explore the memories.',
     },
+  },
+  // Closing section after the map. From the narrative spine (Takeaways).
+  takeaways: {
+    title: 'How to make memorable work in an attention economy',
+    lead: 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.',
+    items: [
+      { headline: 'Attention matters but being remembered takes more.', line: 'A view proves the work was shown, not that it stayed; only 9% of judges think it means people will remember.', color: 'var(--w31-pink)' },
+      { headline: 'Metrics and feedback help us understand audiences.', line: 'Optimizing only for attention risks sameness. Creative leaders are tired of formulaic tactics, similar brand voice, and AI for AI’s sake.', color: 'var(--w31-orange)' },
+      { headline: 'Start with meaning.', line: 'Think about what is worth saying and what you want people to take away. Participants found the most meaning in Humor, Feeling, Voice and Insight.', color: 'var(--w31-green)' },
+      { headline: 'Give meaning a form.', line: 'Think through how people will experience that idea—a format, a character, or a ritual are examples, but form alone rarely sticks.', color: 'var(--w31-blue)' },
+      { headline: 'Listen, learn, and refine.', line: 'Measure what your audience does unprompted to learn what sticks. Searching for it by name, sharing it, and leaving comments are signals of encoded memory.', color: 'var(--w31-watermelon)' },
+    ],
   },
   // Vertical report sections, read between the intro and the map. Same modules in every section.
   sections: [
@@ -304,27 +315,6 @@ export const content: MapContent = {
       ring: false,
       panel: 'pole:form',
       copy: [],
-    },
-    {
-      id: 'takeaways',
-      number: '08',
-      title: 'Takeaways',
-      position: { x: 720, y: 858 },
-      color: 'var(--w31-yellow)',
-      copy: [],
-      // From the narrative spine (Takeaways).
-      module: {
-        type: 'takeaways',
-        title: 'How to make memorable work in an attention economy',
-        lead: 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.',
-        items: [
-          { headline: 'Attention matters but being remembered takes more.', line: 'A view proves the work was shown, not that it stayed; only 9% of judges think it means people will remember.' },
-          { headline: 'Metrics and feedback help us understand audiences.', line: "Optimizing only for attention risks sameness. Creative leaders are tired of formulaic tactics, similar brand voice, and AI for AI's sake." },
-          { headline: 'Start with meaning.', line: 'Think about what is worth saying and what you want people to take away. Participants found the most meaning in Humor, Feeling, Voice and Insight.' },
-          { headline: 'Give meaning a form.', line: 'Think through how people will experience that idea—a format, a character, or a ritual are examples, but form alone rarely sticks.' },
-          { headline: 'Listen, learn, and refine.', line: 'Measure what your audience does unprompted to learn what sticks. Searching for it by name, sharing it, and leaving comments are signals of encoded memory.' },
-        ],
-      },
     },
   ],
   tour: {

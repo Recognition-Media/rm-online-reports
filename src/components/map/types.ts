@@ -52,6 +52,8 @@ export interface MapContent {
   }
   /** Vertical report sections between the intro and the map (Story layout), in reading order. */
   sections?: ReportSection[]
+  /** Closing section after the map (grid of numbered takeaways). */
+  takeaways?: Omit<TakeawaysModule, 'type'>
   /** The stops around the map, in tour order. */
   stops: MapStop[]
   /** Bottom navigation bar on the field page. */
@@ -149,7 +151,8 @@ export interface TakeawaysModule {
   title: string
   /** One-line summary under the title. */
   lead?: string
-  items: { headline: string; line: string }[]
+  /** `color` (brand var) is used by the closing Takeaways section's dots. */
+  items: { headline: string; line: string; color?: string }[]
 }
 
 export type StopModule = SliderRevealModule | SplitStatModule | RankedBarsModule | CaseStudyModule | TakeawaysModule

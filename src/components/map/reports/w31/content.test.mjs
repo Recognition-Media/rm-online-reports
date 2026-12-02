@@ -6,8 +6,8 @@ import { pillRect } from '../../ringGeometry.ts'
 
 const ringStops = content.stops.filter((s) => s.ring !== false)
 
-test('three stops: 06 Meaning, 07 Form, 08 Takeaways (01–05 are report sections), with valid data', () => {
-  assert.deepEqual(content.stops.map((s) => s.number), ['06', '07', '08'])
+test('two stops: 06 Meaning, 07 Form (01–05 are report sections; Takeaways closes the report after the map), with valid data', () => {
+  assert.deepEqual(content.stops.map((s) => s.number), ['06', '07'])
   assert.deepEqual(content.stops.slice(0, 2).map((s) => s.panel), ['pole:meaning', 'pole:form'])
   assert.deepEqual(validateStops(content.stops), [])
 })
@@ -20,9 +20,10 @@ test('the Q10 stat (Section 1 meter) is rounded to 70', () => {
   assert.equal(meter.caption, 'Webby Judges rated the difficulty of remembering things they’ve encountered online at 70 out of 100, compared with a few years ago.')
 })
 
-test('Takeaways is the last stop and is a takeaways module', () => {
-  assert.equal(content.stops.at(-1).module.type, 'takeaways')
-  assert.equal(content.stops.at(-1).number, '08')
+test('Takeaways is a closing section after the map, not a map stop', () => {
+  assert.equal(content.stops.find((s) => s.id === 'takeaways'), undefined)
+  assert.equal(content.takeaways.items.length, 5)
+  assert.equal(new Set(content.takeaways.items.map((i) => i.color)).size, 5, 'each takeaway its own brand color')
 })
 
 test('both poles have copy entries', () => {
@@ -39,21 +40,19 @@ test('stop pills never overlap each other', () => {
 })
 
 test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
-  assert.deepEqual(ringStops.map((s) => s.number), ['08'])
+  assert.deepEqual(ringStops.map((s) => s.number), [])
 })
 
 test('each ring stop has its own brand color; 08 yellow (Section 3 keeps 03’s green)', () => {
   const colors = ringStops.map((s) => s.color)
   assert.equal(new Set(colors).size, ringStops.length)
   for (const c of colors) assert.match(c, /^var\(--w31-(pink|orange|yellow|blue|green|watermelon|forest)\)$/)
-  const by = Object.fromEntries(ringStops.map((s) => [s.number, s.color]))
   assert.equal(content.sections[2].color, 'var(--w31-green)')
-  assert.equal(by['08'], 'var(--w31-yellow)')
 })
 
 test('ring: only Takeaways, bottom middle; 01–05 are now Sections 1–5', () => {
   const at = Object.fromEntries(ringStops.map((s) => [s.number, s.position]))
-  assert.deepEqual(at['08'], { x: 720, y: 858 })
+  assert.equal(at['08'], undefined, 'no pills left on the map')
   assert.equal(at['01'], undefined, '01 is off the map')
   assert.equal(at['02'], undefined, '02 is off the map')
   assert.equal(at['03'], undefined, '03 is off the map')
@@ -97,15 +96,14 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
   assert.deepEqual(m.outro, [])
 })
 
-test('framing block above the map: centered headline, explainer, two colored Explore lines, black pill kept', () => {
+test('framing block above the map: headline, explainer, one Explore line (shapes only, no number pills left), black pill kept', () => {
   const f = content.intro.framing
   assert.equal(f.headline, 'What Makes Something Stay With Us?')
   assert.equal(f.explainer, 'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.')
   assert.deepEqual(f.explore, [
-    { label: 'Explore the report:', text: 'Click a number to read what Webby Judges say lasts beyond attention metrics.', short: 'Click a number', color: 'var(--w31-orange)' },
     { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },
   ])
-  assert.equal(f.pill, 'Click a number to read the report. Click a shape to explore memories.')
+  assert.equal(f.pill, 'Click a shape to explore the memories.')
 })
 
 test('the landing and report nav show only "Enter the 31st Webbys" for now', () => {
@@ -133,12 +131,11 @@ test('the report says Webby Judges, never Jurors', () => {
 })
 
 test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
-  const heads = Object.fromEntries(content.stops.filter((s) => s.module && s.module.type !== 'takeaways').map((s) => [s.number, s.headline]))
   assert.equal(content.sections[0].headline, 'It has never been easier to be seen, or harder to be remembered.')
 })
 
 test('Takeaways come from the narrative spine (five), with its lead line', () => {
-  const t = content.stops.find((s) => s.id === 'takeaways')
+  const t = { module: content.takeaways }
   assert.equal(t.module.title, 'How to make memorable work in an attention economy')
   assert.equal(t.module.lead, 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.')
   assert.deepEqual(t.module.items.map((i) => i.headline), [
@@ -155,7 +152,7 @@ test('Takeaways come from the narrative spine (five), with its lead line', () =>
 
 test('takeaway 3 only names themes/families that are on the map', async () => {
   const { themes } = await import('./themes.ts')
-  const line = content.stops.find((s) => s.id === 'takeaways').module.items[2].line
+  const line = content.takeaways.items[2].line
   const listed = line.split('meaning in ')[1].replace(/\.$/, '').split(/, | and /)
   const onMap = new Set([...themes.map((t) => t.name), ...themes.map((t) => t.family), 'Humor'])
   for (const n of listed) assert.ok(onMap.has(n), `${n} is not on the map`)
