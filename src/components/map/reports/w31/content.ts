@@ -220,7 +220,7 @@ export const content: MapContent = {
               photo: '/map/w31/sections/nicolle-lopez.jpg',
             },
             {
-              text: 'The trap is using what’s already succeeded as the brief for what comes next. Familiar visual styles, story structures and features feel like safe choices, and AI makes it easier to keep producing variations. Breakthrough work has a point of view you can feel in the choices.',
+              text: 'The trap is using what’s already succeeded as the brief for what comes next. Familiar visual styles, story structures and features feel like safe choices, and AI makes it easier to keep producing variations.',
               name: 'Jason Kwon',
               role: 'Chief Strategy Officer, OpenAI',
               photo: '/map/w31/sections/jason-kwon.jpg',
