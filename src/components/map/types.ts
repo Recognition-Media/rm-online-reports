@@ -54,6 +54,8 @@ export interface MapContent {
   sections?: ReportSection[]
   /** Closing section after the map (grid of numbered takeaways). */
   takeaways?: Omit<TakeawaysModule, 'type'>
+  /** Closing block after Takeaways: about the awards, the entry deadline and an Enter button. Copy supports **bold** and [link](url). */
+  about?: { heading: string; paragraphs: string[]; deadline?: string; cta: { label: string; href: string } }
   /** The stops around the map, in tour order. */
   stops: MapStop[]
   /** Bottom navigation bar on the field page. */

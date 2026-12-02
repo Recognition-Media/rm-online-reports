@@ -293,3 +293,13 @@ test('drawer quotes: James Gerde in Meaning (his interview), Jordan Chiles in Fo
   assert.match(poleCopy.form.quote.text, /how you bring people into it matters\.$/)
   assert.equal(poleCopy.form.quote.name, 'Jordan Chiles, Two-Time Olympian and Gold Medalist')
 })
+
+test('About The Webby Awards closes the report: spine copy, deadline, ENTER NOW button', () => {
+  const a = content.about
+  assert.equal(a.heading, 'About The Webby Awards')
+  assert.equal(a.paragraphs[0], '[The Webby Awards](https://www.webbyawards.com/) is the leading international award honoring excellence on the Internet.')
+  assert.match(a.paragraphs[1], /^Established in 1996 during the Web’s infancy/)
+  assert.match(a.paragraphs[2], /\*\*Show Your Work\*\*\. The 31st Annual Webby Awards has expanded its categories across Sports, Creators, Podcasts, AI, Social, and more\.$/)
+  assert.equal(a.deadline, 'Submit your projects before the **Final Entry Deadline on Friday, December 18.**')
+  assert.equal(a.cta.label, 'ENTER NOW')
+})

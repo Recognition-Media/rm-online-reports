@@ -16,6 +16,7 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
   const [idx, setIdx] = useState(-1)
   const [open, setOpen] = useState(false)
   const [fieldPillUp, setFieldPillUp] = useState(false)
+  const [atAbout, setAtAbout] = useState(false)
   const ref = useRef<HTMLElement>(null)
 
   // Which stop is being read: the last whose top has passed a line 35% down the screen.
@@ -28,6 +29,9 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
         return el ? el.getBoundingClientRect().top + window.scrollY : Infinity
       })
       setIdx(currentStop(tops, window.scrollY + window.innerHeight * 0.35))
+      // The closing About block has its own Enter button: the pill steps aside there.
+      const about = document.getElementById('about')
+      setAtAbout(!!about && about.getBoundingClientRect().top < window.innerHeight * 0.75)
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(measure)
@@ -68,7 +72,7 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
     }
   }, [open])
 
-  const shown = idx >= 0 && !hidden && !fieldPillUp
+  const shown = idx >= 0 && !hidden && !fieldPillUp && !atAbout
   const cur = stops[Math.max(idx, 0)]
   const go = (target: string) => {
     setOpen(false)

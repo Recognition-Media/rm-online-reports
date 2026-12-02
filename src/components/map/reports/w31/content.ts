@@ -93,6 +93,18 @@ export const content: MapContent = {
       pill: 'Click a shape to explore the memories.',
     },
   },
+  // Closing block after Takeaways. From the narrative spine (About The Webby Awards).
+  about: {
+    heading: 'About The Webby Awards',
+    paragraphs: [
+      '[The Webby Awards](https://www.webbyawards.com/) is the leading international award honoring excellence on the Internet.',
+      'Established in 1996 during the Web’s infancy, The Webby Awards is presented by the International Academy of Digital Arts and Sciences (IADAS)—a 3000+ member judging body. The Academy is comprised of Executive Members—leading Web experts, business figures, luminaries, visionaries, and creative celebrities—and Associate Members who are former Webby Winners, Nominees, and other Internet professionals.',
+      'If you’ve created something you’re proud to put your name on, this is your chance to **Show Your Work**. The 31st Annual Webby Awards has expanded its categories across Sports, Creators, Podcasts, AI, Social, and more.',
+    ],
+    deadline: 'Submit your projects before the **Final Entry Deadline on Friday, December 18.**',
+    // Same link as the menu's Enter The Webby Awards; point both at the entry page when it's confirmed.
+    cta: { label: 'ENTER NOW', href: 'https://www.webbyawards.com/' },
+  },
   // Closing section after the map. From the narrative spine (Takeaways).
   takeaways: {
     title: 'How to make memorable work in an attention economy',
