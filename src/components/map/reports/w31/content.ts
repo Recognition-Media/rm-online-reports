@@ -422,9 +422,9 @@ export const content: MapContent = {
 export const poleCopy = {
   meaning: {
     name: 'Meaning',
-    headline: 'Meaning: people remember what moved them.',
+    headline: 'Meaning: Audiences remember what moved them.',
     definition: 'The human insight, emotion or point of view that makes the work matter.',
-    copy: 'A laugh, a voice that felt real, a moment everyone shared. Tap any shape on the left to open it. [Copy TK]',
+    copy: 'This is the foundation of memorable work: the human insight, emotion or point of view that makes the work matter.',
     listLabel: 'Reasons on this side',
     // From James Gerde's interview (cleaned transcript).
     quote: { text: 'It’s about the memories and the special place it holds, whether that’s from the viewer’s point of view or all of the people who worked on it. **The longer that chain can be of recorded memory, the more special it is.**', name: 'James Gerde, Artist & Filmmaker' },

@@ -303,3 +303,8 @@ test('About The Webby Awards closes the report: spine copy, deadline, ENTER NOW 
   assert.equal(a.deadline, 'Submit your projects before the **Final Entry Deadline on Friday, December 18.**')
   assert.equal(a.cta.label, 'ENTER NOW')
 })
+
+test('Meaning drawer copy (Map Copy)', () => {
+  assert.equal(poleCopy.meaning.headline, 'Meaning: Audiences remember what moved them.')
+  assert.equal(poleCopy.meaning.copy, 'This is the foundation of memorable work: the human insight, emotion or point of view that makes the work matter.')
+})
