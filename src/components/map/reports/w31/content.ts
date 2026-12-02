@@ -236,6 +236,7 @@ export const content: MapContent = {
             'The risk is letting it determine what you say next without finding your voice.',
             'Anyone who makes work for an audience wants to know what is resonating—whether you are a creator, a filmmaker, a media outlet or a brand. But experimenting and optimizing are different. Experimentation incorporates audience feedback to create something new, while optimization uses it to scale what already worked.',
             'Even among creative leaders, the pull is real: 72% of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
+            'Listen to your audience but be clear on what you are listening for.',
           ],
         },
         {
@@ -243,10 +244,6 @@ export const content: MapContent = {
           variant: 'plain',
           big: '72%',
           caption: 'of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
-        },
-        {
-          type: 'copy',
-          paragraphs: ['Listen to your audience but be clear on what you are listening for.'],
         },
         {
           type: 'video',
