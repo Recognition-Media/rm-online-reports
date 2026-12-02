@@ -249,10 +249,9 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   assert.equal(s5.id, 'signals')
   assert.equal(s5.pill, '5 · If Metrics Aren’t the Signal, What Is?')
   assert.equal(s5.headline, 'The signals worth trusting move beyond the view.')
-  assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'video', 'copy', 'quote'])
+  assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'video', 'copy'])
   assert.equal(s5.modules[2].name, 'Lea Karam')
   assert.equal(s5.modules[3].emphasis, true)
-  assert.equal(s5.modules[4].quotes[0].name, 'Josué González Hernández')
   const q5 = s5.modules[1]
   assert.equal(q5.variant, 'bars')
   assert.deepEqual(q5.bars.map((b) => b.value), [85, 75, 66, 39, 34])

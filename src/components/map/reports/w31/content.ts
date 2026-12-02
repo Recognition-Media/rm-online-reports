@@ -281,16 +281,6 @@ export const content: MapContent = {
           // Clip TK: the Descript share (https://share.descript.com/view/9LWjVVnjvLE) needs exporting as an MP4.
         },
         { type: 'copy', emphasis: true, paragraphs: ['Attention creates a moment. Memory is what makes it something more.'] },
-        {
-          type: 'quote',
-          quotes: [
-            {
-              text: 'A specific place and a specific person. Work that only that maker could have made in that room. Not a format — a point of view you can still feel after the metric is gone.',
-              name: 'Josué González Hernández',
-              role: 'Country Director, X Mexico; President, Comité Ejecutivo, IAB México',
-            },
-          ],
-        },
       ],
     },
   ],
