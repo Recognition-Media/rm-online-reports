@@ -292,6 +292,18 @@ export const content: MapContent = {
           ],
         },
         {
+          type: 'quote',
+          quotes: [
+            {
+              text: 'I pay attention to what people do after they watch… A lot of views can tell you something caught people’s attention. I want to know what stayed with them.',
+              name: 'Jordan Chiles',
+              link: 'https://www.instagram.com/jordanchiles/?hl=en',
+              role: 'Two-Time Olympian and Gold Medalist',
+              photo: '/map/w31/sections/jordan-chiles.jpg',
+            },
+          ],
+        },
+        {
           type: 'video',
           quote: 'It’s the mere exposure effect. It’s when you are encountered in several places that also can develop or have the same meaning inherently.',
           name: 'Lea Karam',
