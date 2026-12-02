@@ -1,10 +1,13 @@
 'use client'
 
+import { useRef, useState } from 'react'
+import { assetPath } from '@/lib/assetPath'
+
 import type { PanelProps } from '../../types'
 import { SidePanel } from '../../SidePanel'
 import { summary } from './summary'
 import { poleCopy } from './content'
-import { rankPole, type Pole } from './themeMath'
+import { rankPole, type CaseStudy, type Pole } from './themeMath'
 import { splitBold } from '../../sections/inline'
 
 /**
@@ -64,12 +67,47 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
             {t.answers.map((a) => (
               <figure key={a.project} className="w31-drawer-mem">
                 <blockquote>“{a.why}”</blockquote>
-                <figcaption>{a.project}</figcaption>
+                <figcaption>{a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.project}</a> : a.project}</figcaption>
               </figure>
             ))}
           </>
         )}
+        {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
       </div>
     </SidePanel>
+  )
+}
+
+/** Case study: a Webby-honored project, with its video (poster + play; native controls once playing). */
+function CaseStudyBlock({ c }: { c: CaseStudy }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+  return (
+    <figure className="w31-drawer-case">
+      <p className="w31-drawer-label">Case Study</p>
+      {c.src && (
+        <div className="w31-drawer-case-video">
+          <video ref={ref} src={assetPath(c.src)} poster={c.poster ? assetPath(c.poster) : undefined} playsInline preload="none" controls={started} aria-label={c.title} />
+          {!started && (
+            <button
+              type="button"
+              className="w31-drawer-case-play"
+              aria-label={`Play video: ${c.title}`}
+              onClick={() => {
+                setStarted(true)
+                ref.current?.play()
+              }}
+            >
+              <span aria-hidden="true">▶</span>
+            </button>
+          )}
+        </div>
+      )}
+      <figcaption>
+        <h3 className="w31-drawer-case-title">{c.title}</h3>
+        <p className="w31-drawer-case-award">{c.awardHref ? <a href={c.awardHref} target="_blank" rel="noopener noreferrer">{c.award}</a> : c.award}</p>
+        <p className="w31-drawer-case-line">{c.line}</p>
+      </figcaption>
+    </figure>
   )
 }

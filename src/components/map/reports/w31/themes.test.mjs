@@ -60,3 +60,18 @@ test('drawer text color reads on the theme color: beige on forest green, black o
     assert.equal(t.ink, expected, `${t.name} drawer text`)
   }
 })
+
+test('Humor drawer copy from the Map Copy tab: why-it-works paragraph, linked Estonia memory, NZ Herpes Foundation case study with video', async () => {
+  const { themes } = await import('./themes.ts')
+  const h = themes.find((x) => x.id === 'humour')
+  assert.match(h.copy, /^Humor was the most common reason pieces stuck with people\./)
+  assert.equal(h.answers[1].project, 'Estonia’s “Born From Culture” travel ad')
+  assert.equal(h.answers[1].link, 'https://www.youtube.com/watch?v=Zky3c_ETLiY')
+  const c = h.caseStudy
+  assert.equal(c.title, 'Make New Zealand the Best Place in the World to Have Herpes')
+  assert.equal(c.award, 'Webby Winner, Health & Wellness')
+  assert.match(c.awardHref, /^https:\/\/winners\.webbyawards\.com\//)
+  assert.equal(c.line, 'The New Zealand Herpes Foundation and creative studio ED found meaning in making light of a taboo subject.')
+  assert.equal(c.src, '/map/w31/cases/humor-nz-herpes.mp4')
+  assert.equal(c.poster, '/map/w31/cases/humor-nz-herpes.jpg')
+})

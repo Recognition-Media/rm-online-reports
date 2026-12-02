@@ -27,11 +27,20 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(87% 21%, 98% 51%, 83% 84%, 38% 93%, 14% 72%, 9% 36%, 51% 5%)',
     line: "A laugh is the fastest way in.",
+    copy: "Humor was the most common reason pieces stuck with people. Beyond a laugh, the jokes carried a strong point of view, from Druski's sketches to Liquid Death's campaigns. A joke that is repeated or shared turns into a core memory.",
     position: { x: 660, y: 462 },
     answers: [
       { project: "Jimmy Kimmel's Erewhon hose-water prank", why: "Hilarious, smart, showed how gullible consumers can be." },
-      { project: "Estonia travel ad", why: "It was funny, unique and overall awesome. Watched it multiple times." },
+      { project: 'Estonia’s “Born From Culture” travel ad', link: 'https://www.youtube.com/watch?v=Zky3c_ETLiY', why: "It was funny, unique and overall awesome. Watched it multiple times." },
     ],
+    caseStudy: {
+      title: 'Make New Zealand the Best Place in the World to Have Herpes',
+      award: 'Webby Winner, Health & Wellness',
+      awardHref: 'https://winners.webbyawards.com/winners/websites-mobile-sites/general-desktop-mobile-sites/health-wellness',
+      line: 'The New Zealand Herpes Foundation and creative studio ED found meaning in making light of a taboo subject.',
+      src: '/map/w31/cases/humor-nz-herpes.mp4',
+      poster: '/map/w31/cases/humor-nz-herpes.jpg',
+    },
   },
   {
     id: 'voice',

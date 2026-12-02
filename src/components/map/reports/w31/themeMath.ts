@@ -10,6 +10,20 @@ export type Pole = 'meaning' | 'form'
 export interface ThemeAnswer {
   project: string
   why: string
+  /** Optional link on the project name. */
+  link?: string
+}
+
+/** A Webby-honored project that shows the theme at work, with a playable video. */
+export interface CaseStudy {
+  title: string
+  /** e.g. "Webby Winner, Health & Wellness" */
+  award: string
+  awardHref?: string
+  line: string
+  /** Video file (public path); plays in the drawer. */
+  src?: string
+  poster?: string
 }
 
 export interface Theme {
@@ -32,6 +46,7 @@ export interface Theme {
   /** Center of the blob on the 1440×900 canvas. Omit to auto-place. */
   position?: { x: number; y: number }
   answers: ThemeAnswer[]
+  caseStudy?: CaseStudy
 }
 
 export interface ThemeStat extends Theme {

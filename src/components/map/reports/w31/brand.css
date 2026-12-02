@@ -552,3 +552,14 @@
 .map-root.map-w31 .w31-about-cta:hover { background: var(--w31-yellow); }
 .map-root.map-w31 .w31-about-cta:focus-visible { outline: 2px solid var(--w31-yellow); outline-offset: 4px; }
 .map-root.map-w31 .w31-about-foot { max-width: 1240px; margin: clamp(80px, 12vh, 120px) auto 0 !important; font-family: var(--map-font-body); font-size: 13px; opacity: 0.7; text-align: center; }
+
+/* Drawer case study: label, 16:9 video (poster + play), title in GT, award link, one line. */
+.map-root.map-w31 .w31-drawer-case { margin: 8px 0 0; }
+.map-root.map-w31 .w31-drawer-case-video { position: relative; margin-top: 22px; aspect-ratio: 16 / 9; background: var(--w31-ink); overflow: hidden; }
+.map-root.map-w31 .w31-drawer-case-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-root.map-w31 .w31-drawer-case-play { position: absolute; left: 16px; bottom: 16px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--w31-ink); color: var(--w31-beige); font-size: 18px; cursor: pointer; }
+.map-root.map-w31 .w31-drawer-case-play:focus-visible { outline: 2px solid var(--w31-beige); outline-offset: 3px; }
+.map-root.map-w31 .w31-drawer-case-title { margin: 18px 0 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 24px; line-height: 1.1; }
+.map-root.map-w31 .w31-drawer-case-award { margin: 8px 0 0; font-family: var(--map-font-body); font-weight: 700; font-size: 15px; }
+.map-root.map-w31 .w31-drawer-case-line { margin: 8px 0 0; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; }
+.map-root.map-w31 .w31-drawer a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
