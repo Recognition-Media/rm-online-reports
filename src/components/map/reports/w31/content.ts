@@ -248,7 +248,7 @@ export const content: MapContent = {
     },
     {
       id: 'signals',
-      pill: '5 · If Metrics Aren’t the Signal, What Is?',
+      pill: '5 · Work Worth Passing On',
       headline: 'The signals worth trusting move beyond the view.',
       color: 'var(--w31-blue)',
       modules: [

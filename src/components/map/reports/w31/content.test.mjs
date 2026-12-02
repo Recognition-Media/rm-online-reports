@@ -247,7 +247,7 @@ test('Section 4 (Still, Read the Room): spine copy, the 72% stat, Gerde quote an
 test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kicker, Josué quote, Q5 bars out of 100', () => {
   const s5 = content.sections[4]
   assert.equal(s5.id, 'signals')
-  assert.equal(s5.pill, '5 · If Metrics Aren’t the Signal, What Is?')
+  assert.equal(s5.pill, '5 · Work Worth Passing On')
   assert.equal(s5.headline, 'The signals worth trusting move beyond the view.')
   assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'video', 'copy'])
   assert.equal(s5.modules[2].name, 'Lea Karam')

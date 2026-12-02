@@ -97,6 +97,10 @@ const COUNT_MS = 1200
  * Skipped (final state shown) for reduced motion, and if the stat is already on screen when it mounts.
  * Drives the DOM directly (a class on the stat, the counting text), so the animation causes no re-renders.
  */
+/** Bars (and their counting %) take this long to grow in; each starts BAR_STAGGER after the one above. */
+const BAR_MS = 1100
+const BAR_STAGGER = 160
+
 function useStatReveal(big?: string) {
   const ref = useRef<HTMLDivElement>(null)
   const liveRef = useRef<HTMLSpanElement>(null)
@@ -107,13 +111,31 @@ function useStatReveal(big?: string) {
     if (el.getBoundingClientRect().top < window.innerHeight) return
     const count = live && big ? parseCount(big) : null
     let raf = 0
+    const timers: number[] = []
+    // Per-item counters (e.g. each bar's %): [data-count] holds the target, [data-delay] its start in ms.
+    const items = [...el.querySelectorAll<HTMLElement>('[data-count]')]
     el.classList.add('is-waiting')
     if (live && count) live.textContent = `0${count.suffix}`
+    for (const it of items) it.textContent = '0%'
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return
         io.disconnect()
         el.classList.replace('is-waiting', 'is-playing')
+        for (const it of items) {
+          const to = Number(it.dataset.count)
+          timers.push(
+            window.setTimeout(() => {
+              const t0 = performance.now()
+              const step = (now: number) => {
+                const p = (now - t0) / BAR_MS
+                it.textContent = `${countAt(to, p)}%`
+                if (p < 1) requestAnimationFrame(step)
+              }
+              requestAnimationFrame(step)
+            }, Number(it.dataset.delay ?? 0)),
+          )
+        }
         if (!count) return
         const start = performance.now()
         const tick = (now: number) => {
@@ -129,6 +151,8 @@ function useStatReveal(big?: string) {
     return () => {
       io.disconnect()
       cancelAnimationFrame(raf)
+      timers.forEach(clearTimeout)
+      for (const it of items) it.textContent = `${it.dataset.count}%`
       el.classList.remove('is-waiting', 'is-playing')
       if (live && big) live.textContent = big
     }
@@ -169,10 +193,10 @@ function Stat({ m }: { m: StatModule }) {
           <p className="w31-sec-cap">{m.caption}</p>
           <ol className="w31-sec-bars">
             {m.bars.map((b, i) => (
-              <li key={b.label} style={{ ['--v' as string]: `${b.value}%`, ['--d' as string]: `${i * 110}ms` }}>
+              <li key={b.label} style={{ ['--v' as string]: `${b.value}%`, ['--d' as string]: `${i * BAR_STAGGER}ms`, ['--bar-ms' as string]: `${BAR_MS}ms` }}>
                 <span className="w31-sec-bars-label">{b.label}</span>
                 <span className="w31-sec-bars-track" aria-hidden="true"><i /></span>
-                <b className="w31-sec-bars-val">{b.value}%</b>
+                <b className="w31-sec-bars-val" data-count={b.value} data-delay={i * BAR_STAGGER}>{b.value}%</b>
               </li>
             ))}
           </ol>
