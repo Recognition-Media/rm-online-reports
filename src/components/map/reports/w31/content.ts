@@ -193,7 +193,7 @@ export const content: MapContent = {
           type: 'copy',
           paragraphs: [
             '**Audience feedback is now baked into the creative process.** The [millennial pause](https://www.tiktok.com/@cameo/video/7463577060896787754?lang=en). [Thought slop](https://www.instagram.com/reels/DZaMJ6NRGQl/). [CEOs taste-testing their own food](https://www.businessinsider.com/mcdonalds-big-arch-taste-test-launched-fast-food-ceo-faceoff-2026-3). Deliberately [mispronounced words](https://www.tiktok.com/@bran_flakezz/video/7618349142670265630). These tactics work well, that’s the point!',
-            'Once tactics that spread organically become formulas, audience feeds begin to look like one brand or creative—even artists aren’t immune from critique. After being tapped for multiple magazine covers this year, Hungarian photographer [Szilveszter Makó faced online criticism](https://www.instagram.com/p/DfFmqVln-Qv/?vrfl=ZWVtMTB6Y2x4cm4y&img_index) as audiences called his recognizable portrait style ‘too repetitive.’',
+            'Once tactics that spread organically become formulas, audience feeds begin to look and feel similar—even artists aren’t immune from critique. After being tapped for multiple magazine covers this year, Hungarian photographer [Szilveszter Makó faced online criticism](https://www.instagram.com/p/DfFmqVln-Qv/?vrfl=ZWVtMTB6Y2x4cm4y&img_index) as audiences called his recognizable portrait style ‘too repetitive.’',
             'AI has accelerated the cycle, with tools trained on what has performed reproducing familiar formats at scale. We are deep in the era of optimization-maxxing.',
           ],
         },
