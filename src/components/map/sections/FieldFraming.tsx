@@ -1,4 +1,5 @@
 import type { FieldFraming as Framing } from '../types'
+import { splitBold } from './inline'
 
 /** Framing before the map (Lovie pattern): headline + explainer, then a control row and a thin rule right above the map. */
 export function FieldFraming({ f }: { f: Framing }) {
@@ -6,7 +7,9 @@ export function FieldFraming({ f }: { f: Framing }) {
     <section className="map-framing" aria-labelledby="map-framing-h">
       <h2 id="map-framing-h" className="map-framing-headline">{f.headline}</h2>
       <div className="map-framing-copy">
-        <p>{f.explainer}</p>
+        {f.explainer.map((p) => (
+          <p key={p}>{splitBold(p).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}</p>
+        ))}
       </div>
       <ul className="map-framing-bar">
         {f.explore.map((e) => (

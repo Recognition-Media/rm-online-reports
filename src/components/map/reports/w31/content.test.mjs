@@ -99,7 +99,10 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
 test('framing block above the map: headline, explainer, one Explore line (shapes only, no number pills left), black pill kept', () => {
   const f = content.intro.framing
   assert.equal(f.headline, 'What Makes Something Stay With Us?')
-  assert.equal(f.explainer, 'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.')
+  assert.deepEqual(f.explainer, [
+    'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.',
+    'Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.',
+  ])
   assert.deepEqual(f.explore, [
     { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },
   ])

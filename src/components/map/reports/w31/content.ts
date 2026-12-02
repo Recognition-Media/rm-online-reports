@@ -82,8 +82,10 @@ export const content: MapContent = {
     },
     framing: {
       headline: 'What Makes Something Stay With Us?',
-      explainer:
+      explainer: [
         'Each shape represents a theme that emerged from the 400+ memories people shared about the Internet. The bigger the shape, the more often that theme came up.',
+        'Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.',
+      ],
       // Control row above the rule (Lovie pattern): label + short instruction; `text` is the full sentence (screen readers).
       explore: [
         { label: 'Explore the memories:', text: 'Click a shape to see the memories people shared, and themes behind them.', short: 'Click a shape', color: 'var(--w31-blue)' },

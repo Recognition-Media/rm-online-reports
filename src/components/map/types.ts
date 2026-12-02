@@ -218,7 +218,8 @@ export interface MethodSection {
 /** Framing before the map: centered headline, explainer, colored "Explore" lines, and a black pill on the map. */
 export interface FieldFraming {
   headline: string
-  explainer: string
+  /** One entry per paragraph; **text** marks bold. */
+  explainer: string[]
   /** Control row above the rule: dot + bold label in `color`, then `short` (full `text` for screen readers). */
   explore: { label: string; text: string; short?: string; color: string }[]
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
