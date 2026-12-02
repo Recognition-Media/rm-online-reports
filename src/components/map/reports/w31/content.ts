@@ -228,7 +228,7 @@ export const content: MapContent = {
           type: 'stat',
           variant: 'plain',
           big: '72%',
-          caption: '72% of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
+          caption: 'of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
         },
         {
           type: 'copy',
