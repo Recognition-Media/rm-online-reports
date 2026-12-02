@@ -379,13 +379,13 @@
 .map-root.map-w31 .w31-sec-who strong { display: block; font-size: 19px; }
 /* Two quotes side by side: a slightly smaller headshot. */
 .map-root.map-w31 .w31-sec-quotes.is-pair .w31-sec-photo { width: 84px; height: 84px; }
-/* Split bar (stat variant 'split'): one row of brand-color pill segments sized by share, like the Collective Memories
-   strokes; a legend row with the same proportions puts each tactic's rank and label under its segment.
+/* Split bar (stat variant 'split'): one row of square brand-color segments sized by share (square like Section 1's
+   meter: data is square, labels are pills); a legend row with the same proportions puts each tactic's rank and label under its segment.
    Segments grow in from the left on reveal. Phones: the bar stays, the legend becomes a list with color dots. */
 .map-root.map-w31 .w31-sec-stat.is-split { display: block; }
 .map-root.map-w31 .w31-sec-split, .map-root.map-w31 .w31-sec-split-legend { display: flex; gap: 8px; }
 .map-root.map-w31 .w31-sec-split { margin-top: 24px; }
-.map-root.map-w31 .w31-sec-split-bar { flex-basis: 0; min-width: 0; display: flex; align-items: center; height: 52px; padding: 0 14px; border-radius: 999px; background: var(--c); font-family: var(--map-font-display); font-size: 26px; transform-origin: left center; }
+.map-root.map-w31 .w31-sec-split-bar { flex-basis: 0; min-width: 0; display: flex; align-items: center; height: 52px; padding: 0 14px; background: var(--c); font-family: var(--map-font-display); font-size: 26px; transform-origin: left center; }
 .map-root.map-w31 .w31-sec-split-legend { margin: 16px 0 0; padding: 0; list-style: none; }
 .map-root.map-w31 .w31-sec-split-legend li { flex-basis: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
 .map-root.map-w31 .w31-sec-split-rank { font-family: var(--map-font-display); font-size: 18px; }
