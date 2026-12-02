@@ -530,3 +530,5 @@
 .map-root.map-w31 .w31-snav-enter:hover { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 700px) { .map-root.map-w31 .w31-snav { width: calc(100vw - 32px); } .map-root.map-w31 .w31-snav-menu { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-snav { transition: none; } }
+/* Emphasis inside a drawer quote is Medium (Aktiv Grotesk 500), like body-copy emphasis. */
+.map-root.map-w31 .w31-drawer-mem blockquote strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }

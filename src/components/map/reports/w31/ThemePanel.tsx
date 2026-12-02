@@ -5,6 +5,7 @@ import { SidePanel } from '../../SidePanel'
 import { summary } from './summary'
 import { poleCopy } from './content'
 import { rankPole, type Pole } from './themeMath'
+import { splitBold } from '../../sections/inline'
 
 /**
  * Drawers, in the report's type system (2026-12-01): GT pill + GT headline, Aktiv copy,
@@ -33,7 +34,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
           </ol>
           {info.quote && (
             <figure className="w31-drawer-mem">
-              <blockquote>“{info.quote.text}”</blockquote>
+              <blockquote>“{splitBold(info.quote.text).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}”</blockquote>
               <figcaption>{info.quote.name}</figcaption>
             </figure>
           )}

@@ -415,7 +415,7 @@ export const poleCopy = {
     copy: 'A laugh, a voice that felt real, a moment everyone shared. Tap any shape on the left to open it. [Copy TK]',
     listLabel: 'Reasons on this side',
     // From James Gerde's interview (cleaned transcript).
-    quote: { text: 'That’s what’s special about art, I think: it’s about the memories and the special place it holds, whether that’s from the viewer’s point of view or all of the people who worked on it. The longer that chain can be of recorded memory, the more special it is.', name: 'James Gerde, Artist & Filmmaker' },
+    quote: { text: 'It’s about the memories and the special place it holds, whether that’s from the viewer’s point of view or all of the people who worked on it. **The longer that chain can be of recorded memory, the more special it is.**', name: 'James Gerde, Artist & Filmmaker' },
   },
   form: {
     name: 'Form',

@@ -288,7 +288,7 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
 })
 
 test('drawer quotes: James Gerde in Meaning (his interview), Jordan Chiles in Form (placeholder)', () => {
-  assert.match(poleCopy.meaning.quote.text, /The longer that chain can be of recorded memory, the more special it is\.$/)
+  assert.equal(poleCopy.meaning.quote.text, 'It’s about the memories and the special place it holds, whether that’s from the viewer’s point of view or all of the people who worked on it. **The longer that chain can be of recorded memory, the more special it is.**')
   assert.equal(poleCopy.meaning.quote.name, 'James Gerde, Artist & Filmmaker')
   assert.match(poleCopy.form.quote.text, /how you bring people into it matters\.$/)
   assert.equal(poleCopy.form.quote.name, 'Jordan Chiles, Two-Time Olympian and Gold Medalist')
