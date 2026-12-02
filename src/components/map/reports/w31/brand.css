@@ -457,6 +457,8 @@
 .map-root.map-w31 .map-question-body strong,
 .map-root.map-w31 .map-method-copy strong,
 .map-root.map-w31 .map-framing-copy strong,
-.map-root.map-w31 .map-framing-bar strong,
 .map-root.map-w31 .w31-sec-copy strong,
 .map-root.map-w31 .w31-sec-copy.is-emphasis p { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
+
+/* The map's instruction line is bold (it's an action, not body copy). */
+.map-root.map-w31 .map-framing-bar strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 700; }

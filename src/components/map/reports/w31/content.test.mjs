@@ -104,7 +104,7 @@ test('framing block above the map: headline, explainer, one Explore line (shapes
     'Those themes were organized into two pillars: **Meaning**, what made the work resonate, and **Form**, how it was shaped to hold meaning.',
   ])
   assert.deepEqual(f.explore, [
-    { text: '**Click a shape** to explore the themes, memories, and case studies that stuck with Webby Judges this year.', color: 'var(--w31-blue)' },
+    { text: '**Click a shape to explore the themes, memories, and case studies that stuck with Webby Judges this year.**', color: 'var(--w31-blue)' },
   ])
   assert.equal(f.pill, 'Click a shape to explore the memories.')
 })
