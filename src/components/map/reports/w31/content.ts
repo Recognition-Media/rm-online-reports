@@ -213,19 +213,19 @@ export const content: MapContent = {
           type: 'quote',
           quotes: [
             {
-              text: 'The more brands copy each other, the more the algorithm builds a social manager echo chamber. We’re all talking to each other, babes.',
-              name: 'Nicolle Lopez',
-              link: 'https://www.linkedin.com/in/nicollelopez-social-brand-marketing',
-              role: 'Director of Brand Social, Amtrak',
-              photo: '/map/w31/sections/nicolle-lopez.jpg',
-            },
-            {
               text: 'The trap is using what’s already succeeded as the brief for what comes next. Familiar visual styles, story structures and features feel like safe choices, and AI makes it easier to keep producing variations.',
               name: 'Jason Kwon',
               link: 'https://www.linkedin.com/in/jason-k-212454',
               role: 'Chief Strategy Officer, OpenAI',
               photo: '/map/w31/sections/jason-kwon.jpg',
               cta: { label: 'Read His Interview', href: 'https://www.webbyawards.com/openais-jason-kwons-take-on-future-forward-work' },
+            },
+            {
+              text: 'The more brands copy each other, the more the algorithm builds a social manager echo chamber. We’re all talking to each other, babes.',
+              name: 'Nicolle Lopez',
+              link: 'https://www.linkedin.com/in/nicollelopez-social-brand-marketing',
+              role: 'Director of Brand Social, Amtrak',
+              photo: '/map/w31/sections/nicolle-lopez.jpg',
             },
           ],
         },
