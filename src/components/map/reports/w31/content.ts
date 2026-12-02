@@ -216,6 +216,7 @@ export const content: MapContent = {
             {
               text: 'The more brands copy each other, the more the algorithm builds a social manager echo chamber. We’re all talking to each other, babes.',
               name: 'Nicolle Lopez',
+              link: 'https://www.linkedin.com/in/nicollelopez-social-brand-marketing',
               role: 'Director of Brand Social, Amtrak',
               photo: '/map/w31/sections/nicolle-lopez.jpg',
             },
