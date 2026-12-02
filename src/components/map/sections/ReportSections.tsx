@@ -36,6 +36,25 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
     case 'stat':
       return <Stat m={m} />
     case 'quote':
+      // One quote with a headshot: same layout as the video interview (quote left, square portrait right).
+      if (m.quotes.length === 1 && m.quotes[0].photo) {
+        const q = m.quotes[0]
+        return (
+          <div className="w31-sec-voice">
+            <blockquote>“{q.text}”</blockquote>
+            <figure>
+              <div className="w31-sec-frame is-square">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
+                <img src={assetPath(q.photo!)} alt={q.name} loading="lazy" />
+              </div>
+              <figcaption className="w31-sec-by">
+                <strong><Name name={q.name} link={q.link} /></strong>
+                {q.role && <span>{q.role}</span>}
+              </figcaption>
+            </figure>
+          </div>
+        )
+      }
       return (
         <div className={`w31-sec-quotes${m.quotes.length > 1 ? ' is-pair' : ' w31-sec-col'}`}>
           {m.quotes.map((q) => (
