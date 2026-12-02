@@ -222,6 +222,7 @@ export const content: MapContent = {
             {
               text: 'The trap is using what’s already succeeded as the brief for what comes next. Familiar visual styles, story structures and features feel like safe choices, and AI makes it easier to keep producing variations.',
               name: 'Jason Kwon',
+              link: 'https://www.linkedin.com/in/jason-k-212454',
               role: 'Chief Strategy Officer, OpenAI',
               photo: '/map/w31/sections/jason-kwon.jpg',
             },
