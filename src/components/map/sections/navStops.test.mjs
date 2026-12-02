@@ -7,7 +7,7 @@ test('the nav lists every report section, then the map and Takeaways, numbered n
   const stops = navStops(content)
   assert.deepEqual(stops.map((s) => s.label), [
     'Too Many Tabs', 'The Numbers Game', 'The Era of Optimization-Maxxing', 'Still, Read the Room',
-    'Work Worth Passing On', 'Why Being Memorable Matters', 'The Map', 'Takeaways',
+    'Work Worth Passing On', 'Why Being Memorable Matters', 'The Memory Map', 'Takeaways',
   ])
   assert.deepEqual(stops.map((s) => s.number), ['1', '2', '3', '4', '5', '6', '', ''])
   assert.deepEqual(stops.map((s) => s.target), [

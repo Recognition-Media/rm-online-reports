@@ -15,7 +15,7 @@ export function navStops(content: MapContent): NavStop[] {
     const [number, ...rest] = s.pill.split(' · ')
     return { number, label: rest.join(' · ') || s.pill, color: s.color, target: `section-${s.id}` }
   })
-  const end: NavStop[] = [{ number: '', label: 'The Map', color: 'var(--w31-beige)', target: 'map-intro' }]
+  const end: NavStop[] = [{ number: '', label: 'The Memory Map', color: 'var(--w31-beige)', target: 'map-intro' }]
   if (content.takeaways) end.push({ number: '', label: 'Takeaways', color: 'var(--w31-yellow)', target: 'takeaways' })
   return [...sections, ...end]
 }
