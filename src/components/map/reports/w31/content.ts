@@ -170,28 +170,46 @@ export const content: MapContent = {
         },
       ],
     },
+    {
+      id: 'optimization',
+      pill: '3 · The Era of Optimization-Maxxing',
+      headline: 'When we optimize for the same numbers, work begins to look the same.',
+      color: 'var(--w31-green)',
+      modules: [
+        {
+          type: 'copy',
+          paragraphs: [
+            'Audience feedback is now baked into the creative process. The millennial pause. Thought slop. CEOs taste-testing their own food. Deliberately mispronounced words. These tactics work well, that’s the point!',
+            'Once tactics that spread organically become formulas, audience feeds begin to look like one brand or creative—even artists aren’t immune from critique. After being tapped for multiple magazine covers this year, Hungarian photographer Szilveszter Makó faced online criticism as audiences called his recognizable portrait style ‘too repetitive.’',
+            'AI has accelerated the cycle, with tools trained on what has performed reproducing familiar formats at scale. We are deep in the era of optimization-maxxing.',
+          ],
+        },
+        {
+          type: 'stat',
+          variant: 'rows',
+          big: '27%',
+          question: 'What is a format or tactic everyone has copied that you’re tired of seeing?',
+          caption: 'Here are the tactics Webby Judges are tired of seeing online most.',
+          rows: [
+            { value: '27%', label: 'AI generated content or AI for AI’s sake', detail: 'Slop, AI aesthetics, AI features in everything', highlight: true },
+            { value: '23%', label: 'Formulaic voice, look or format', detail: '“Cool and sassy” brand voice, minimal look, editing styles' },
+            { value: '17%', label: 'Influencer and celebrity-driven formulas', detail: 'Random partnerships with little strategy' },
+            { value: '16%', label: 'Trend-chasing', detail: 'Jumping on memes, hijacking cultural moments' },
+            { value: '16%', label: 'Hooks, clickbait, and pattern interrupts', detail: 'First 3-seconds, thumbnails, retention editing' },
+          ],
+        },
+        {
+          type: 'quote',
+          quotes: [
+            { text: 'The more brands copy each other, the more the algorithm builds a social manager echo chamber. We’re all talking to each other, babes.', name: 'Nicolle Lopez', role: 'Director of Brand Social, Amtrak' },
+            { text: 'The endless replication of whatever just worked… the same creator formats, hooks, visual language and increasingly the same AI aesthetic. We’ve gotten incredibly good at optimizing for what performs, which can also mean optimizing toward sameness.', name: 'Kaare Wesnaes', role: 'Head of Innovation, Ogilvy' },
+          ],
+        },
+      ],
+    },
   ],
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [
-    {
-      id: 'optimization',
-      number: '03',
-      title: 'Optimization-Maxxing',
-      headline: 'Immediate audience feedback has moved into the creative process.',
-      position: { x: 720, y: 110 },
-      color: 'var(--w31-green)',
-      copy: ['When everyone optimizes toward the same numbers, everyone arrives at the same work. [Copy TK]'],
-      voice: { kind: 'quote', quote: { text: "We've gotten incredibly good at optimizing for what performs, which can also mean optimizing toward sameness.", name: 'Kaare Wesnaes', role: 'Head of Innovation, Ogilvy' } },
-      module: {
-        type: 'bars',
-        bars: [
-          { label: "AI for AI's sake", value: 27 },
-          { label: 'Formulaic voice, look or format', value: 23 },
-          { label: 'Influencer + celebrity formulas', value: 17 },
-          { label: 'Trend-chasing', value: 16 },
-        ],
-      },
-    },
     {
       id: 'signals',
       number: '04',

@@ -6,9 +6,9 @@ import { pillRect } from '../../ringGeometry.ts'
 
 const ringStops = content.stops.filter((s) => s.ring !== false)
 
-test('six stops, 03–08 in tour order (01 and 02 are now report sections; 06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
-  assert.deepEqual(content.stops.map((s) => s.number), ['03', '04', '05', '06', '07', '08'])
-  assert.deepEqual(content.stops.slice(3, 5).map((s) => s.panel), ['pole:meaning', 'pole:form'])
+test('five stops, 04–08 in tour order (01–03 are now report sections; 06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
+  assert.deepEqual(content.stops.map((s) => s.number), ['04', '05', '06', '07', '08'])
+  assert.deepEqual(content.stops.slice(2, 4).map((s) => s.panel), ['pole:meaning', 'pole:form'])
   assert.deepEqual(validateStops(content.stops), [])
 })
 
@@ -39,24 +39,24 @@ test('stop pills never overlap each other', () => {
 })
 
 test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
-  assert.deepEqual(ringStops.map((s) => s.number), ['03', '04', '05', '08'])
+  assert.deepEqual(ringStops.map((s) => s.number), ['04', '05', '08'])
 })
 
-test('each ring stop has its own brand color; 03 green, 08 yellow', () => {
+test('each ring stop has its own brand color; 08 yellow (Section 3 keeps 03’s green)', () => {
   const colors = ringStops.map((s) => s.color)
   assert.equal(new Set(colors).size, ringStops.length)
   for (const c of colors) assert.match(c, /^var\(--w31-(pink|orange|yellow|blue|green|watermelon|forest)\)$/)
   const by = Object.fromEntries(ringStops.map((s) => [s.number, s.color]))
-  assert.equal(by['03'], 'var(--w31-green)')
+  assert.equal(content.sections[2].color, 'var(--w31-green)')
   assert.equal(by['08'], 'var(--w31-yellow)')
 })
 
-test('ring order: 03 top middle, 04, 05 on the right, Takeaways bottom middle; 01 and 02 are now Sections 1 and 2', () => {
+test('ring order: 04, 05 on the right, Takeaways bottom middle; 01–03 are now Sections 1–3', () => {
   const at = Object.fromEntries(ringStops.map((s) => [s.number, s.position]))
   assert.deepEqual(at['08'], { x: 720, y: 858 })
   assert.equal(at['01'], undefined, '01 is off the map')
   assert.equal(at['02'], undefined, '02 is off the map')
-  assert.deepEqual(at['03'], { x: 720, y: 110 })
+  assert.equal(at['03'], undefined, '03 is off the map')
   assert.ok(at['04'].x > 1040 && at['04'].y < 400, '04 top right')
   assert.ok(at['05'].x > 1040 && at['05'].y > 500, '05 bottom right')
 })
@@ -135,7 +135,6 @@ test('the report says Webby Judges, never Jurors', () => {
 test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
   const heads = Object.fromEntries(content.stops.filter((s) => s.module && s.module.type !== 'takeaways').map((s) => [s.number, s.headline]))
   assert.equal(content.sections[0].headline, 'It has never been easier to be seen, or harder to be remembered.')
-  assert.equal(heads['03'], 'Immediate audience feedback has moved into the creative process.')
   assert.equal(heads['04'], 'A view count proves distribution, not memory.')
   assert.equal(heads['05'], 'Attention is the entry point. Encoding memory is what makes attention matter.')
 })
@@ -208,4 +207,19 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
   assert.equal(q.name, 'Matheus Faustino')
   assert.equal(q.link, 'https://www.linkedin.com/in/mfaustino/')
   assert.equal(q.photo, '/map/w31/sections/matheus-faustino.jpg')
+})
+
+test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and a quote pair', () => {
+  const s3 = content.sections[2]
+  assert.equal(s3.id, 'optimization')
+  assert.equal(s3.pill, '3 · The Era of Optimization-Maxxing')
+  assert.equal(s3.headline, 'When we optimize for the same numbers, work begins to look the same.')
+  assert.deepEqual(s3.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
+  assert.equal(s3.modules[0].paragraphs.length, 3)
+  assert.match(s3.modules[0].paragraphs[1], /Szilveszter Makó faced online criticism/)
+  const stat = s3.modules[1]
+  assert.equal(stat.big, '27%')
+  assert.deepEqual(stat.rows.map((r) => r.value), ['27%', '23%', '17%', '16%', '16%'])
+  assert.equal(stat.rows[0].detail, 'Slop, AI aesthetics, AI features in everything')
+  assert.deepEqual(s3.modules[2].quotes.map((q) => q.name), ['Nicolle Lopez', 'Kaare Wesnaes'])
 })
