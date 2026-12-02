@@ -464,3 +464,11 @@
 
 /* Map intro: Meaning and Form stay Bold here (they name the map's two halves). */
 .map-root.map-w31 .map-framing-copy strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 700; }
+
+/* Map sits closer under its intro (Lovie pattern): the field's top band is empty since the ring pills came off,
+   so pull the stage up by part of it. vw so it scales with the field (the field scales with width). */
+@media (min-width: 861px) {
+  .map-root.map-w31 .map-framing + .map-stage-wrap { margin-top: -4.5vw; }
+  /* The intro stays above the stage so its instruction line and rule aren't painted over. */
+  .map-root.map-w31 .map-framing { position: relative; z-index: 1; }
+}
