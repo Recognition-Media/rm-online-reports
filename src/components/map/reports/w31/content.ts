@@ -188,7 +188,7 @@ export const content: MapContent = {
           type: 'stat',
           variant: 'split',
           question: 'What is a format or tactic everyone has copied that you’re tired of seeing?',
-          caption: 'The tactics Webby Judges are tired of seeing online most.',
+          caption: 'AI for AI’s sake is the tactic Webby Judges are most tired of seeing online.',
           parts: [
             { value: 27, label: 'AI generated content or AI for AI’s sake', detail: 'Slop, AI aesthetics, AI features in everything', color: 'var(--w31-green)' },
             { value: 23, label: 'Formulaic voice, look or format', detail: '“Cool and sassy” brand voice, minimal look, editing styles', color: 'var(--w31-yellow)' },

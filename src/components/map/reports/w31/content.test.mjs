@@ -222,7 +222,7 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   assert.deepEqual(links(s3.modules[0].paragraphs[0]), ['millennial pause', 'Thought slop', 'CEOs taste-testing their own food', 'mispronounced words'])
   const stat = s3.modules[1]
   assert.equal(stat.variant, 'split')
-  assert.equal(stat.caption, 'The tactics Webby Judges are tired of seeing online most.')
+  assert.equal(stat.caption, 'AI for AI’s sake is the tactic Webby Judges are most tired of seeing online.')
   assert.deepEqual(stat.parts.map((p) => p.value), [27, 23, 17, 16, 16])
   assert.equal(stat.parts[0].detail, 'Slop, AI aesthetics, AI features in everything')
   assert.equal(stat.parts[0].color, 'var(--w31-green)', '#1 takes the section color')
