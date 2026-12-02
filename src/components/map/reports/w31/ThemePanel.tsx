@@ -65,10 +65,9 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
           <>
             <p className="w31-drawer-label is-first">Collective Memories</p>
             {t.answers.map((a) => (
-              // The memory first (what they remembered), then their reason why.
-              <figure key={a.project} className="w31-drawer-mem is-memory">
-                <figcaption>{a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.project}</a> : a.project}</figcaption>
+              <figure key={a.project} className="w31-drawer-mem">
                 <blockquote>“{a.why}”</blockquote>
+                <figcaption>{a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.project}</a> : a.project}</figcaption>
               </figure>
             ))}
           </>
