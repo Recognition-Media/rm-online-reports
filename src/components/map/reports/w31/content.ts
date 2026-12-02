@@ -246,7 +246,7 @@ export const content: MapContent = {
         },
         {
           type: 'copy',
-          paragraphs: ['Avoid the trap. Once something performs, creatives can feel pressure to keep making it, even when it is not the work they want to make. Listen to your audience but be clear on what you are listening for.'],
+          paragraphs: ['Listen to your audience but be clear on what you are listening for.'],
         },
         {
           type: 'video',
