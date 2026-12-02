@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 import type { MapContent, ReportSection, SectionModule, StatModule } from '../types'
 import { countAt, parseCount, stepDelay } from './countUp'
+import { splitBold } from './inline'
 
 type Labels = MapContent['labels']
 
@@ -29,7 +30,7 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
     case 'copy':
       return (
         <div className={`w31-sec-col w31-sec-copy${m.emphasis ? ' is-emphasis' : ''}`}>
-          {m.paragraphs.map((p) => <p key={p}>{p}</p>)}
+          {m.paragraphs.map((p) => <p key={p}><Inline text={p} /></p>)}
         </div>
       )
     case 'stat':
@@ -40,7 +41,16 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
           {m.quotes.map((q) => (
             <figure key={q.text}>
               <blockquote>“{q.text}”</blockquote>
-              {q.name && <figcaption className="w31-sec-by"><strong>{q.name}</strong>{q.role && <span> · {q.role}</span>}</figcaption>}
+              {q.name && (
+                <figcaption className={`w31-sec-by${q.photo ? ' has-photo' : ''}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
+                  {q.photo && <img className="w31-sec-photo" src={assetPath(q.photo)} alt="" loading="lazy" />}
+                  <span>
+                    <strong><Name name={q.name} link={q.link} /></strong>
+                    {q.role && <span> · {q.role}</span>}
+                  </span>
+                </figcaption>
+              )}
             </figure>
           ))}
         </div>
@@ -52,7 +62,7 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
           <figure>
             <Player src={m.src} poster={m.poster} length={m.length} label={m.name} labels={labels} shape="square" />
             <figcaption className="w31-sec-by">
-              <strong>{m.link ? <a href={m.link} target="_blank" rel="noopener noreferrer">{m.name}</a> : m.name}</strong>
+              <strong><Name name={m.name} link={m.link} /></strong>
               {m.role && <span>{m.role}</span>}
             </figcaption>
           </figure>
@@ -119,6 +129,29 @@ function useStatReveal(big: string) {
 }
 
 /** Stat break: the Judges' finding leads, then the meter or rows, then the survey question in quotes as a small source line. */
+/** Copy with **bold**, {{accent}} and [link](url) markers; links open in a new tab. */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {splitBold(text).map((part, i) =>
+        part.href ? (
+          <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
+        ) : part.bold ? (
+          <strong key={i}>{part.text}</strong>
+        ) : part.accent ? (
+          <span key={i} className="w31-sec-accent">{part.text}</span>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  )
+}
+
+function Name({ name, link }: { name: string; link?: string }) {
+  return link ? <a href={link} target="_blank" rel="noopener noreferrer">{name}</a> : <>{name}</>
+}
+
 function Stat({ m }: { m: StatModule }) {
   const { ref, liveRef } = useStatReveal(m.big)
   return (

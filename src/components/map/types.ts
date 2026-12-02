@@ -85,6 +85,10 @@ export interface Quote {
   text: string
   name: string
   role?: string
+  /** Profile link on the name (opens in a new tab). */
+  link?: string
+  /** Small round headshot beside the name (public path). */
+  photo?: string
 }
 
 export interface Video {

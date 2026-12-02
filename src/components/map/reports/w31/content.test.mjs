@@ -6,9 +6,9 @@ import { pillRect } from '../../ringGeometry.ts'
 
 const ringStops = content.stops.filter((s) => s.ring !== false)
 
-test('seven stops, 02–08 in tour order (01 is now a report section; 06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
-  assert.deepEqual(content.stops.map((s) => s.number), ['02', '03', '04', '05', '06', '07', '08'])
-  assert.deepEqual(content.stops.slice(4, 6).map((s) => s.panel), ['pole:meaning', 'pole:form'])
+test('six stops, 03–08 in tour order (01 and 02 are now report sections; 06 Meaning, 07 Form, 08 Takeaways), with valid data', () => {
+  assert.deepEqual(content.stops.map((s) => s.number), ['03', '04', '05', '06', '07', '08'])
+  assert.deepEqual(content.stops.slice(3, 5).map((s) => s.panel), ['pole:meaning', 'pole:form'])
   assert.deepEqual(validateStops(content.stops), [])
 })
 
@@ -39,7 +39,7 @@ test('stop pills never overlap each other', () => {
 })
 
 test('Meaning and Form are not on the ring (they open from the field labels and the nav)', () => {
-  assert.deepEqual(ringStops.map((s) => s.number), ['02', '03', '04', '05', '08'])
+  assert.deepEqual(ringStops.map((s) => s.number), ['03', '04', '05', '08'])
 })
 
 test('each ring stop has its own brand color; 03 green, 08 yellow', () => {
@@ -51,11 +51,11 @@ test('each ring stop has its own brand color; 03 green, 08 yellow', () => {
   assert.equal(by['08'], 'var(--w31-yellow)')
 })
 
-test('ring order (clockwise from top left): 02, 03, 04, 05, then Takeaways in the bottom middle; 01 is now Section 1', () => {
+test('ring order: 03 top middle, 04, 05 on the right, Takeaways bottom middle; 01 and 02 are now Sections 1 and 2', () => {
   const at = Object.fromEntries(ringStops.map((s) => [s.number, s.position]))
   assert.deepEqual(at['08'], { x: 720, y: 858 })
   assert.equal(at['01'], undefined, '01 is off the map')
-  assert.ok(at['02'].x < 400 && at['02'].y < 400, '02 top left')
+  assert.equal(at['02'], undefined, '02 is off the map')
   assert.deepEqual(at['03'], { x: 720, y: 110 })
   assert.ok(at['04'].x > 1040 && at['04'].y < 400, '04 top right')
   assert.ok(at['05'].x > 1040 && at['05'].y > 500, '05 bottom right')
@@ -135,11 +135,9 @@ test('the report says Webby Judges, never Jurors', () => {
 test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
   const heads = Object.fromEntries(content.stops.filter((s) => s.module && s.module.type !== 'takeaways').map((s) => [s.number, s.headline]))
   assert.equal(content.sections[0].headline, 'It has never been easier to be seen, or harder to be remembered.')
-  assert.equal(heads['02'], 'Views and likes are losing their meaning.')
   assert.equal(heads['03'], 'Immediate audience feedback has moved into the creative process.')
   assert.equal(heads['04'], 'A view count proves distribution, not memory.')
   assert.equal(heads['05'], 'Attention is the entry point. Encoding memory is what makes attention matter.')
-  assert.match(content.stops.find((s) => s.id === 'metrics').copy[0], /^View and like metrics have long been a signal/)
 })
 
 test('Takeaways come from the narrative spine (five), with its lead line', () => {
@@ -188,4 +186,23 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
   assert.equal(video.length, '01:01')
   assert.equal(video.link, 'https://uk.linkedin.com/in/lea-karam')
   assert.match(video.src, /^https:\/\/cdn\.sanity\.io\/files\/za6m18kc\//)
+})
+
+test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% stat, and Matheus Faustino with headshot and link', () => {
+  const s2 = content.sections[1]
+  assert.equal(s2.id, 'metrics')
+  assert.equal(s2.pill, '2 · When Metrics Lose Meaning')
+  assert.deepEqual(s2.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
+  const copy = s2.modules[0].paragraphs
+  assert.match(copy[0], /^Metrics were a gift to creative industries\./)
+  assert.match(copy[1], /\*\*Goodhart’s Law\*\*/)
+  assert.match(copy[2], /\[definition of a view count\]\(https:\/\/www\.forbes\.com\//)
+  assert.match(copy[3], /^\*\*Our research suggests the industry is beginning to question that distinction\.\*\* About 57% of Webby Judges/)
+  const stat = s2.modules[1]
+  assert.equal(stat.big, '57%')
+  assert.equal(stat.question, 'Have you stopped treating a high number of views or likes as evidence that work is good or effective?')
+  const q = s2.modules[2].quotes[0]
+  assert.equal(q.name, 'Matheus Faustino')
+  assert.equal(q.link, 'https://www.linkedin.com/in/mfaustino/')
+  assert.equal(q.photo, '/map/w31/sections/matheus-faustino.jpg')
 })

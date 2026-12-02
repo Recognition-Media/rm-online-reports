@@ -128,31 +128,52 @@ export const content: MapContent = {
         },
       ],
     },
+    {
+      id: 'metrics',
+      pill: '2 · When Metrics Lose Meaning',
+      // Placeholder insight headline (the spine has none for Section 2 yet).
+      headline: 'Views and likes are losing their meaning.',
+      color: 'var(--w31-orange)',
+      modules: [
+        {
+          type: 'copy',
+          paragraphs: [
+            'Metrics were a gift to creative industries. Views and likes offered visible signals of what audiences responded to. Today, those signals have become targets to hit, with brands focused on meeting them.',
+            'That shift has a name: **Goodhart’s Law**. When a measure becomes a target, it stops being a good measure. The more we optimize creative work for a number, the less that number tells us about the quality of the work.',
+            'Take the view count: 30 seconds was the industry benchmark until Facebook lowered the threshold for a public view to three seconds in 2016. This year alone, the [definition of a view count](https://www.forbes.com/sites/gabrielalinzainescu/2026/08/17/youtube-changes-how-it-counts-views-handing-marketers-two-numbers-instead-of-one/) has shifted twice, with YouTube announcing that a public view will count from the first frame of a video.',
+            '**Our research suggests the industry is beginning to question that distinction.** About 57% of Webby Judges are losing trust in views and likes as evidence that work is good.',
+          ],
+        },
+        {
+          type: 'stat',
+          variant: 'rows',
+          big: '57%',
+          question: 'Have you stopped treating a high number of views or likes as evidence that work is good or effective?',
+          caption: '57% of Webby Judges have stopped treating views and likes as evidence that work is good.',
+          rows: [
+            { value: '34%', label: 'Yes, but I still have to report on it', highlight: true },
+            { value: '23%', label: 'Yes, and it changed how I work', highlight: true },
+            { value: '29%', label: 'No, I still read it as evidence' },
+            { value: '14%', label: 'I never did' },
+          ],
+        },
+        {
+          type: 'quote',
+          quotes: [
+            {
+              text: 'There’s more to good work than views, but a high number of views is a reflection of work effectiveness. Craft and effectiveness are not two sides of the same coin anymore.',
+              name: 'Matheus Faustino',
+              link: 'https://www.linkedin.com/in/mfaustino/',
+              role: 'Creative Director, Monks',
+              photo: '/map/w31/sections/matheus-faustino.jpg',
+            },
+          ],
+        },
+      ],
+    },
   ],
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [
-    {
-      id: 'metrics',
-      number: '02',
-      title: 'When Metrics Lose Meaning',
-      // Placeholder insight (Jordana to confirm).
-      headline: 'Views and likes are losing their meaning.',
-      position: { x: 164, y: 190 },
-      color: 'var(--w31-orange)',
-      copy: ['View and like metrics have long been a signal that something is working well. That is less trustworthy now; metrics even keep shifting, i.e. YouTube counting views from the first frame in Aug 2026, and now, counting co-viewers in public view points.'],
-      voice: { kind: 'quote', quote: { text: 'Craft and effectiveness are not two sides of the same coin anymore.', name: 'Matheus Faustino', role: 'Creative Director, Monks' } },
-      module: {
-        type: 'split',
-        headline: 57,
-        headlineLabel: 'of Webby Judges have stopped treating views or likes as proof that work is good.',
-        parts: [
-          { label: 'Stopped, but still report on it', value: 34 },
-          { label: 'Stopped, and changed how I work', value: 23 },
-          { label: 'Still read it as evidence', value: 29 },
-          { label: 'I never did', value: 14 },
-        ],
-      },
-    },
     {
       id: 'optimization',
       number: '03',

@@ -24,3 +24,12 @@ test('text between {{ }} comes back as an accent (brand color), separate from bo
     { text: ' now', bold: false },
   ])
 })
+
+test('[text](url) comes back as a link; it can sit beside bold text', () => {
+  assert.deepEqual(splitBold('This year the [definition of a view](https://example.com/a) has shifted. **Twice.**'), [
+    { text: 'This year the ', bold: false },
+    { text: 'definition of a view', bold: false, href: 'https://example.com/a' },
+    { text: ' has shifted. ', bold: false },
+    { text: 'Twice.', bold: true },
+  ])
+})
