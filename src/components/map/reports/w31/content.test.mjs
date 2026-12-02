@@ -252,12 +252,15 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   assert.equal(s5.id, 'signals')
   assert.equal(s5.pill, '5 · Work Worth Passing On')
   assert.equal(s5.headline, 'The signals worth trusting move beyond the view.')
-  assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'quote', 'video'])
-  assert.deepEqual(s5.modules[2].quotes.map((q) => [q.name, q.link, q.photo]), [['Jordan Chiles', 'https://www.instagram.com/jordanchiles/?hl=en', '/map/w31/sections/jordan-chiles.jpg']])
+  // Jordan Chiles's quote and Lea's video sit side by side (like Section 3's quote pair).
+  assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'pair'])
+  const [jq, lv] = s5.modules[2].items
+  assert.deepEqual([jq.type, jq.quotes[0].name, jq.quotes[0].link, jq.quotes[0].photo], ['quote', 'Jordan Chiles', 'https://www.instagram.com/jordanchiles/?hl=en', '/map/w31/sections/jordan-chiles.jpg'])
+  assert.equal(lv.type, 'video')
   assert.equal(s5.modules[0].paragraphs.at(-1), 'Being memorable is what makes attention matter, to create lasting value. Yet, it is difficult to achieve.')
-  assert.equal(s5.modules[3].name, 'Lea Karam')
-  assert.equal(s5.modules[3].src, '/map/w31/video/05-lea-karam.mp4')
-  assert.equal(s5.modules[3].length, '00:49')
+  assert.equal(lv.name, 'Lea Karam')
+  assert.equal(lv.src, '/map/w31/video/05-lea-karam.mp4')
+  assert.equal(lv.length, '00:49')
   assert.match(s5.modules[0].paragraphs[1], /^So what do they trust instead\? \*\*Creative leaders say the strongest signals go beyond exposure\.\*\* A share/)
   const q5 = s5.modules[1]
   assert.equal(q5.variant, 'bars')

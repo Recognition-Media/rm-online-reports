@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
-import type { MapContent, ReportSection, SectionModule, StatModule } from '../types'
+import type { MapContent, Quote, ReportSection, SectionModule, StatModule } from '../types'
 import { countAt, parseCount, stepDelay } from './countUp'
 import { splitBold } from './inline'
 
@@ -38,34 +38,27 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
     case 'quote':
       return (
         <div className={`w31-sec-quotes${m.quotes.length > 1 ? ' is-pair' : ' w31-sec-col'}`}>
-          {m.quotes.map((q) => (
-            <figure key={q.text}>
-              <blockquote>“{q.text}”</blockquote>
-              {q.name && (
-                <figcaption className={`w31-sec-by${q.photo ? ' has-photo' : ''}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
-                  {q.photo && <img className="w31-sec-photo" src={assetPath(q.photo)} alt="" loading="lazy" />}
-                  {q.photo ? (
-                    // With a headshot, the name and role stack beside it.
-                    <span className="w31-sec-who">
-                      <strong><Name name={q.name} link={q.link} /></strong>
-                      {q.role && <span>{q.role}</span>}
-                    </span>
-                  ) : (
-                    <span>
-                      <strong><Name name={q.name} link={q.link} /></strong>
-                      {q.role && <span> · {q.role}</span>}
-                    </span>
-                  )}
+          {m.quotes.map((q) => <QuoteFigure key={q.text} q={q} />)}
+        </div>
+      )
+    case 'pair':
+      // Side by side like a quote pair; a video keeps its square player at its usual size, under its quote.
+      return (
+        <div className="w31-sec-quotes is-pair">
+          {m.items.map((it, i) =>
+            it.type === 'quote' ? (
+              it.quotes.map((q) => <QuoteFigure key={q.text} q={q} />)
+            ) : (
+              <figure key={i} className="w31-sec-pair-video">
+                <blockquote>“{it.quote}”</blockquote>
+                <Player src={it.src} poster={it.poster} length={it.length} label={it.name} labels={labels} shape="square" />
+                <figcaption className="w31-sec-by">
+                  <strong><Name name={it.name} link={it.link} /></strong>
+                  {it.role && <span>{it.role}</span>}
                 </figcaption>
-              )}
-              {q.cta && (
-                <a className="w31-sec-cta" href={q.cta.href} target="_blank" rel="noopener noreferrer">
-                  {q.cta.label}
-                </a>
-              )}
-            </figure>
-          ))}
+              </figure>
+            ),
+          )}
         </div>
       )
     case 'video':
@@ -166,6 +159,37 @@ function useStatReveal(big?: string) {
 }
 
 /** Stat break: the Judges' finding leads, then the meter or rows, then the survey question in quotes as a small source line. */
+function QuoteFigure({ q }: { q: Quote }) {
+  return (
+    <figure>
+      <blockquote>“{q.text}”</blockquote>
+      {q.name && (
+        <figcaption className={`w31-sec-by${q.photo ? ' has-photo' : ''}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
+          {q.photo && <img className="w31-sec-photo" src={assetPath(q.photo)} alt="" loading="lazy" />}
+          {q.photo ? (
+            // With a headshot, the name and role stack beside it.
+            <span className="w31-sec-who">
+              <strong><Name name={q.name} link={q.link} /></strong>
+              {q.role && <span>{q.role}</span>}
+            </span>
+          ) : (
+            <span>
+              <strong><Name name={q.name} link={q.link} /></strong>
+              {q.role && <span> · {q.role}</span>}
+            </span>
+          )}
+        </figcaption>
+      )}
+      {q.cta && (
+        <a className="w31-sec-cta" href={q.cta.href} target="_blank" rel="noopener noreferrer">
+          {q.cta.label}
+        </a>
+      )}
+    </figure>
+  )
+}
+
 /** Copy with **bold**, {{accent}} and [link](url) markers; links open in a new tab. */
 function Inline({ text }: { text: string }) {
   return (

@@ -292,26 +292,31 @@ export const content: MapContent = {
           ],
         },
         {
-          type: 'quote',
-          quotes: [
+          type: 'pair',
+          items: [
             {
-              text: 'I pay attention to what people do after they watch… A lot of views can tell you something caught people’s attention. I want to know what stayed with them.',
-              name: 'Jordan Chiles',
-              link: 'https://www.instagram.com/jordanchiles/?hl=en',
-              role: 'Two-Time Olympian and Gold Medalist',
-              photo: '/map/w31/sections/jordan-chiles.jpg',
+              type: 'quote',
+              quotes: [
+                {
+                  text: 'I pay attention to what people do after they watch… A lot of views can tell you something caught people’s attention. I want to know what stayed with them.',
+                  name: 'Jordan Chiles',
+                  link: 'https://www.instagram.com/jordanchiles/?hl=en',
+                  role: 'Two-Time Olympian and Gold Medalist',
+                  photo: '/map/w31/sections/jordan-chiles.jpg',
+                },
+              ],
+            },
+            {
+              type: 'video',
+              quote: 'It’s when you are encountered in several places that also can develop or have the same meaning inherently.',
+              name: 'Lea Karam',
+              link: 'https://uk.linkedin.com/in/lea-karam',
+              role: 'Founder & CEO, Mindscope',
+              length: '00:49',
+              src: '/map/w31/video/05-lea-karam.mp4',
+              poster: '/map/w31/sections/lea-karam-05.jpg',
             },
           ],
-        },
-        {
-          type: 'video',
-          quote: 'It’s when you are encountered in several places that also can develop or have the same meaning inherently.',
-          name: 'Lea Karam',
-          link: 'https://uk.linkedin.com/in/lea-karam',
-          role: 'Founder & CEO, Mindscope',
-          length: '00:49',
-          src: '/map/w31/video/05-lea-karam.mp4',
-          poster: '/map/w31/sections/lea-karam-05.jpg',
         },
       ],
     },
