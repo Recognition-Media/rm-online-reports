@@ -4,7 +4,7 @@ import { splitBold } from './inline'
 /** Framing before the map (Lovie pattern): headline + explainer, then a control row and a thin rule right above the map. */
 export function FieldFraming({ f }: { f: Framing }) {
   return (
-    <section className="map-framing" aria-labelledby="map-framing-h">
+    <section id="map-intro" className="map-framing" aria-labelledby="map-framing-h">
       <h2 id="map-framing-h" className="map-framing-headline">{f.headline}</h2>
       <div className="map-framing-copy">
         {f.explainer.map((p) => (

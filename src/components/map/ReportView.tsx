@@ -15,6 +15,7 @@ import { Method } from './sections/Method'
 import { FieldFraming } from './sections/FieldFraming'
 import { ReportSections } from './sections/ReportSections'
 import { ClosingTakeaways } from './sections/ClosingTakeaways'
+import { SectionNav } from './sections/SectionNav'
 import { FieldPill } from './sections/FieldPill'
 import './map.css'
 
@@ -61,6 +62,7 @@ export function ReportView({ report }: { report: Report }) {
           <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
           <FieldPill text={config.content.intro.framing.pill} />
           {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}
+          <SectionNav content={config.content} hidden={selectedId !== null} />
         </>
       )}
       {showGate && (
