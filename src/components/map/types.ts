@@ -234,11 +234,16 @@ export interface ReportSection {
 }
 
 /** Stat break: big Terminal number + question, then a meter, ranked rows, or nothing, then a caption. */
-export type StatModule = { type: 'stat'; big: string; /** Small line under the big number, e.g. "/100". */ unit?: string; question: string; caption: string } & (
-  | { variant: 'meter'; value: number; minLabel: string; maxLabel: string }
-  | { variant: 'rows'; rows: { value: string; label: string; detail?: string; highlight?: boolean }[] }
-  | { variant: 'plain' }
-)
+type StatBase = { type: 'stat'; question: string; caption: string }
+type BigNumber = { big: string; /** Small line under the big number, e.g. "/100". */ unit?: string }
+export type StatModule = StatBase &
+  (
+    | (BigNumber & { variant: 'meter'; value: number; minLabel: string; maxLabel: string })
+    | (BigNumber & { variant: 'rows'; rows: { value: string; label: string; detail?: string; highlight?: boolean }[] })
+    | (BigNumber & { variant: 'plain' })
+    /** No big number: one full-width bar split into brand-color segments sized by share, each labeled underneath. */
+    | { variant: 'split'; parts: { value: number; label: string; detail?: string; color: string }[] }
+  )
 
 /** The reusable module set for report sections. */
 export type SectionModule =

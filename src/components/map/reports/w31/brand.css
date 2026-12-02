@@ -379,3 +379,29 @@
 .map-root.map-w31 .w31-sec-who strong { display: block; font-size: 19px; }
 /* Two quotes side by side: a slightly smaller headshot. */
 .map-root.map-w31 .w31-sec-quotes.is-pair .w31-sec-photo { width: 84px; height: 84px; }
+/* Split bar (stat variant 'split'): one row of brand-color pill segments sized by share, like the Collective Memories
+   strokes; a legend row with the same proportions puts each tactic's rank and label under its segment.
+   Segments grow in from the left on reveal. Phones: the bar stays, the legend becomes a list with color dots. */
+.map-root.map-w31 .w31-sec-stat.is-split { display: block; }
+.map-root.map-w31 .w31-sec-split, .map-root.map-w31 .w31-sec-split-legend { display: flex; gap: 8px; }
+.map-root.map-w31 .w31-sec-split { margin-top: 24px; }
+.map-root.map-w31 .w31-sec-split-bar { flex-basis: 0; min-width: 0; display: flex; align-items: center; height: 52px; padding: 0 14px; border-radius: 999px; background: var(--c); font-family: var(--map-font-display); font-size: 26px; transform-origin: left center; }
+.map-root.map-w31 .w31-sec-split-legend { margin: 16px 0 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-sec-split-legend li { flex-basis: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.map-root.map-w31 .w31-sec-split-rank { font-family: var(--map-font-display); font-size: 18px; }
+.map-root.map-w31 .w31-sec-split-pct { display: none; }
+.map-root.map-w31 .w31-sec-split-label { font-family: var(--map-font-body); font-size: 15px; line-height: 1.3; }
+.map-root.map-w31 .w31-sec-split-legend li:first-child .w31-sec-split-label { font-weight: 700; }
+.map-root.map-w31 .w31-sec-split-label small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; }
+.map-root.map-w31 .w31-sec-stat.is-split .w31-sec-q { margin-top: 24px !important; }
+.map-root.map-w31 .w31-sec-stat.is-split.is-waiting .w31-sec-split-bar { transform: scaleX(0); }
+.map-root.map-w31 .w31-sec-stat.is-split.is-playing .w31-sec-split-bar { transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d); }
+@media (max-width: 700px) {
+  .map-root.map-w31 .w31-sec-split { gap: 4px; }
+  .map-root.map-w31 .w31-sec-split-bar { height: 28px; padding: 0; font-size: 0; }
+  .map-root.map-w31 .w31-sec-split-legend { flex-direction: column; gap: 14px; margin-top: 20px; }
+  .map-root.map-w31 .w31-sec-split-legend li { display: grid; grid-template-columns: 12px 48px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+  .map-root.map-w31 .w31-sec-split-legend li::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); align-self: center; }
+  .map-root.map-w31 .w31-sec-split-rank { display: none; }
+  .map-root.map-w31 .w31-sec-split-pct { display: block; font-family: var(--map-font-display); font-size: 22px; }
+}

@@ -186,16 +186,15 @@ export const content: MapContent = {
         },
         {
           type: 'stat',
-          variant: 'rows',
-          big: '27%',
+          variant: 'split',
           question: 'What is a format or tactic everyone has copied that you’re tired of seeing?',
-          caption: 'Here are the tactics Webby Judges are tired of seeing online most.',
-          rows: [
-            { value: '27%', label: 'AI generated content or AI for AI’s sake', detail: 'Slop, AI aesthetics, AI features in everything', highlight: true },
-            { value: '23%', label: 'Formulaic voice, look or format', detail: '“Cool and sassy” brand voice, minimal look, editing styles' },
-            { value: '17%', label: 'Influencer and celebrity-driven formulas', detail: 'Random partnerships with little strategy' },
-            { value: '16%', label: 'Trend-chasing', detail: 'Jumping on memes, hijacking cultural moments' },
-            { value: '16%', label: 'Hooks, clickbait, and pattern interrupts', detail: 'First 3-seconds, thumbnails, retention editing' },
+          caption: 'The tactics Webby Judges are tired of seeing online most.',
+          parts: [
+            { value: 27, label: 'AI generated content or AI for AI’s sake', detail: 'Slop, AI aesthetics, AI features in everything', color: 'var(--w31-green)' },
+            { value: 23, label: 'Formulaic voice, look or format', detail: '“Cool and sassy” brand voice, minimal look, editing styles', color: 'var(--w31-yellow)' },
+            { value: 17, label: 'Influencer and celebrity-driven formulas', detail: 'Random partnerships with little strategy', color: 'var(--w31-blue)' },
+            { value: 16, label: 'Trend-chasing', detail: 'Jumping on memes, hijacking cultural moments', color: 'var(--w31-pink)' },
+            { value: 16, label: 'Hooks, clickbait, and pattern interrupts', detail: 'First 3-seconds, thumbnails, retention editing', color: 'var(--w31-orange)' },
           ],
         },
         {

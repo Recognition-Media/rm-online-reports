@@ -97,18 +97,18 @@ const COUNT_MS = 1200
  * Skipped (final state shown) for reduced motion, and if the stat is already on screen when it mounts.
  * Drives the DOM directly (a class on the stat, the counting text), so the animation causes no re-renders.
  */
-function useStatReveal(big: string) {
+function useStatReveal(big?: string) {
   const ref = useRef<HTMLDivElement>(null)
   const liveRef = useRef<HTMLSpanElement>(null)
   useEffect(() => {
     const el = ref.current
     const live = liveRef.current
-    if (!el || !live || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (el.getBoundingClientRect().top < window.innerHeight) return
-    const count = parseCount(big)
+    const count = live && big ? parseCount(big) : null
     let raf = 0
     el.classList.add('is-waiting')
-    if (count) live.textContent = `0${count.suffix}`
+    if (live && count) live.textContent = `0${count.suffix}`
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return
@@ -118,7 +118,7 @@ function useStatReveal(big: string) {
         const start = performance.now()
         const tick = (now: number) => {
           const p = (now - start) / COUNT_MS
-          live.textContent = `${countAt(count.to, p)}${count.suffix}`
+          live!.textContent = `${countAt(count.to, p)}${count.suffix}`
           if (p < 1) raf = requestAnimationFrame(tick)
         }
         raf = requestAnimationFrame(tick)
@@ -130,7 +130,7 @@ function useStatReveal(big: string) {
       io.disconnect()
       cancelAnimationFrame(raf)
       el.classList.remove('is-waiting', 'is-playing')
-      live.textContent = big
+      if (live && big) live.textContent = big
     }
   }, [big])
   return { ref, liveRef }
@@ -161,7 +161,37 @@ function Name({ name, link }: { name: string; link?: string }) {
 }
 
 function Stat({ m }: { m: StatModule }) {
-  const { ref, liveRef } = useStatReveal(m.big)
+  const { ref, liveRef } = useStatReveal(m.variant === 'split' ? undefined : m.big)
+  if (m.variant === 'split') {
+    return (
+      <div className="w31-sec-col">
+        <div ref={ref} className="w31-sec-stat is-split" style={{ ['--count-ms' as string]: `${COUNT_MS}ms` }}>
+          <p className="w31-sec-cap">{m.caption}</p>
+          {/* The bar, then the labels in a row with the same proportions so each sits under its segment (a list on phones). */}
+          <div className="w31-sec-split" aria-hidden="true">
+            {m.parts.map((p, i) => (
+              <span key={p.label} className="w31-sec-split-bar" style={{ ['--c' as string]: p.color, flexGrow: p.value, ['--d' as string]: `${i * 120}ms` }}>
+                {p.value}%
+              </span>
+            ))}
+          </div>
+          <ol className="w31-sec-split-legend">
+            {m.parts.map((p, i) => (
+              <li key={p.label} style={{ ['--c' as string]: p.color, flexGrow: p.value }}>
+                <span className="w31-sec-split-rank">{String(i + 1).padStart(2, '0')}</span>
+                <span className="w31-sec-split-pct">{p.value}%</span>
+                <span className="w31-sec-split-label">
+                  {p.label}
+                  {p.detail && <small>{p.detail}</small>}
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p className="w31-sec-q">“{m.question}”</p>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="w31-sec-col">
       <div ref={ref} className="w31-sec-stat" style={{ ['--count-ms' as string]: `${COUNT_MS}ms` }}>
