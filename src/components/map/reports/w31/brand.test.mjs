@@ -19,9 +19,13 @@ test('brand.css loads GT Standard Black Oblique for the question header', () => 
 test('emphasis inside body copy is Aktiv Grotesk Medium (500); bold is kept for data modules', () => {
   const rule = css.match(/\/\* Body-copy emphasis[^*]*\*\/\s*([^{]+)\{([^}]*)\}/)
   assert.ok(rule, 'missing the body-copy emphasis rule')
-  for (const sel of ['.map-question-body strong', '.map-method-copy strong', '.map-framing-copy strong', '.w31-sec-copy strong', '.w31-sec-copy.is-emphasis p']) {
+  for (const sel of ['.map-question-body strong', '.map-method-copy strong', '.w31-sec-copy strong', '.w31-sec-copy.is-emphasis p']) {
     assert.ok(rule[1].includes(sel), `${sel} should be Medium`)
   }
   assert.match(rule[2], /font-weight:\s*500/)
   assert.match(rule[2], /font-family:\s*'Aktiv Grotesk'/)
+})
+
+test('Meaning and Form are Bold in the map intro explainer (an exception to Medium body emphasis)', () => {
+  assert.match(css, /\.map-root\.map-w31 \.map-framing-copy strong \{[^}]*font-weight:\s*700/)
 })
