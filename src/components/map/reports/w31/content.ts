@@ -322,6 +322,44 @@ export const content: MapContent = {
         },
       ],
     },
+    {
+      id: 'why-memorable',
+      pill: '6 · Why Being Memorable Matters',
+      headline: 'Work that stays with audiences works long after our feeds move on.',
+      color: 'var(--w31-forest)',
+      pillInk: 'var(--w31-beige)',
+      modules: [
+        {
+          type: 'copy',
+          paragraphs: [
+            'It shapes their choices, deepens relationships, and integrates into their daily lives.',
+            'Memorability is valuable for everyone: in an [analysis of 4,300+ brand observations](https://tolunacorporate.com/mental-availability-brand-growth-framework/), mental availability explained 33% more variation in brand penetration than spontaneous brand awareness. On SoundCloud, superfans made up just 1.9% of the audience but [contributed 42% of income](https://www.midiaresearch.com/reports/building-a-fan-economy-with-fan-powered-royalties) for artists earning more under its Fan-Powered Royalties model, for example.',
+            'So what makes work memorable? Our community points to the feelings and experiences people carry with them.',
+          ],
+        },
+        {
+          type: 'quote',
+          quotes: [
+            {
+              text: 'Do they remember the idea and who it came from? Do they share it for a personal reason, talk about it with friends or do something differently because of it?… Cultural resonance becomes visible when people carry the work beyond its original placement and make it part of their lives.',
+              name: 'Jason Kwon',
+              link: 'https://www.linkedin.com/in/jason-k-212454',
+              role: 'Chief Strategy Officer, OpenAI',
+              photo: '/map/w31/sections/jason-kwon.jpg',
+            },
+          ],
+        },
+        {
+          type: 'video',
+          quote: 'The algorithm is people… they will remember how you made them feel.',
+          name: 'Max Zavidow',
+          role: 'Creator',
+          length: '00:43',
+          src: '/map/w31/video/06-max-zavidow.mp4',
+          poster: '/map/w31/sections/max-zavidow.jpg',
+        },
+      ],
+    },
   ],
   // Stops around the map. ALL COPY BELOW IS PLACEHOLDER from the content outline; edit freely.
   stops: [

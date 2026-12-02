@@ -236,6 +236,8 @@ export interface ReportSection {
   headline: string
   /** Brand color var: pill fill, meter highlight, dots. */
   color: string
+  /** Pill text color when the section color is dark (e.g. beige on forest). Default ink. */
+  pillInk?: string
   modules: SectionModule[]
 }
 

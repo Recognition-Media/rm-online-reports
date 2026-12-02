@@ -13,7 +13,7 @@ export function ReportSections({ sections, labels }: { sections: ReportSection[]
   return (
     <>
       {sections.map((s) => (
-        <section key={s.id} id={`section-${s.id}`} className="w31-sec" style={{ ['--sec' as string]: s.color }} aria-labelledby={`section-${s.id}-h`}>
+        <section key={s.id} id={`section-${s.id}`} className="w31-sec" style={{ ['--sec' as string]: s.color, ['--sec-ink' as string]: s.pillInk ?? 'var(--w31-ink)' }} aria-labelledby={`section-${s.id}-h`}>
           <div className="w31-sec-col w31-sec-head">
             <p className="w31-sec-pill">{s.pill}</p>
             <h2 id={`section-${s.id}-h`}>{s.headline}</h2>

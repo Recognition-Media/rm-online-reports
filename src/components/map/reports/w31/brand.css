@@ -501,3 +501,6 @@
   .map-root.map-w31 .w31-sec-stagger { grid-template-columns: 1fr; row-gap: 32px; }
   .map-root.map-w31 .w31-sec-stagger > figure:first-child, .map-root.map-w31 .w31-sec-stagger-quote, .map-root.map-w31 .w31-sec-stagger-video { grid-column: 1; grid-row: auto; margin-top: 0 !important; }
 }
+
+/* Section pill text follows the section (beige on forest). */
+.map-root.map-w31 .w31-sec-pill { color: var(--sec-ink, var(--w31-ink)); }

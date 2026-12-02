@@ -268,3 +268,19 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   assert.deepEqual(q5.bars.map((b) => b.value), [85, 75, 66, 39, 34])
   assert.equal(q5.question, 'Of these metrics, which are the best signals of quality work? Rank your top three.')
 })
+
+test('Section 6 (Why Being Memorable Matters): spine copy with both source links, Jason Kwon quote, Max Zavidow video', () => {
+  const s6 = content.sections[5]
+  assert.equal(s6.id, 'why-memorable')
+  assert.equal(s6.pill, '6 · Why Being Memorable Matters')
+  assert.deepEqual(s6.modules.map((m) => m.type), ['copy', 'quote', 'video'])
+  const copy = s6.modules[0].paragraphs
+  assert.match(copy[1], /\[analysis of 4,300\+ brand observations\]\(https:\/\/tolunacorporate\.com\//)
+  assert.match(copy[1], /\[contributed 42% of income\]\(https:\/\/www\.midiaresearch\.com\//)
+  assert.equal(copy[2], 'So what makes work memorable? Our community points to the feelings and experiences people carry with them.')
+  const q = s6.modules[1].quotes[0]
+  assert.equal(q.name, 'Jason Kwon')
+  assert.equal(q.photo, '/map/w31/sections/jason-kwon.jpg')
+  const v = s6.modules[2]
+  assert.deepEqual([v.name, v.role, v.src, v.length], ['Max Zavidow', 'Creator', '/map/w31/video/06-max-zavidow.mp4', '00:43'])
+})
