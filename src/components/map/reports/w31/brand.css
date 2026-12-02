@@ -592,3 +592,6 @@
 .map-root.map-w31 .w31-sec-stagger-quote { margin-top: 28px !important; }
 .map-root.map-w31 .w31-sec-quotes .w31-sec-by.has-photo { align-items: flex-start; margin-top: 20px; }
 .map-root.map-w31 .w31-sec-stagger-quote { margin-top: 0 !important; }
+/* Theme drawer order B: memories directly under the headline, then Why It Works, then the case study. */
+.map-root.map-w31 .w31-drawer-label.is-first { margin-top: 32px; }
+.map-root.map-w31 .w31-drawer-copy.is-after-label { margin-top: 20px; font-size: 18px; }

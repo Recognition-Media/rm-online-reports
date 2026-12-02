@@ -60,11 +60,10 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
       <div className="w31-drawer" style={{ ['--fam' as string]: t.color }}>
         <p className="w31-drawer-pill">{t.family ? `${t.family} · ${t.name}` : t.name}</p>
         <h2 className="w31-drawer-headline">{t.line}</h2>
-        <p className="w31-drawer-copy">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
-        {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
+        {/* People first (2026-12-02): their memories, then why the theme works, then a Webby-honored example. */}
         {t.answers.length > 0 && (
           <>
-            <p className="w31-drawer-label">Collective Memories</p>
+            <p className="w31-drawer-label is-first">Collective Memories</p>
             {t.answers.map((a) => (
               <figure key={a.project} className="w31-drawer-mem">
                 <blockquote>“{a.why}”</blockquote>
@@ -73,6 +72,9 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
             ))}
           </>
         )}
+        <p className="w31-drawer-label">Why It Works</p>
+        <p className="w31-drawer-copy is-after-label">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
+        {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
       </div>
     </SidePanel>
   )
