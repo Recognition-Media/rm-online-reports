@@ -87,7 +87,7 @@ export interface Quote {
   role?: string
   /** Profile link on the name (opens in a new tab). */
   link?: string
-  /** Square headshot beside the name (public path). */
+  /** Round headshot beside the name (public path). */
   photo?: string
 }
 

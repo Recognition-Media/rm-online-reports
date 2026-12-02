@@ -369,13 +369,13 @@
 .map-root.map-w31 .w31-sec-unit { margin-top: 18px !important; font-family: var(--map-font-display); font-size: 32px; line-height: 1; }
 .map-root.map-w31 .w31-sec-by a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .map-root.map-w31 .w31-sec-by a:hover { text-decoration-color: var(--sec); text-decoration-thickness: 2px; }
-/* Inline links in copy, and quote captions with a square headshot in place of the dot. */
+/* Inline links in copy, and quote captions with a round headshot (thin ring) in place of the dot. */
 .map-root.map-w31 .w31-sec-copy a, .map-root.map-w31 .w31-sec-quotes .w31-sec-by a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .map-root.map-w31 .w31-sec-copy a:hover, .map-root.map-w31 .w31-sec-quotes .w31-sec-by a:hover { text-decoration-color: var(--sec); text-decoration-thickness: 2px; }
 .map-root.map-w31 .w31-sec-accent { color: var(--sec); }
 .map-root.map-w31 .w31-sec-by.has-photo { flex-wrap: nowrap; gap: 16px; margin-top: 24px; font-size: 17px; }
 .map-root.map-w31 .w31-sec-by.has-photo::before { display: none; }
-.map-root.map-w31 .w31-sec-photo { flex-shrink: 0; width: 88px; height: 88px; object-fit: cover; }
+.map-root.map-w31 .w31-sec-photo { flex-shrink: 0; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sec); }
 .map-root.map-w31 .w31-sec-who strong { display: block; font-size: 19px; }
 /* Two quotes side by side: a slightly smaller headshot. */
 .map-root.map-w31 .w31-sec-quotes.is-pair .w31-sec-photo { width: 72px; height: 72px; }
