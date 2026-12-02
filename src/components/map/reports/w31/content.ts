@@ -303,6 +303,7 @@ export const content: MapContent = {
                   link: 'https://www.instagram.com/jordanchiles/?hl=en',
                   role: 'Two-Time Olympian and Gold Medalist',
                   photo: '/map/w31/sections/jordan-chiles.jpg',
+                  cta: { label: 'Read Her Interview', href: 'https://www.webbyawards.com/jordan-chiles-on-winning-with-sports-storytelling/' },
                 },
               ],
             },

@@ -257,6 +257,7 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   const [jq, lv] = s5.modules[2].items
   assert.deepEqual([jq.type, jq.quotes[0].name, jq.quotes[0].link, jq.quotes[0].photo], ['quote', 'Jordan Chiles', 'https://www.instagram.com/jordanchiles/?hl=en', '/map/w31/sections/jordan-chiles.jpg'])
   assert.equal(lv.type, 'video')
+  assert.deepEqual(jq.quotes[0].cta, { label: 'Read Her Interview', href: 'https://www.webbyawards.com/jordan-chiles-on-winning-with-sports-storytelling/' })
   assert.equal(s5.modules[0].paragraphs.at(-1), 'Being memorable is what makes attention matter, to create lasting value. Yet, it is difficult to achieve.')
   assert.equal(lv.name, 'Lea Karam')
   assert.equal(lv.src, '/map/w31/video/05-lea-karam.mp4')
