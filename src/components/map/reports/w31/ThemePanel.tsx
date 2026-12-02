@@ -61,6 +61,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <p className="w31-drawer-pill">{t.family ? `${t.family} · ${t.name}` : t.name}</p>
         <h2 className="w31-drawer-headline">{t.line}</h2>
         <p className="w31-drawer-copy">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
+        {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
         {t.answers.length > 0 && (
           <>
             <p className="w31-drawer-label">Collective Memories</p>
@@ -72,7 +73,6 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
             ))}
           </>
         )}
-        {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
       </div>
     </SidePanel>
   )
@@ -85,6 +85,8 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
   return (
     <figure className="w31-drawer-case">
       <p className="w31-drawer-label">Case Study</p>
+      <h3 className="w31-drawer-case-title">{c.title}</h3>
+      <p className="w31-drawer-case-award">{c.awardHref ? <a href={c.awardHref} target="_blank" rel="noopener noreferrer">{c.award}</a> : c.award}</p>
       {c.src && (
         <div className="w31-drawer-case-video">
           <video ref={ref} src={assetPath(c.src)} poster={c.poster ? assetPath(c.poster) : undefined} playsInline preload="none" controls={started} aria-label={c.title} />
@@ -92,22 +94,18 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
             <button
               type="button"
               className="w31-drawer-case-play"
-              aria-label={`Play video: ${c.title}`}
+              aria-label={`Watch the video: ${c.title}${c.length ? ` (${c.length})` : ''}`}
               onClick={() => {
                 setStarted(true)
                 ref.current?.play()
               }}
             >
-              <span aria-hidden="true">▶</span>
+              <span aria-hidden="true">▶</span> Watch{c.length && <span className="w31-drawer-case-len">{c.length}</span>}
             </button>
           )}
         </div>
       )}
-      <figcaption>
-        <h3 className="w31-drawer-case-title">{c.title}</h3>
-        <p className="w31-drawer-case-award">{c.awardHref ? <a href={c.awardHref} target="_blank" rel="noopener noreferrer">{c.award}</a> : c.award}</p>
-        <p className="w31-drawer-case-line">{c.line}</p>
-      </figcaption>
+      <figcaption className="w31-drawer-case-line">{c.line}</figcaption>
     </figure>
   )
 }

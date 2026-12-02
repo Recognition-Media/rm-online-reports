@@ -40,6 +40,7 @@ export const themes: Theme[] = [
       line: 'The New Zealand Herpes Foundation and creative studio ED found meaning in making light of a taboo subject.',
       src: '/map/w31/cases/humor-nz-herpes.mp4',
       poster: '/map/w31/cases/humor-nz-herpes.jpg',
+      length: '1:41',
     },
   },
   {

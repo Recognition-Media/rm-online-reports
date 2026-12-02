@@ -24,6 +24,8 @@ export interface CaseStudy {
   /** Video file (public path); plays in the drawer. */
   src?: string
   poster?: string
+  /** Video length shown on the play button, e.g. "1:41". */
+  length?: string
 }
 
 export interface Theme {

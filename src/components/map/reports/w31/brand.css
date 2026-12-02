@@ -302,7 +302,7 @@
   font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 18px; }
 .map-root.map-w31 .w31-drawer-themes button::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
 .map-root.map-w31 .w31-drawer-themes button:hover { text-decoration: underline; text-underline-offset: 4px; }
-.map-root.map-w31 .w31-drawer > .w31-drawer-mem:last-child { margin-top: 24px; }
+.map-root.map-w31 .w31-drawer-themes + .w31-drawer-mem { margin-top: 24px; }
 
 /* ---------- Report sections (Story layout): one reading column; stat breaks and video interviews run wider ---------- */
 .map-root.map-w31 .w31-sec { max-width: 1240px; margin: 0 auto; padding: clamp(96px, 14vh, 140px) 16px 0; color: var(--w31-ink); }
@@ -574,3 +574,13 @@
 .map-root.map-w31 .w31-drawer-case-title { margin-top: 16px; font-family: var(--map-font-body); font-weight: 700; font-style: normal; letter-spacing: 0; font-size: 18px; line-height: 1.35; }
 .map-root.map-w31 .w31-drawer-case-award { margin-top: 4px; font-weight: 500; font-size: 15px; }
 .map-root.map-w31 .w31-drawer-case-line { margin-top: 10px; font-size: 18px; line-height: 1.45; }
+/* Case study, reordered (2026-12-02): label, title + award, then the video with a clear "Watch · length" pill, then a small caption. */
+.map-root.map-w31 .w31-drawer-case-title { margin-top: 20px; }
+.map-root.map-w31 .w31-drawer-case-video { margin-top: 16px; }
+.map-root.map-w31 .w31-drawer-case-play { width: auto; height: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-family: var(--map-font-body); font-weight: 700; font-size: 15px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.map-root.map-w31 .w31-drawer-case-play span[aria-hidden] { font-size: 12px; }
+.map-root.map-w31 .w31-drawer-case-len { font-family: var(--map-font-display); font-weight: 400; font-size: 16px; }
+.map-root.map-w31 .w31-drawer-case-line { margin-top: 10px; font-family: var(--map-font-body); font-size: 16px; line-height: 1.45; }
+.map-root.map-w31 .w31-drawer-case-len { padding-left: 10px; margin-left: 2px; border-left: 1px solid rgba(240, 235, 223, 0.35); }
+/* Memories follow each other with one even gap (the second used to add the old item padding on top). */
+.map-root.map-w31 .w31-drawer-mem + .w31-drawer-mem { margin-top: 0; padding-top: 28px; }
