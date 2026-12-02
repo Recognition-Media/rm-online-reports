@@ -217,6 +217,7 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   assert.deepEqual(s3.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
   assert.equal(s3.modules[0].paragraphs.length, 3)
   assert.match(s3.modules[0].paragraphs[1], /\[Szilveszter Makó faced online criticism\]\(https:\/\/www\.instagram\.com\/p\/DfFmqVln-Qv\//)
+  assert.match(s3.modules[0].paragraphs[0], /^\*\*Audience feedback is now baked into the creative process\.\*\* The \[/)
   const links = (s) => [...s.matchAll(/\[([^\]]+)\]\(https?:/g)].map((m) => m[1])
   assert.deepEqual(links(s3.modules[0].paragraphs[0]), ['millennial pause', 'Thought slop', 'CEOs taste-testing their own food', 'mispronounced words'])
   const stat = s3.modules[1]
