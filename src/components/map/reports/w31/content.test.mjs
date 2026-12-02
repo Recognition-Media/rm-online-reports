@@ -208,7 +208,7 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
   assert.match(q.text, /^Reach tells you something was served/)
 })
 
-test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and Nicolle Lopez with headshot', () => {
+test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and a quote pair (Jason Kwon, Nicolle Lopez)', () => {
   const s3 = content.sections[2]
   assert.equal(s3.id, 'optimization')
   assert.equal(s3.pill, '3 · The Era of Optimization-Maxxing')
@@ -229,7 +229,7 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   assert.deepEqual(s3.modules[2].quotes.map((q) => q.name), ['Jason Kwon', 'Nicolle Lopez'])
   assert.equal(s3.modules[2].quotes[0].photo, '/map/w31/sections/jason-kwon.jpg')
   assert.deepEqual(s3.modules[2].quotes[0].cta, { label: 'Read His Interview', href: 'https://www.webbyawards.com/openais-jason-kwons-take-on-future-forward-work' })
-  assert.equal(s3.modules[2].quotes[0].photo, '/map/w31/sections/nicolle-lopez.jpg')
+  assert.equal(s3.modules[2].quotes[1].photo, '/map/w31/sections/nicolle-lopez.jpg')
 })
 
 test('Section 4 (Still, Read the Room): spine copy, the 72% stat, Gerde quote and Gerde video', () => {
