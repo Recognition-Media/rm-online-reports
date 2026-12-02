@@ -131,7 +131,7 @@ export const content: MapContent = {
         },
         {
           type: 'video',
-          quote: 'Because of this cognitive overload that we’re all exposed to, humans have built sharper filters. We got better at filtering information in and out.',
+          quote: 'The field has mistaken attention for the relationship… If you believe that the ability to spend time with a brand is dying, you make brand associations shorter, louder and more disposable.',
           name: 'Lea Karam',
           link: 'https://uk.linkedin.com/in/lea-karam',
           role: 'Founder & CEO, Mindscope',
