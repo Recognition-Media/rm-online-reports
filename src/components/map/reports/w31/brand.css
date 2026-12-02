@@ -563,3 +563,14 @@
 .map-root.map-w31 .w31-drawer-case-award { margin: 8px 0 0; font-family: var(--map-font-body); font-weight: 700; font-size: 15px; }
 .map-root.map-w31 .w31-drawer-case-line { margin: 8px 0 0; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; }
 .map-root.map-w31 .w31-drawer a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Drawer hierarchy (2026-12-02): headline (GT) > body (20) > section labels (Terminal caps) > items.
+   Memories and the case study are items: 18px text with a bold 16px name, not a second headline. */
+.map-root.map-w31 .w31-drawer-label { margin-top: 48px; }
+.map-root.map-w31 .w31-drawer-mem { padding-top: 24px; }
+.map-root.map-w31 .w31-drawer-mem blockquote { font-size: 18px; line-height: 1.45; }
+.map-root.map-w31 .w31-drawer-mem figcaption { margin-top: 8px; font-size: 15px; }
+.map-root.map-w31 .w31-drawer-case-video { margin-top: 24px; }
+.map-root.map-w31 .w31-drawer-case-title { margin-top: 16px; font-family: var(--map-font-body); font-weight: 700; font-style: normal; letter-spacing: 0; font-size: 18px; line-height: 1.35; }
+.map-root.map-w31 .w31-drawer-case-award { margin-top: 4px; font-weight: 500; font-size: 15px; }
+.map-root.map-w31 .w31-drawer-case-line { margin-top: 10px; font-size: 18px; line-height: 1.45; }

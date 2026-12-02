@@ -63,7 +63,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <p className="w31-drawer-copy">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
         {t.answers.length > 0 && (
           <>
-            <p className="w31-drawer-label">What People Remembered</p>
+            <p className="w31-drawer-label">Collective Memories</p>
             {t.answers.map((a) => (
               <figure key={a.project} className="w31-drawer-mem">
                 <blockquote>“{a.why}”</blockquote>
