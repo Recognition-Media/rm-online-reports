@@ -252,6 +252,7 @@ export const content: MapContent = {
           type: 'video',
           quote: 'There absolutely is that audience feedback loop that does influence things. Luckily, I’ve never put myself in the position where I make something just because I think it will do well.',
           name: 'James Gerde',
+          link: 'https://www.instagram.com/gerdegotit/?hl=en',
           role: 'Artist & Filmmaker',
           length: '00:43',
           src: '/map/w31/video/04-james-gerde.mp4',
