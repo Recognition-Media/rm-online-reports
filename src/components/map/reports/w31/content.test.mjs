@@ -216,7 +216,9 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   assert.equal(s3.headline, 'When we optimize for the same numbers, work begins to look the same.')
   assert.deepEqual(s3.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
   assert.equal(s3.modules[0].paragraphs.length, 3)
-  assert.match(s3.modules[0].paragraphs[1], /Szilveszter Makó faced online criticism/)
+  assert.match(s3.modules[0].paragraphs[1], /\[Szilveszter Makó faced online criticism\]\(https:\/\/www\.instagram\.com\/p\/DfFmqVln-Qv\//)
+  const links = (s) => [...s.matchAll(/\[([^\]]+)\]\(https?:/g)].map((m) => m[1])
+  assert.deepEqual(links(s3.modules[0].paragraphs[0]), ['millennial pause', 'Thought slop', 'CEOs taste-testing their own food', 'mispronounced words'])
   const stat = s3.modules[1]
   assert.equal(stat.big, '27%')
   assert.deepEqual(stat.rows.map((r) => r.value), ['27%', '23%', '17%', '16%', '16%'])
