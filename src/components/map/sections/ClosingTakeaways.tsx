@@ -12,7 +12,7 @@ export function ClosingTakeaways({ t }: { t: NonNullable<MapContent['takeaways']
       <ol className="w31-take-grid">
         {t.items.map((it, i) => (
           <li key={it.headline} style={{ ['--d' as string]: it.color ?? 'var(--w31-ink)' }}>
-            <span className="w31-take-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span className="w31-take-n" aria-hidden="true">{i + 1}</span>
             <h3>{it.headline}</h3>
             <p>{it.line}</p>
           </li>
