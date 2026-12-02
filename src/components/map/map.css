@@ -462,27 +462,40 @@
 /* Edge glows (design team frame): the multicolor brand shape (glow-multi.webp) down both edges, blurred and faded toward
    the page. Each box is the visible slice; the image is pinned to its inner edge and runs off-screen (clipped by the section).
    They sit behind the copy (z-index -1 in the isolated section). */
-.map-root .map-method-glow { position: absolute; z-index: -1; pointer-events: none; filter: blur(18px); }
-.map-root .map-method-glow img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
-.map-root .map-method-glow.is-left {
+.map-root .map-edge-glow { position: absolute; z-index: -1; pointer-events: none; filter: blur(18px); }
+.map-root .map-edge-glow img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
+.map-root .map-edge-glow.is-left {
   left: 0; top: -2%; height: 80%; width: clamp(180px, 21vw, 320px);
   -webkit-mask: linear-gradient(to right, #000 40%, transparent), linear-gradient(to bottom, #000 72%, transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(to right, #000 40%, transparent) intersect, linear-gradient(to bottom, #000 72%, transparent);
 }
-.map-root .map-method-glow.is-left img { right: 0; }
-.map-root .map-method-glow.is-right {
+.map-root .map-edge-glow.is-left img { right: 0; }
+.map-root .map-edge-glow.is-right {
   right: 0; top: 30%; bottom: 2%; width: clamp(150px, 16vw, 250px);
   -webkit-mask: linear-gradient(to left, #000 45%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(to left, #000 45%, transparent) intersect, linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent);
 }
-.map-root .map-method-glow.is-right img { left: 0; }
+.map-root .map-edge-glow.is-right img { left: 0; }
 /* Slide in from the edges as the section comes into view (classes set in Method.tsx). */
-.map-root .map-method.is-glow-waiting .map-method-glow { opacity: 0; }
-.map-root .map-method.is-glow-waiting .map-method-glow.is-left { transform: translateX(-70%); }
-.map-root .map-method.is-glow-waiting .map-method-glow.is-right { transform: translateX(70%); }
-.map-root .map-method.is-glow-in .map-method-glow { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s ease-out; }
-.map-root .map-method.is-glow-in .map-method-glow.is-right { transition-delay: 0.15s; }
-@media (max-width: 700px) { .map-root .map-method-glow.is-left { width: 120px; } .map-root .map-method-glow.is-right { width: 100px; } }
+.map-root .is-glow-waiting .map-edge-glow { opacity: 0; }
+.map-root .is-glow-waiting .map-edge-glow.is-left { transform: translateX(-70%); }
+.map-root .is-glow-waiting .map-edge-glow.is-right { transform: translateX(70%); }
+.map-root .is-glow-in .map-edge-glow { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s ease-out; }
+.map-root .is-glow-in .map-edge-glow.is-right { transition-delay: 0.15s; }
+@media (max-width: 700px) { .map-root .map-edge-glow.is-left { width: 120px; } .map-root .map-edge-glow.is-right { width: 100px; } }
+.map-root .map-glow-host { position: relative; isolation: isolate; overflow-x: clip; }
+/* Flipped: the image's other ends show (yellow/blue left, pink right). */
+.map-root .map-edge-glow.is-left.is-flip img { right: auto; left: 0; }
+.map-root .map-edge-glow.is-right.is-flip img { left: auto; right: 0; }
+/* Part 2 opener (map intro): a shorter section, so the glows span it and fade top and bottom. */
+/* Part 2 opener: narrower glows that stay in the side margins, clear of the headline and copy. */
+.map-root .map-framing-host .map-edge-glow.is-left { width: clamp(90px, 9vw, 150px); }
+.map-root .map-framing-host .map-edge-glow.is-right { width: clamp(80px, 8vw, 130px); }
+/* The framing block paints its own beige; let the host carry it so the glows (z -1) show at the edges. */
+.map-root .map-framing-host { background: var(--map-ground); }
+.map-root .map-framing-host .map-framing { background: transparent; }
+.map-root .map-framing-host .map-edge-glow.is-left { top: 0; height: 100%; -webkit-mask: linear-gradient(to right, #000 40%, transparent), linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, #000 40%, transparent) intersect, linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); }
+.map-root .map-framing-host .map-edge-glow.is-right { top: 15%; bottom: 0; height: auto; -webkit-mask: linear-gradient(to left, #000 45%, transparent), linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to left, #000 45%, transparent) intersect, linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); }
 .map-root .map-method-head { margin: 0 auto; max-width: 1200px; text-align: center; font-weight: 400; }
 .map-root .map-method-gt { display: block; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; }
 .map-root .map-method-open { display: block; margin-top: 0.12em; font-family: var(--map-font-display-open); text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(40px, 6.6vw, 100px); line-height: 1; }
@@ -535,7 +548,7 @@
 /* Framing before the map (Lovie Winner Experience pattern): a compact intro sitting right on top of the map —
    headline left, short explainer + Explore lines right — so the intro and the map share one screen. */
 .map-root .map-framing {
-  max-width: 1240px; margin: 0 auto; padding: clamp(56px, 8vh, 80px) 16px 0; box-sizing: border-box;
+  max-width: 1240px; margin: 0 auto; padding: clamp(120px, 16vh, 160px) 16px 0; box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: end; background: var(--map-ground);
 }
 .map-root .map-framing-headline { margin: 0; text-align: left; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4vw, 60px); line-height: 1.02; text-wrap: balance; }
@@ -637,3 +650,4 @@
 .map-root.is-entered .map-stop.is-finale { top: 72px; bottom: auto; max-height: calc(100dvh - 96px); overflow-y: auto; }
 .map-root .map-stop.is-finale .map-stop-card { height: auto; }
 .map-root .map-stop.is-finale .map-mod-takeaways h2 { max-width: 24ch; font-size: 52px; }
+@media (max-width: 700px) { .map-root .map-framing-host .map-edge-glow.is-left { width: 40px; } .map-root .map-framing-host .map-edge-glow.is-right { width: 34px; } }
