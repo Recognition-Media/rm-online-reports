@@ -354,7 +354,7 @@ export const content: MapContent = {
             },
             {
               type: 'video',
-              quote: 'The algorithm is people… they will remember how you made them feel.',
+              quote: 'The algorithm is people… and you have to treat them with respect and love. People’s attention is people’s attention regardless of where it’s being spent… and they will remember how you made them feel.',
               name: 'Max Zavidow',
               role: 'Creator',
               length: '00:43',
