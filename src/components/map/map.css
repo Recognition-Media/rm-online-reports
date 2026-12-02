@@ -488,14 +488,6 @@
 .map-root .map-edge-glow.is-left.is-flip img { right: auto; left: 0; }
 .map-root .map-edge-glow.is-right.is-flip img { left: auto; right: 0; }
 /* Part 2 opener (map intro): a shorter section, so the glows span it and fade top and bottom. */
-/* Part 2 opener: narrower glows that stay in the side margins, clear of the headline and copy. */
-.map-root .map-framing-host .map-edge-glow.is-left { width: clamp(90px, 9vw, 150px); }
-.map-root .map-framing-host .map-edge-glow.is-right { width: clamp(80px, 8vw, 130px); }
-/* The framing block paints its own beige; let the host carry it so the glows (z -1) show at the edges. */
-.map-root .map-framing-host { background: var(--map-ground); }
-.map-root .map-framing-host .map-framing { background: transparent; }
-.map-root .map-framing-host .map-edge-glow.is-left { top: 0; height: 100%; -webkit-mask: linear-gradient(to right, #000 40%, transparent), linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to right, #000 40%, transparent) intersect, linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); }
-.map-root .map-framing-host .map-edge-glow.is-right { top: 15%; bottom: 0; height: auto; -webkit-mask: linear-gradient(to left, #000 45%, transparent), linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(to left, #000 45%, transparent) intersect, linear-gradient(to bottom, transparent, #000 25%, #000 60%, transparent); }
 .map-root .map-method-head { margin: 0 auto; max-width: 1200px; text-align: center; font-weight: 400; }
 .map-root .map-method-gt { display: block; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; }
 .map-root .map-method-open { display: block; margin-top: 0.12em; font-family: var(--map-font-display-open); text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(40px, 6.6vw, 100px); line-height: 1; }
@@ -650,4 +642,3 @@
 .map-root.is-entered .map-stop.is-finale { top: 72px; bottom: auto; max-height: calc(100dvh - 96px); overflow-y: auto; }
 .map-root .map-stop.is-finale .map-stop-card { height: auto; }
 .map-root .map-stop.is-finale .map-mod-takeaways h2 { max-width: 24ch; font-size: 52px; }
-@media (max-width: 700px) { .map-root .map-framing-host .map-edge-glow.is-left { width: 40px; } .map-root .map-framing-host .map-edge-glow.is-right { width: 34px; } }
