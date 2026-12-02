@@ -347,7 +347,7 @@
 .map-root.map-w31 .w31-sec-frame { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--w31-yellow), var(--w31-orange) 45%, var(--w31-pink)); }
 .map-root.map-w31 .w31-sec-frame.is-square { aspect-ratio: 1; }
 .map-root.map-w31 .w31-sec-frame.is-wide { aspect-ratio: 16 / 9; }
-.map-root.map-w31 .w31-sec-frame video, .map-root.map-w31 .w31-sec-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-root.map-w31 .w31-sec-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .map-root.map-w31 .w31-sec-play { position: absolute; left: 16px; bottom: 16px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--w31-ink); color: var(--w31-beige); font-size: 18px; cursor: pointer; }
 .map-root.map-w31 .w31-sec-play[aria-disabled='true'] { cursor: default; }
 .map-root.map-w31 .w31-sec-len { position: absolute; right: 14px; bottom: 16px; padding: 4px 10px; border-radius: 999px; background: var(--w31-beige); font-family: var(--map-font-display); font-size: 16px; pointer-events: none; }
@@ -375,7 +375,7 @@
 .map-root.map-w31 .w31-sec-accent { color: var(--sec); }
 .map-root.map-w31 .w31-sec-by.has-photo { flex-wrap: nowrap; gap: 16px; margin-top: 24px; font-size: 17px; }
 .map-root.map-w31 .w31-sec-by.has-photo::before { display: none; }
-.map-root.map-w31 .w31-sec-photo { flex-shrink: 0; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sec); }
+.map-root.map-w31 .w31-sec-photo { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sec); }
 .map-root.map-w31 .w31-sec-who strong { display: block; font-size: 19px; }
 /* Two quotes side by side: a slightly smaller headshot. */
-.map-root.map-w31 .w31-sec-quotes.is-pair .w31-sec-photo { width: 72px; height: 72px; }
+.map-root.map-w31 .w31-sec-quotes.is-pair .w31-sec-photo { width: 84px; height: 84px; }
