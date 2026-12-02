@@ -41,26 +41,37 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
           {m.quotes.map((q) => <QuoteFigure key={q.text} q={q} />)}
         </div>
       )
-    case 'pair':
-      // Side by side like a quote pair; a video keeps its square player at its usual size, under its quote.
-      return (
+    case 'pair': {
+      // Quotes side by side like a quote pair. A video in the pair stays where a video interview always sits
+      // (square player at the right edge, caption under it); its quote joins the pair, next to it.
+      const video = m.items.find((it) => it.type === 'video')
+      const quotes = (
         <div className="w31-sec-quotes is-pair">
           {m.items.map((it, i) =>
             it.type === 'quote' ? (
               it.quotes.map((q) => <QuoteFigure key={q.text} q={q} />)
             ) : (
-              <figure key={i} className="w31-sec-pair-video">
+              <figure key={i}>
                 <blockquote>“{it.quote}”</blockquote>
-                <Player src={it.src} poster={it.poster} length={it.length} label={it.name} labels={labels} shape="square" />
-                <figcaption className="w31-sec-by">
-                  <strong><Name name={it.name} link={it.link} /></strong>
-                  {it.role && <span>{it.role}</span>}
-                </figcaption>
               </figure>
             ),
           )}
         </div>
       )
+      if (!video || video.type !== 'video') return quotes
+      return (
+        <div className="w31-sec-voice is-duo">
+          {quotes}
+          <figure>
+            <Player src={video.src} poster={video.poster} length={video.length} label={video.name} labels={labels} shape="square" />
+            <figcaption className="w31-sec-by">
+              <strong><Name name={video.name} link={video.link} /></strong>
+              {video.role && <span>{video.role}</span>}
+            </figcaption>
+          </figure>
+        </div>
+      )
+    }
     case 'video':
       return (
         <div className="w31-sec-voice">

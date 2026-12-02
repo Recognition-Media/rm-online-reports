@@ -489,6 +489,7 @@
 .map-root.map-w31 .w31-sec-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 20px; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 16px; text-decoration: none; }
 .map-root.map-w31 .w31-sec-cta:hover { background: var(--sec); color: var(--w31-ink); }
 .map-root.map-w31 .w31-sec-cta:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 3px; }
-/* A video interview inside a pair: its quote at pair size, then the square player at its usual 320px, then the caption. */
-.map-root.map-w31 .w31-sec-pair-video .w31-sec-frame { width: 320px; max-width: 100%; margin-top: 24px; }
-.map-root.map-w31 .w31-sec-pair-video .w31-sec-by { margin-top: 12px; }
+/* Quote pair + video interview: the video keeps its usual spot (320px, right edge, caption under it); the two quotes
+   sit side by side to its left, tops aligned, at pair size. */
+.map-root.map-w31 .w31-sec-voice.is-duo { align-items: start; }
+.map-root.map-w31 .w31-sec-voice.is-duo .w31-sec-quotes.is-pair { gap: 40px; }
