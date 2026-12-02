@@ -377,8 +377,6 @@
 .map-root.map-w31 .w31-sec-by.has-photo::before { display: none; }
 .map-root.map-w31 .w31-sec-photo { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sec); }
 .map-root.map-w31 .w31-sec-who strong { display: block; font-size: 19px; }
-/* Two quotes side by side: a slightly smaller headshot. */
-.map-root.map-w31 .w31-sec-quotes.is-pair .w31-sec-photo { width: 84px; height: 84px; }
 /* Split bar (stat variant 'split'): one row of square brand-color segments sized by share (square like Section 1's
    meter: data is square, labels are pills); a legend row with the same proportions puts each tactic's rank and label under its segment.
    Segments grow in from the left on reveal. Phones: the bar stays, the legend becomes a list with color dots. */

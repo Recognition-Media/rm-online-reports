@@ -33,3 +33,7 @@ test('Meaning and Form are Bold in the map intro explainer (an exception to Medi
 test('theme drawers fill with their theme color and use its contrast ink (art director feedback, option A)', () => {
   assert.match(css, /\.map-panel\.is-color \{[^}]*background:\s*var\(--panel-bg\)[^}]*color:\s*var\(--panel-ink\)/)
 })
+
+test('quote pairs keep the full-size headshot (104px), only the quote text gets smaller', () => {
+  assert.ok(!/\.w31-sec-quotes\.is-pair \.w31-sec-photo \{/.test(css), 'no smaller photo rule for pairs')
+})
