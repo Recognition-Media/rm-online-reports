@@ -22,6 +22,12 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
           <p className="w31-drawer-pill">{info.name}</p>
           <h2 className="w31-drawer-headline">{info.headline}</h2>
           <p className="w31-drawer-copy">{info.copy}</p>
+          {info.quote && (
+            <figure className="w31-drawer-mem">
+              <blockquote>“{splitBold(info.quote.text).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}”</blockquote>
+              <figcaption>{info.quote.name}</figcaption>
+            </figure>
+          )}
           <p className="w31-drawer-label">{info.listLabel}</p>
           <ol className="w31-drawer-themes">
             {rankPole(summary, pole).map((t) => (
@@ -32,12 +38,6 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
               </li>
             ))}
           </ol>
-          {info.quote && (
-            <figure className="w31-drawer-mem">
-              <blockquote>“{splitBold(info.quote.text).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}”</blockquote>
-              <figcaption>{info.quote.name}</figcaption>
-            </figure>
-          )}
         </div>
       </SidePanel>
     )

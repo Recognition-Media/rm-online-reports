@@ -532,3 +532,5 @@
 @media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-snav { transition: none; } }
 /* Emphasis inside a drawer quote is Medium (Aktiv Grotesk 500), like body-copy emphasis. */
 .map-root.map-w31 .w31-drawer-mem blockquote strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
+/* Meaning/Form drawers: the quote sits between the copy and the "Reasons on this side" list. */
+.map-root.map-w31 .w31-drawer-copy + .w31-drawer-mem { margin-top: 32px; padding-top: 0; }
