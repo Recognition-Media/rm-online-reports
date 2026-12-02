@@ -173,11 +173,10 @@ export const content: MapContent = {
           type: 'quote',
           quotes: [
             {
-              text: 'There’s more to good work than views, but a high number of views is a reflection of work effectiveness. Craft and effectiveness are not two sides of the same coin anymore.',
-              name: 'Matheus Faustino',
-              link: 'https://www.linkedin.com/in/mfaustino/',
-              role: 'Creative Director, Monks',
-              photo: '/map/w31/sections/matheus-faustino.jpg',
+              text: 'Reach tells you something was served and engagement tells you it was tapped, but neither tells you it was worth the minute it cost someone… Work chasing a formula is built to be seen, and it usually is, because it borrows a structure the audience already recognizes.',
+              name: 'Jared Carneson',
+              role: 'Global Head of Social, Creator and Partnership Marketing, Adobe',
+              photo: '/map/w31/sections/jared-carneson.jpg',
             },
           ],
         },

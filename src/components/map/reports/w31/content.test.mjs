@@ -202,9 +202,10 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
   assert.equal(stat.big, '57%')
   assert.equal(stat.question, 'Have you stopped treating a high number of views or likes as evidence that work is good or effective?')
   const q = s2.modules[2].quotes[0]
-  assert.equal(q.name, 'Matheus Faustino')
-  assert.equal(q.link, 'https://www.linkedin.com/in/mfaustino/')
-  assert.equal(q.photo, '/map/w31/sections/matheus-faustino.jpg')
+  assert.equal(q.name, 'Jared Carneson')
+  assert.equal(q.role, 'Global Head of Social, Creator and Partnership Marketing, Adobe')
+  assert.equal(q.photo, '/map/w31/sections/jared-carneson.jpg')
+  assert.match(q.text, /^Reach tells you something was served/)
 })
 
 test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and Nicolle Lopez with headshot', () => {
