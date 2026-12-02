@@ -175,6 +175,7 @@ export const content: MapContent = {
             {
               text: 'Reach tells you something was served and engagement tells you it was tapped, but neither tells you it was worth the minute it cost someone… Work chasing a formula is built to be seen, and it usually is, because it borrows a structure the audience already recognizes.',
               name: 'Jared Carneson',
+              link: 'https://www.linkedin.com/in/jaredcarneson',
               role: 'Global Head of Social, Creator and Partnership Marketing, Adobe',
               photo: '/map/w31/sections/jared-carneson.jpg',
             },
