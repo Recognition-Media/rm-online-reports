@@ -261,7 +261,7 @@ export const content: MapContent = {
         },
         {
           type: 'video',
-          quote: 'It’s the mere exposure effect. It’s when you are encountered in several places that also can develop or have the same meaning inherently. It gets more processed in a way that encodes, because you’re able to be present in moments where they need you.',
+          quote: 'It’s the mere exposure effect. It’s when you are encountered in several places that also can develop or have the same meaning inherently.',
           name: 'Lea Karam',
           link: 'https://uk.linkedin.com/in/lea-karam',
           role: 'Founder & CEO, Mindscope',
