@@ -201,8 +201,12 @@ export const content: MapContent = {
         {
           type: 'quote',
           quotes: [
-            { text: 'The more brands copy each other, the more the algorithm builds a social manager echo chamber. We’re all talking to each other, babes.', name: 'Nicolle Lopez', role: 'Director of Brand Social, Amtrak' },
-            { text: 'The endless replication of whatever just worked… the same creator formats, hooks, visual language and increasingly the same AI aesthetic. We’ve gotten incredibly good at optimizing for what performs, which can also mean optimizing toward sameness.', name: 'Kaare Wesnaes', role: 'Head of Innovation, Ogilvy' },
+            {
+              text: 'The more brands copy each other, the more the algorithm builds a social manager echo chamber. We’re all talking to each other, babes.',
+              name: 'Nicolle Lopez',
+              role: 'Director of Brand Social, Amtrak',
+              photo: '/map/w31/sections/nicolle-lopez.jpg',
+            },
           ],
         },
       ],

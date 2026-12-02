@@ -209,7 +209,7 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
   assert.equal(q.photo, '/map/w31/sections/matheus-faustino.jpg')
 })
 
-test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and a quote pair', () => {
+test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 ranking, and Nicolle Lopez with headshot', () => {
   const s3 = content.sections[2]
   assert.equal(s3.id, 'optimization')
   assert.equal(s3.pill, '3 · The Era of Optimization-Maxxing')
@@ -224,5 +224,6 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   assert.equal(stat.big, '27%')
   assert.deepEqual(stat.rows.map((r) => r.value), ['27%', '23%', '17%', '16%', '16%'])
   assert.equal(stat.rows[0].detail, 'Slop, AI aesthetics, AI features in everything')
-  assert.deepEqual(s3.modules[2].quotes.map((q) => q.name), ['Nicolle Lopez', 'Kaare Wesnaes'])
+  assert.deepEqual(s3.modules[2].quotes.map((q) => q.name), ['Nicolle Lopez'])
+  assert.equal(s3.modules[2].quotes[0].photo, '/map/w31/sections/nicolle-lopez.jpg')
 })
