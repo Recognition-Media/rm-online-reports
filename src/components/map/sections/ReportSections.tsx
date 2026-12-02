@@ -59,10 +59,14 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
         </div>
       )
       if (!video || video.type !== 'video') return quotes
+      // Staggered (designer, 2026-12-02): the quote runs wide across the top; the video's own quote and the video
+      // step down to the right, the video at its usual size with its caption under it.
+      const lead = m.items.find((it) => it.type === 'quote')
       return (
-        <div className="w31-sec-voice is-duo">
-          {quotes}
-          <figure>
+        <div className="w31-sec-stagger">
+          {lead && lead.type === 'quote' && lead.quotes.map((q) => <QuoteFigure key={q.text} q={q} />)}
+          <blockquote className="w31-sec-stagger-quote">“{video.quote}”</blockquote>
+          <figure className="w31-sec-stagger-video">
             <Player src={video.src} poster={video.poster} length={video.length} label={video.name} labels={labels} shape="square" />
             <figcaption className="w31-sec-by">
               <strong><Name name={video.name} link={video.link} /></strong>

@@ -489,7 +489,15 @@
 .map-root.map-w31 .w31-sec-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 20px; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 16px; text-decoration: none; }
 .map-root.map-w31 .w31-sec-cta:hover { background: var(--sec); color: var(--w31-ink); }
 .map-root.map-w31 .w31-sec-cta:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 3px; }
-/* Quote pair + video interview: the video keeps its usual spot (320px, right edge, caption under it); the two quotes
-   sit side by side to its left, tops aligned, at pair size. */
-.map-root.map-w31 .w31-sec-voice.is-duo { align-items: start; }
-.map-root.map-w31 .w31-sec-voice.is-duo .w31-sec-quotes.is-pair { gap: 40px; }
+/* Quote + video interview, staggered (designer): the quote runs wide across the top; the video's quote and the
+   video (320px, caption under it) step down to the right, the video rising beside the quote's caption. */
+.map-root.map-w31 .w31-sec-stagger { max-width: 1040px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr) 320px; column-gap: 36px; }
+.map-root.map-w31 .w31-sec-stagger > figure:first-child { grid-column: 1 / 3; grid-row: 1; }
+.map-root.map-w31 .w31-sec-stagger > figure:first-child blockquote { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(22px, 2vw, 28px); line-height: 1.12; text-wrap: pretty; }
+.map-root.map-w31 .w31-sec-stagger-quote { grid-column: 2; grid-row: 2; align-self: center; margin-top: 48px !important; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(22px, 2vw, 28px); line-height: 1.12; text-wrap: pretty; }
+.map-root.map-w31 .w31-sec-stagger-video { grid-column: 3; grid-row: 1 / 3; align-self: end; }
+.map-root.map-w31 .w31-sec-stagger-video .w31-sec-by { margin-top: 12px; }
+@media (max-width: 860px) {
+  .map-root.map-w31 .w31-sec-stagger { grid-template-columns: 1fr; row-gap: 32px; }
+  .map-root.map-w31 .w31-sec-stagger > figure:first-child, .map-root.map-w31 .w31-sec-stagger-quote, .map-root.map-w31 .w31-sec-stagger-video { grid-column: 1; grid-row: auto; margin-top: 0 !important; }
+}
