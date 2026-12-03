@@ -493,7 +493,6 @@ export const themes: Theme[] = [
     copy: 'The strongest concepts make their point in an instant. A football pitch turned into a scannable barcode. A furniture brand proudly taking second place to a parent’s arms. One Webby Judge described a memorable idea as “simple but great that could have been killed.”',
     position: { x: 1088, y: 326 },
     answers: [
-      { project: 'decodethevote.com', why: 'The democratization of insight via otherwise invisible data.' },
       { project: 'Kit Kat’s reply to the Outlook outage', why: 'Just smart and spiffy, easy to remember.' },
       { project: 'Columbia’s ‘Expedition Impossible’ flat-earth ad', why: 'Genius idea and one where embracing low production value made sense.' },
     ],
