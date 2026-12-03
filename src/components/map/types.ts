@@ -55,6 +55,8 @@ export interface MapContent {
   sections?: ReportSection[]
   /** Closing section after the map (grid of numbered takeaways). */
   takeaways?: Omit<TakeawaysModule, 'type'>
+  /** Show Takeaways only in local dev (`npm run dev`); live and preview builds leave them out (section and nav stop). */
+  takeawaysLocalOnly?: boolean
   /** Closing block after Takeaways: about the awards, the entry deadline and an Enter button. Copy supports **bold** and [link](url). */
   about?: { heading: string; paragraphs: RichParas; deadline?: RichText; cta: { label: string; href: string } }
   /** Credits page after About (Anthem/Telly pattern): labeled groups of people. A name links out when `url` is set. */

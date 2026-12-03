@@ -127,6 +127,8 @@ export const content: MapContent = {
       },
     ],
   },
+  // Hidden on the live site for now (Jordana, 2026-12-03); still shows locally with `npm run dev`.
+  takeawaysLocalOnly: true,
   // Closing section after the map. From the narrative spine (Takeaways).
   takeaways: {
     title: 'Memorable Work Takes Many Forms',
