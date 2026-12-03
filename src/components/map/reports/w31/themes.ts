@@ -305,12 +305,21 @@ export const themes: Theme[] = [
     color: 'var(--w31-green)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(37% 2%, 72% 20%, 87% 46%, 81% 88%, 63% 91%, 30% 91%, 14% 55%, 17% 33%)',
-    line: "Catchy, quotable, memeable.",
+    line: 'The quotable and memeable.',
+    copy: 'Stickiness is what lets work take on a life of its own. Sticky work gives audiences something to remix and make their own. Humor is the usual meaning behind a sticky moment: 18 of these answers pair with it.',
     position: { x: 776, y: 581 },
     answers: [
-      { project: "Drake the musical", why: "Sooo catchy can't stop singing it" },
-      { project: "The viral Puerto Rico song", why: "It was catchy, fun, and it was everywhere" },
+      { project: 'The Coldplay kiss cam', why: 'It’s a pretty extraordinary example of how little control any of us have over what becomes culture online.', by: 'David Corns, CMO, Turo' },
+      { project: 'The Dr Pepper jingle', why: 'Catchy, I hear it every time I see a Dr Pepper somewhere.' },
+      { project: 'Nicole Kidman’s AMC ads', why: 'Repetition.' },
     ],
+    caseStudy: {
+      title: 'The Intern by InStyle',
+      line: 'InStyle turned its intern into a recurring bit, building a short-form series around a personality audiences could quote and come back to. As one attendee put it, the videos were “funny, short, repeatable.”',
+      // Share-tracking parameters stripped from the TikTok link.
+      href: 'https://www.tiktok.com/@/video/7535489200817245470',
+      poster: '/map/w31/cases/stickiness-instyle-intern.jpg',
+    },
   },
   {
     id: 'craft',

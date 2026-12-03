@@ -177,3 +177,13 @@ test('Recognition drawer (Map Copy): why it works, two memories, IKEA Proudly Se
   assert.equal(r.caseStudy.title, 'Al-Futtaim IKEA: Proudly Second Best by David and Ingo')
   assert.match(r.caseStudy.href, /^https:\/\/www\.ikea\.com\//)
 })
+
+test('Stickiness drawer (Map Copy): new line, three memories, InStyle The Intern case study (links to TikTok)', async () => {
+  const { themes } = await import('./themes.ts')
+  const s = themes.find((x) => x.id === 'stickiness')
+  assert.equal(s.line, 'The quotable and memeable.')
+  assert.deepEqual(s.answers.map((a) => a.project), ['The Coldplay kiss cam', 'The Dr Pepper jingle', 'Nicole Kidman’s AMC ads'])
+  assert.equal(s.answers[0].by, 'David Corns, CMO, Turo')
+  assert.equal(s.caseStudy.title, 'The Intern by InStyle')
+  assert.match(s.caseStudy.href, /^https:\/\/www\.tiktok\.com\/@\/video\/7535489200817245470$/)
+})
