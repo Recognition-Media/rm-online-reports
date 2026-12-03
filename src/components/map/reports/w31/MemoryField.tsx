@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { CenterProps } from '../../types'
 import { CANVAS, placeThemesInFamily } from './themeMath'
 import { families, fieldZoom, summary } from './summary'
+import { PREVIEW_THEME_ID } from './drawerNav'
+import { PreviewCard } from './PreviewCard'
 
 /** Theme blob size factor (default 330; enlarged with the clouds on 2026-12-01). */
 const THEME_SIZE_K = 420
@@ -13,8 +16,20 @@ const THEME_GROW = 1.42
 export function MemoryField({ selectedId, onSelect }: CenterProps) {
   // Shape under the pointer (or keyboard focus): shows a preview of its memories.
   const [hoverId, setHoverId] = useState<string | null>(null)
+  // The map opens previewing Humor (Steve's feedback, 2026-12-03). The preview ends for good once the reader
+  // opens anything or points at another shape.
+  const [peek, setPeek] = useState(true)
+  if (peek && selectedId !== null) setPeek(false)
+  const showPeek = peek && selectedId === null
+  // On phones the card sits under the map (the map is too small to hold it), so it's rendered into the map section.
+  const [mapSection, setMapSection] = useState<HTMLElement | null>(null)
+  const fieldRef = useCallback((el: HTMLDivElement | null) => setMapSection(el?.closest<HTMLElement>('#map') ?? null), [])
+  const peekTheme = summary.themes.find((t) => t.id === PREVIEW_THEME_ID)
+  const peekFamily = families.find((f) => f.themes.some((t) => t.id === PREVIEW_THEME_ID))
+  const peekPlace = peekFamily && placeThemesInFamily(peekFamily, THEME_SIZE_K, THEME_GROW).find((x) => x.theme.id === PREVIEW_THEME_ID)
+  const openPeek = () => onSelect(PREVIEW_THEME_ID)
   return (
-    <div className="w31-field" style={{ transform: `scale(${fieldZoom})` }}>
+    <div ref={fieldRef} className={`w31-field${showPeek ? ' has-peek' : ''}`} style={{ transform: `scale(${fieldZoom})` }}>
       {/* Faint color washes behind each side */}
       <div className="w31-wash w31-wash-meaning" aria-hidden="true" />
       <div className="w31-wash w31-wash-form" aria-hidden="true" />
@@ -54,7 +69,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                 <button
                   key={t.id}
                   type="button"
-                  className={`w31-blob w31-blob-in-family${dimmed ? ' is-dimmed' : ''}${selectedId === t.id ? ' is-selected' : ''}`}
+                  className={`w31-blob w31-blob-in-family${dimmed ? ' is-dimmed' : ''}${selectedId === t.id ? ' is-selected' : ''}${t.id === PREVIEW_THEME_ID ? ' is-peek' : ''}`}
                   style={{
                     left: f.r + dx - size / 2,
                     top: f.r + dy - size / 2,
@@ -67,7 +82,10 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                     ['--float-y' as string]: `${i % 2 ? 6 : -6}px`,
                   }}
                   onClick={() => onSelect(selectedId === t.id ? null : t.id)}
-                  onMouseEnter={() => setHoverId(t.id)}
+                  onMouseEnter={() => {
+                    setHoverId(t.id)
+                    if (t.id !== PREVIEW_THEME_ID) setPeek(false)
+                  }}
                   onMouseLeave={() => setHoverId((h) => (h === t.id ? null : h))}
                   onFocus={() => setHoverId(t.id)}
                   onBlur={() => setHoverId((h) => (h === t.id ? null : h))}
@@ -92,7 +110,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
               return (
                 <span
                   key={`${t.id}-label`}
-                  className={`w31-blob-label${dimmed ? ' is-dimmed' : ''}`}
+                  className={`w31-blob-label${dimmed ? ' is-dimmed' : ''}${t.id === PREVIEW_THEME_ID ? ' is-peek' : ''}`}
                   aria-hidden="true"
                   style={{
                     left: f.r + dx - size / 2,
@@ -113,6 +131,23 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
           </div>
         )
       })}
+
+      {showPeek && peekTheme && peekFamily && peekPlace && (
+        <>
+          {/* Desktop: in the open space just right of the divider, level with the top of Humor. Unzoomed so it reads at its true size. */}
+          <PreviewCard
+            theme={peekTheme}
+            onOpen={openPeek}
+            className="is-desk"
+            style={{
+              left: CANVAS.divider + 18 / fieldZoom,
+              top: peekFamily.y + peekPlace.dy - peekPlace.size / 2 - 28 / fieldZoom,
+              ['--peek-unzoom' as string]: 1 / fieldZoom,
+            }}
+          />
+          {mapSection && createPortal(<PreviewCard theme={peekTheme} onOpen={openPeek} className="is-mob" />, mapSection)}
+        </>
+      )}
     </div>
   )
 }

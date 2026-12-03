@@ -636,3 +636,32 @@
 .map-root.map-w31 a.w31-drawer-case-video { display: block; text-decoration: none; }
 /* Watch/Visit pill reads on dark stills too (Severance): a thin beige ring around the black pill. */
 .map-root.map-w31 .w31-drawer-case-play { box-shadow: 0 0 0 2px var(--w31-beige), 0 4px 14px rgba(0, 0, 0, 0.3); }
+
+/* ---------- Into the map (Steve, 2026-12-03) ---------- */
+/* Preview: the map opens with Humor picked out and a small card in its color; the rest of the map steps back. */
+.map-root.map-w31 .w31-field.has-peek .w31-blob:not(.is-peek),
+.map-root.map-w31 .w31-field.has-peek .w31-blob-label:not(.is-peek) { opacity: 0.45; }
+.map-root.map-w31 .w31-field.has-peek .w31-blob.is-peek { transform: scale(1.06); }
+.map-root.map-w31 .w31-peek { z-index: 6; box-sizing: border-box; padding: 20px 22px 18px; background: var(--peek-bg); color: var(--peek-ink); text-align: left; }
+.map-root.map-w31 .w31-peek.is-desk { position: absolute; width: 290px; transform: scale(var(--peek-unzoom, 1)); transform-origin: top left; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+.map-root.map-w31 .w31-peek.is-mob { display: none; margin: 8px 16px 32px; }
+@media (max-width: 860px) {
+  .map-root.map-w31 .w31-peek.is-desk { display: none; }
+  .map-root.map-w31 .w31-peek.is-mob { display: block; }
+}
+.map-root.map-w31 .w31-peek-pill { display: inline-block; margin: 0 0 12px; padding: 5px 14px; border-radius: 999px; background: var(--w31-beige); color: var(--w31-ink);
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 15px; }
+.map-root.map-w31 .w31-peek-headline { margin: 0 0 14px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 30px; line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-peek-mem { margin: 0 0 16px; }
+.map-root.map-w31 .w31-peek-mem blockquote { margin: 0; font-family: var(--map-font-body); font-size: 16px; line-height: 1.4; }
+.map-root.map-w31 .w31-peek-mem figcaption { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 14px; }
+.map-root.map-w31 .w31-peek-mem figcaption::before { content: ''; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.map-root.map-w31 .w31-peek-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.map-root.map-w31 .w31-peek-count { font-family: var(--map-font-body); font-size: 13px; white-space: nowrap; }
+.map-root.map-w31 .w31-peek-open { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-body); font-weight: 700; font-size: 14px; white-space: nowrap; cursor: pointer; }
+/* Previous / next at the foot of every theme drawer. */
+.map-root.map-w31 .w31-drawer-steps { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1.5px solid currentColor; }
+.map-root.map-w31 .w31-drawer-step { padding: 9px 18px; border-radius: 999px; font-family: var(--map-font-body); font-weight: 700; font-size: 14px; cursor: pointer; }
+.map-root.map-w31 .w31-drawer-step.is-prev { border: 1.5px solid currentColor; background: none; color: inherit; }
+.map-root.map-w31 .w31-drawer-step.is-next { border: 1.5px solid var(--w31-ink); background: var(--w31-ink); color: var(--w31-beige); }
+.map-root.map-w31 .w31-peek-open:focus-visible, .map-root.map-w31 .w31-drawer-step:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

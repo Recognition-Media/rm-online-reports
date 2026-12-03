@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type MouseEvent } from 'react'
 import { assetPath } from '@/lib/assetPath'
 
 import type { PanelProps } from '../../types'
@@ -10,6 +10,7 @@ import { poleCopy } from './content'
 import { rankPole, type CaseStudy, type Pole, type Theme } from './themeMath'
 import { splitBold } from '../../sections/inline'
 import { groupByProject } from './memoryGroups'
+import { drawerNeighbors } from './drawerNav'
 
 /**
  * Drawers, in the report's type system (2026-12-01): GT pill + GT headline, Aktiv copy,
@@ -83,8 +84,31 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <p className="w31-drawer-copy is-after-label">{t.copy ? splitBold(t.copy).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text)) : '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
         {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
         {SHOW_ALL_MEMORIES && t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} />}
+        <DrawerSteps id={t.id} onSelect={onSelect} />
       </div>
     </SidePanel>
+  )
+}
+
+/** Previous / next theme at the foot of every theme drawer, so readers can move through all 18 without going back to the map. */
+function DrawerSteps({ id, onSelect }: { id: string; onSelect: (id: string) => void }) {
+  const n = drawerNeighbors(id)
+  if (!n) return null
+  const name = (x: string) => summary.themes.find((t) => t.id === x)?.name ?? x
+  const go = (e: MouseEvent<HTMLButtonElement>, to: string) => {
+    // The drawer stays open and swaps its content, so start the next theme at its top.
+    e.currentTarget.closest('.map-panel')?.scrollTo({ top: 0 })
+    onSelect(to)
+  }
+  return (
+    <nav className="w31-drawer-steps" aria-label="More themes">
+      <button type="button" className="w31-drawer-step is-prev" onClick={(e) => go(e, n.prev)}>
+        ← {name(n.prev)}
+      </button>
+      <button type="button" className="w31-drawer-step is-next" onClick={(e) => go(e, n.next)}>
+        {name(n.next)} →
+      </button>
+    </nav>
   )
 }
 
