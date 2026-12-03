@@ -15,6 +15,9 @@ import { groupByProject } from './memoryGroups'
  * Drawers, in the report's type system (2026-12-01): GT pill + GT headline, Aktiv copy,
  * Terminal caps section label, memories as quote + dot caption. No percentages (Nick's feedback).
  */
+/** Full memory lists are parked until every theme's export is in (Jordana, 2026-12-02); the Craft and Emotion lists stay in themes.ts. */
+const SHOW_ALL_MEMORIES = false
+
 export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
   if (id.startsWith('pole:')) {
     const pole = id.slice(5) as Pole
@@ -79,7 +82,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <p className="w31-drawer-label">Why It Works</p>
         <p className="w31-drawer-copy is-after-label">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
         {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
-        {t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} />}
+        {SHOW_ALL_MEMORIES && t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} />}
       </div>
     </SidePanel>
   )
