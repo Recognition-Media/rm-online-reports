@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { Report } from '@/sanity/types'
 import { AnalyticsScripts } from '@/components/AnalyticsScripts'
 import { getMapReport } from './reports'
@@ -8,6 +8,7 @@ import { Landing } from './Landing'
 import { TopBar } from './TopBar'
 import { Ticker } from './Ticker'
 import { PinnedTicker } from './sections/PinnedTicker'
+import { GateWall } from './sections/GateWall'
 import { MapStage } from './MapStage'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
@@ -52,27 +53,47 @@ export function ReportView({ report }: { report: Report }) {
   // A ticker item picked before the report is on the page (from the landing): opened once the reader is in.
   const [pendingTheme, setPendingTheme] = useState<string | null>(null)
 
+  // Teaser gate (2026-12-03): everyone gets in; without access the report stops at a wall before `freeUntil`
+  // (Section 1), and the sign-up form pops up there once. Jumping past the wall (ticker, nav) opens the form first.
+  const freeUntil = config.content.gate.freeUntil
+  const teaser = Boolean(freeUntil)
+  const locked = teaser && !hasAccess
+  const [pendingTarget, setPendingTarget] = useState<string | null>(null)
+  const openGate = useCallback(() => setShowGate(true), [])
+
+
   // Once in, scroll down to the opening question (the landing stays above it, so readers can scroll back up),
   // or, if they came in by tapping a ticker item, open that item's drawer on the map.
   useEffect(() => {
     if (!entered) return
     if (!pendingTheme) {
-      document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
+      if (!pendingTarget) document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
       return
     }
+    if (!hasAccess) return
     const t = window.setTimeout(() => {
       setSelectedId(pendingTheme)
       setPendingTheme(null)
     }, 300)
     return () => window.clearTimeout(t)
-  }, [entered, pendingTheme])
+  }, [entered, pendingTheme, hasAccess]) // eslint-disable-line react-hooks/exhaustive-deps -- pendingTarget only matters at entry
 
-  // Ticker items open the drawer where that memory lives (Steve, 2026-12-03). From the landing, a new reader signs up first.
+  // After signing up from a jump (a nav section), go where the reader was headed.
+  useEffect(() => {
+    if (!hasAccess || !pendingTarget) return
+    const t = window.setTimeout(() => {
+      document.getElementById(pendingTarget)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setPendingTarget(null)
+    }, 300)
+    return () => window.clearTimeout(t)
+  }, [hasAccess, pendingTarget])
+
+  // Ticker items open the drawer where that memory lives (Steve, 2026-12-03). A reader without access signs up first.
   const pickTheme = (theme: string) => {
-    if (entered) return setSelectedId(theme)
+    if (entered && hasAccess) return setSelectedId(theme)
     setPendingTheme(theme)
-    if (hasAccess) setEntered(true)
-    else setShowGate(true)
+    if (!entered && (hasAccess || teaser)) setEntered(true)
+    if (!hasAccess) setShowGate(true)
   }
 
   // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom) or the default (a strip above the map).
@@ -90,7 +111,7 @@ export function ReportView({ report }: { report: Report }) {
         <Landing
           content={config.content}
           onExplore={() => {
-            if (!hasAccess) setShowGate(true)
+            if (!hasAccess && !teaser) setShowGate(true)
             else if (entered) document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
             else setEntered(true)
           }}
@@ -102,15 +123,29 @@ export function ReportView({ report }: { report: Report }) {
             {/* Context first (thesis, how we answered, how to read the field), then the map. */}
             <Question s={config.content.intro.question} />
             <Method s={config.content.intro.method} />
-            {config.content.sections && <ReportSections sections={config.content.sections} labels={config.content.labels} />}
-            <FieldFraming f={config.content.intro.framing} />
-            {tickerMode === 'map' && <Ticker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} className="is-inline" />}
-            <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
-            <FieldPill text={config.content.intro.framing.pill} />
-            {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}
-            {config.content.about && <AboutAwards about={config.content.about} logo={config.content.logoOnDark.src} footer={!config.content.credits} />}
-            {config.content.credits && <Credits credits={config.content.credits} />}
-            <SectionNav content={config.content} hidden={selectedId !== null} />
+            {locked ? (
+              <GateWall next={config.content.sections?.find((x) => x.id === freeUntil)} label={config.content.gate.keepReading ?? 'Sign up to keep reading'} onReach={openGate} onOpen={openGate} />
+            ) : (
+              <>
+                {config.content.sections && <ReportSections sections={config.content.sections} labels={config.content.labels} />}
+                <FieldFraming f={config.content.intro.framing} />
+                {tickerMode === 'map' && <Ticker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} className="is-inline" />}
+                <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
+                <FieldPill text={config.content.intro.framing.pill} />
+                {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}
+                {config.content.about && <AboutAwards about={config.content.about} logo={config.content.logoOnDark.src} footer={!config.content.credits} />}
+                {config.content.credits && <Credits credits={config.content.credits} />}
+              </>
+            )}
+            <SectionNav
+              content={config.content}
+              hidden={selectedId !== null || showGate}
+              onMissing={(target) => {
+                // A section past the teaser wall: sign up first, then go there.
+                setPendingTarget(target)
+                setShowGate(true)
+              }}
+            />
             {tickerMode === 'pinned' && <PinnedTicker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} hidden={selectedId !== null} />}
           </>
         )}
@@ -122,6 +157,7 @@ export function ReportView({ report }: { report: Report }) {
             onClose={() => {
               setShowGate(false)
               setPendingTheme(null)
+              setPendingTarget(null)
             }}
             onComplete={() => {
               grantAccess()

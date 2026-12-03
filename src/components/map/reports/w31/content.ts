@@ -37,6 +37,9 @@ export const content: MapContent = {
     title: 'Get By Popular Demand',
     subhead: "What people remembered from this year's Internet, why, and what Webby Judges think makes work last.",
     submit: 'See What Stuck',
+    // Teaser gate (2026-12-03): the opener and Collective Memories are free; the form pops up as Section 1 begins.
+    freeUntil: 'attention',
+    keepReading: 'Sign up to keep reading',
   },
   // Context after sign-up, before the map. Copy from the narrative spine.
   intro: {

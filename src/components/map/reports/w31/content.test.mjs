@@ -397,3 +397,9 @@ test('every ticker item opens the drawer where that memory lives; Subway Takes i
   assert.equal(gta.theme, 'novelty')
   assert.ok(themes.find((t) => t.id === 'novelty').answers.some((a) => /GTA 6/.test(a.project)))
 })
+
+test('teaser gate: the report is free up to Section 1, then a wall with a "keep reading" button (2026-12-03)', () => {
+  assert.equal(content.gate.keepReading, 'Sign up to keep reading')
+  assert.equal(content.gate.freeUntil, 'attention')
+  assert.ok(content.sections.some((s) => s.id === content.gate.freeUntil))
+})

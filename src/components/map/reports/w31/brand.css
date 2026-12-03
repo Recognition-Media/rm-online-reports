@@ -815,3 +815,13 @@
   .map-root.map-w31.has-pinned-ticker .w31-snav { bottom: calc(44px + 12px + env(safe-area-inset-bottom, 0px)); }
   .map-root.map-w31.has-pinned-ticker .map-field-pill { bottom: calc(44px + 10px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* ---------- Teaser gate wall (2026-12-03) ---------- */
+/* The next section's pill + headline fade out under a beige gradient; the button reopens the sign-up form. */
+.map-root.map-w31 .w31-gate-wall { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(72px, 10vh, 110px) 16px clamp(96px, 14vh, 140px); display: grid; justify-items: center; }
+.map-root.map-w31 .w31-gate-wall-preview { width: 100%; max-width: 840px; display: grid; gap: 20px; pointer-events: none; user-select: none; }
+.map-root.map-w31 .w31-gate-wall-preview h2 { margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-gate-wall-preview .w31-sec-pill { justify-self: start; }
+.map-root.map-w31 .w31-gate-wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--map-ground) 0%, transparent) 0%, color-mix(in srgb, var(--map-ground) 70%, transparent) 45%, var(--map-ground) 75%); }
+.map-root.map-w31 .w31-gate-wall-btn { position: relative; z-index: 1; margin-top: -24px; padding: 16px 30px; border: 0; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 19px; cursor: pointer; }
+.map-root.map-w31 .w31-gate-wall-btn:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 4px; }

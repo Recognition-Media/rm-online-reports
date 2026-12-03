@@ -30,7 +30,7 @@ function buildModule(m: SectionModule, i: number, kit: RichKit): ModuleCopy {
 export function buildContentCopy(c: MapContent, kit: RichKit): Omit<MapCopy, 'themes' | 'poles'> {
   return {
     landing: { headline: c.landing.headline, subtitle: c.landing.subtitle, cta: c.landing.cta, navLabels: c.landing.nav.map((n, i) => ({ _key: k(i), label: n.label })), tickerLabel: c.tickerLabel, ticker: c.ticker.map((t, i) => ({ _key: k(i), text: t.text })) },
-    gate: { ...c.gate },
+    gate: { title: c.gate.title, subhead: c.gate.subhead, submit: c.gate.submit, ...(c.gate.keepReading ? { keepReading: c.gate.keepReading } : {}) },
     question: { lines: c.intro.question.lines.map((l, i) => ({ _key: k(i), text: l.text, ...(l.accent ? { accentWord: l.accent.word } : {}) })), ...(c.intro.question.subhead ? { subhead: c.intro.question.subhead } : {}), ...(c.intro.question.copy ? { copy: kit.toPortable(c.intro.question.copy, 'color', 'p') } : {}) },
     method: {
       headlineLines: c.intro.method.headline.lines, open: c.intro.method.headline.open, circled: c.intro.method.headline.circled,
