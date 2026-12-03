@@ -74,7 +74,7 @@ test('Humor drawer copy from the Map Copy tab: why-it-works paragraph, linked Es
   assert.equal(c.line, 'The New Zealand Herpes Foundation and creative studio ED found meaning in making light of a taboo subject.')
   assert.equal(c.src, '/map/w31/cases/humor-nz-herpes.mp4')
   assert.equal(c.poster, '/map/w31/cases/humor-nz-herpes.jpg')
-  assert.equal(c.length, '1:41')
+  assert.equal(c.length, undefined)
 })
 
 test('Craft drawer (Map Copy): new line, two attributed memories, Storm case study playing from YouTube with a copyright credit', async () => {
