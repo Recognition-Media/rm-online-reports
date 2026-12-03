@@ -143,28 +143,23 @@ test('every trend pop-up has an insight headline (spine), separate from its pill
   assert.equal(plain(content.sections[0].headline), 'It has never been easier to be seen, or harder to be remembered.')
 })
 
-test('Takeaways come from the narrative spine (five), with its lead line', () => {
-  const t = { module: content.takeaways }
-  assert.equal(t.module.title, 'Memorable Work Takes Many Forms')
-  assert.equal(t.module.lead, 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.')
-  assert.deepEqual(t.module.items.map((i) => i.headline), [
-    'Attention matters but being remembered takes more.',
-    'Metrics and feedback help us understand audiences.',
-    'Start with meaning.',
-    'Give meaning a form.',
-    'Listen, learn, and refine.',
+test('Takeaways (2026-12-03): five titles, three points each, lead line kept, shown on desktop and phones', () => {
+  const t = content.takeaways
+  assert.equal(t.title, 'Memorable Work Takes Many Forms')
+  assert.equal(t.lead, 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.')
+  assert.deepEqual(t.items.map((i) => i.headline), [
+    'Attention is Only the Beginning',
+    'Optimization Yields Diminishing Returns',
+    'Protect Space for Original Thinking',
+    'Create Value Beyond the Moment',
+    'Give Meaning a Form That Lasts',
   ])
-  assert.match(t.module.items[4].line, /signals of encoded memory\.$/)
-  assert.ok(t.module.items[2].line.endsWith('Participants found the most meaning in Humor, Feeling, Voice and Insight.'))
-
-})
-
-test('takeaway 3 only names themes/families that are on the map', async () => {
-  const { themes } = await import('./themes.ts')
-  const line = content.takeaways.items[2].line
-  const listed = line.split('meaning in ')[1].replace(/\.$/, '').split(/, | and /)
-  const onMap = new Set([...themes.map((t) => t.name), ...themes.map((t) => t.family), 'Humor'])
-  for (const n of listed) assert.ok(onMap.has(n), `${n} is not on the map`)
+  assert.ok(t.items.every((i) => i.points.length === 3 && i.line === undefined))
+  assert.equal(t.items[0].points[0], 'We have become extraordinarily good at capturing and measuring attention. But getting noticed and being remembered are different creative challenges.')
+  assert.equal(t.items[1].points[0], 'When everyone can see what works, successful creative approaches quickly become interchangeable and lose their impact. AI is accelerating that cycle, making proven formulas easier to replicate.')
+  assert.equal(t.items[4].points[2], 'Meaning is where the magic of creativity lies: in what we notice about the world, what we feel, what we understand, and our ability to connect with others through those insights. Form is how we give that meaning a shape that others can experience and hold onto.')
+  assert.equal(content.takeawaysLocalOnly, undefined)
+  assert.equal(content.takeawaysDesktopOnly, undefined)
 })
 
 test('reader-facing copy uses American spelling (Humor, not Humour)', async () => {

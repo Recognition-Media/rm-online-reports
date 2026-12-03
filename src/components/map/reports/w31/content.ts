@@ -129,20 +129,57 @@ export const content: MapContent = {
       },
     ],
   },
-  // Hidden on the live site for now (Jordana, 2026-12-03); still shows locally with `npm run dev`.
-  takeawaysLocalOnly: true,
-  // Phones never show Takeaways (Jordana, 2026-12-03).
-  takeawaysDesktopOnly: true,
   // Closing section after the map. From the narrative spine (Takeaways).
   takeaways: {
     title: 'Memorable Work Takes Many Forms',
     lead: 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.',
+    // Takeaways from Jordana (2026-12-03): a title and three points each.
     items: [
-      { headline: 'Attention matters but being remembered takes more.', line: 'A view proves the work was shown, not that it stayed; only 9% of judges think it means people will remember.', color: 'var(--w31-pink)' },
-      { headline: 'Metrics and feedback help us understand audiences.', line: 'Optimizing only for attention risks sameness. Creative leaders are tired of formulaic tactics, similar brand voice, and AI for AI’s sake.', color: 'var(--w31-orange)' },
-      { headline: 'Start with meaning.', line: 'Think about what is worth saying and what you want people to take away. Participants found the most meaning in Humor, Feeling, Voice and Insight.', color: 'var(--w31-green)' },
-      { headline: 'Give meaning a form.', line: 'Think through how people will experience that idea—a format, a character, or a ritual are examples, but form alone rarely sticks.', color: 'var(--w31-blue)' },
-      { headline: 'Listen, learn, and refine.', line: 'Measure what your audience does unprompted to learn what sticks. Searching for it by name, sharing it, and leaving comments are signals of encoded memory.', color: 'var(--w31-watermelon)' },
+      {
+        headline: 'Attention is Only the Beginning',
+        color: 'var(--w31-pink)',
+        points: [
+          'We have become extraordinarily good at capturing and measuring attention. But getting noticed and being remembered are different creative challenges.',
+          'Views, likes, and other immediate responses can tell us what broke through, but they tell us less about what will stay with people.',
+          'Be deliberate about what you want to accomplish beyond capturing attention. What do you want people to remember about the work, and why?',
+        ],
+      },
+      {
+        headline: 'Optimization Yields Diminishing Returns',
+        color: 'var(--w31-orange)',
+        points: [
+          'When everyone can see what works, successful creative approaches quickly become interchangeable and lose their impact. AI is accelerating that cycle, making proven formulas easier to replicate.',
+          'The better we collectively get at optimizing what works, the faster what works can lose its impact.',
+          'When looking at successful work, seek out the underlying human insight that made it resonate. Learn from that insight rather than treating the execution as a creative brief.',
+        ],
+      },
+      {
+        headline: 'Protect Space for Original Thinking',
+        color: 'var(--w31-green)',
+        points: [
+          'The Internet has brought audience feedback directly into the creative process, creating unlimited opportunities to experiment and improve.',
+          'Original ideas also require space for reflection and the development of creative conviction.',
+          'Before asking what an audience will respond to, make time to consider what you actually want to say. Draw on your unique point of view.',
+        ],
+      },
+      {
+        headline: 'Create Value Beyond the Moment',
+        color: 'var(--w31-blue)',
+        points: [
+          'Much of the value of attention is realized after the initial encounter. What people remember influences what they seek out, what they choose, and who they return to.',
+          'Look for signals beyond immediate engagement: Are people actively seeking out your work, returning to it, referencing it, or incorporating it into their lives?',
+          'Consider what would give someone a reason to return to your work, or pass it on. Each meaningful encounter is an opportunity to build familiarity, trust, and a deeper relationship with your audience.',
+        ],
+      },
+      {
+        headline: 'Give Meaning a Form That Lasts',
+        color: 'var(--w31-watermelon)',
+        points: [
+          'Memorable work brings together two things: Meaning, something worth remembering, and Form, a way to remember it.',
+          'While form can make an idea more memorable, it rarely works alone: 50% of the memories contributors shared that were categorized under Form also cited a reason the work was meaningful.',
+          'Meaning is where the magic of creativity lies: in what we notice about the world, what we feel, what we understand, and our ability to connect with others through those insights. Form is how we give that meaning a shape that others can experience and hold onto.',
+        ],
+      },
     ],
   },
   // Vertical report sections, read between the intro and the map. Same modules in every section.

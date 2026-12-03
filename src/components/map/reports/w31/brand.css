@@ -731,6 +731,17 @@
 /* A Kicker (bold lead-in) paragraph in any rich text box. */
 .map-root.map-w31 p.is-kicker { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
 
+/* Takeaways as rows (layout A, Jordana 2026-12-03): number + title left, three points right; soft dividers instead of black rules. */
+.map-root.map-w31 .w31-take-rows { max-width: 1100px; margin: 72px auto 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-take-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; padding: 40px 0; }
+.map-root.map-w31 .w31-take-row + .w31-take-row { border-top: 1px solid color-mix(in srgb, var(--w31-ink) 14%, transparent); }
+.map-root.map-w31 .w31-take-title .w31-take-n { margin-bottom: 16px; font-size: 56px; }
+.map-root.map-w31 .w31-take-title h3 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.06; text-wrap: balance; }
+.map-root.map-w31 .w31-take-points { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-take-points li { position: relative; padding-left: 24px; font-family: var(--map-font-body); font-size: 19px; line-height: 1.55; text-wrap: pretty; }
+.map-root.map-w31 .w31-take-points li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 9px; height: 9px; border-radius: 50%; background: var(--d); }
+.map-root.map-w31 .w31-take-line { font-family: var(--map-font-body); font-size: 19px; line-height: 1.55; }
+
 /* Phone-only instruction lines (e.g. "Swipe the map…"): hidden on desktop, shown in the phones block below. */
 .map-root.map-w31 .map-framing-bar li.is-phone-only { display: none; }
 
@@ -758,6 +769,12 @@
   .map-root.map-w31 .map-method-gt { display: inline; font-size: min(52px, calc((100vw - 32px) / 7.6)); line-height: 1.02; }
   .map-root.map-w31 .map-method-gt + .map-method-gt::before { content: ' '; }
   .map-root.map-w31 .map-method-open { margin-top: 0.18em; font-size: min(56px, calc((100vw - 32px) / 6.8)); }
+  /* Takeaways rows stack: title above its points. */
+  .map-root.map-w31 .w31-take-rows { margin-top: 48px; }
+  .map-root.map-w31 .w31-take-row { grid-template-columns: minmax(0, 1fr); row-gap: 18px; padding: 32px 0; }
+  .map-root.map-w31 .w31-take-title .w31-take-n { margin-bottom: 12px; font-size: 44px; }
+  .map-root.map-w31 .w31-take-title h3 { font-size: 26px; }
+  .map-root.map-w31 .w31-take-points li { font-size: 17px; }
   /* Opening copy under the question: 20px on phones (28px on desktop). */
   .map-root.map-w31 .map-question-body p, .map-root.map-w31 .map-question-body .map-question-subhead { font-size: 20px; line-height: 1.5; }
 }

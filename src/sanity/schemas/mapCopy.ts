@@ -20,8 +20,9 @@ const MARKS = {
 }
 /** A body copy box: paragraphs (Enter = new paragraph), Kicker lead-ins, lists. Underline = the report's accent underline. */
 const richBody = (name: string, title: string, extra: Record<string, unknown> = {}) => ({
-  name, title, type: 'array', ...extra,
+  name, title, type: 'array',
   description: 'Underline = the report’s accent underline in the section color (pick a Color to change it). Color without underline colors the text. Kicker = bold lead-in paragraph.',
+  ...extra,
   of: [{ type: 'block', styles: [{ title: 'Paragraph', value: 'normal' }, { title: 'Kicker', value: 'kicker' }], lists: [{ title: 'Bullet', value: 'bullet' }, { title: 'Numbered', value: 'number' }], marks: MARKS }],
 })
 /** A one-line box (headlines, quotes, single lines): no styles or lists. In headlines, Color colors the phrase. */
@@ -78,7 +79,7 @@ export const mapCopyField = {
     list('sections', 'Sections', [s('pill', 'Pill', { description: 'Keep the “N · ” prefix (the bottom navigation reads it).' }), richLine('headline', 'Headline'), list('modules', 'Modules', moduleFields, 'kind')], 'pill'),
     list('poles', 'Meaning / Form drawers', [s('name', 'Name'), t('headline', 'Headline'), richBody('copy', 'Copy'), s('listLabel', 'List label'), richLine('quoteText', 'Quote'), s('quoteName', 'Quote by')], 'name'),
     list('themes', 'Theme drawers', [s('line', 'Headline'), richBody('copy', 'Why It Works'), list('answers', 'Memories', [t('why', 'Memory'), s('project', 'Project'), s('by', 'By (name, title)'), { name: 'link', title: 'Project link', type: 'url' }], 'project'), obj('caseStudy', 'Case study', [s('title', 'Title'), s('award', 'Award'), { name: 'awardHref', title: 'Award link', type: 'url' }, t('line', 'Caption'), s('cta', 'Button label'), { name: 'href', title: 'Link (when there is no video)', type: 'url' }, s('credit', 'Credit')])], 'line'),
-    obj('takeaways', 'Takeaways', [s('title', 'Title'), t('lead', 'Lead'), list('items', 'Takeaways', [s('headline', 'Headline'), t('line', 'Line')], 'headline')]),
+    obj('takeaways', 'Takeaways', [s('title', 'Title'), t('lead', 'Lead'), list('items', 'Takeaways', [s('headline', 'Title'), richBody('points', 'Points', { description: 'One paragraph per point (Enter = new point); each shows as a bullet.' }), t('line', 'Line (older single-line takeaways)')], 'headline')]),
     obj('about', 'About The Webby Awards', [s('heading', 'Heading'), richBody('paragraphs', 'Paragraphs'), richLine('deadline', 'Deadline line'), s('ctaLabel', 'Button label'), { name: 'ctaHref', title: 'Button link', type: 'url' }]),
     obj('credits', 'Credits', [s('heading', 'Heading'), list('groups', 'Groups', [s('label', 'Label'), list('people', 'People', [s('name', 'Name'), s('title', 'Title'), { name: 'url', title: 'LinkedIn', type: 'url' }], 'name', false)], 'label')]),
     obj('labels', 'Small labels', [s('close', 'Close'), s('videoSoon', 'Video coming soon'), s('playVideo', 'Play video'), s('watchVideo', 'Watch video'), s('pauseVideo', 'Pause')]),

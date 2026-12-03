@@ -57,7 +57,7 @@ export interface MapCopy {
   }
   framing?: { headline?: string; explainer?: PortableBlock[]; explore?: { _key: string; label?: string; text?: PortableBlock[]; short?: string }[]; pill?: string }
   sections?: { _key: string; pill?: string; headline?: PortableBlock[]; modules?: ModuleCopy[] }[]
-  takeaways?: { title?: string; lead?: string; items?: { _key: string; headline?: string; line?: string }[] }
+  takeaways?: { title?: string; lead?: string; items?: { _key: string; headline?: string; line?: string; points?: PortableBlock[] }[] }
   about?: { heading?: string; paragraphs?: PortableBlock[]; deadline?: PortableBlock[]; ctaLabel?: string; ctaHref?: string }
   credits?: { heading?: string; groups?: { _key: string; label?: string; people?: { _key: string; name?: string; title?: string; url?: string }[] }[] }
   labels?: { close?: string; videoSoon?: string; playVideo?: string; watchVideo?: string; pauseVideo?: string }
