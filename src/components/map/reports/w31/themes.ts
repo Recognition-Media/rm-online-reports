@@ -411,11 +411,18 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(83% 18%, 92% 53%, 65% 97%, 26% 83%, 10% 58%, 12% 30%, 58% 3%)',
     line: "A story with updates to follow.",
+    copy: 'A story worth following. Recurring characters, daily updates, drama that unfolds over weeks or seasons. People followed sagas, not posts.',
     position: { x: 954, y: 528 },
     answers: [
-      { project: "Oreogate", why: "The music and how the updates rolled out. Plus relatable as an elementary school mom." },
-      { project: "The Kelly Clarkson situation", why: "It's super low stakes and everyday there's a new update" },
+      { project: 'Oreogate', why: 'The music and how the updates rolled out. Plus relatable as an elementary school mom.' },
+      { project: 'Scamanda', why: 'The DRAMA.' },
     ],
+    caseStudy: {
+      title: 'Tough Cookie by Vanity Fair',
+      award: 'Webby Winner, Best Writing, Podcasts',
+      href: 'https://www.vanityfair.com/podcast/tough-cookie-the-wally-famous-amos-story',
+      poster: '/map/w31/cases/narrative-tough-cookie.jpg',
+    },
   },
   {
     id: 'format',
@@ -445,11 +452,18 @@ export const themes: Theme[] = [
     ink: 'var(--w31-beige)',
     shape: 'polygon(41% 11%, 72% 22%, 88% 32%, 96% 63%, 65% 85%, 37% 93%, 7% 63%, 11% 23%)',
     line: "Too big to look away.",
+    copy: 'Spectacle is one of the rarest reasons, and the most literal: people remembered what was “over the top and iconic,” like Madonna in Times Square. But scale cuts both ways. One judge watched lululemon’s Great Wall yoga event go from beautiful to backlash “so quickly.”',
     position: { x: 1046, y: 616 },
     answers: [
-      { project: "Severance at Grand Central", why: "It brought the show to life" },
-      { project: "Arnold Schwarzenegger melting down old robots", why: "It was pure entertainment." },
+      { project: 'Fergie’s concert flip', why: 'Crazy audio and visuals, the surrealism of it.' },
+      { project: 'Arnold Schwarzenegger melting down old robots', why: 'It was pure entertainment.' },
     ],
+    caseStudy: {
+      title: 'Severance S2: The Cube by Apple TV+',
+      award: 'Webby Winner, Experience Marketing',
+      line: 'For Season 2 of Severance, Apple took the fictional world of Lumon Industries out of the show and dropped it into the middle of Grand Central Terminal.',
+      youtube: 'QYVyTvnAsQw',
+    },
   },
   {
     id: 'concept',

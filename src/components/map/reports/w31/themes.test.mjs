@@ -206,3 +206,21 @@ test('Concept drawer (Map Copy): new line, three memories, Field Barcode case st
   assert.equal(c.caseStudy.title, 'Field Barcode by GUT São Paulo')
   assert.equal(c.caseStudy.youtube, '446yzkeQ8Wc')
 })
+
+test('Spectacle drawer (Map Copy): why it works, two memories, Severance The Cube case study (YouTube)', async () => {
+  const { themes } = await import('./themes.ts')
+  const s = themes.find((x) => x.id === 'spectacle')
+  assert.match(s.copy, /^Spectacle is one of the rarest reasons, and the most literal/)
+  assert.deepEqual(s.answers.map((a) => a.project), ['Fergie’s concert flip', 'Arnold Schwarzenegger melting down old robots'])
+  assert.equal(s.caseStudy.title, 'Severance S2: The Cube by Apple TV+')
+  assert.equal(s.caseStudy.youtube, 'QYVyTvnAsQw')
+})
+
+test('Narrative drawer (Map Copy): why it works, two memories, Tough Cookie podcast case study (links out)', async () => {
+  const { themes } = await import('./themes.ts')
+  const n = themes.find((x) => x.id === 'narrative')
+  assert.match(n.copy, /^A story worth following\./)
+  assert.deepEqual(n.answers.map((a) => a.project), ['Oreogate', 'Scamanda'])
+  assert.equal(n.caseStudy.title, 'Tough Cookie by Vanity Fair')
+  assert.equal(n.caseStudy.href, 'https://www.vanityfair.com/podcast/tough-cookie-the-wally-famous-amos-story')
+})
