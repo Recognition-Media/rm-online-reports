@@ -80,3 +80,13 @@ Structural lists (sections, modules, themes, stats, rows, takeaways) are **fixed
 ## Out of scope
 
 Video/poster/image management in the CMS, chart numbers, contributors list (150+), the "share your memory" ending, Novelty case study.
+
+## Addendum (2026-12-03, after first publish): rich text editor
+
+Jordana's review of the published tab: body copy should be ONE box per text area (not a box per paragraph, not a separate "Copy" module for the Section 1 kicker), and formatting should come from a normal editor toolbar instead of `**`, `{{ }}`, `[ ](url)` markers.
+
+- **Rich fields** (Sanity Portable Text) replace the marker strings for: section headlines; section body copy; opening-question copy; Collective Memories intro/outro; map intro explainer and instruction line; About paragraphs and deadline; each theme's Why It Works; Meaning/Form copy and quote. Plain fields (names, roles, labels, links, captions) stay plain.
+- **Toolbar:** style menu Paragraph / Kicker; bold, italic, underline, strikethrough; bullet list, numbered list; link; Color (Section color, Pink, Orange, Yellow, Watermelon, Blue, Light Blue, Green, Forest). Headline fields: one line, no style menu or lists.
+- **On the page:** bold/italic/strikethrough/links as usual; **underline = the report's accent underline** (Medium weight, thick underline in the section color; a picked Color recolors the underline); **Color without underline = colored text** (how headline phrases work today, "Section color" = today's `{{ }}`); **Kicker = the bold lead-in paragraph** (Section 1's "And yet…", which moves from its own Copy module into the body box); lists render in the report's type with brand bullets.
+- **Code fallback stays strings** (with today's markers); one renderer turns both code strings and CMS rich text into the same internal model, so empty CMS fields still fall back.
+- **Re-import:** the published tab's three edits (ticker "grandmother", meter "Harder", and — if Jordana confirms — "Punch the monkey") are carried into code first; the import rebuilds the tab in the new format as a draft; Jordana reviews and publishes.
