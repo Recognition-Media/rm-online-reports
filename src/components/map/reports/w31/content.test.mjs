@@ -141,7 +141,7 @@ test('every trend pop-up has an insight headline (spine), separate from its pill
 
 test('Takeaways come from the narrative spine (five), with its lead line', () => {
   const t = { module: content.takeaways }
-  assert.equal(t.module.title, 'Attention Gets Work Seen. Meaning & Form Make It Memorable')
+  assert.equal(t.module.title, 'Memorable Work Takes Many Forms')
   assert.equal(t.module.lead, 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.')
   assert.deepEqual(t.module.items.map((i) => i.headline), [
     'Attention matters but being remembered takes more.',

@@ -127,7 +127,7 @@ export const content: MapContent = {
   },
   // Closing section after the map. From the narrative spine (Takeaways).
   takeaways: {
-    title: 'Attention Gets Work Seen. Meaning & Form Make It Memorable',
+    title: 'Memorable Work Takes Many Forms',
     lead: 'To make work that is remembered online, lead with meaning, give it a form people can hold, and measure what they do unprompted.',
     items: [
       { headline: 'Attention matters but being remembered takes more.', line: 'A view proves the work was shown, not that it stayed; only 9% of judges think it means people will remember.', color: 'var(--w31-pink)' },
