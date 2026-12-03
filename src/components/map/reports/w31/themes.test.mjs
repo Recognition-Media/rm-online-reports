@@ -80,7 +80,7 @@ test('Humor drawer copy from the Map Copy tab: why-it-works paragraph, linked Es
 test('Craft drawer (Map Copy): new line, two attributed memories, Storm case study playing from YouTube with a copyright credit', async () => {
   const { themes } = await import('./themes.ts')
   const c = themes.find((x) => x.id === 'craft')
-  assert.equal(c.line, 'Made so well, the Internet takes notice.')
+  assert.equal(c.line, 'It was well made.')
   assert.deepEqual(c.answers.map((a) => a.project), ['Yung Lean’s ‘Storm’ music video', 'Coinbase: Your Way Out ad'])
   assert.equal(c.answers[0].by, 'Julijus Rebic, Executive Creative Director, Grabarz & Partner')
   assert.equal(c.answers[1].by, 'Steve Rock, Partner & CCO, Good Kids')
@@ -181,7 +181,7 @@ test('Recognition drawer (Map Copy): why it works, two memories, IKEA Proudly Se
 test('Stickiness drawer (Map Copy): new line, three memories, InStyle The Intern case study (links to TikTok)', async () => {
   const { themes } = await import('./themes.ts')
   const s = themes.find((x) => x.id === 'stickiness')
-  assert.equal(s.line, 'The quotable and memeable.')
+  assert.equal(s.line, 'It was quotable and memeable.')
   assert.deepEqual(s.answers.map((a) => a.project), ['The Coldplay kiss cam', 'The Dr Pepper jingle', 'Nicole Kidman’s AMC ads'])
   assert.equal(s.answers[0].by, 'David Corns, CMO, Turo')
   assert.equal(s.caseStudy.title, 'The Intern by InStyle')
@@ -261,8 +261,33 @@ test('Stakes drawer (Map Copy): why it works, two memories, Zohran for NYC case 
 test('Novelty drawer (Map Copy): new line, why it works, two memories, no case study yet', async () => {
   const { themes } = await import('./themes.ts')
   const n = themes.find((x) => x.id === 'novelty')
-  assert.equal(n.line, 'It is entirely unique and new.')
+  assert.equal(n.line, 'It is entirely unique.')
   assert.match(n.copy, /^An unusual format, an absurd idea or a familiar world/)
   assert.deepEqual(n.answers.map((a) => a.project), ['GTA 6 gameplay special on Netflix', 'Rumpelstiltskin AI reviews'])
   assert.equal(n.caseStudy, undefined)
+})
+
+test('drawer headlines match the list from Jordana (all 18 themes, each ending in a period)', async () => {
+  const { themes } = await import('./themes.ts')
+  const lines = Object.fromEntries(themes.map((t) => [t.name, t.line]))
+  assert.deepEqual(lines, {
+    Humor: 'A laugh is the fastest way in.',
+    Emotion: 'It made me feel something.',
+    Delight: 'Small joys stick in a heavy feed.',
+    Nostalgia: 'It took me back.',
+    Voice: 'A real person with a point of view.',
+    Authorship: 'You can feel who made it.',
+    'Shared Moment': 'Everyone was talking about it.',
+    Recognition: 'I saw myself in it.',
+    Insight: 'It changed how I think.',
+    Stakes: 'It mattered in the real world.',
+    Novelty: 'It is entirely unique.',
+    Concept: 'The idea was crystal clear.',
+    Stickiness: 'It was quotable and memeable.',
+    Participation: 'It let everyone join the fun.',
+    Craft: 'It was well made.',
+    Spectacle: 'It was too big to look away.',
+    Narrative: 'It had a story to follow.',
+    Format: 'The format itself was the hook.',
+  })
 })

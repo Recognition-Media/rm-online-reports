@@ -302,7 +302,7 @@ export const themes: Theme[] = [
     color: 'var(--w31-blue)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(16% 38%, 27% 7%, 79% 10%, 89% 29%, 90% 73%, 67% 97%, 36% 91%, 2% 57%)',
-    line: 'It is entirely unique and new.',
+    line: 'It is entirely unique.',
     copy: 'An unusual format, an absurd idea or a familiar world brought to life in a new way can make work stand out. Participants selected Novelty as the second most common reason work stuck, after humor. But Webby Judges cautioned: novelty can feel “very ‘2 seconds of fame’ today.”',
     position: { x: 786, y: 430 },
     answers: [
@@ -320,7 +320,7 @@ export const themes: Theme[] = [
     color: 'var(--w31-green)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(37% 2%, 72% 20%, 87% 46%, 81% 88%, 63% 91%, 30% 91%, 14% 55%, 17% 33%)',
-    line: 'The quotable and memeable.',
+    line: 'It was quotable and memeable.',
     copy: 'Stickiness is what lets work take on a life of its own. Sticky work gives audiences something to remix and make their own. Humor is the usual meaning behind a sticky moment: 18 of these answers pair with it.',
     position: { x: 776, y: 581 },
     answers: [
@@ -346,7 +346,7 @@ export const themes: Theme[] = [
     color: 'var(--w31-forest)',
     ink: 'var(--w31-beige)',
     shape: 'polygon(96% 57%, 77% 88%, 29% 87%, 13% 45%, 34% 17%, 72% 13%)',
-    line: 'Made so well, the Internet takes notice.',
+    line: 'It was well made.',
     copy: 'Artistry and care that you can feel, sometimes at scale. Webby Judges named the human touch, editing, and details as what makes craft apparent, from the choreography of Yung Lean’s ‘Storm’ to Liquid Death’s taste “that no AI can do.” In an ecosystem overwhelmed with content, Craft is proof that someone took the time to get it right.',
     position: { x: 906, y: 368 },
     answers: [
@@ -400,7 +400,7 @@ export const themes: Theme[] = [
     color: 'var(--w31-green)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(92% 29%, 78% 82%, 32% 87%, 10% 69%, 17% 17%, 58% 2%)',
-    line: "Everyone could join in.",
+    line: 'It let everyone join the fun.',
     copy: '**Participatory work gives people something meaningful to do.** When people help shape an experience, it means more to them, and they’re more likely to remember it.',
     position: { x: 881, y: 648 },
     answers: [
@@ -425,7 +425,7 @@ export const themes: Theme[] = [
     color: 'var(--w31-blue-light)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(83% 18%, 92% 53%, 65% 97%, 26% 83%, 10% 58%, 12% 30%, 58% 3%)',
-    line: "A story with updates to follow.",
+    line: 'It had a story to follow.',
     copy: 'A story worth following. Recurring characters, daily updates, drama that unfolds over weeks or seasons. People followed sagas, not posts.',
     position: { x: 954, y: 528 },
     answers: [
@@ -474,7 +474,7 @@ export const themes: Theme[] = [
     color: 'var(--w31-forest)',
     ink: 'var(--w31-beige)',
     shape: 'polygon(41% 11%, 72% 22%, 88% 32%, 96% 63%, 65% 85%, 37% 93%, 7% 63%, 11% 23%)',
-    line: "Too big to look away.",
+    line: 'It was too big to look away.',
     copy: 'Spectacle is one of the rarest reasons, and the most literal: people remembered what was “over the top and iconic,” like Madonna in Times Square. But scale cuts both ways. One judge watched lululemon’s Great Wall yoga event go from beautiful to backlash “so quickly.”',
     position: { x: 1046, y: 616 },
     answers: [
