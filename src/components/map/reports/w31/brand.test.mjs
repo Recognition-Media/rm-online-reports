@@ -122,3 +122,8 @@ test('teaser gate wall: the next section fades out under a gradient with a black
   assert.match(css, /\.w31-gate-wall::after \{[^}]*linear-gradient/)
   assert.match(css, /\.w31-gate-wall-btn \{[^}]*background:\s*var\(--w31-ink\)/)
 })
+
+test('sign-up pop-up uses the asymmetric "leaf" corners (Steve, chosen 2026-12-03): big top-left/bottom-right, small top-right/bottom-left', () => {
+  assert.match(css, /--map-gate-radius:\s*56px 12px 56px 12px/)
+  assert.match(css, /--map-gate-card-radius:\s*52px 8px 52px 8px/)
+})
