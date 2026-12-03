@@ -331,7 +331,9 @@
 .map-root.map-w31 .w31-sec-head h2 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(38px, 4.8vw, 66px); line-height: 1.02; text-wrap: balance; }
 .map-root.map-w31 .w31-sec-copy p { font-family: var(--map-font-body); font-size: 20px; line-height: 1.6; }
 .map-root.map-w31 .w31-sec-copy p + p { margin-top: 16px; }
-.map-root.map-w31 .w31-sec-copy.is-emphasis p { font-weight: 700; }
+.map-root.map-w31 .w31-sec-copy p.is-kicker { font-weight: 700; }
+/* A Kicker after other copy keeps the gap it had as its own module. */
+.map-root.map-w31 .w31-sec-copy * + p.is-kicker { margin-top: 56px; }
 /* stat break */
 .map-root.map-w31 .w31-sec-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; padding: 40px 0; border-block: 1.5px solid var(--w31-ink); }
 .map-root.map-w31 .w31-sec-big { font-family: var(--map-font-display); font-size: clamp(120px, 14vw, 210px); line-height: 0.78; }
@@ -471,7 +473,7 @@
 .map-root.map-w31 .map-question-body strong,
 .map-root.map-w31 .map-method-copy strong,
 .map-root.map-w31 .w31-sec-copy strong,
-.map-root.map-w31 .w31-sec-copy.is-emphasis p { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
+.map-root.map-w31 .w31-sec-copy p.is-kicker { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
 
 /* The map's instruction line is bold (it's an action, not body copy). */
 .map-root.map-w31 .map-framing-bar strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 700; }
@@ -702,3 +704,13 @@
   .map-root.map-w31 .w31-credits-group { grid-template-columns: minmax(0, 1fr); }
   .map-root.map-w31 .w31-credits-people { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
+
+/* Rich text lists (CMS bullet / numbered lists): report type, bullets in the section color. */
+.map-root.map-w31 .w31-rich-list { margin: 16px 0 0; padding-left: 1.3em; font-family: var(--map-font-body); font-size: 18px; line-height: 1.6; }
+.map-root.map-w31 .w31-rich-list:first-child { margin-top: 0; }
+.map-root.map-w31 .w31-rich-list.is-bullet { list-style: disc outside; }
+.map-root.map-w31 .w31-rich-list.is-number { list-style: decimal outside; }
+.map-root.map-w31 .w31-rich-list li + li { margin-top: 8px; }
+.map-root.map-w31 .w31-rich-list li::marker { color: var(--sec, currentColor); }
+.map-root.map-w31 .w31-sec-copy .w31-rich-list { font-size: 20px; }
+.map-root.map-w31 .w31-rich-list + p { margin-top: 16px; }

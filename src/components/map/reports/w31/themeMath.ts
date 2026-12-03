@@ -5,6 +5,8 @@
 // Kept free of imports and non-erasable TypeScript so `node --test`
 // can run it directly.
 
+import type { RichText } from '../../copy/rich'
+
 export type Pole = 'meaning' | 'form'
 
 export interface ThemeAnswer {
@@ -52,7 +54,8 @@ export interface Theme {
   /** CSS clip-path for the blob's outline. */
   shape: string
   line: string
-  copy?: string
+  /** Why It Works. */
+  copy?: RichText
   /** Theme family (8 families group the 18 themes). */
   family?: string
   /** Coded answers that name this theme at all (first, second or third). */

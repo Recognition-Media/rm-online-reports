@@ -19,7 +19,7 @@ test('brand.css loads GT Standard Black Oblique for the question header', () => 
 test('emphasis inside body copy is Aktiv Grotesk Medium (500); bold is kept for data modules', () => {
   const rule = css.match(/\/\* Body-copy emphasis[^*]*\*\/\s*([^{]+)\{([^}]*)\}/)
   assert.ok(rule, 'missing the body-copy emphasis rule')
-  for (const sel of ['.map-question-body strong', '.map-method-copy strong', '.w31-sec-copy strong', '.w31-sec-copy.is-emphasis p']) {
+  for (const sel of ['.map-question-body strong', '.map-method-copy strong', '.w31-sec-copy strong', '.w31-sec-copy p.is-kicker']) {
     assert.ok(rule[1].includes(sel), `${sel} should be Medium`)
   }
   assert.match(rule[2], /font-weight:\s*500/)
@@ -62,4 +62,9 @@ test('the landing and report backgrounds are small WebP files', async () => {
     const file = new URL(`../../../../../public${url}`, import.meta.url)
     assert.ok(existsSync(file) && statSync(file).size < 100 * 1024, `${url} should exist and stay under 100 KB`)
   }
+})
+
+test('rich text lists sit in the report type with brand bullets', () => {
+  assert.match(css, /\.w31-rich-list \{[^}]*\}/)
+  assert.match(css, /\.w31-rich-list li[^{]*\{[^}]*\}/)
 })

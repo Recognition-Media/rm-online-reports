@@ -1,4 +1,5 @@
 import type { MapContent } from '../../types'
+import type { RichText } from '../../copy/rich'
 
 // ALL COPY for the W31 report, used wherever the CMS's "Interactive Map" tab leaves a field empty.
 // The CMS matches most lists (modules, ticker, stats, rows, quotes, takeaways, credit groups) BY POSITION:
@@ -148,9 +149,12 @@ export const content: MapContent = {
       modules: [
         {
           type: 'copy',
-          paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. {{Today’s consumer has too many tabs open.}} Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures. Entire industries have optimized around engagement, reach, and virality.'],
+          paragraphs: [
+            'It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. {{Today’s consumer has too many tabs open.}} Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures. Entire industries have optimized around engagement, reach, and virality.',
+            // Kicker = the bold lead-in paragraph ("Kicker" in the CMS style menu).
+            { style: 'kicker', spans: [{ text: 'And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.', marks: [] }] },
+          ],
         },
-        { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
         {
           type: 'stat',
           variant: 'meter',
@@ -438,8 +442,11 @@ export const content: MapContent = {
   },
 }
 
+/** One MEANING / FORM drawer. `copy` and the quote take formatting (CMS: rich text). */
+export interface PoleText { name: string; headline: string; definition: string; copy: RichText; listLabel: string; quote: { text: RichText; name: string } }
+
 /** MEANING / FORM drawer copy. Definitions from w31-report-data-themes.json; the rest is placeholder. */
-export const poleCopy = {
+export const poleCopy: Record<'meaning' | 'form', PoleText> = {
   meaning: {
     name: 'Meaning',
     headline: 'Meaning: Audiences remember what moved them.',

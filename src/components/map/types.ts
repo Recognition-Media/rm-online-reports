@@ -1,3 +1,4 @@
+import type { RichText, RichParas } from './copy/rich'
 import type { ComponentType } from 'react'
 
 /** Text shown in a pop-up box (e.g. "About the Report"). */
@@ -55,7 +56,7 @@ export interface MapContent {
   /** Closing section after the map (grid of numbered takeaways). */
   takeaways?: Omit<TakeawaysModule, 'type'>
   /** Closing block after Takeaways: about the awards, the entry deadline and an Enter button. Copy supports **bold** and [link](url). */
-  about?: { heading: string; paragraphs: string[]; deadline?: string; cta: { label: string; href: string } }
+  about?: { heading: string; paragraphs: RichParas; deadline?: RichText; cta: { label: string; href: string } }
   /** Credits page after About (Anthem/Telly pattern): labeled groups of people. A name links out when `url` is set. */
   credits?: { heading: string; groups: { label: string; people: { name: string; title: string; url?: string }[] }[] }
   /** The stops around the map, in tour order. */
@@ -200,8 +201,8 @@ export interface QuestionSection {
   /** The question, one entry per line (GT Standard, title case). Lines unfurl one at a time on scroll. */
   lines: { text: string; accent?: { word: string; color: string } }[]
   subhead?: string
-  /** One entry per paragraph. **text** marks bold; {{text}} marks the accent color. */
-  copy?: string[]
+  /** One entry per paragraph. **text** marks bold; {{text}} marks the accent color. CMS: rich blocks. */
+  copy?: RichParas
   /** Color for {{accent}} text in the copy (a brand color var). */
   copyAccent?: string
 }
@@ -212,11 +213,11 @@ export interface MethodSection {
   /** GT lines, then one Terminal Open line: `open` + the `circled` word (hand-drawn circle). */
   headline: { lines: string[]; open: string; circled: string }
   /** One entry per paragraph, before the numbers. */
-  intro: string[]
+  intro: RichParas
   /** Big Terminal number on a brand-color stroke (`color`), label, optional detail line, optional `list` shown in a hover/tap pop-up. */
   stats: { value: string; label: string; detail?: string; list?: string[]; color: string }[]
   /** One entry per paragraph, after the numbers. */
-  outro: string[]
+  outro: RichParas
   /** Remembered moments that fade in beside the headline / first paragraph (wide screens only; they take no space). */
   memories?: { src: string; alt: string; caption: string; color: string; place: 'headline' | 'copy' }[]
 }
@@ -225,9 +226,9 @@ export interface MethodSection {
 export interface FieldFraming {
   headline: string
   /** One entry per paragraph; **text** marks bold. */
-  explainer: string[]
+  explainer: RichParas
   /** Control row above the rule: dot + bold label in `color`, then `short` (full `text` for screen readers). */
-  explore: { label?: string; /** **text** marks bold. */ text: string; short?: string; color: string }[]
+  explore: { label?: string; /** **text** marks bold. */ text: RichText; short?: string; color: string }[]
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
 }
@@ -237,7 +238,7 @@ export interface ReportSection {
   id: string
   /** e.g. "1 · Too Many Tabs" */
   pill: string
-  headline: string
+  headline: RichText
   /** Brand color var: pill fill, meter highlight, dots. */
   color: string
   /** Pill text color when the section color is dark (e.g. beige on forest). Default ink. */
@@ -265,7 +266,8 @@ export type VideoModule = { type: 'video'; quote: string; name: string; /** Prof
 
 /** The reusable module set for report sections. */
 export type SectionModule =
-  | { type: 'copy'; paragraphs: string[]; /** Bold kicker line(s). */ emphasis?: boolean }
+  /** Body copy: paragraphs, lists and Kicker (bold lead-in) paragraphs. */
+  | { type: 'copy'; paragraphs: RichParas }
   | StatModule
   /** One quote, or two side by side. */
   | QuoteModule

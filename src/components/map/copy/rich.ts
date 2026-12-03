@@ -84,7 +84,8 @@ export function toBlocks(v: RichText | RichParas | undefined | null, mode: Accen
 
 /** Rich blocks from the CMS's Portable Text; blocks with no visible text are dropped ([] = the box is empty). */
 export function richFromPortable(pt: PortableBlock[] | undefined | null): RichBlock[] {
-  if (!pt) return []
+  // Anything but an array (e.g. a value saved before a field became rich text) counts as empty.
+  if (!Array.isArray(pt)) return []
   const out: RichBlock[] = []
   for (const b of pt) {
     if (b?._type !== 'block' || !Array.isArray(b.children)) continue
@@ -122,4 +123,14 @@ export function portableFromRich(blocks: RichBlock[], keyPrefix: string): Portab
     if (b.list) { out.listItem = b.list; out.level = 1 }
     return out
   })
+}
+
+/** The converters the merge and import code need, passed in (tested modules can't import each other at runtime). */
+export interface RichKit {
+  fromPortable: (pt: PortableBlock[] | undefined | null) => RichBlock[]
+  toPortable: (v: RichText | RichParas | undefined, mode: AccentMode, keyPrefix: string) => PortableBlock[]
+}
+export const richKit: RichKit = {
+  fromPortable: richFromPortable,
+  toPortable: (v, mode, keyPrefix) => portableFromRich(toBlocks(v, mode), keyPrefix),
 }

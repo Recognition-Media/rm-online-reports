@@ -9,6 +9,7 @@ import { PREVIEW_THEME_ID } from './drawerNav'
 import { PreviewCard } from './PreviewCard'
 import { useMapCopy } from '../../copy/context'
 import { applyThemeCopy } from './themeCopy'
+import { richKit } from '../../copy/rich'
 
 /** Theme blob size factor (default 330; enlarged with the clouds on 2026-12-01). */
 const THEME_SIZE_K = 420
@@ -28,7 +29,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
   const fieldRef = useCallback((el: HTMLDivElement | null) => setMapSection(el?.closest<HTMLElement>('#map') ?? null), [])
   const cms = useMapCopy()
   const peekBase = summary.themes.find((t) => t.id === PREVIEW_THEME_ID)
-  const peekTheme = peekBase && applyThemeCopy(peekBase, cms?.themes?.find((x) => x._key === PREVIEW_THEME_ID))
+  const peekTheme = peekBase && applyThemeCopy(peekBase, cms?.themes?.find((x) => x._key === PREVIEW_THEME_ID), richKit)
   const peekFamily = families.find((f) => f.themes.some((t) => t.id === PREVIEW_THEME_ID))
   const peekPlace = peekFamily && placeThemesInFamily(peekFamily, THEME_SIZE_K, THEME_GROW).find((x) => x.theme.id === PREVIEW_THEME_ID)
   const openPeek = () => onSelect(PREVIEW_THEME_ID)

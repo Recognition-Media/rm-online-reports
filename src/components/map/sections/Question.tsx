@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import type { QuestionSection } from '../types'
-import { splitBold } from './inline'
+import { RichParas } from './Rich'
 
 /** Share of the screen width the widest line fills (all lines share one size). */
 const WIDTH_SHARE = 0.82
@@ -104,13 +104,7 @@ export function Question({ s }: { s: QuestionSection }) {
       {(s.subhead || s.copy?.length) && (
         <div className="map-question-body">
           {s.subhead && <p className="map-question-subhead">{s.subhead}</p>}
-          {s.copy?.map((p) => (
-            <p key={p}>
-              {splitBold(p).map((part, i) =>
-                part.bold ? <strong key={i}>{part.text}</strong> : part.accent ? <span key={i} style={{ color: s.copyAccent }}>{part.text}</span> : part.text,
-              )}
-            </p>
-          ))}
+          <RichParas value={s.copy} mode="color" accentColor={s.copyAccent} />
         </div>
       )}
     </section>

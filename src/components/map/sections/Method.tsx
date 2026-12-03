@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 import type { MethodSection } from '../types'
-import { splitBold } from './inline'
+import { RichParas } from './Rich'
 import { EdgeGlows, useGlowReveal } from './EdgeGlow'
 
 /** Dot colors for pop-up lists: the W31 brand colors, repeating (forest is left out — too dark on the black pop-up). */
@@ -52,9 +52,7 @@ export function Method({ s }: { s: MethodSection }) {
       </h2>
       <div className="map-method-copy">
         {memory('copy')}
-        {s.intro.map((p) => (
-          <p key={p}>{splitBold(p).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}</p>
-        ))}
+        <RichParas value={s.intro} mode="underline" />
       </div>
       <ul className="map-method-stats">
         {s.stats.map((st) => (
@@ -79,7 +77,7 @@ export function Method({ s }: { s: MethodSection }) {
           </li>
         ))}
       </ul>
-      {s.outro.length > 0 && <div className="map-method-copy">{s.outro.map((p) => <p key={p}>{p}</p>)}</div>}
+      {s.outro.length > 0 && <div className="map-method-copy"><RichParas value={s.outro} mode="underline" /></div>}
     </section>
   )
 }

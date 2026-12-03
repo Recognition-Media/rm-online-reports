@@ -22,6 +22,7 @@ import { FieldPill } from './sections/FieldPill'
 import { applyMapCopy } from './copy/applyMapCopy'
 import { MapCopyContext } from './copy/context'
 import { cmsImageUrl } from './copy/imageUrl'
+import { richKit } from './copy/rich'
 import './map.css'
 
 /**
@@ -33,7 +34,7 @@ export function ReportView({ report }: { report: Report }) {
   const base = getMapReport(report.slug.current)
   // Text from the CMS ("Interactive Map" tab) laid over the text in code; empty fields keep the code's.
   const mapCopy = report.mapCopy ?? null
-  const config = useMemo(() => ({ ...base, content: applyMapCopy(base.content, mapCopy, cmsImageUrl) }), [base, mapCopy])
+  const config = useMemo(() => ({ ...base, content: applyMapCopy(base.content, mapCopy, cmsImageUrl, richKit) }), [base, mapCopy])
   const { hasAccess, grantAccess } = useReportAccess(report)
   const [showGate, setShowGate] = useState(false)
   // Until the reader clicks Explore (and signs up, if needed) the report isn't

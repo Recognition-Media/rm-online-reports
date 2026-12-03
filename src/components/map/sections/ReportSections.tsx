@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 import type { MapContent, Quote, ReportSection, SectionModule, StatModule } from '../types'
 import { countAt, parseCount, stepDelay } from './countUp'
-import { splitBold } from './inline'
+import { RichLine, RichParas } from './Rich'
 
 type Labels = MapContent['labels']
 
@@ -16,7 +16,7 @@ export function ReportSections({ sections, labels }: { sections: ReportSection[]
         <section key={s.id} id={`section-${s.id}`} className="w31-sec" style={{ ['--sec' as string]: s.color, ['--sec-ink' as string]: s.pillInk ?? 'var(--w31-ink)' }} aria-labelledby={`section-${s.id}-h`}>
           <div className="w31-sec-col w31-sec-head">
             <p className="w31-sec-pill">{s.pill}</p>
-            <h2 id={`section-${s.id}-h`}><Inline text={s.headline} /></h2>
+            <h2 id={`section-${s.id}-h`}><RichLine value={s.headline} mode="color" numbers /></h2>
           </div>
           {s.modules.map((m, i) => <Module key={i} m={m} labels={labels} />)}
         </section>
@@ -29,8 +29,8 @@ function Module({ m, labels }: { m: SectionModule; labels: Labels }) {
   switch (m.type) {
     case 'copy':
       return (
-        <div className={`w31-sec-col w31-sec-copy${m.emphasis ? ' is-emphasis' : ''}`}>
-          {m.paragraphs.map((p) => <p key={p}><Inline text={p} /></p>)}
+        <div className="w31-sec-col w31-sec-copy">
+          <RichParas value={m.paragraphs} mode="underline" numbers />
         </div>
       )
     case 'stat':
@@ -203,33 +203,6 @@ function QuoteFigure({ q }: { q: Quote }) {
       )}
     </figure>
   )
-}
-
-/** Copy with **bold**, {{accent}} and [link](url) markers; links open in a new tab. */
-function Inline({ text }: { text: string }) {
-  return (
-    <>
-      {splitBold(text).map((part, i) =>
-        part.href ? (
-          <a key={i} href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
-        ) : part.bold ? (
-          <strong key={i}><Numbers text={part.text} /></strong>
-        ) : part.accent ? (
-          <span key={i} className="w31-sec-accent">{part.text}</span>
-        ) : (
-          <Numbers key={i} text={part.text} />
-        ),
-      )}
-    </>
-  )
-}
-
-/** Numbers in running copy (57%, 10 hours, 30 seconds) set in the Terminal display face, like the data modules (Nick: more emphasis). */
-const NUM = /(\d+(?:\.\d+)?%|\d+ seconds|\d+ hours)/g
-function Numbers({ text }: { text: string }) {
-  const bits = text.split(NUM)
-  if (bits.length === 1) return <>{text}</>
-  return <>{bits.map((b, i) => (i % 2 ? <span key={i} className="w31-sec-num">{b}</span> : b))}</>
 }
 
 function Name({ name, link }: { name: string; link?: string }) {

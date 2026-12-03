@@ -7,13 +7,14 @@ import { buildContentCopy } from '../src/components/map/copy/buildContentCopy'
 import { content, poleCopy } from '../src/components/map/reports/w31/content'
 import { themes } from '../src/components/map/reports/w31/themes'
 import { buildThemeCopy, buildPoleCopy } from '../src/components/map/reports/w31/themeCopy'
+import { richKit } from '../src/components/map/copy/rich'
 
 const SLUG = 'by-popular-demand'
 const dry = process.argv.includes('--dry')
 const client = getCliClient({ apiVersion: '2024-01-01' })
 
 async function main() {
-  const mapCopy = { ...buildContentCopy(content), poles: buildPoleCopy(poleCopy), themes: buildThemeCopy(themes) }
+  const mapCopy = { ...buildContentCopy(content, richKit), poles: buildPoleCopy(poleCopy, richKit), themes: buildThemeCopy(themes, richKit) }
   const docs = await client.fetch(`*[_type == "report" && slug.current == $slug]{ _id }`, { slug: SLUG })
   const publishedId = docs.map((d: { _id: string }) => d._id.replace(/^drafts\./, ''))[0]
   if (!publishedId) throw new Error(`No report with slug ${SLUG}`)

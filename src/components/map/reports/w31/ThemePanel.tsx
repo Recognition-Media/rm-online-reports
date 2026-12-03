@@ -8,11 +8,12 @@ import { SidePanel } from '../../SidePanel'
 import { summary } from './summary'
 import { poleCopy } from './content'
 import { rankPole, type CaseStudy, type Pole, type Theme } from './themeMath'
-import { splitBold } from '../../sections/inline'
+import { RichLine, RichParas } from '../../sections/Rich'
 import { groupByProject } from './memoryGroups'
 import { drawerNeighbors } from './drawerNav'
 import { useMapCopy } from '../../copy/context'
 import { applyPoleCopy, applyThemeCopy } from './themeCopy'
+import { richKit } from '../../copy/rich'
 
 /**
  * Drawers, in the report's type system (2026-12-01): GT pill + GT headline, Aktiv copy,
@@ -27,16 +28,16 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
   if (id.startsWith('pole:')) {
     const pole = id.slice(5) as Pole
     if (!poleCopy[pole]) return null
-    const info = applyPoleCopy(poleCopy[pole], cms?.poles?.find((p) => p._key === pole))
+    const info = applyPoleCopy(poleCopy[pole], cms?.poles?.find((p) => p._key === pole), richKit)
     return (
       <SidePanel onClose={onClose} closeLabel="← Back">
         <div className="w31-drawer" style={{ ['--fam' as string]: pole === 'meaning' ? 'var(--w31-orange)' : 'var(--w31-blue)' }}>
           <p className="w31-drawer-pill">{info.name}</p>
           <h2 className="w31-drawer-headline">{info.headline}</h2>
-          <p className="w31-drawer-copy">{info.copy}</p>
+          <RichParas value={info.copy} mode="underline" pClass="w31-drawer-copy" />
           {info.quote && (
             <figure className="w31-drawer-mem">
-              <blockquote>“{splitBold(info.quote.text).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text))}”</blockquote>
+              <blockquote>“<RichLine value={info.quote.text} mode="underline" />”</blockquote>
               <figcaption>{info.quote.name}</figcaption>
             </figure>
           )}
@@ -57,7 +58,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
 
   const base = summary.themes.find((x) => x.id === id)
   if (!base) return null
-  const t = { ...base, ...applyThemeCopy(base, cms?.themes?.find((x) => x._key === base.id)) }
+  const t = { ...base, ...applyThemeCopy(base, cms?.themes?.find((x) => x._key === base.id), richKit) }
 
   return (
     // Full-color drawer in the theme's color (art director feedback, 2026-12-02); text in the theme's contrast ink.
@@ -86,7 +87,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
           </>
         )}
         <p className="w31-drawer-label">Why It Works</p>
-        <p className="w31-drawer-copy is-after-label">{t.copy ? splitBold(t.copy).map((part, i) => (part.bold ? <strong key={i}>{part.text}</strong> : part.text)) : '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
+        {t.copy ? <RichParas value={t.copy} mode="underline" pClass="w31-drawer-copy is-after-label" /> : <p className="w31-drawer-copy is-after-label">[Copy TK: why this makes work stick, and what it means for people making work.]</p>}
         {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
         {SHOW_ALL_MEMORIES && t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} />}
         <DrawerSteps id={t.id} onSelect={onSelect} />

@@ -176,12 +176,16 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
   assert.equal(s1.pill, '1 · Too Many Tabs')
   assert.match(plain(s1.modules[0].paragraphs[0]), /Today’s consumer has too many tabs open\. Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures\. Entire industries have optimized around engagement, reach, and virality\.$/)
   assert.equal(plain(s1.headline), 'It has never been easier to be seen, or harder to be remembered.')
-  assert.deepEqual(s1.modules.map((m) => m.type), ['copy', 'copy', 'stat', 'video'])
-  const stat = s1.modules[2]
+  // One body box: the bold "And yet…" lead-in is a Kicker paragraph inside it (was its own module).
+  assert.deepEqual(s1.modules.map((m) => m.type), ['copy', 'stat', 'video'])
+  const kicker = s1.modules[0].paragraphs.at(-1)
+  assert.equal(kicker.style, 'kicker')
+  assert.equal(kicker.spans.map((x) => x.text).join(''), 'And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.')
+  assert.ok(content.sections.every((s) => s.modules.every((m) => !('emphasis' in m))))
+  const stat = s1.modules[1]
   assert.equal(stat.variant, 'meter')
   assert.equal(stat.value, 70)
-  assert.equal(s1.modules[1].emphasis, true)
-  const video = s1.modules[3]
+  const video = s1.modules[2]
   assert.equal(video.name, 'Lea Karam')
   assert.equal(video.length, '01:01')
   assert.equal(video.link, 'https://uk.linkedin.com/in/lea-karam')
@@ -335,7 +339,7 @@ test('color in the copy (Nick): each section headline colors one phrase, and eac
   }
   for (const s of content.sections) {
     assert.deepEqual(acc(s.headline), [want[s.id][0]], s.id + ' headline')
-    const copy = s.modules.filter((m) => m.type === 'copy').flatMap((m) => m.paragraphs).flatMap(acc)
+    const copy = s.modules.filter((m) => m.type === 'copy').flatMap((m) => m.paragraphs).flatMap((p) => (typeof p === 'string' ? acc(p) : []))
     assert.deepEqual(copy, [want[s.id][1]], s.id + ' copy')
   }
 })
