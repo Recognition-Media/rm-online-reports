@@ -336,7 +336,7 @@ export const themes: Theme[] = [
     position: { x: 906, y: 368 },
     answers: [
       { project: 'Yung Lean’s ‘Storm’ music video', why: 'Music, movement, and visual storytelling come together so seamlessly… make people feel something.', by: 'Julijus Rebic, Executive Creative Director, Grabarz & Partner' },
-      { project: 'Liquid Death', why: 'Taste that no AI can do.', by: 'Helinä Willing, Creative, Accenture Song' },
+      { project: 'Coinbase: Your Way Out ad', why: 'Made with practical effects.', by: 'Steve Rock, Partner & CCO, Good Kids' },
     ],
     caseStudy: {
       title: 'Gener8ion & Yung Lean: Storm, directed by Romain Gavras',
@@ -348,7 +348,7 @@ export const themes: Theme[] = [
     // Names were matched to answers by their opening words: spot-check before launch.
     allMemories: [
       { group: 'judge', project: 'Yung Lean’s ‘Storm’ music video', why: 'The last part with choreography is incredible.', by: 'Jeremi Durand, Film Director' },
-      { group: 'judge', project: 'Coinbase ad', why: 'Made with practical effects.', by: 'Steve Rock, Partner & CCO, Good Kids' },
+      { group: 'judge', project: 'Liquid Death', why: 'Taste that no AI can do.', by: 'Helinä Willing, Creative, Accenture Song' },
       { group: 'judge', project: 'Coinbase ad', why: 'The level of craft was impressive.', by: 'Webby Judge' },
       { group: 'judge', project: 'TBWA’s 2026 rebrand', why: 'All made by hand, by humans.', by: 'Diego Benitez, Senior Art Director, Leo Chicago' },
       { group: 'judge', project: 'Arcade California’s AI films', why: 'They feel authored, not generated: strong direction, pacing, sound.', by: 'Dima Drapikovsky, Creative Lead, Pacific Creative Services' },

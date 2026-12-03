@@ -81,9 +81,9 @@ test('Craft drawer (Map Copy): new line, two attributed memories, Storm case stu
   const { themes } = await import('./themes.ts')
   const c = themes.find((x) => x.id === 'craft')
   assert.equal(c.line, 'Made so well, the Internet takes notice.')
-  assert.deepEqual(c.answers.map((a) => a.project), ['Yung Lean’s ‘Storm’ music video', 'Liquid Death'])
+  assert.deepEqual(c.answers.map((a) => a.project), ['Yung Lean’s ‘Storm’ music video', 'Coinbase: Your Way Out ad'])
   assert.equal(c.answers[0].by, 'Julijus Rebic, Executive Creative Director, Grabarz & Partner')
-  assert.equal(c.answers[1].by, 'Helinä Willing, Creative, Accenture Song')
+  assert.equal(c.answers[1].by, 'Steve Rock, Partner & CCO, Good Kids')
   const cs = c.caseStudy
   assert.equal(cs.title, 'Gener8ion & Yung Lean: Storm, directed by Romain Gavras')
   assert.equal(cs.youtube, 'x6_mbnsh6VU')
