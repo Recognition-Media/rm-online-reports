@@ -71,3 +71,9 @@ test('brand colors map to the W31 palette variables; Portable Text keys are uniq
   const keys = pt.flatMap((b) => [b._key, ...b.children.map((c) => `${b._key}/${c._key}`), ...b.markDefs.map((m) => `${b._key}/${m._key}`)])
   assert.equal(new Set(keys).size, keys.length)
 })
+
+test('touch screens say "Tap" where the copy says "Click"', async () => {
+  const { tapWords } = await import('./rich.ts')
+  assert.deepEqual(tapWords([richFromString('**Click a shape to explore.** Then click again.', 'underline')]).flatMap((b) => b.spans.map((s) => s.text)), ['Tap a shape to explore.', ' Then tap again.'])
+  assert.equal(tapWords('Click a shape to explore the memories.'), 'Tap a shape to explore the memories.')
+})

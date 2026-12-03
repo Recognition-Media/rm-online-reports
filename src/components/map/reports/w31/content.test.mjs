@@ -380,3 +380,7 @@ test('every Created By name links to their LinkedIn', async () => {
     'Steve Marchese': 'https://www.linkedin.com/in/stevemarchese',
   })
 })
+
+test('phones get a swipe hint above the map', () => {
+  assert.equal(content.intro.framing.swipe, 'Swipe the map to see both sides.')
+})

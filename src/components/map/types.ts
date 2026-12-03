@@ -233,6 +233,8 @@ export interface FieldFraming {
   explore: { label?: string; /** **text** marks bold. */ text: RichText; short?: string; color: string }[]
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
+  /** Phones only: a line under the instructions saying the map scrolls sideways. */
+  swipe?: string
 }
 
 /** A vertical report section (Story layout): pill + headline, then its modules in order. */

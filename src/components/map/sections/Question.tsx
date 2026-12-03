@@ -6,6 +6,8 @@ import { RichParas } from './Rich'
 
 /** Share of the screen width the widest line fills (all lines share one size). */
 const WIDTH_SHARE = 0.82
+/** Phones: the question fills more of the width. */
+const PHONE_WIDTH_SHARE = 0.9
 
 function Line({ text, accent }: QuestionSection['lines'][number]) {
   if (!accent) return <>{text}</>
@@ -33,14 +35,16 @@ export function Question({ s }: { s: QuestionSection }) {
     const heading = scene.querySelector<HTMLElement>('h2')
     const cue = scene.querySelector<HTMLElement>('.map-q-cue')
     const inner = rows.map((r) => r.firstElementChild as HTMLElement)
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // Phones (and reduced motion): no pinned unfurl, every line shows at once (mobile review 2026-12-03: the pinned full screen left big empty bands).
+    const phone = window.matchMedia('(max-width: 700px)').matches
+    const reduce = phone || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // One size for every line: the widest fills WIDTH_SHARE of the screen; smaller if the lines would overflow the screen height.
     const fit = () => {
       rows.forEach((r) => (r.style.fontSize = '100px'))
       // GT is italic: the last letter leans past its measured width, so allow ~3% extra.
       const widest = Math.max(...inner.map((el) => el.getBoundingClientRect().width / 0.97))
-      let size = (100 * window.innerWidth * WIDTH_SHARE) / widest
+      let size = (100 * window.innerWidth * (phone ? PHONE_WIDTH_SHARE : WIDTH_SHARE)) / widest
       rows.forEach((r) => (r.style.fontSize = `${size}px`))
       const h = rows.reduce((t, r) => t + r.getBoundingClientRect().height, 0)
       const room = window.innerHeight - 140

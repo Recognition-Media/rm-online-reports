@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { tapWords } from '../copy/rich'
+import { useTouch } from './useTouch'
 
 /** How long the pill stays up once the map is in view. */
 const SHOW_MS = 6000
 
 /** Black instruction pill at the bottom of the screen while the map is in view. Fades away after a few seconds, or as soon as the reader opens a shape or a section. */
 export function FieldPill({ text }: { text: string }) {
+  const touch = useTouch()
   const [inView, setInView] = useState(false)
   const [done, setDone] = useState(false)
 
@@ -35,7 +38,7 @@ export function FieldPill({ text }: { text: string }) {
 
   return (
     <p className={`map-field-pill${inView && !done ? ' is-shown' : ''}`} aria-hidden={!inView || done}>
-      {text}
+      {touch ? tapWords(text) : text}
     </p>
   )
 }

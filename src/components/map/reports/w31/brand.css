@@ -730,3 +730,20 @@
 .map-root.map-w31 .map-panel.is-color .w31-drawer { --sec: var(--panel-ink); }
 /* A Kicker (bold lead-in) paragraph in any rich text box. */
 .map-root.map-w31 p.is-kicker { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
+
+/* Swipe hint under the map instructions: phones only (see below). */
+.map-root.map-w31 .map-framing-swipe { display: none; }
+
+/* Phones (mobile review 2026-12-03): the map is drawn 1000px wide and scrolls sideways, with bigger labels; the preview card
+   stays put while it scrolls; no empty band under the card; the opening question isn't pinned to a full screen. */
+@media (max-width: 700px) {
+  .map-root.map-w31 .map-stage-wrap { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding-bottom: 24px; }
+  .map-root.map-w31 .map-stage { width: 1000px; max-width: none; }
+  .map-root.map-w31 .w31-blob-label .w31-blob-name { font-size: 22px; }
+  .map-root.map-w31 .w31-family-name { font-size: 17px; }
+  .map-root.map-w31 .w31-peek.is-mob { position: sticky; left: 16px; width: calc(100vw - 32px); box-sizing: border-box; margin: 8px 16px 0; }
+  .map-root.map-w31 .map-framing-swipe { display: block; margin: 12px 0 0; font-family: var(--map-font-body); font-size: 15px; color: color-mix(in srgb, var(--w31-ink) 65%, var(--w31-beige)); }
+  .map-root.map-w31 .map-q-scene { height: auto; }
+  .map-root.map-w31 .map-q-stage { position: static; height: auto; min-height: 0; padding: 72px 16px 32px; }
+  .map-root.map-w31 .map-q-cue { display: none; }
+}

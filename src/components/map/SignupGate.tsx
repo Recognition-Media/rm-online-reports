@@ -21,8 +21,9 @@ const theme = {
   privacyName: 'The Webby Awards',
 }
 
-function FieldInput({ field, value, onChange }: { field: FormField; value: string; onChange: (v: string) => void }) {
-  const placeholder = field.label
+/** `markRequired`: phones show no labels, so required fields get an asterisk in their placeholder. */
+function FieldInput({ field, value, onChange, markRequired = false }: { field: FormField; value: string; onChange: (v: string) => void; markRequired?: boolean }) {
+  const placeholder = markRequired && field.required ? `${field.label} *` : field.label
 
   if (field.fieldType === 'dropdown') {
     return (
@@ -196,6 +197,7 @@ export function SignupGate({ report, copy, logo, onComplete, onClose }: { report
                       field={field}
                       value={formData[field.label] || ''}
                       onChange={(v) => updateField(field.label, v)}
+                      markRequired
                     />
                   </div>
                 ))}

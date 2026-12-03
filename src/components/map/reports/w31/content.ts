@@ -93,6 +93,8 @@ export const content: MapContent = {
         { text: '**Click a shape to explore the themes, memories, and case studies that stuck with Webby Judges this year.**', color: 'var(--w31-blue)' },
       ],
       pill: 'Click a shape to explore the memories.',
+      // Phones only: the map is wider than the screen there and scrolls sideways.
+      swipe: 'Swipe the map to see both sides.',
     },
   },
   // Closing block after Takeaways. From the narrative spine (About The Webby Awards).
