@@ -339,3 +339,22 @@ test('color in the copy (Nick): each section headline colors one phrase, and eac
     assert.deepEqual(copy, [want[s.id][1]], s.id + ' copy')
   }
 })
+
+test('credits page: Created By lists the W31 team in order, with their titles', async () => {
+  const { content } = await import('./content.ts')
+  assert.equal(content.credits.heading, 'Credits')
+  assert.equal(content.credits.groups.length, 1)
+  const g = content.credits.groups[0]
+  assert.equal(g.label, 'Created By')
+  assert.deepEqual(g.people.map((p) => `${p.name} | ${p.title}`), [
+    'Jordana Jarrett | Head of Brand Strategy, The Webby Group',
+    'Jesse Feister | Executive Director, The Webby Group',
+    'Nick Borenstein | General Manager, The Webby Awards',
+    'Nix Shizheng Ni | Senior Design Lead',
+    'Nidha Kattil Veettil | Group Marketing Director, The Webby Group',
+    'Jani Dumapit | Social Media Manager, The Webby Group',
+    'Alice Shu | Marketing Content Associate, The Webby Group',
+    'Lainey Parker | Project Intern, The Webby Group',
+    'Steve Marchese | Chief Production Officer & Executive Producer',
+  ])
+})

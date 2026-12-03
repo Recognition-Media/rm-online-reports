@@ -19,7 +19,8 @@ function Inline({ text }: { text: string }) {
 }
 
 /** Closing block after Takeaways (Anthem pattern): beige Webby logo, about copy, entry deadline, Enter button, footer line. */
-export function AboutAwards({ about, logo }: { about: NonNullable<MapContent['about']>; logo: string }) {
+/** `footer`: the © line closes the page here unless a Credits page follows (then Credits carries it). */
+export function AboutAwards({ about, logo, footer = true }: { about: NonNullable<MapContent['about']>; logo: string; footer?: boolean }) {
   return (
     <section id="about" className="w31-about" aria-labelledby="about-h">
       <div className="w31-about-inner">
@@ -32,7 +33,7 @@ export function AboutAwards({ about, logo }: { about: NonNullable<MapContent['ab
         {about.deadline && <p className="w31-about-deadline"><Inline text={about.deadline} /></p>}
         <a className="w31-about-cta" href={about.cta.href} target="_blank" rel="noopener noreferrer">{about.cta.label}</a>
       </div>
-      <p className="w31-about-foot">© {new Date().getFullYear()} The Webby Awards</p>
+      {footer && <p className="w31-about-foot">© {new Date().getFullYear()} The Webby Awards</p>}
     </section>
   )
 }

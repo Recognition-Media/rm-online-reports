@@ -17,6 +17,7 @@ import { ReportSections } from './sections/ReportSections'
 import { ClosingTakeaways } from './sections/ClosingTakeaways'
 import { SectionNav } from './sections/SectionNav'
 import { AboutAwards } from './sections/AboutAwards'
+import { Credits } from './sections/Credits'
 import { FieldPill } from './sections/FieldPill'
 import './map.css'
 
@@ -63,7 +64,8 @@ export function ReportView({ report }: { report: Report }) {
           <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
           <FieldPill text={config.content.intro.framing.pill} />
           {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}
-          {config.content.about && <AboutAwards about={config.content.about} logo={config.content.logoOnDark.src} />}
+          {config.content.about && <AboutAwards about={config.content.about} logo={config.content.logoOnDark.src} footer={!config.content.credits} />}
+          {config.content.credits && <Credits credits={config.content.credits} />}
           <SectionNav content={config.content} hidden={selectedId !== null} />
         </>
       )}

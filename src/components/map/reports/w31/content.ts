@@ -105,6 +105,26 @@ export const content: MapContent = {
     // Same link as the menu's Enter The Webby Awards; point both at the entry page when it's confirmed.
     cta: { label: 'ENTER NOW', href: 'https://www.webbyawards.com/' },
   },
+  // Credits page after About, before the footer line (like the Anthem and Telly reports).
+  credits: {
+    heading: 'Credits',
+    groups: [
+      {
+        label: 'Created By',
+        people: [
+          { name: 'Jordana Jarrett', title: 'Head of Brand Strategy, The Webby Group' },
+          { name: 'Jesse Feister', title: 'Executive Director, The Webby Group' },
+          { name: 'Nick Borenstein', title: 'General Manager, The Webby Awards' },
+          { name: 'Nix Shizheng Ni', title: 'Senior Design Lead' },
+          { name: 'Nidha Kattil Veettil', title: 'Group Marketing Director, The Webby Group' },
+          { name: 'Jani Dumapit', title: 'Social Media Manager, The Webby Group' },
+          { name: 'Alice Shu', title: 'Marketing Content Associate, The Webby Group' },
+          { name: 'Lainey Parker', title: 'Project Intern, The Webby Group' },
+          { name: 'Steve Marchese', title: 'Chief Production Officer & Executive Producer' },
+        ],
+      },
+    ],
+  },
   // Closing section after the map. From the narrative spine (Takeaways).
   takeaways: {
     title: 'How to make memorable work in an attention economy',
