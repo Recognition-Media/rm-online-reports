@@ -7,6 +7,7 @@ import { CANVAS, placeThemesInFamily } from './themeMath'
 import { families, fieldZoom, summary } from './summary'
 import { PREVIEW_THEME_ID } from './drawerNav'
 import { PreviewCard } from './PreviewCard'
+import { cellFrames } from './cellShape'
 import { useMapCopy } from '../../copy/context'
 import { applyThemeCopy } from './themeCopy'
 import { richKit } from '../../copy/rich'
@@ -84,6 +85,9 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
               const i = fi * 4 + ti
               const fadeAngle = (i * 67 + 20) % 360
               const dimmed = !familyDimmed && selectedId !== null && !selectedPole && selectedId !== t.id
+              // Cellular movement: the outline morphs between its shape and two wobbled versions (brand.css .w31-blob-fill).
+              const [cellA, cellB] = cellFrames(t.shape, t.id)
+              const cell = { ['--cell-0' as string]: t.shape, ['--cell-a' as string]: cellA, ['--cell-b' as string]: cellB, ['--cell-dur' as string]: `${11 + ((i * 41) % 6)}s`, ['--cell-delay' as string]: `-${(i * 29) % 9}s` }
               return (
                 <button
                   key={t.id}
@@ -108,12 +112,12 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                   aria-label={`${t.name} (${f.name})`}
                 >
                   <span className="w31-blob-glow" aria-hidden="true">
-                    <span className="w31-blob-fill" style={{ background: t.color, clipPath: t.shape }} />
+                    <span className="w31-blob-fill" style={{ background: t.color, clipPath: t.shape, ...cell }} />
                   </span>
                   <span
                     className="w31-blob-fill w31-blob-crisp"
                     aria-hidden="true"
-                    style={{ background: t.color, clipPath: t.shape, ['--fade' as string]: `${fadeAngle}deg` }}
+                    style={{ background: t.color, clipPath: t.shape, ['--fade' as string]: `${fadeAngle}deg`, ...cell }}
                   />
                   {/* Hover preview removed (2026-12-02); memory / case-study images on hover come later. */}
                 </button>
