@@ -138,3 +138,12 @@ test('Delight drawer (Map Copy): new line, three memories, Fat Bear Week case st
   assert.equal(d.caseStudy.href, 'https://explore.org/fat-bear-week')
   assert.equal(d.caseStudy.youtube ?? d.caseStudy.vimeo ?? d.caseStudy.src, undefined)
 })
+
+test('Voice drawer (Map Copy): bold lead, three memories, Museum Rizzler case study linking to Instagram', async () => {
+  const { themes } = await import('./themes.ts')
+  const v = themes.find((x) => x.id === 'voice')
+  assert.match(v.copy, /^\*\*Voice gives people someone to remember; an unswappable presence\.\*\*/)
+  assert.deepEqual(v.answers.map((a) => a.project), ['Pablo Rochat’s Nike campaign', 'Claudia Winkleman x British Museum', 'Druski’s SNL sketch'])
+  assert.equal(v.caseStudy.title, 'Museum Rizzler by National Gallery of Art')
+  assert.equal(v.caseStudy.href, 'https://www.instagram.com/p/DSbLzBLDaBj/')
+})

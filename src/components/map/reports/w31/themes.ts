@@ -54,11 +54,19 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(95% 55%, 79% 75%, 65% 91%, 33% 85%, 15% 59%, 16% 24%, 52% 7%, 79% 18%)',
     line: "A real person with a point of view.",
+    copy: '**Voice gives people someone to remember; an unswappable presence.** This comes in many forms, like a curator explaining sculpture in Gen Z slang, or a creator whose annual costume series has become a signature. People remember the personality behind the work because a distinct point of view is hard to replicate, and even harder to forget.',
     position: { x: 552, y: 364 },
     answers: [
-      { project: "Druski SNL skit", why: "Just his exceptionally accurate character studies, but also how he injects his own humor in to them" },
-      { project: "Mindy Seu", why: "Her work transcends the topic of the internet and really is an anthology of our history as it's happening" },
+      { project: 'Pablo Rochat’s Nike campaign', why: 'He is one of the most memorable creative directors I have discovered online.', by: 'Alexia Adána, Creative Director' },
+      { project: 'Claudia Winkleman x British Museum', why: 'A short film with a star in a very fun way.' },
+      { project: 'Druski’s SNL sketch', why: 'Just his exceptionally accurate character studies, but also how he injects his own humor into them.' },
     ],
+    caseStudy: {
+      title: 'Museum Rizzler by National Gallery of Art',
+      award: 'Webby Winner, Arts, Culture & Lifestyle',
+      href: 'https://www.instagram.com/p/DSbLzBLDaBj/',
+      poster: '/map/w31/cases/voice-museum-rizzler.jpg',
+    },
   },
   {
     id: 'shared',
