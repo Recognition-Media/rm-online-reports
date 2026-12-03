@@ -91,6 +91,8 @@ export const content: MapContent = {
       // Control row above the rule (Lovie pattern): label + short instruction; `text` is the full sentence (screen readers).
       explore: [
         { text: '**Click a shape to explore the themes, memories, and case studies that stuck with Webby Judges this year.**', color: 'var(--w31-blue)' },
+        // Phones only: the map is wider than the screen there and scrolls sideways.
+        { text: '**Swipe the map to see both sides.**', color: 'var(--w31-orange)', phoneOnly: true },
       ],
       pill: 'Click a shape to explore the memories.',
     },
@@ -129,6 +131,8 @@ export const content: MapContent = {
   },
   // Hidden on the live site for now (Jordana, 2026-12-03); still shows locally with `npm run dev`.
   takeawaysLocalOnly: true,
+  // Phones never show Takeaways (Jordana, 2026-12-03).
+  takeawaysDesktopOnly: true,
   // Closing section after the map. From the narrative spine (Takeaways).
   takeaways: {
     title: 'Memorable Work Takes Many Forms',

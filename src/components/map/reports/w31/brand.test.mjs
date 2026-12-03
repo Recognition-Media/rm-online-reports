@@ -79,3 +79,33 @@ test('CMS Underline works in every rich text box, not just section copy: one acc
 test('a Kicker paragraph is Medium in any rich text box', () => {
   assert.match(css, /\.map-root\.map-w31 p\.is-kicker \{[^}]*font-weight:\s*500/)
 })
+
+test('phones: the map scrolls sideways at a bigger size, with the preview card pinned and no gap under it; the opening question is not pinned', () => {
+  const phone = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)
+  assert.ok(phone, 'missing the phones block')
+  const b = phone[1]
+  assert.match(b, /\.map-stage-wrap \{[^}]*overflow-x:\s*auto/)
+  assert.match(b, /\.map-stage \{[^}]*width:\s*1000px/)
+  assert.match(b, /\.w31-peek\.is-mob \{[^}]*position:\s*sticky/)
+  assert.match(b, /\.map-q-scene \{[^}]*height:\s*auto/)
+  assert.match(b, /\.map-q-stage \{[^}]*position:\s*static/)
+  assert.match(b, /\.map-framing-bar li\.is-phone-only \{[^}]*display:\s*(flex|list-item|block)/)
+})
+
+test('phone-only instruction lines are hidden on desktop', () => {
+  assert.match(css, /\.map-root\.map-w31 \.map-framing-bar li\.is-phone-only \{ display: none; \}/)
+})
+
+test('phones: the ticker stacks (label on top, items full width) and the opening copy is 20px', () => {
+  const b = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1]
+  assert.match(b, /\.map-ticker \{[^}]*flex-direction:\s*column/)
+  assert.match(b, /--map-ticker-height:\s*\d+px/)
+  assert.match(b, /\.map-question-body p[^{]*\{[^}]*font-size:\s*20px/)
+})
+
+test('phones: the Collective Memories headline is bigger and rewraps into shorter lines', () => {
+  const b = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1]
+  assert.match(b, /\.map-method-gt \{[^}]*display:\s*inline[^}]*font-size:\s*min\(52px, calc\(\(100vw - 32px\) \/ 7\.6\)\)/)
+  assert.match(b, /\.map-method-gt \+ \.map-method-gt::before \{[^}]*content:\s*' '/)
+  assert.match(b, /\.map-method-open \{[^}]*font-size:\s*min\(56px/)
+})

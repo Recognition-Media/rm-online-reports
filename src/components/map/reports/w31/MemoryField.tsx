@@ -26,7 +26,12 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
   const showPeek = peek && selectedId === null
   // On phones the card sits under the map (the map is too small to hold it), so it's rendered into the map section.
   const [mapSection, setMapSection] = useState<HTMLElement | null>(null)
-  const fieldRef = useCallback((el: HTMLDivElement | null) => setMapSection(el?.closest<HTMLElement>('#map') ?? null), [])
+  const fieldRef = useCallback((el: HTMLDivElement | null) => {
+    const section = el?.closest<HTMLElement>('#map') ?? null
+    setMapSection(section)
+    // Phones scroll the map sideways (brand.css): open centered on the Meaning half.
+    if (section && section.scrollWidth > section.clientWidth) section.scrollLeft = Math.max(0, (section.scrollWidth / 2 - section.clientWidth) / 2)
+  }, [])
   const cms = useMapCopy()
   const peekBase = summary.themes.find((t) => t.id === PREVIEW_THEME_ID)
   const peekTheme = peekBase && applyThemeCopy(peekBase, cms?.themes?.find((x) => x._key === PREVIEW_THEME_ID), richKit)

@@ -134,3 +134,10 @@ export const richKit: RichKit = {
   fromPortable: richFromPortable,
   toPortable: (v, mode, keyPrefix) => portableFromRich(toBlocks(v, mode), keyPrefix),
 }
+
+/** Touch screens: "Click" → "Tap" (and "click" → "tap") in copy written for desktop. */
+export function tapWords<T extends RichText | RichParas>(v: T): T {
+  const swap = (s: string) => s.replace(/\bClick\b/g, 'Tap').replace(/\bclick\b/g, 'tap')
+  if (typeof v === 'string') return swap(v) as T
+  return (v as (string | RichBlock)[]).map((x) => (typeof x === 'string' ? swap(x) : { ...x, spans: x.spans.map((s) => ({ ...s, text: swap(s.text) })) })) as T
+}

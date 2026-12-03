@@ -100,7 +100,7 @@ test('Collective Memories: three-line headline (circled Memories), intro, four s
   assert.deepEqual(m.outro, [])
 })
 
-test('framing block above the map: headline, explainer, one Explore line (shapes only, no number pills left), black pill kept', () => {
+test('framing block above the map: headline, explainer, the Explore line (+ a phone-only swipe line), black pill kept', () => {
   const f = content.intro.framing
   assert.equal(f.headline, 'What Makes Something Stay With Us?')
   assert.deepEqual(f.explainer, [
@@ -109,6 +109,7 @@ test('framing block above the map: headline, explainer, one Explore line (shapes
   ])
   assert.deepEqual(f.explore, [
     { text: '**Click a shape to explore the themes, memories, and case studies that stuck with Webby Judges this year.**', color: 'var(--w31-blue)' },
+    { text: '**Swipe the map to see both sides.**', color: 'var(--w31-orange)', phoneOnly: true },
   ])
   assert.equal(f.pill, 'Click a shape to explore the memories.')
 })
@@ -379,4 +380,13 @@ test('every Created By name links to their LinkedIn', async () => {
     'Lainey Parker': 'https://www.linkedin.com/in/lainey-parker-69a35b37a',
     'Steve Marchese': 'https://www.linkedin.com/in/stevemarchese',
   })
+})
+
+test('phones get a second bold instruction above the line: swipe the map', () => {
+  const [tap, swipe] = content.intro.framing.explore
+  assert.match(tap.text, /^\*\*Click a shape/)
+  assert.equal(swipe.text, '**Swipe the map to see both sides.**')
+  assert.equal(swipe.phoneOnly, true)
+  assert.equal(tap.phoneOnly, undefined)
+  assert.equal(content.intro.framing.swipe, undefined)
 })
