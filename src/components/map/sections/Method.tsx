@@ -1,0 +1,83 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import { assetPath } from '@/lib/assetPath'
+import type { MethodSection } from '../types'
+import { RichParas } from './Rich'
+import { EdgeGlows, useGlowReveal } from './EdgeGlow'
+
+/** Dot colors for pop-up lists: the W31 brand colors, repeating (forest is left out — too dark on the black pop-up). */
+const DOTS = ['var(--w31-orange)', 'var(--w31-pink)', 'var(--w31-yellow)', 'var(--w31-blue)', 'var(--w31-green)', 'var(--w31-watermelon)']
+
+/** "This Report Was Made With Collective Memories": static headline (GT + circled Terminal Open), copy, numbers, copy. */
+export function Method({ s }: { s: MethodSection }) {
+  const { headline } = s
+  // The memory images fade in once the headline reaches the middle of the screen.
+  const headRef = useRef<HTMLHeadingElement>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = headRef.current
+    if (!el || shown) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { rootMargin: '0px 0px -40% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [shown])
+  // The edge glows slide in from both sides as the section comes into view.
+  const sectionRef = useGlowReveal<HTMLElement>()
+  const memory = (place: 'headline' | 'copy') =>
+    s.memories
+      ?.filter((m) => m.place === place)
+      .map((m) => (
+        <figure key={m.src} className={`map-memory map-memory-${place}${shown ? ' is-shown' : ''}`} style={{ ['--dot' as string]: m.color }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
+          <img src={assetPath(m.src)} alt={m.alt} loading="lazy" />
+          <figcaption>{m.caption}</figcaption>
+        </figure>
+      ))
+  return (
+    <section id={s.id} ref={sectionRef} className="map-method" aria-labelledby={`${s.id}-h`}>
+      {memory('headline')}
+      {/* The multicolor brand shape down both edges (design team frame, 2026-12-01): pink/lavender left, yellow/blue right. */}
+      <EdgeGlows />
+      <h2 id={`${s.id}-h`} className="map-method-head" ref={headRef}>
+        {headline.lines.map((l) => (
+          <span key={l} className="map-method-gt">{l}</span>
+        ))}
+        <span className="map-method-open">
+          {headline.open}{' '}
+          <span className="map-circled" style={{ ['--circle' as string]: `url(${assetPath('/map/w31/circle.png')})` }}>
+            {headline.circled}
+          </span>
+        </span>
+      </h2>
+      <div className="map-method-copy">
+        {memory('copy')}
+        <RichParas value={s.intro} mode="underline" />
+      </div>
+      <ul className="map-method-stats">
+        {s.stats.map((st) => (
+          <li
+            key={st.label}
+            style={{ ['--c' as string]: st.color }}
+            className={st.list ? 'has-list' : undefined}
+            // Focusable so the pop-up also opens on tap and keyboard.
+            tabIndex={st.list ? 0 : undefined}
+            aria-label={st.list ? `${st.value} ${st.label}: ${st.list.join(', ')}` : undefined}
+          >
+            <span className="map-method-num">{st.value}</span>
+            <span className="map-method-lab">{st.label}</span>
+            {st.detail && <span className="map-method-det">{st.detail}</span>}
+            {st.list && (
+              <ul className="map-method-pop" aria-hidden="true">
+                {st.list.map((item, i) => (
+                  <li key={item} style={{ ['--dot' as string]: DOTS[i % DOTS.length] }}>{item}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      {s.outro.length > 0 && <div className="map-method-copy"><RichParas value={s.outro} mode="underline" /></div>}
+    </section>
+  )
+}

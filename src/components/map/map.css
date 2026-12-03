@@ -1,0 +1,644 @@
+/* Interactive Map template: structural layout. Every selector is scoped
+   to .map-root so nothing reaches other reports. Visual values come from
+   the report's brand.css variables. */
+
+.map-root {
+  min-height: 100dvh;
+  background: var(--map-ground);
+  color: var(--map-ink);
+  font-family: var(--map-font-body);
+  font-size: var(--map-size-body);
+}
+
+/* Top bar: pinned to the top of the screen. Floats over the landing art,
+   turns black (beige logo, title, buttons) once the report reaches the top. No rule line. */
+.map-root .map-topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between;
+  height: var(--map-header-height); padding: 0 var(--map-gutter);
+  transition: background-color 200ms ease;
+}
+.map-root .map-topbar.is-solid { background: var(--map-topbar-solid-bg); color: var(--map-topbar-solid-text); }
+/* Same size in both states: only the background changes as you scroll, so nothing jumps. */
+.map-root .map-topbar-logo { height: var(--map-header-logo-height); width: auto; }
+/* Title centered on the page. */
+.map-root .map-topbar .map-header-title {
+  position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 200ms ease;
+}
+.map-root .map-topbar.is-solid .map-header-title { opacity: 1; }
+/* Nav buttons stay beige with black text in both states: high contrast on the art and on the black bar. */
+.map-root .map-topbar .map-btn { padding: 8px 16px; font-size: 14px; }
+.map-root .map-header-title { display: flex; align-items: baseline; gap: 14px; font-family: var(--map-font-body); font-weight: 500; font-size: var(--map-size-title); }
+.map-root .map-header-title strong {
+  font-family: var(--map-font-display); font-weight: 400; font-size: var(--map-size-header-title);
+  line-height: var(--map-hero-line-height); letter-spacing: var(--map-hero-tracking); text-transform: uppercase;
+}
+
+/* Landing: centered lockup, title and subtitle over the background art */
+.map-root .map-landing {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 100dvh; padding: 48px var(--map-gutter) calc(var(--map-ticker-height) + 48px);
+  background: var(--map-landing-bg) center / cover no-repeat, var(--map-accent);
+}
+.map-root .map-nav { position: relative; display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+/* Buttons: one design, two versions. Primary = the one main action per screen. */
+.map-root .map-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border: 0; border-radius: var(--map-radius-pill);
+  font-family: var(--map-font-body); font-weight: 500; font-size: var(--map-size-button); line-height: 1.2;
+  text-decoration: none; cursor: pointer; transition: transform 150ms ease;
+}
+.map-root .map-btn:hover { transform: translateY(-1px); }
+.map-root .map-btn-primary { background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text); }
+.map-root .map-btn-secondary { background: var(--map-btn-secondary-bg); color: var(--map-btn-secondary-text); }
+.map-root .map-landing-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.map-root .map-hero {
+  margin: 0; font-family: var(--map-font-display); font-weight: 400;
+  font-size: var(--map-size-hero); line-height: var(--map-hero-line-height);
+  letter-spacing: var(--map-hero-tracking); text-transform: uppercase;
+}
+.map-root .map-hero-line { display: block; }
+.map-root .map-subtitle {
+  max-width: var(--map-subtitle-width); margin: var(--map-hero-gap) 0 0;
+  font-size: var(--map-size-lead); line-height: 1.15; font-weight: 500; font-style: normal;
+}
+
+/* Main landing button: a primary .map-btn, 20% larger, in caps, spaced below the subtitle */
+.map-root .map-cta {
+  margin-top: var(--map-hero-gap); padding: var(--map-cta-padding-y) calc(24px * 1.2);
+  font-size: calc(var(--map-size-button) * 1.2); text-transform: uppercase; letter-spacing: 0.06em;
+  /* Heaviest Aktiv weight the site has (kit: 200/400/700). Swap to 800 once ExtraBold is added to the Adobe kit. */
+  font-family: var(--map-font-subhead); font-weight: var(--map-cta-weight);
+}
+
+/* Info drop-down under a nav button (e.g. About the Report) */
+.map-root .map-info-dropdown {
+  position: absolute; top: calc(100% + 12px); right: 0; z-index: 30; width: min(480px, calc(100vw - 32px));
+  padding: 32px; border: 1.5px solid var(--map-ink); background: var(--map-info-bg); color: var(--map-ink);
+  text-align: left; font-family: var(--map-font-body);
+}
+.map-root .map-info-dropdown h2 { margin: 0 48px 16px 0; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: var(--map-size-info-title); line-height: 1.05; font-style: normal; }
+.map-root .map-info-dropdown p { margin: 0 0 12px; font-size: var(--map-size-body); line-height: 1.6; }
+.map-root .map-info-dropdown p:last-child { margin-bottom: 0; }
+.map-root .map-info-close {
+  position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; padding: 0; border: 1.5px solid var(--map-ink);
+  border-radius: var(--map-radius-pill); background: transparent; color: var(--map-ink); font-size: 20px; line-height: 1; cursor: pointer;
+}
+
+/* Ticker: full-width strip along the bottom of the landing. Black label, beige scrolling area. */
+.map-root .map-ticker {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: stretch;
+  height: var(--map-ticker-height); overflow: hidden; background: var(--map-surface); color: var(--map-ink);
+  font-family: var(--map-font-body); text-align: left;
+}
+.map-root .map-ticker-label {
+  flex-shrink: 0; display: flex; align-items: center; margin: 0; padding: 0 28px 0 var(--map-gutter);
+  background: var(--map-ink); color: var(--map-surface);
+  font-weight: var(--map-subhead-weight); font-size: 15px; white-space: nowrap;
+}
+.map-root .map-ticker-window { flex: 1; min-width: 0; display: flex; align-items: center; overflow: hidden; padding-left: 28px; }
+.map-root .map-ticker-track { display: flex; gap: 28px; width: max-content; animation: map-ticker 60s linear infinite; }
+.map-root .map-ticker-item { display: flex; align-items: center; gap: 28px; font-weight: 500; font-size: 15px; white-space: nowrap; }
+.map-root .map-ticker-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+@keyframes map-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .map-root .map-ticker-track { animation: none; } }
+
+/* Stage: a fixed 1440×900 design canvas scaled to fit */
+.map-root .map-stage-wrap { position: relative; padding-top: var(--map-header-height); overflow: hidden; background: var(--map-ground); }
+.map-root .map-stage { position: relative; height: calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px)); overflow: hidden; }
+/* Background art, bled slightly past the edges so the artwork's soft corners never show. */
+.map-root .map-stage-wrap::before { content: ''; position: absolute; top: var(--map-header-height); left: -2%; right: -2%; bottom: -2%; background: var(--map-report-bg) center / cover no-repeat; opacity: var(--map-report-bg-opacity); pointer-events: none; }
+.map-root .map-canvas { z-index: 1; }
+.map-root .map-canvas { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform-origin: center; }
+
+/* Side panel */
+.map-root .map-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; z-index: 5; width: min(560px, 40%); overflow-y: auto;
+  padding: 56px; border-left: 1.5px solid var(--map-ink); background: var(--map-ground);
+}
+.map-root .map-panel-close {
+  float: right; padding: 8px 20px; border: 0; border-radius: var(--map-radius-pill);
+  background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text);
+  font-family: var(--map-font-body); font-weight: 500; font-size: 15px; cursor: pointer;
+}
+
+/* Data modules (inside a stop pop-up) */
+.map-root .map-mod { display: flex; flex-direction: column; gap: 16px; }
+.map-root .map-mod-source { margin: 0; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.map-root .map-mod-question, .map-root .map-mod-label { margin: 0; font-size: 18px; line-height: 1.4; }
+.map-root .map-mod-big { margin: 0; font-family: var(--map-font-display); font-size: var(--map-size-panel-pct); line-height: 1; }
+.map-root .map-mod-big span { font-size: 0.4em; }
+.map-root .map-mod-num { font-family: var(--map-font-display); font-size: 22px; min-width: 56px; }
+.map-root .map-mod-list, .map-root .map-mod-lines { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.map-root .map-mod-list li { display: flex; align-items: baseline; gap: 12px; }
+.map-root .map-mod-guess { margin: 0; font-weight: 500; }
+.map-root .map-slider { position: relative; padding-top: 8px; }
+.map-root .map-slider input[type='range'] { width: 100%; accent-color: var(--map-ink); }
+.map-root .map-slider-answer { position: absolute; top: 0; width: 4px; height: 32px; margin-left: -2px; background: var(--map-data-1); }
+.map-root .map-slider-scale { display: flex; justify-content: space-between; font-size: 14px; }
+.map-root .map-split { display: flex; height: 28px; border: 1.5px solid var(--map-ink); }
+.map-root .map-split span:nth-child(1) { background: var(--map-data-1); }
+.map-root .map-split span:nth-child(2) { background: var(--map-data-2); }
+.map-root .map-split span:nth-child(3) { background: var(--map-data-3); }
+.map-root .map-split span:nth-child(4) { background: var(--map-data-4); }
+.map-root .map-bars { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.map-root .map-bars li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'label num' 'track track'; gap: 6px 12px; align-items: baseline; }
+.map-root .map-bars-label { grid-area: label; }
+.map-root .map-bars li .map-mod-num { grid-area: num; min-width: 0; }
+.map-root .map-bars-track { grid-area: track; height: 14px; background: color-mix(in srgb, var(--map-ink) 8%, transparent); }
+.map-root .map-bars-fill { display: block; height: 100%; background: var(--map-data-1); }
+.map-root .map-mod-case { padding: 24px; background: color-mix(in srgb, var(--map-ink) 6%, transparent); }
+.map-root .map-mod-case h3 { margin: 0 0 8px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 20px; }
+.map-root .map-mod-takeaways h2 { margin: 0 0 8px; font-family: var(--map-font-display); font-weight: 400; font-size: 44px; line-height: 1; text-transform: uppercase; }
+.map-root .map-mod-takeaways ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.map-root .map-mod-takeaways li { display: flex; gap: 16px; }
+.map-root .map-mod-takeaways h3 { margin: 0 0 6px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 22px; }
+.map-root .map-mod-takeaways p { margin: 0; line-height: 1.5; }
+
+/* Voice block (quote or video) */
+.map-root .map-voice { margin: 0; display: grid; gap: 10px; }
+.map-root .map-voice blockquote { margin: 0; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 22px; line-height: 1.3; }
+.map-root .map-voice figcaption { font-size: 14px; }
+.map-root .map-video { aspect-ratio: 16 / 9; background: var(--map-ink); }
+.map-root .map-video iframe { width: 100%; height: 100%; border: 0; }
+.map-root .map-video-placeholder { display: flex; align-items: center; justify-content: center; color: var(--map-ground); font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Ring of stops (on the canvas, above the field) */
+.map-root .map-ring { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.map-root .map-ring-stop {
+  position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px;
+  border: 0; border-radius: var(--map-radius-pill); background: var(--map-btn-primary-bg); color: var(--map-btn-primary-text);
+  font-family: var(--map-font-body); font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden;
+  cursor: pointer; pointer-events: auto; transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+/* Hover / open: the stop's own brand color, black text for contrast. */
+.map-root .map-ring-stop:hover, .map-root .map-ring-stop:focus-visible, .map-root .map-ring-stop.is-current {
+  background: var(--stop-color); color: var(--map-ink); transform: translateY(-2px);
+}
+.map-root .map-ring-num { font-family: var(--map-font-display); font-size: 19px; }
+
+/* Stop pop-up: sits between the top bar and the bottom navigation, over a dim layer on the field only */
+.map-root .map-stop-scrim {
+  position: fixed; left: 0; right: 0; top: var(--map-header-height); bottom: var(--map-tour-height, 0px); z-index: 30;
+  background: var(--map-gate-overlay);
+}
+.map-root .map-stop {
+  position: fixed; z-index: 31; left: 50%; transform: translateX(-50%); width: min(1200px, 94vw);
+  top: calc(var(--map-header-height) + 16px); bottom: calc(var(--map-tour-height, 0px) + 16px);
+  border: 1.5px solid var(--map-ink); border-top: 8px solid var(--stop-color); background: var(--map-ground); color: var(--map-ink);
+  font-family: var(--map-font-body);
+}
+.map-root .map-stop-card { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 20px 56px 48px; }
+.map-root .map-stop-controls {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; gap: 8px;
+  margin: 0 -36px 16px 0; padding: 0 0 8px; background: var(--map-ground);
+}
+.map-root .map-stop-controls .map-btn[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+.map-root .map-stop h2:focus { outline: none; }
+.map-root .map-stop-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+.map-root .map-stop-left { display: grid; gap: 16px; align-content: start; }
+.map-root .map-stop-left p { margin: 0; line-height: 1.6; }
+.map-root .map-stop-eyebrow { margin: 0; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.map-root .map-stop h2 { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: 48px; line-height: 0.95; text-transform: uppercase; }
+.map-root .map-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Bottom navigation on the field page (stays usable while a stop is open) */
+/* No band color: the nav sits on the field's own background, so the field reads full-height. */
+.map-root .map-band { position: relative; z-index: 32; color: var(--map-ink); }
+.map-root .map-tour { display: flex; align-items: center; gap: 12px; height: var(--map-tour-height); padding: 0 var(--map-gutter); }
+.map-root .map-tour-hint { flex: 1; margin: 0; font-weight: var(--map-subhead-weight); font-size: 15px; }
+.map-root .map-tour-arrow {
+  width: 40px; height: 40px; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; color: inherit; font-size: 18px; cursor: pointer;
+}
+.map-root .map-tour-arrow[aria-disabled='true'] { opacity: 0.35; cursor: default; }
+.map-root .map-tour-steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.map-root .map-tour-pill {
+  height: 36px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: var(--map-radius-pill); background: transparent;
+  color: inherit; font-family: var(--map-font-display); font-size: 17px; cursor: pointer; transition: background-color 150ms ease, color 150ms ease;
+}
+.map-root .map-tour-pill:hover, .map-root .map-tour-pill:focus-visible, .map-root .map-tour-pill.is-current {
+  background: var(--stop-color); border-color: var(--stop-color); color: var(--map-ink);
+}
+/* Buttons inside modules keep their natural width; arrow buttons on the beige card get an outline. */
+.map-root .map-mod > .map-btn { align-self: flex-start; }
+.map-root .map-stop-controls .map-btn-secondary { box-shadow: inset 0 0 0 1.5px var(--map-ink); }
+
+/* Stop drawer, mockup style: smaller centered card over a soft blur of the field,
+   two tinted panels, Terminal title + quote, compact video row, gradient slider. */
+.map-root .map-stop-scrim { background: color-mix(in srgb, var(--map-ground) 40%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.map-root .map-stop {
+  width: min(1080px, 72vw); height: fit-content; margin: auto 0;
+  max-height: calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px) - 48px);
+  top: calc(var(--map-header-height) + 24px); bottom: calc(var(--map-tour-height, 0px) + 24px);
+  border: 1px solid color-mix(in srgb, var(--map-ink) 18%, transparent);
+  box-shadow: 0 24px 60px color-mix(in srgb, var(--map-ink) 16%, transparent);
+}
+.map-root .map-stop-card { height: auto; max-height: inherit; padding: 0; }
+.map-root .map-stop-controls { position: absolute; top: 20px; right: 20px; margin: 0; padding: 0; background: none; float: none; }
+.map-root .map-stop-close {
+  padding: 6px 14px; font-size: 14px; background: transparent; color: var(--map-ink); box-shadow: inset 0 0 0 1.5px var(--map-ink);
+}
+.map-root .map-stop-panels { gap: 0; }
+.map-root .map-stop-left { padding: 56px 56px 48px; gap: 22px; background: var(--map-stop-paper); }
+.map-root .map-stop-left p { font-size: 18px; }
+.map-root .map-stop-right { padding: 96px 56px 48px; border-left: 1px solid color-mix(in srgb, var(--map-ink) 12%, transparent); }
+.map-root .map-stop-full { padding: 56px; }
+.map-root .map-stop h2 { font-size: 56px; line-height: 1; text-transform: none; }
+.map-root .map-stop .map-voice-quote, .map-root .map-stop .map-voice-video > blockquote { padding-top: 20px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop .map-voice blockquote { font-family: var(--map-font-display); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.map-root .map-stop .map-voice-quote figcaption { font-size: 14px; }
+.map-root .map-video-row { display: flex; align-items: center; gap: 24px; }
+.map-root .map-video-thumb {
+  position: relative; flex-shrink: 0; width: 220px; height: 140px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(ellipse at 40% 40%, var(--map-data-3), var(--stop-color, var(--map-data-1)) 75%);
+}
+.map-root .map-video-thumb[aria-disabled='true'] { cursor: default; }
+.map-root .map-video-play {
+  position: absolute; inset: 0; margin: auto; display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%; background: var(--map-ink); color: var(--map-ground); font-size: 16px;
+}
+.map-root .map-video-row figcaption { display: grid; gap: 4px; font-size: 15px; line-height: 1.4; }
+.map-root .map-video-row strong { font-family: var(--map-font-display); font-weight: 400; font-size: 22px; }
+.map-root .map-video-soon { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+.map-root .map-slider input[type='range'] {
+  -webkit-appearance: none; appearance: none; height: 12px; border-radius: var(--map-radius-pill); background: var(--map-slider-track); margin: 12px 0;
+}
+.map-root .map-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 40px; height: 40px; border-radius: 50%; background: var(--map-ink); border: 3px solid var(--map-ground); cursor: grab;
+}
+.map-root .map-slider input[type='range']::-moz-range-thumb { width: 36px; height: 36px; border-radius: 50%; background: var(--map-ink); border: 3px solid var(--map-ground); cursor: grab; }
+.map-root .map-slider-answer { top: 6px; height: 36px; background: var(--map-ink); }
+
+/* Exact values from the 11.23 "outer ring node open" export (design/State · outer ring node open-html):
+   no dim/blur over the field; white + cream panels; Terminal eyebrows/title/quote/close. */
+.map-root .map-stop-scrim { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.map-root .map-stop {
+  width: min(900px, 60vw); height: min(640px, calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px) - 48px));
+  border: 0; background: var(--map-stop-left); box-shadow: 0 30px 80px color-mix(in srgb, var(--map-ink) 16%, transparent);
+}
+.map-root .map-stop-card { height: 100%; }
+.map-root .map-stop-panels { height: 100%; }
+.map-root .map-stop-left {
+  display: flex; flex-direction: column; gap: 16px; padding: 40px; background: var(--map-stop-left);
+  border-right: 1.5px solid color-mix(in srgb, var(--map-ink) 10%, transparent);
+}
+.map-root .map-stop-left p { font-size: 15px; line-height: 1.6; }
+.map-root .map-stop-left .map-voice { margin-top: auto; }
+.map-root .map-stop-right {
+  display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 40px; background: var(--map-stop-paper); border-left: 0;
+}
+.map-root .map-stop-full { padding: 40px; }
+.map-root .map-stop-eyebrow, .map-root .map-stop .map-mod-source {
+  font-family: var(--map-font-display); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.map-root .map-stop h2 { font-size: 46px; line-height: 0.95; }
+.map-root .map-stop .map-voice-quote, .map-root .map-stop .map-voice-video > blockquote { padding-top: 14px; }
+.map-root .map-stop .map-voice blockquote { font-size: 21px; line-height: 1.18; }
+.map-root .map-stop .map-voice-quote figcaption { margin-top: 8px; font-size: 12px; }
+.map-root .map-stop-close { font-family: var(--map-font-display); font-size: 15px; top: 16px; right: 16px; }
+.map-root .map-stop-controls { top: 16px; right: 16px; }
+.map-root .map-video-row { gap: 16px; }
+.map-root .map-video-thumb { width: 170px; height: 106px; background: var(--map-video-thumb); }
+.map-root .map-video-play { width: 44px; height: 44px; }
+.map-root .map-video-row figcaption { font-size: 13px; line-height: 1.45; }
+.map-root .map-video-row strong { font-size: 18px; }
+.map-root .map-stop .map-mod-question, .map-root .map-stop .map-mod-label { font-size: 13px; line-height: 1.5; }
+.map-root .map-stop .map-mod-big { font-size: 150px; line-height: 0.8; }
+.map-root .map-stop .map-mod-big span { font-size: 30px; }
+.map-root .map-slider input[type='range'] { height: 12px; border-radius: 0; }
+.map-root .map-slider input[type='range']::-webkit-slider-thumb { width: 32px; height: 32px; border: 0; box-shadow: 0 0 0 4px var(--map-stop-paper); }
+.map-root .map-slider input[type='range']::-moz-range-thumb { width: 32px; height: 32px; border: 0; box-shadow: 0 0 0 4px var(--map-stop-paper); }
+.map-root .map-slider-scale { font-size: 12px; }
+/* "Trend 0N" takes its stop's color */
+.map-root .map-stop .map-stop-eyebrow { color: var(--stop-color, var(--map-ink)); }
+
+/* Ranked bars, Anthem-style: thin rounded bars, each in its own brand color (cycles through the data palette) */
+.map-root .map-bars-track { height: 8px; border-radius: var(--map-radius-pill); overflow: hidden; }
+.map-root .map-bars-fill { border-radius: var(--map-radius-pill); }
+.map-root .map-bars li:nth-child(5n+1) .map-bars-fill { background: var(--map-data-1); }
+.map-root .map-bars li:nth-child(5n+2) .map-bars-fill { background: var(--map-data-2); }
+.map-root .map-bars li:nth-child(5n+3) .map-bars-fill { background: var(--map-data-3); }
+.map-root .map-bars li:nth-child(5n+4) .map-bars-fill { background: var(--map-data-4); }
+.map-root .map-bars li:nth-child(5n+5) .map-bars-fill { background: var(--map-data-5, var(--map-data-1)); }
+
+/* 06 Takeaways = full-screen finale (11.23 "takeaways" export): colorwash fills the area between
+   the bars, a beige panel inset 120/70px holds the title and four takeaways in a row. */
+.map-root .map-stop.is-finale {
+  left: 0; right: 0; transform: none; width: auto; height: auto; margin: 0;
+  top: var(--map-header-height); bottom: var(--map-tour-height, 0px); max-height: none;
+  padding: clamp(32px, 7.8vh, 70px) clamp(32px, 8.3vw, 120px);
+  border: 0; box-shadow: none; background: var(--map-finale-bg) center / cover no-repeat, var(--map-accent);
+}
+.map-root .map-stop.is-finale .map-stop-card { height: 100%; max-height: none; overflow-y: auto; background: var(--map-ground); }
+.map-root .map-stop.is-finale .map-stop-full { display: flex; flex-direction: column; gap: 26px; min-height: 100%; padding: 48px 56px; box-sizing: border-box; }
+.map-root .map-stop.is-finale .map-stop-eyebrow { color: var(--map-ink); }
+.map-root .map-stop.is-finale .map-stop-controls { top: 24px; right: 24px; }
+.map-root .map-stop.is-finale .map-mod-takeaways { gap: 26px; }
+.map-root .map-stop.is-finale .map-mod-takeaways h2 { font-size: 64px; line-height: 0.9; text-transform: none; max-width: 14em; margin: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways ol { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.map-root .map-stop.is-finale .map-mod-takeaways li { flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop.is-finale .map-mod-takeaways .map-mod-num { font-size: 48px; line-height: 0.8; min-width: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways h3 { font-family: var(--map-font-display); font-weight: 400; font-size: 24px; line-height: 1; margin: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways p { font-size: 13px; line-height: 1.5; }
+@media (max-width: 1100px) { .map-root .map-stop.is-finale .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Square video at the top of the data panel (stop 01 preview) */
+.map-root .map-stop-right:has(.map-feature-video) { justify-content: flex-start; gap: 20px; }
+.map-root .map-feature-video { margin: 0; display: grid; gap: 8px; }
+.map-root .map-feature-video video { width: min(100%, 300px); aspect-ratio: 1 / 1; object-fit: cover; background: var(--map-ink); display: block; }
+.map-root .map-feature-video figcaption { font-size: 12px; }
+.map-root .map-feature-video strong { font-family: var(--map-font-display); font-weight: 400; font-size: 16px; }
+
+/* Feature-video stops: data module under the copy on the left; quote under the video on the right */
+.map-root .map-stop-left .map-mod { margin-top: auto; }
+.map-root .map-stop-right:has(.map-feature-video) .map-voice-quote { padding-top: 14px; }
+
+/* Slider question: bold, one size up */
+.map-root .map-stop .map-mod-slider .map-mod-question { font-weight: 700; font-size: 16px; line-height: 1.4; }
+.map-root .map-mod-reveal:empty { display: none; }
+
+/* Feature video: our own Watch / Pause buttons */
+.map-root .map-feature-video { position: relative; width: min(100%, 300px); }
+.map-root .map-feature-video video { cursor: pointer; }
+/* Revealed answer, compact when the module sits in the left panel under the copy */
+.map-root .map-stop-left .map-mod { gap: 12px; }
+.map-root .map-stop-left .map-mod-reveal { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; row-gap: 4px; align-items: end; }
+.map-root .map-stop-left .map-mod-big { grid-row: span 2; font-size: 88px; }
+.map-root .map-stop-left .map-mod-big span { font-size: 22px; }
+.map-root .map-stop-left .map-mod-label, .map-root .map-stop-left .map-mod-guess { font-size: 13px; }
+.map-root .map-stop-left .map-mod-lines { grid-column: 1 / -1; gap: 2px; font-size: 13px; line-height: 1.45; }
+
+/* Always-open score scale (replaces the guessing slider) */
+.map-root .map-scale { display: grid; gap: 8px; }
+.map-root .map-scale-track { position: relative; height: 12px; background: var(--map-slider-track); margin: 10px 0; }
+.map-root .map-scale-knob {
+  position: absolute; top: 50%; width: 32px; height: 32px; margin-left: -16px; transform: translateY(-50%);
+  border-radius: 50%; background: var(--map-ink); box-shadow: 0 0 0 4px var(--map-stop-left, var(--map-ground));
+}
+/* Feature video: speaker + Watch/Pause under the clip */
+.map-root .map-feature-video-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.map-root .map-feature-video-bar > span { display: grid; gap: 2px; font-size: 12px; }
+.map-root .map-feature-video-bar strong { font-family: var(--map-font-display); font-weight: 400; font-size: 16px; }
+.map-root .map-video-toggle { padding: 8px 16px; font-size: 13px; white-space: nowrap; letter-spacing: 0.06em; text-transform: uppercase; }
+
+.map-root .map-voice figcaption:empty { display: none; }
+/* Card uses the full height available between the bars (was capped at 640px) */
+.map-root .map-stop:not(.is-finale) { height: calc(100dvh - var(--map-header-height) - var(--map-tour-height, 0px) - 40px); top: calc(var(--map-header-height) + 20px); bottom: calc(var(--map-tour-height, 0px) + 20px); }
+.map-root .map-stop-left { gap: 14px; padding: 36px 40px; }
+.map-root .map-stop-right { padding: 64px 40px 36px; }
+.map-root .map-stop-left .map-mod { margin-top: 4px; gap: 6px; }
+.map-root .map-stop-left .map-mod-big { font-size: 64px; }
+.map-root .map-stop-left .map-scale-track { margin: 6px 0; }
+/* Speaker on one line under the video */
+.map-root .map-feature-video { width: min(100%, 280px); }
+.map-root .map-feature-video-bar > span { display: block; min-width: 0; font-size: 12px; line-height: 1.3; }
+.map-root .map-feature-video-bar > span > span { display: block; }
+.map-root .map-stop-left p { line-height: 1.5; }
+/* Feature video side: video, speaker and Watch button centered in the right panel */
+.map-root .map-stop-right:has(.map-feature-video) { align-items: center; }
+.map-root .map-feature-video { margin-inline: auto; }
+/* Speaker left, Watch button right, spanning the video's width (the block itself stays centered) */
+.map-root .map-feature-video-bar { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+.map-root .map-stop-right:has(.map-feature-video) > .map-voice { width: 100%; }
+
+/* ---------- Context before the map (2026-11-30): opening, Made With Collective Memories, framing ----------
+   One left edge (max 1240px), no boxes. Headers GT Standard Black Oblique; numbers Terminal; body Aktiv. */
+.map-root .map-section { padding-inline: max(clamp(16px, 8vw, 120px), calc((100% - 1240px) / 2)); padding-block: clamp(56px, 10vh, 112px); background: var(--map-ground); }
+.map-root .map-question-body .map-question-subhead, .map-root .map-question-body strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+
+.map-root .map-pill { display: inline-block; margin: 0 0 20px; padding: 7px 18px; border-radius: 999px; background: var(--w31-yellow); color: var(--map-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; }
+.map-root .map-headline { margin: 0 0 32px; max-width: 22ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(32px, 4vw, 58px); line-height: 1.02; text-wrap: balance; }
+
+/* Framing (Lovie Winner Experience pattern): headline left, explainer + bold action right. */
+
+/* Black instruction pill at the bottom while the map is in view (above the tour bar). */
+.map-root .map-field-pill {
+  position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 40;
+  margin: 0; padding: 12px 24px; border-radius: 999px; background: var(--map-ink); color: var(--map-ground);
+  font-family: var(--map-font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none; transition: opacity 300ms ease, transform 300ms ease;
+}
+.map-root .map-field-pill.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { .map-root .map-field-pill { transition: none; } }
+
+@media (max-width: 860px) {
+      .map-root .map-field-pill { width: calc(100vw - 32px); white-space: normal; text-align: center; }
+  }
+
+/* ---------- No bars in the report (2026-11-30) ----------
+   The top bar shows on the landing only; the tour bar is gone. "Enter the 31st Webbys" floats top right
+   and flips between a dark pill (on light backgrounds) and a beige pill (on dark ones) as the reader scrolls. */
+/* No bars, but the map keeps a clear band at the top (for the floating button) and the bottom (for the instruction pill). */
+.map-root.is-entered { --map-tour-height: 96px; }
+.map-root.is-entered .map-stage-wrap { padding-bottom: var(--map-tour-height); }
+.map-root .map-float-nav { position: fixed; top: calc(20px + env(safe-area-inset-top, 0px)); right: clamp(16px, 4vw, 56px); z-index: 60; display: flex; gap: 12px; }
+.map-root .map-float-btn { padding: 10px 20px; font-size: 14px; background: var(--map-ink); color: var(--map-ground); box-shadow: none; transition: background-color 250ms ease, color 250ms ease; }
+.map-root .map-float-nav.is-on-dark .map-float-btn { background: var(--map-ground); color: var(--map-ink); }
+@media (prefers-reduced-motion: reduce) { .map-root .map-float-btn { transition: none; } }
+
+/* The opening (V3): five GT lines, one size, centered, unfurling on scroll; copy centered underneath. */
+.map-root .map-question { padding: 0; background: var(--map-ground); }
+.map-root .map-q-scene { position: relative; height: 215vh; }
+.map-root .map-q-stage { position: sticky; isolation: isolate; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 16px; }
+.map-root .map-question h2 { margin: 0; width: 100%; text-align: center; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; }
+.map-root .map-q-line { display: block; overflow: hidden; padding-bottom: 0.04em; white-space: nowrap; line-height: 0.98; }
+.map-root .map-q-line > span { display: inline-block; will-change: transform, opacity; }
+/* Body: 28px Aktiv Regular in an 840px column (Readymag width, ~60 characters per line). The header sits mid-screen, so it already has space under it: the copy starts close, with more room after it. */
+.map-root .map-question-body { max-width: min(840px, 88vw); margin: 0 auto; padding: 0 16px clamp(56px, 8vh, 80px); position: relative; display: grid; gap: 24px; text-align: left; }
+.map-root .map-question-body p { margin: 0 auto; max-width: none; font-family: var(--map-font-body); font-size: 28px; font-weight: 400; line-height: 1.38; text-wrap: pretty; white-space: pre-line; }
+/* Lead (standfirst): the hook, 24px Aktiv Medium, a little wider than the context paragraphs. */
+.map-root .map-question-body .map-question-subhead { max-width: 840px; margin-bottom: 8px; font-size: 28px; line-height: 1.38; font-family: var(--map-font-body); font-weight: 500; }
+/* Scroll cue at the bottom of the opening; fades once the question is complete. */
+.map-root .map-q-cue { position: absolute; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+.map-root .map-q-cue-text { font-family: var(--map-font-body); font-weight: 700; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+.map-root .map-q-cue-arrow { font-size: 22px; line-height: 1; animation: map-q-bob 1.6s ease-in-out infinite; }
+@keyframes map-q-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .map-root .map-q-scene { height: auto; } .map-root .map-q-stage { position: static; min-height: 100vh; } .map-root .map-q-cue { display: none; } }
+
+/* "This Report Was Made With Collective Memories" (2026-12-01): same system as the opening —
+   static centered headline (GT lines + Terminal Open line, forest-green hand-drawn circle), 840px left-aligned 28px copy,
+   four big Terminal numbers on brand-color strokes. */
+.map-root .map-method { position: relative; isolation: isolate; overflow-x: clip; padding: clamp(120px, 17vh, 160px) 16px clamp(96px, 16vh, 160px); background: var(--map-ground); }
+/* Edge glows (design team frame): the multicolor brand shape (glow-multi.webp) down both edges, blurred and faded toward
+   the page. Each box is the visible slice; the image is pinned to its inner edge and runs off-screen (clipped by the section).
+   They sit behind the copy (z-index -1 in the isolated section). */
+.map-root .map-edge-glow { position: absolute; z-index: -1; pointer-events: none; filter: blur(18px); }
+.map-root .map-edge-glow img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
+.map-root .map-edge-glow.is-left {
+  left: 0; top: -2%; height: 80%; width: clamp(180px, 21vw, 320px);
+  -webkit-mask: linear-gradient(to right, #000 40%, transparent), linear-gradient(to bottom, #000 72%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to right, #000 40%, transparent) intersect, linear-gradient(to bottom, #000 72%, transparent);
+}
+.map-root .map-edge-glow.is-left img { right: 0; }
+.map-root .map-edge-glow.is-right {
+  right: 0; top: 30%; bottom: 2%; width: clamp(150px, 16vw, 250px);
+  -webkit-mask: linear-gradient(to left, #000 45%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(to left, #000 45%, transparent) intersect, linear-gradient(to bottom, transparent, #000 12%, #000 90%, transparent);
+}
+.map-root .map-edge-glow.is-right img { left: 0; }
+/* Slide in from the edges as the section comes into view (classes set in Method.tsx). */
+.map-root .is-glow-waiting .map-edge-glow { opacity: 0; }
+.map-root .is-glow-waiting .map-edge-glow.is-left { transform: translateX(-70%); }
+.map-root .is-glow-waiting .map-edge-glow.is-right { transform: translateX(70%); }
+.map-root .is-glow-in .map-edge-glow { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1s ease-out; }
+.map-root .is-glow-in .map-edge-glow.is-right { transition-delay: 0.15s; }
+@media (max-width: 700px) { .map-root .map-edge-glow.is-left { width: 120px; } .map-root .map-edge-glow.is-right { width: 100px; } }
+.map-root .map-glow-host { position: relative; isolation: isolate; overflow-x: clip; }
+/* Flipped: the image's other ends show (yellow/blue left, pink right). */
+.map-root .map-edge-glow.is-left.is-flip img { right: auto; left: 0; }
+.map-root .map-edge-glow.is-right.is-flip img { left: auto; right: 0; }
+/* Part 2 opener (map intro): a shorter section, so the glows span it and fade top and bottom. */
+.map-root .map-method-head { margin: 0 auto; max-width: 1200px; text-align: center; font-weight: 400; }
+.map-root .map-method-gt { display: block; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.6vw, 84px); line-height: 1.02; }
+.map-root .map-method-open { display: block; margin-top: 0.12em; font-family: var(--map-font-display-open); text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(40px, 6.6vw, 100px); line-height: 1; }
+.map-root .map-circled { position: relative; display: inline-block; white-space: nowrap; }
+.map-root .map-circled::after {
+  content: ''; position: absolute; left: -9%; right: -9%; top: -18%; bottom: -26%; pointer-events: none; background: var(--w31-green);
+  -webkit-mask: var(--circle) center / 100% 100% no-repeat; mask: var(--circle) center / 100% 100% no-repeat;
+}
+.map-root .map-method-copy { max-width: min(840px, 88vw); margin: clamp(48px, 8vh, 80px) auto 0; display: grid; gap: 24px; }
+.map-root .map-method-copy p { margin: 0; font-family: var(--map-font-body); font-size: 28px; line-height: 1.38; text-wrap: pretty; }
+.map-root .map-method-stats { max-width: 1200px; margin: clamp(56px, 9vh, 96px) auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.map-root .map-method-stats li { position: relative; z-index: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.map-root .map-method-num { position: relative; display: inline-block; padding: 0 0.08em 0.12em; font-family: var(--map-font-display); font-size: clamp(72px, 9vw, 140px); line-height: 0.9; letter-spacing: -0.02em; }
+.map-root .map-method-num::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.02em; height: 0.16em; border-radius: 999px; background: var(--c); z-index: -1; }
+.map-root .map-method-lab { margin-top: 8px; font-family: var(--map-font-body); font-weight: 500; font-size: 22px; }
+.map-root .map-method-det { max-width: 24ch; font-size: 15px; line-height: 1.45; }
+@media (max-width: 900px) { .map-root .map-method-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; } }
+@media (max-width: 520px) { .map-root .map-method-copy p { font-size: 22px; } }
+
+/* Pop-up list on a stat (e.g. the 9 cities): opens on hover, tap or keyboard focus. Each item has a ticker-style dot. */
+.map-root .map-method-stats li.has-list { cursor: default; outline: none; }
+.map-root .map-method-stats li.has-list .map-method-lab { padding-bottom: 3px; background: linear-gradient(var(--c), var(--c)) left bottom / 100% 3px no-repeat; }
+.map-root .map-method-stats li.has-list:focus-visible .map-method-lab { outline: 2px solid var(--w31-blue); outline-offset: 4px; }
+.map-root .map-method-pop {
+  position: absolute; left: 50%; top: calc(100% + 12px); z-index: 5; width: max-content; margin: 0; padding: 16px 22px; list-style: none;
+  display: grid; grid-template-columns: repeat(3, auto); gap: 10px 24px; text-align: left; background: var(--map-ink); color: var(--map-ground); border-radius: 14px;
+  box-shadow: 0 14px 40px color-mix(in srgb, var(--map-ink) 22%, transparent);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity 180ms ease, transform 180ms ease, visibility 180ms;
+}
+.map-root .map-method-stats .map-method-pop li { display: flex; flex-direction: row; align-items: center; gap: 12px; text-align: left; font-family: var(--map-font-body); font-size: 18px; line-height: 1.2; white-space: nowrap; }
+.map-root .map-method-stats .map-method-pop li::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.map-root .map-method-stats li.has-list:hover .map-method-pop, .map-root .map-method-stats li.has-list:focus .map-method-pop, .map-root .map-method-stats li.has-list:focus-within .map-method-pop { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .map-root .map-method-pop { transition: none; } }
+
+/* Memory images around "Collective Memories": absolutely positioned in the empty margins, so they add no height and move nothing.
+   One beside/above the headline (top left), one right of the first paragraph. Fade in once; hidden where there's no margin. */
+.map-root .map-method-copy { position: relative; }
+.map-root .map-memory { position: absolute; z-index: 1; width: clamp(120px, 11vw, 160px); margin: 0; opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
+.map-root .map-memory.is-shown { opacity: 1; }
+.map-root .map-memory-copy.is-shown { transition-delay: 160ms; }
+.map-root .map-memory img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.map-root .map-memory figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-family: var(--map-font-body); font-weight: 500; font-size: 13px; line-height: 1.2; }
+.map-root .map-memory figcaption::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.map-root .map-memory-headline { left: 18%; top: calc(clamp(120px, 17vh, 160px) - 110px); }
+.map-root .map-memory-copy { left: calc(100% + 64px); top: 0; }
+@media (max-width: 1279px) { .map-root .map-memory { display: none; } }
+@media (prefers-reduced-motion: reduce) { .map-root .map-memory { transition: none; } }
+.map-root .map-method-copy strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+
+/* Framing before the map (Lovie Winner Experience pattern): a compact intro sitting right on top of the map —
+   headline left, short explainer + Explore lines right — so the intro and the map share one screen. */
+.map-root .map-framing {
+  max-width: 1240px; margin: 0 auto; padding: clamp(120px, 16vh, 160px) 16px 0; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 72px); align-items: end; background: var(--map-ground);
+}
+.map-root .map-framing-headline { margin: 0; text-align: left; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4vw, 60px); line-height: 1.02; text-wrap: balance; }
+.map-root .map-framing-copy { display: grid; gap: 12px; }
+.map-root .map-framing-copy p { margin: 0; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; text-wrap: pretty; }
+.map-root .map-framing-explore strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+/* The map follows right under the intro. */
+.map-root.is-entered .map-framing + .map-stage-wrap { padding-top: 0; }
+@media (max-width: 860px) { .map-root .map-framing { grid-template-columns: 1fr; gap: 20px; } }
+/* Collective Memories ends on the numbers: keep the break into the map intro the same size as the other section breaks. */
+.map-root .map-method-stats:last-child { margin-bottom: 0; }
+.map-root .map-method:has(.map-method-stats:last-child) { padding-bottom: clamp(48px, 7vh, 64px); }
+/* Option B (Lovie): control row (Explore lines, ticker-style dots) on a thin rule right above the map. */
+.map-root .map-framing { row-gap: 0; }
+.map-root .map-framing-bar {
+  grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 32px;
+  margin: 32px 0 0; padding: 0 0 12px; list-style: none; border-bottom: 1.5px solid var(--map-ink);
+}
+.map-root .map-framing-bar li { display: flex; align-items: center; gap: 10px; font-family: var(--map-font-body); font-size: 17px; line-height: 1.3; }
+.map-root .map-framing-bar li::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.map-root .map-framing-bar strong { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+.map-root .map-framing-bar li span { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); }
+/* A full-sentence line (no label): regular body text, with only its **marked** words bold. */
+.map-root .map-framing-bar li span:only-child { font-family: var(--map-font-body); font-weight: 400; }
+@media (max-width: 860px) { .map-root .map-framing { row-gap: 20px; } .map-root .map-framing-bar { margin-top: 8px; } }
+
+/* No background art behind the map (2026-12-01). */
+.map-root .map-stage-wrap::before { content: none; }
+
+/* Map sized by width (2026-12-01): the stage keeps the canvas's 16:10 shape instead of fitting the screen height. */
+.map-root.is-entered .map-stage { height: auto; aspect-ratio: 1440 / 900; max-height: calc(900px * 1.2); }
+
+/* ---------- Trend pop-ups in the report's type system (2026-12-01) ----------
+   One beige card split by a black line; GT pill + headline + quote; Aktiv copy; Terminal numbers; dot captions/rows. */
+.map-root .map-stop:not(.is-finale) { background: var(--map-ground); border: 0; }
+.map-root .map-stop:not(.is-finale) .map-stop-left, .map-root .map-stop:not(.is-finale) .map-stop-right { background: var(--map-ground); padding: 44px 48px; }
+.map-root .map-stop:not(.is-finale) .map-stop-right { border-left: 1.5px solid var(--map-ink); }
+.map-root .map-stop-close { background: var(--map-ink); color: var(--map-ground); border: 0; padding: 8px 18px; font-family: var(--map-font-body); font-weight: 700; font-size: 14px; box-shadow: none; }
+.map-root .map-stop-pill { align-self: flex-start; margin: 0; padding: 7px 18px; border-radius: 999px; background: var(--stop-color); color: var(--map-ink);
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.map-root .map-stop:not(.is-finale) h2 { margin: 4px 0 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 44px; line-height: 1.03; text-transform: none; text-wrap: balance; }
+.map-root .map-stop:not(.is-finale) .map-stop-left > p:not(.map-stop-pill) { font-family: var(--map-font-body); font-size: 20px; line-height: 1.55; }
+.map-root .map-stop .map-voice-quote, .map-root .map-stop .map-voice-video > blockquote { padding-top: 18px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop .map-voice blockquote { margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 24px; line-height: 1.15; }
+.map-root .map-stop .map-voice-quote figcaption { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-family: var(--map-font-body); font-size: 15px; }
+.map-root .map-stop .map-voice-quote figcaption::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--stop-color); }
+.map-root .map-stop .map-voice-quote figcaption:not(:has(strong)) { display: none; }
+.map-root .map-stop .map-voice-quote figcaption strong { font-weight: 700; }
+/* Data: Terminal numbers, Aktiv labels, list rows with dots in the data colors. */
+.map-root .map-stop .map-mod-big { font-family: var(--map-font-display); font-size: 132px; line-height: 0.82; }
+.map-root .map-stop .map-mod-label { margin-top: 14px; font-family: var(--map-font-body); font-size: 18px; line-height: 1.45; letter-spacing: 0; text-transform: none; }
+.map-root .map-stop .map-mod-list { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.map-root .map-stop .map-mod-list li { display: grid; grid-template-columns: 14px 64px 1fr; align-items: baseline; gap: 10px; font-family: var(--map-font-body); font-size: 18px; }
+.map-root .map-stop .map-mod-list li::before { content: ''; width: 10px; height: 10px; border-radius: 50%; align-self: center; background: var(--map-data-1); }
+.map-root .map-stop .map-mod-list li:nth-child(2)::before { background: var(--map-data-2); }
+.map-root .map-stop .map-mod-list li:nth-child(3)::before { background: var(--map-data-3); }
+.map-root .map-stop .map-mod-list li:nth-child(4)::before { background: var(--map-data-4); }
+.map-root .map-stop .map-mod-list .map-mod-num { font-family: var(--map-font-display); font-size: 26px; min-width: 0; }
+/* Wider card so headlines don't stack; the left side scrolls if the copy is long. */
+.map-root .map-stop:not(.is-finale) { width: min(1180px, calc(100vw - 48px)); top: 72px; bottom: 24px; height: auto; max-height: calc(100dvh - 96px); }
+.map-root .map-stop:not(.is-finale) .map-stop-card, .map-root .map-stop:not(.is-finale) .map-stop-panels { height: 100%; }
+.map-root .map-stop:not(.is-finale) .map-stop-panels { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.map-root .map-stop:not(.is-finale) .map-stop-left { overflow-y: auto; }
+.map-root .map-stop:not(.is-finale) .map-stop-right { justify-content: center; }
+/* Video speaker caption + the quote under it: no stray dot, Aktiv, ink. */
+.map-root .map-stop .map-voice-quote:has(figcaption:not(:has(strong))) figcaption { display: none; }
+.map-root .map-stop .map-feature-video-bar, .map-root .map-stop .map-feature-video-bar strong, .map-root .map-stop .map-feature-video-bar span { font-family: var(--map-font-body); color: var(--map-ink); }
+.map-root .map-stop .map-feature-video-bar strong { font-weight: 700; font-size: 16px; }
+.map-root .map-stop .map-video-toggle { background: var(--map-ink); color: var(--map-ground); border: 0; font-family: var(--map-font-body); font-weight: 700; letter-spacing: 0; text-transform: none; }
+/* Bar charts: Terminal numbers, Aktiv labels. */
+.map-root .map-stop .map-bars-label { font-family: var(--map-font-body); font-size: 18px; }
+.map-root .map-stop .map-bars li .map-mod-num { font-family: var(--map-font-display); font-size: 26px; }
+/* Case study: no box (no-boxes rule) — Terminal caps label line + GT title, like the drawers. */
+.map-root .map-stop .map-mod-case { padding: 0; background: none; border: 0; }
+.map-root .map-stop .map-mod-case h3 { margin: 0; padding-bottom: 12px; border-bottom: 1.5px solid var(--map-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 28px; line-height: 1.1; }
+.map-root .map-stop .map-mod-case p { margin-top: 14px; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; }
+/* Older video row (Gerde): match the new buttons and type. */
+.map-root .map-stop .map-video-row figcaption, .map-root .map-stop .map-video-row strong { font-family: var(--map-font-body); color: var(--map-ink); }
+.map-root .map-stop .map-video-soon { color: var(--map-ink); opacity: 1; }
+/* Long titles: caption wraps as text (name stays together), dot stays at the start. */
+.map-root .map-stop .map-voice-quote figcaption { display: block; }
+.map-root .map-stop .map-voice-quote figcaption::before { display: inline-block; margin-right: 10px; vertical-align: 1px; }
+.map-root .map-stop .map-voice-quote figcaption strong { white-space: nowrap; }
+
+/* ---------- Takeaways finale in the report's type system (2026-12-01) ---------- */
+.map-root .map-stop.is-finale .map-stop-full { gap: 0; padding: 48px 56px; }
+.map-root .map-stop.is-finale .map-stop-pill { align-self: flex-start; }
+.map-root .map-stop.is-finale .map-mod-takeaways { gap: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways h2 { margin: 20px 0 0; max-width: 18ch; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 56px; line-height: 1.02; text-transform: none; text-wrap: balance; }
+.map-root .map-stop.is-finale .map-takeaways-lead { margin: 18px 0 0; max-width: 56ch; font-family: var(--map-font-body); font-size: 20px; line-height: 1.5; }
+.map-root .map-stop.is-finale .map-mod-takeaways ol { margin-top: 40px; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; }
+.map-root .map-stop.is-finale .map-mod-takeaways li { flex-direction: column; gap: 12px; padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
+.map-root .map-stop.is-finale .map-mod-takeaways .map-mod-num { font-family: var(--map-font-display); font-size: 44px; line-height: 0.85; min-width: 0; }
+.map-root .map-stop.is-finale .map-mod-takeaways h3 { margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 22px; line-height: 1.1; }
+.map-root .map-stop.is-finale .map-mod-takeaways p { margin: 8px 0 0; font-family: var(--map-font-body); font-size: 16px; line-height: 1.5; }
+@media (max-width: 1100px) { .map-root .map-stop.is-finale .map-mod-takeaways ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .map-root .map-stop.is-finale .map-mod-takeaways ol { grid-template-columns: 1fr; } .map-root .map-stop.is-finale .map-mod-takeaways h2 { font-size: 38px; } .map-root .map-stop.is-finale .map-stop-full { padding: 28px 20px; } }
+/* Finale card sizes to its content (scrolls only if the screen is short). */
+.map-root.is-entered .map-stop.is-finale { top: 72px; bottom: auto; max-height: calc(100dvh - 96px); overflow-y: auto; }
+.map-root .map-stop.is-finale .map-stop-card { height: auto; }
+.map-root .map-stop.is-finale .map-mod-takeaways h2 { max-width: 24ch; font-size: 52px; }

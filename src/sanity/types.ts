@@ -1,3 +1,4 @@
+import type { MapCopy } from '@/components/map/copy/types'
 import type { PortableTextBlock } from '@portabletext/types'
 
 export interface SanityImage {
@@ -311,7 +312,7 @@ export interface Report {
   title: string
   slug: { current: string }
   property?: 'webby' | 'anthem' | 'telly' | 'lovie'
-  template?: 'vertical' | 'horizontal'
+  template?: 'vertical' | 'horizontal' | 'map'
   signupGateEnabled?: boolean
   status: 'draft' | 'live'
   metaTitle?: string
@@ -411,4 +412,6 @@ export interface Report {
   judgeInsightsEyebrow?: string
   judgeInsightsHeading?: string
   judgeQuotes?: ExpertQuote[]
+  /** Interactive Map template: all of the report's text ("Interactive Map" tab). */
+  mapCopy?: MapCopy | null
 }

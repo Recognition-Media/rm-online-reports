@@ -1,0 +1,732 @@
+/* W31 "By Popular Demand": every design value for this report.
+   Change a color, font or size here and it applies everywhere. */
+
+/* Fonts load as WOFF2, trimmed to Latin (Steve's slow-connection test, 2026-12-03: the TTF/OTF files were ~1.1 MB).
+   'W31 Aktiv' is this report's own copy of Aktiv Grotesk Regular + Medium, so W31 doesn't pull the site-wide 550 KB TTFs. */
+@font-face {
+  font-family: 'W31 Aktiv';
+  src: url('/map/w31/fonts/aktiv-grotesk-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'W31 Aktiv';
+  src: url('/map/w31/fonts/aktiv-grotesk-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'W31 Terminal Grotesque';
+  src: url('/map/w31/fonts/terminal-grotesque.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'W31 GT Standard';
+  src: url('/map/w31/fonts/gt-standard-black-oblique.woff2') format('woff2');
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'W31 Terminal Grotesque Open';
+  src: url('/map/w31/fonts/terminal-grotesque-open.woff2') format('woff2');
+  font-display: swap;
+}
+
+.map-root.map-w31 {
+  /* Webby 31 brand palette: the only hex values for this report.
+     Lead colors: orange, pink, yellow, blue. */
+  --w31-beige: #F0EBDF;
+  --w31-blue: #1FA0D2;
+  /* Lighter blue, mixed from brand blue + beige: gives the Structure family its own color. */
+  --w31-blue-light: color-mix(in srgb, var(--w31-blue) 50%, var(--w31-beige));
+  --w31-yellow: #FABB33;
+  --w31-orange: #F66F0A;
+  --w31-forest: #0C573F;
+  --w31-watermelon: #EF3C33;
+  --w31-green: #14C863;
+  --w31-pink: #FBAAEF;
+  --w31-ink: #141414;
+  --w31-white: #FFFFFF;
+
+  /* Color jobs (house rules):
+     orange art = backdrop · beige = surfaces · black = text + the one
+     primary button · other palette colors = DATA only (blobs, ticker dots).
+     Exception: the sign-up box accent (orange). */
+  --map-ink: var(--w31-ink);
+  --map-ground: var(--w31-beige);
+  --map-surface: var(--w31-beige);
+  --map-muted: color-mix(in srgb, var(--w31-ink) 50%, var(--w31-beige));
+  --map-dot: color-mix(in srgb, var(--w31-ink) 40%, var(--w31-beige));
+  --map-accent: var(--w31-orange);
+  --map-info-bg: var(--map-surface);
+  /* Data accents for charts (palette colors are for data only) */
+  --map-data-1: var(--w31-orange);
+  --map-data-2: var(--w31-pink);
+  --map-data-3: var(--w31-yellow);
+  --map-data-4: var(--w31-blue);
+  --map-data-5: var(--w31-green);
+  /* Stop drawers (mockup style) */
+  --map-stop-left: var(--w31-white);
+  --map-stop-paper: color-mix(in srgb, var(--w31-beige) 45%, var(--w31-white));
+  --map-video-thumb: radial-gradient(circle at 40% 35%, var(--w31-yellow), var(--w31-orange) 60%, var(--w31-watermelon));
+  --map-slider-track: linear-gradient(90deg, var(--w31-green), var(--w31-yellow) 45%, var(--w31-orange) 72%, var(--w31-watermelon));
+  --map-topbar-solid-bg: var(--w31-ink);
+  --map-topbar-solid-text: var(--w31-beige);
+
+  /* Buttons: one design, two versions */
+  --map-btn-primary-bg: var(--w31-ink);
+  --map-btn-primary-text: var(--w31-beige);
+  --map-btn-secondary-bg: var(--map-surface);
+  --map-btn-secondary-text: var(--w31-ink);
+
+  /* Type */
+  /* Font roles (house rules): two families only.
+     display = large headers + data numbers       → Terminal Grotesque
+     subhead = subheaders (e.g. About the Report) → Aktiv Grotesk Bold
+     body    = body copy, labels, buttons, ticker → Aktiv Grotesk */
+  --map-font-display: 'W31 Terminal Grotesque', 'W31 Aktiv', monospace;
+  /* GT Standard L Standard Black Oblique: headers in the context sections before the map. */
+  --map-font-intro: 'W31 GT Standard', 'W31 Aktiv', -apple-system, sans-serif;
+  --map-font-display-open: 'W31 Terminal Grotesque Open', 'W31 Terminal Grotesque', monospace;
+  /* 'aktiv-grotesk' (Adobe Fonts kit in the site layout) has real Bold;
+     the self-hosted 'W31 Aktiv' only has Regular + Medium. */
+  --map-font-subhead: 'aktiv-grotesk', 'W31 Aktiv', -apple-system, sans-serif;
+  --map-subhead-weight: 700;
+  --map-font-body: 'W31 Aktiv', 'aktiv-grotesk', -apple-system, sans-serif;
+  --map-size-hero: clamp(72px, 12vw, 232px);
+  --map-hero-line-height: 0.7;
+  --map-hero-tracking: -0.04em;
+  --map-hero-gap: clamp(32px, 5vh, 72px);
+  --map-header-logo-height: 40px;
+  --map-subtitle-width: 22em;
+  --map-size-pole: 72px;
+  --map-size-title: 18px;
+  --map-size-header-title: 30px;
+  /* Nudges the whole field (blobs + ring) up inside the space between the bars. */
+  --map-canvas-shift: -20px;
+  --map-size-lead: clamp(22px, 2.3vw, 44px);
+  --map-size-button: 16px;
+  --map-cta-padding-y: 20px;
+  --map-cta-weight: 700;
+  --map-size-body: 16px;
+  --map-size-label: 14px;
+  --map-size-blob-pct: 36px;
+  --map-size-blob-name: 16px;
+  --map-size-panel-pct: 120px;
+  --map-size-panel-headline: 44px;
+  --map-size-info-title: 32px;
+
+  /* Shape & space */
+  --map-radius-pill: 999px;
+  --map-gutter: 56px;
+  --map-blob-blur: 14px;
+  --map-wash-opacity: 0.45;
+  --map-header-height: 72px; /* the top bar: same height over the landing and the report */
+  --map-ticker-height: 56px;
+
+  /* Landing background */
+  --map-landing-bg: url('/map/w31/landing-bg.webp');
+  /* Takeaways finale uses the same key art as the landing */
+  --map-finale-bg: var(--map-landing-bg);
+  /* Report background: beige with brand color art at the left and bottom-right edges */
+  --map-report-bg: url('/map/w31/report-bg.webp');
+  --map-report-bg-opacity: 0.3;
+
+  /* Sign-up gate */
+  --map-gate-overlay: color-mix(in srgb, var(--w31-ink) 55%, transparent);
+  /* The one accent allowed outside the data: orange frame, submit button,
+     required-field asterisks and focus line (like Anthem's purple / Telly's pink). */
+  --map-gate-frame: var(--w31-orange);
+  --map-gate-card: var(--map-surface);
+  --map-gate-text: var(--w31-ink);
+  --map-gate-accent: var(--w31-orange);
+  --map-gate-button-text: var(--w31-ink);
+}
+
+/* Memory Field (drawn on the 1440×900 canvas) */
+/* Zoom scales everything on the field (labels, blobs, numbers) around its center. */
+.map-root.map-w31 .w31-field { position: absolute; inset: 0; transform-origin: 720px 470px; }
+.map-root.map-w31 .w31-pole { position: absolute; top: 150px; display: flex; align-items: baseline; gap: 16px; }
+.map-root.map-w31 .w31-pole-meaning { left: 280px; }
+.map-root.map-w31 .w31-pole-form { right: 280px; }
+.map-root.map-w31 .w31-pole-name { font-family: var(--map-font-display); font-size: var(--map-size-pole); text-transform: uppercase; }
+.map-root.map-w31 .w31-pole-pct { font-family: var(--map-font-display); font-size: 24px; }
+.map-root.map-w31 .w31-divider { position: absolute; top: 230px; bottom: 120px; border-left: 1.5px dashed var(--map-muted); }
+.map-root.map-w31 .w31-blob {
+  position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0; border: 0; background: none; cursor: pointer; transition: opacity 200ms ease, transform 200ms ease;
+}
+.map-root.map-w31 .w31-blob:hover, .map-root.map-w31 .w31-blob.is-selected { transform: scale(1.06); }
+/* Slow float. Uses `translate` (separate from `transform`) so hover scaling still works. */
+.map-root.map-w31 .w31-blob { animation: w31-float var(--float-dur, 10s) ease-in-out var(--float-delay, 0s) infinite alternate; }
+@keyframes w31-float {
+  from { translate: 0 0; }
+  50% { translate: var(--float-x) calc(var(--float-y) * -0.4); }
+  to { translate: calc(var(--float-x) * -0.6) var(--float-y); }
+}
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-blob { animation: none; } }
+.map-root.map-w31 .w31-blob.is-dimmed { opacity: 0.35; }
+.map-root.map-w31 .w31-blob-glow { position: absolute; inset: 0; filter: blur(var(--map-blob-blur)); }
+.map-root.map-w31 .w31-blob-fill { position: absolute; inset: 0; }
+/* Crisp copy on top, faded out toward one side, so one edge is sharp and the rest glows. */
+.map-root.map-w31 .w31-blob-crisp {
+  -webkit-mask-image: linear-gradient(var(--fade), #000 35%, transparent 75%);
+  mask-image: linear-gradient(var(--fade), #000 35%, transparent 75%);
+}
+/* Color washes: Meaning warm, Form cool */
+.map-root.map-w31 .w31-wash { position: absolute; top: 200px; bottom: 60px; filter: blur(60px); opacity: var(--map-wash-opacity); }
+.map-root.map-w31 .w31-wash-meaning {
+  left: 260px; right: 720px;
+  background:
+    radial-gradient(closest-side at 55% 35%, var(--w31-pink), transparent),
+    radial-gradient(closest-side at 45% 70%, var(--w31-orange), transparent),
+    radial-gradient(closest-side at 30% 55%, var(--w31-yellow), transparent);
+}
+.map-root.map-w31 .w31-wash-form {
+  left: 720px; right: 260px;
+  background:
+    radial-gradient(closest-side at 40% 30%, var(--w31-green), transparent),
+    radial-gradient(closest-side at 45% 75%, var(--w31-blue), transparent),
+    radial-gradient(closest-side at 70% 50%, var(--w31-pink), transparent);
+}
+.map-root.map-w31 .w31-blob-pct { position: relative; font-family: var(--map-font-display); font-size: var(--map-size-blob-pct); line-height: 1; }
+.map-root.map-w31 .w31-blob-name { position: relative; font-family: var(--map-font-body); font-weight: 500; font-size: var(--map-size-blob-name); }
+
+/* Theme panel */
+.map-root.map-w31 .w31-panel-eyebrow { margin: 0 0 16px; font-size: var(--map-size-label); letter-spacing: 0.08em; text-transform: uppercase; }
+.map-root.map-w31 .w31-panel-pole { font-size: 16px; }
+.map-root.map-w31 .w31-panel-stat { display: flex; align-items: center; gap: 32px; margin: 40px 0 24px; }
+.map-root.map-w31 .w31-panel-swatch { width: 96px; height: 96px; }
+.map-root.map-w31 .w31-panel-pct { font-family: var(--map-font-display); font-size: var(--map-size-panel-pct); line-height: 1; }
+.map-root.map-w31 .w31-panel-headline { margin: 0 0 16px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: var(--map-size-panel-headline); line-height: 1.05; font-style: normal; }
+.map-root.map-w31 .w31-panel-copy { margin: 0 0 40px; line-height: 1.6; }
+.map-root.map-w31 .w31-panel-answer { margin: 0 0 16px; padding: 20px 24px; background: color-mix(in srgb, var(--map-ink) 6%, transparent); }
+.map-root.map-w31 .w31-panel-answer figcaption { font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 20px; }
+.map-root.map-w31 .w31-panel-answer blockquote { margin: 8px 0 0; line-height: 1.5; }
+
+/* MEANING / FORM are buttons that open the pole drawer */
+.map-root.map-w31 .w31-pole { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; }
+.map-root.map-w31 .w31-pole:hover .w31-pole-name { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.map-root.map-w31 .w31-pole-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.map-root.map-w31 .w31-pole-list button {
+  width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; background: color-mix(in srgb, var(--map-ink) 5%, transparent);
+  color: inherit; font-family: var(--map-font-body); font-size: 16px; text-align: left; cursor: pointer;
+}
+.map-root.map-w31 .w31-pole-list button:hover { background: color-mix(in srgb, var(--map-ink) 10%, transparent); }
+.map-root.map-w31 .w31-pole-swatch { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.map-root.map-w31 .w31-pole-list-name { flex: 1; }
+.map-root.map-w31 .w31-pole-list-pct { font-family: var(--map-font-display); font-size: 18px; }
+
+/* While a stop is open, MEANING / FORM and the center line fade back (as in the mockup) */
+.map-root.map-w31 .w31-pole, .map-root.map-w31 .w31-divider { transition: opacity 600ms ease; }
+.map-root.map-w31 .has-stop .w31-pole, .map-root.map-w31 .has-stop .w31-divider { opacity: 0.15; }
+
+/* 06 Meaning / 07 Form (from the "tour stop Meaning" export): the field zooms into that half,
+   the other half and the ring fade, and the drawer opens on the right. */
+.map-root.map-w31 .map-center { position: absolute; inset: 0; transition: transform 800ms ease; }
+.map-root.map-w31 [data-stop='meaning'] .map-center { transform-origin: 520px 480px; transform: translate(-60px, 0) scale(1.18); }
+.map-root.map-w31 [data-stop='form'] .map-center { transform-origin: 900px 480px; transform: translate(-460px, 0) scale(1.18); }
+.map-root.map-w31 .map-ring { transition: opacity 600ms ease; }
+.map-root.map-w31 .has-panel-stop .map-ring { opacity: 0; pointer-events: none; }
+.map-root.map-w31 .has-panel-stop .w31-blob.is-dimmed { opacity: 0.12; }
+.map-root.map-w31 [data-stop='meaning'] .w31-pole-form, .map-root.map-w31 [data-stop='form'] .w31-pole-meaning,
+.map-root.map-w31 .has-panel-stop .w31-divider { opacity: 0.15; }
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .map-center { transition: none; } }
+
+/* Drawer, export values: 560px, paper background, ink rule on the left */
+.map-root.map-w31 .map-panel { width: min(560px, 42%); padding: 36px 40px; background: var(--map-stop-paper); }
+.map-root.map-w31 .w31-pole-drawer { display: flex; flex-direction: column; gap: 16px; min-height: calc(100% - 40px); }
+.map-root.map-w31 .w31-pole-eyebrow { margin: 0; font-family: var(--map-font-display); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+.map-root.map-w31 .w31-pole-big { margin: 0; font-family: var(--map-font-display); font-size: 100px; line-height: 0.8; }
+.map-root.map-w31 .w31-pole-headline { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: 44px; line-height: 0.95; }
+.map-root.map-w31 .w31-pole-copy { margin: 0; font-size: 14px; line-height: 1.6; }
+.map-root.map-w31 .w31-pole-drawer .w31-pole-list { gap: 0; }
+.map-root.map-w31 .w31-pole-drawer .w31-pole-list button {
+  padding: 6px 0; background: none; border-bottom: 1px solid color-mix(in srgb, var(--map-ink) 12%, transparent); font-family: var(--map-font-display); font-size: 20px;
+}
+.map-root.map-w31 .w31-pole-drawer .w31-pole-list button:hover { background: color-mix(in srgb, var(--map-ink) 5%, transparent); }
+.map-root.map-w31 .w31-pole-drawer .w31-pole-swatch { width: 18px; height: 18px; border-radius: 0; }
+.map-root.map-w31 .w31-pole-drawer .w31-pole-list-pct { font-size: 20px; }
+.map-root.map-w31 .w31-pole-quote { margin: auto 0 0; padding-top: 14px; border-top: 1.5px solid var(--map-ink); }
+.map-root.map-w31 .w31-pole-quote blockquote { margin: 0; font-family: var(--map-font-display); font-size: 21px; line-height: 1.18; }
+.map-root.map-w31 .w31-pole-quote figcaption { margin-top: 8px; font-size: 12px; }
+
+/* Family clouds (field organised by lead family) */
+.map-root.map-w31 .w31-family { position: absolute; transition: opacity 400ms ease; }
+.map-root.map-w31 .w31-family.is-dimmed { opacity: 0.18; }
+.map-root.map-w31 .w31-family-cloud {
+  position: absolute; inset: -6%; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--fam) 34%, transparent), color-mix(in srgb, var(--fam) 10%, transparent) 70%, transparent);
+  filter: blur(10px);
+}
+.map-root.map-w31 .w31-family-label {
+  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); z-index: 2;
+  display: flex; align-items: baseline; gap: 8px; white-space: nowrap; pointer-events: none;
+}
+.map-root.map-w31 .w31-family-label.is-top { bottom: auto; top: -14px; }
+.map-root.map-w31 .w31-family-name { font-family: var(--map-font-body); font-weight: 500; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+.map-root.map-w31 .w31-family-pct { font-family: var(--map-font-display); font-size: 30px; line-height: 1; }
+.map-root.map-w31 .w31-blob-in-family .w31-blob-name { font-size: 13px; line-height: 1.1; padding: 0 6px; text-align: center; }
+
+/* With family clouds carrying the colour, the side washes step back */
+.map-root.map-w31 .w31-wash { opacity: calc(var(--map-wash-opacity) * 0.45); }
+.map-root.map-w31 .w31-blob-in-family .w31-blob-name { font-size: 14px; }
+
+/* Hover preview of a theme's memories (canvas units; the field is scaled down on screen). */
+.map-root.map-w31 .w31-family.is-hovered { z-index: 6; }
+.map-root.map-w31 .w31-preview {
+  position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); z-index: 7; width: max-content; max-width: 320px;
+  display: grid; gap: 6px; padding: 14px 18px; border-radius: 14px; background: var(--w31-ink); color: var(--w31-beige);
+  text-align: left; pointer-events: none; box-shadow: 0 10px 30px color-mix(in srgb, var(--w31-ink) 25%, transparent);
+}
+.map-root.map-w31 .w31-preview-theme { font-family: var(--map-font-display); font-size: 22px; line-height: 1; text-transform: uppercase; }
+.map-root.map-w31 .w31-preview-memory { font-family: var(--map-font-body); font-size: 17px; line-height: 1.3; white-space: normal; }
+.map-root.map-w31 .w31-preview-memory::before { content: '“'; }
+.map-root.map-w31 .w31-preview-memory::after { content: '”'; }
+
+/* Percentages removed from the map (2026-12-01); they stay in the drawers. */
+.map-root.map-w31 .w31-pole-pct, .map-root.map-w31 .w31-family-pct { display: none; }
+/* MEANING / FORM sit inward so they clear the 02 / 04 pills at the top corners (2026-12-01 ring). */
+.map-root.map-w31 .w31-pole { top: 158px; }
+.map-root.map-w31 .w31-pole-meaning { left: 340px; }
+.map-root.map-w31 .w31-pole-form { right: 340px; }
+/* Two-word theme names wrap onto two short lines (e.g. Shared / Moment) so they stay inside their shape. */
+.map-root.map-w31 .w31-blob-in-family .w31-blob-name { max-width: 8ch; }
+/* Theme labels live in a layer above all shapes (MemoryField) and float with them. */
+.map-root.map-w31 .w31-blob-label { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; pointer-events: none; text-align: center;
+  animation: w31-float var(--float-dur, 10s) ease-in-out var(--float-delay, 0s) infinite alternate; transition: opacity 300ms ease; }
+.map-root.map-w31 .w31-blob-label.is-dimmed { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-blob-label { animation: none; } }
+
+/* ---------- Drawers (2026-12-01): same system as the sections above; no percentages ---------- */
+.map-root.map-w31 .map-panel { background: var(--map-ground); border-left: 1.5px solid var(--map-ink); padding: 40px 44px 56px; }
+.map-root.map-w31 .map-panel-close { float: none; padding: 8px 18px; font-family: var(--map-font-body); font-weight: 700; font-size: 14px; }
+.map-root.map-w31 .w31-drawer-pill { display: inline-block; margin: 36px 0 16px; padding: 7px 18px; border-radius: 999px; background: var(--fam); color: var(--map-ink);
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; line-height: 1.2; }
+.map-root.map-w31 .w31-drawer-headline { margin: 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 48px; line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-drawer-copy { margin: 22px 0 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.55; }
+.map-root.map-w31 .w31-drawer-label { margin: 44px 0 0; padding-bottom: 12px; border-bottom: 1.5px solid var(--map-ink); font-family: var(--map-font-display); font-size: 22px; line-height: 1; text-transform: uppercase; }
+.map-root.map-w31 .w31-drawer-mem { margin: 0; padding: 22px 0 0; }
+.map-root.map-w31 .w31-drawer-mem blockquote { margin: 0; font-family: var(--map-font-body); font-size: 20px; line-height: 1.4; }
+.map-root.map-w31 .w31-drawer-mem figcaption { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 16px; }
+.map-root.map-w31 .w31-drawer-mem figcaption::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--fam); }
+.map-root.map-w31 .w31-drawer-themes { margin: 0; padding: 16px 0 0; list-style: none; display: grid; gap: 4px; }
+.map-root.map-w31 .w31-drawer-themes button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 0; border: 0; background: none; color: var(--map-ink); cursor: pointer; text-align: left;
+  font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 18px; }
+.map-root.map-w31 .w31-drawer-themes button::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.map-root.map-w31 .w31-drawer-themes button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.map-root.map-w31 .w31-drawer-themes + .w31-drawer-mem { margin-top: 24px; }
+
+/* ---------- Report sections (Story layout): one reading column; stat breaks and video interviews run wider ---------- */
+.map-root.map-w31 .w31-sec { max-width: 1240px; margin: 0 auto; padding: clamp(96px, 14vh, 140px) 16px 0; color: var(--w31-ink); }
+.map-root.map-w31 .w31-sec > * + * { margin-top: 56px; }
+.map-root.map-w31 .w31-sec > .w31-sec-head + .w31-sec-copy { margin-top: 28px; }
+/* Same reading width as the Collective Memories copy above it. */
+.map-root.map-w31 .w31-sec-col { max-width: min(840px, 88vw); margin-inline: auto; }
+.map-root.map-w31 .w31-sec p, .map-root.map-w31 .w31-sec h2, .map-root.map-w31 .w31-sec h3, .map-root.map-w31 .w31-sec figure, .map-root.map-w31 .w31-sec blockquote { margin: 0; }
+.map-root.map-w31 .w31-sec-pill { display: inline-block; margin-bottom: 20px !important; padding: 7px 18px; border-radius: 999px; background: var(--sec); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; }
+.map-root.map-w31 .w31-sec-head h2 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(38px, 4.8vw, 66px); line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-sec-copy p { font-family: var(--map-font-body); font-size: 20px; line-height: 1.6; }
+.map-root.map-w31 .w31-sec-copy p + p { margin-top: 16px; }
+.map-root.map-w31 .w31-sec-copy p.is-kicker { font-weight: 700; }
+/* A Kicker after other copy keeps the gap it had as its own module. */
+.map-root.map-w31 .w31-sec-copy * + p.is-kicker { margin-top: 56px; }
+/* stat break */
+.map-root.map-w31 .w31-sec-stat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 44px; align-items: center; padding: 40px 0; border-block: 1.5px solid var(--w31-ink); }
+.map-root.map-w31 .w31-sec-big { font-family: var(--map-font-display); font-size: clamp(120px, 14vw, 210px); line-height: 0.78; }
+.map-root.map-w31 .w31-sec-q { margin-top: 16px !important; font-family: var(--map-font-body); font-size: 14px; line-height: 1.45; }
+.map-root.map-w31 .w31-sec-cap { font-family: var(--map-font-body); font-weight: 700; font-size: 20px; line-height: 1.4; }
+.map-root.map-w31 .w31-sec-meter { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin: 18px 0 10px; }
+.map-root.map-w31 .w31-sec-meter i { height: 26px; background: color-mix(in srgb, var(--w31-ink) 12%, transparent); }
+.map-root.map-w31 .w31-sec-meter i.is-on { background: var(--w31-ink); }
+.map-root.map-w31 .w31-sec-meter i.is-hi { background: var(--sec); }
+.map-root.map-w31 .w31-sec-ends { display: flex; justify-content: space-between; font-family: var(--map-font-body); font-size: 14px; }
+.map-root.map-w31 .w31-sec-rows { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-sec-rows li { display: grid; grid-template-columns: 12px 58px minmax(0, 1fr); gap: 10px; align-items: baseline; font-family: var(--map-font-body); font-size: 17px; line-height: 1.3; }
+.map-root.map-w31 .w31-sec-rows li::before { content: ''; align-self: center; width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--w31-ink) 25%, transparent); }
+.map-root.map-w31 .w31-sec-rows li.is-hi { font-weight: 700; }
+.map-root.map-w31 .w31-sec-rows li.is-hi::before { background: var(--sec); }
+.map-root.map-w31 .w31-sec-rows b { font-family: var(--map-font-display); font-weight: 400; font-size: 24px; }
+.map-root.map-w31 .w31-sec-rows small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; }
+/* quotes + captions */
+.map-root.map-w31 .w31-sec-quotes { display: grid; gap: 48px; }
+.map-root.map-w31 .w31-sec-quotes.is-pair { grid-template-columns: 1fr 1fr; }
+.map-root.map-w31 .w31-sec-quotes blockquote, .map-root.map-w31 .w31-sec-voice blockquote { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.12; text-wrap: pretty; }
+.map-root.map-w31 .w31-sec-quotes.is-pair blockquote { font-size: clamp(22px, 2vw, 28px); }
+.map-root.map-w31 .w31-sec-by { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 16px; font-family: var(--map-font-body); font-size: 15px; line-height: 1.35; }
+.map-root.map-w31 .w31-sec-by::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--sec); }
+.map-root.map-w31 .w31-sec-voice .w31-sec-by { margin-top: 12px; }
+/* video interview */
+.map-root.map-w31 .w31-sec-voice { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: end; }
+.map-root.map-w31 .w31-sec-voice blockquote { font-size: clamp(28px, 3vw, 44px); line-height: 1.1; }
+.map-root.map-w31 .w31-sec-frame { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--w31-yellow), var(--w31-orange) 45%, var(--w31-pink)); }
+.map-root.map-w31 .w31-sec-frame.is-square { aspect-ratio: 1; }
+.map-root.map-w31 .w31-sec-frame.is-wide { aspect-ratio: 16 / 9; }
+.map-root.map-w31 .w31-sec-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-root.map-w31 .w31-sec-play { position: absolute; left: 16px; bottom: 16px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--w31-ink); color: var(--w31-beige); font-size: 18px; cursor: pointer; }
+.map-root.map-w31 .w31-sec-play[aria-disabled='true'] { cursor: default; }
+.map-root.map-w31 .w31-sec-len { position: absolute; right: 14px; bottom: 16px; padding: 4px 10px; border-radius: 999px; background: var(--w31-beige); font-family: var(--map-font-display); font-size: 16px; pointer-events: none; }
+.map-root.map-w31 .w31-sec-soon { position: absolute; left: 16px; top: 16px; padding: 4px 10px; border-radius: 999px; background: var(--w31-beige); font-family: var(--map-font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+/* case study */
+.map-root.map-w31 .w31-sec-case { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: 28px; border-top: 1.5px solid var(--w31-ink); }
+.map-root.map-w31 .w31-sec-case-k { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-body); font-size: 13px; font-weight: 700; }
+.map-root.map-w31 .w31-sec-case h3 { margin-top: 16px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 34px; line-height: 1.05; }
+.map-root.map-w31 .w31-sec-case p:last-child { margin-top: 12px; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; }
+@media (max-width: 860px) {
+  .map-root.map-w31 .w31-sec-stat, .map-root.map-w31 .w31-sec-voice, .map-root.map-w31 .w31-sec-case, .map-root.map-w31 .w31-sec-quotes.is-pair { grid-template-columns: 1fr; }
+}
+/* Stat reveal: the number counts up while the meter fills one step at a time (see useReveal). */
+.map-root.map-w31 .w31-sec-big { display: grid; }
+.map-root.map-w31 .w31-sec-big > [aria-hidden] { grid-area: 1 / 1; }
+.map-root.map-w31 .w31-sec-big-hold { visibility: hidden; }
+.map-root.map-w31 .w31-sec-stat.is-waiting .w31-sec-meter i { background: color-mix(in srgb, var(--w31-ink) 12%, transparent); }
+.map-root.map-w31 .w31-sec-stat.is-playing .w31-sec-meter i { transition: background-color 120ms ease-out; transition-delay: var(--d, 0ms); }
+.map-root.map-w31 .w31-sec-unit { margin-top: 18px !important; font-family: var(--map-font-display); font-size: 32px; line-height: 1; }
+.map-root.map-w31 .w31-sec-by a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.map-root.map-w31 .w31-sec-by a:hover { text-decoration-color: var(--sec); text-decoration-thickness: 2px; }
+/* Inline links in copy, and quote captions with a round headshot (thin ring) in place of the dot. */
+.map-root.map-w31 .w31-sec-copy a, .map-root.map-w31 .w31-sec-quotes .w31-sec-by a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.map-root.map-w31 .w31-sec-copy a:hover, .map-root.map-w31 .w31-sec-quotes .w31-sec-by a:hover { text-decoration-color: var(--sec); text-decoration-thickness: 2px; }
+.map-root.map-w31 .w31-sec-accent { color: var(--sec); }
+.map-root.map-w31 .w31-sec-by.has-photo { flex-wrap: nowrap; gap: 16px; margin-top: 24px; font-size: 17px; }
+.map-root.map-w31 .w31-sec-by.has-photo::before { display: none; }
+.map-root.map-w31 .w31-sec-photo { flex-shrink: 0; width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--sec); }
+.map-root.map-w31 .w31-sec-who strong { display: block; font-size: 19px; }
+/* Split bar (stat variant 'split'): one row of square brand-color segments sized by share (square like Section 1's
+   meter: data is square, labels are pills); a legend row with the same proportions puts each tactic's rank and label under its segment.
+   Segments grow in from the left on reveal. Phones: the bar stays, the legend becomes a list with color dots. */
+.map-root.map-w31 .w31-sec-stat.is-split { display: block; }
+.map-root.map-w31 .w31-sec-split, .map-root.map-w31 .w31-sec-split-legend { display: flex; gap: 8px; }
+.map-root.map-w31 .w31-sec-split { margin-top: 24px; }
+.map-root.map-w31 .w31-sec-split-bar { flex-basis: 0; min-width: 0; display: flex; align-items: center; height: 52px; padding: 0 14px; background: var(--c); font-family: var(--map-font-display); font-size: 26px; transform-origin: left center; }
+.map-root.map-w31 .w31-sec-split-legend { margin: 16px 0 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-sec-split-legend li { flex-basis: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.map-root.map-w31 .w31-sec-split-rank { font-family: var(--map-font-display); font-size: 18px; }
+.map-root.map-w31 .w31-sec-split-pct { display: none; }
+.map-root.map-w31 .w31-sec-split-label { font-family: var(--map-font-body); font-size: 15px; line-height: 1.3; }
+.map-root.map-w31 .w31-sec-split-legend li:first-child .w31-sec-split-label { font-weight: 700; }
+.map-root.map-w31 .w31-sec-split-label small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; }
+.map-root.map-w31 .w31-sec-stat.is-split .w31-sec-q { margin-top: 24px !important; }
+.map-root.map-w31 .w31-sec-stat.is-split.is-waiting .w31-sec-split-bar { transform: scaleX(0); }
+.map-root.map-w31 .w31-sec-stat.is-split.is-playing .w31-sec-split-bar { transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: var(--d); }
+@media (max-width: 700px) {
+  .map-root.map-w31 .w31-sec-split { gap: 4px; }
+  .map-root.map-w31 .w31-sec-split-bar { height: 28px; padding: 0; font-size: 0; }
+  .map-root.map-w31 .w31-sec-split-legend { flex-direction: column; gap: 14px; margin-top: 20px; }
+  .map-root.map-w31 .w31-sec-split-legend li { display: grid; grid-template-columns: 12px 48px minmax(0, 1fr); gap: 10px; align-items: baseline; }
+  .map-root.map-w31 .w31-sec-split-legend li::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); align-self: center; }
+  .map-root.map-w31 .w31-sec-split-rank { display: none; }
+  .map-root.map-w31 .w31-sec-split-pct { display: block; font-family: var(--map-font-display); font-size: 22px; }
+}
+/* Bars (stat variant 'bars'): one square bar per answer, each measured out of 100 on a faint track; #1 in the
+   section color, the rest ink. Bars grow in from the left on reveal. */
+.map-root.map-w31 .w31-sec-stat.is-bars { display: block; }
+.map-root.map-w31 .w31-sec-bars { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-sec-bars li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 3.2em; gap: 16px; align-items: center; }
+.map-root.map-w31 .w31-sec-bars-label { font-family: var(--map-font-body); font-size: 17px; line-height: 1.3; }
+.map-root.map-w31 .w31-sec-bars li:first-child .w31-sec-bars-label { font-weight: 700; }
+.map-root.map-w31 .w31-sec-bars-track { height: 22px; background: color-mix(in srgb, var(--w31-ink) 10%, transparent); }
+.map-root.map-w31 .w31-sec-bars-track i { display: block; height: 100%; width: var(--v); background: var(--w31-ink); transform-origin: left center; }
+.map-root.map-w31 .w31-sec-bars li:first-child .w31-sec-bars-track i { background: var(--sec); }
+.map-root.map-w31 .w31-sec-bars-val { font-family: var(--map-font-display); font-weight: 400; font-size: 24px; text-align: right; }
+.map-root.map-w31 .w31-sec-stat.is-bars .w31-sec-q { margin-top: 24px !important; }
+.map-root.map-w31 .w31-sec-stat.is-bars.is-waiting .w31-sec-bars-track i { transform: scaleX(0); }
+.map-root.map-w31 .w31-sec-stat.is-bars.is-playing .w31-sec-bars-track i { transition: transform var(--bar-ms) cubic-bezier(0.33, 1, 0.68, 1); transition-delay: var(--d); }
+/* Counting %s keep a fixed width so the column doesn't jitter. */
+.map-root.map-w31 .w31-sec-bars-val { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .map-root.map-w31 .w31-sec-bars li { grid-template-columns: minmax(0, 1fr) 3.2em; gap: 6px 12px; }
+  .map-root.map-w31 .w31-sec-bars-label { grid-column: 1 / -1; }
+}
+/* Long name/role lines wrap beside the dot rather than dropping below it. */
+.map-root.map-w31 .w31-sec-quotes .w31-sec-by { flex-wrap: nowrap; align-items: flex-start; }
+.map-root.map-w31 .w31-sec-quotes .w31-sec-by::before { margin-top: 0.35em; }
+.map-root.map-w31 .w31-sec-quotes .w31-sec-by.has-photo { align-items: center; }
+.map-root.map-w31 .w31-sec-quotes .w31-sec-by.has-photo::before { margin-top: 0; }
+
+/* ---------- Closing Takeaways (after the map): centered head, then a grid of five — three over two, centered ---------- */
+.map-root.map-w31 .w31-take { max-width: 1240px; margin: 0 auto; padding: clamp(120px, 16vh, 160px) 16px clamp(120px, 16vh, 160px); color: var(--w31-ink); }
+.map-root.map-w31 .w31-take p, .map-root.map-w31 .w31-take h2, .map-root.map-w31 .w31-take h3 { margin: 0; }
+.map-root.map-w31 .w31-take-head { text-align: center; }
+.map-root.map-w31 .w31-take-pill { display: inline-block; margin-bottom: 20px !important; padding: 7px 18px; border-radius: 999px; background: var(--w31-yellow); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 17px; }
+.map-root.map-w31 .w31-take-head h2 { max-width: 18ch; margin: 0 auto; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(40px, 5.4vw, 76px); line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-take-lead { max-width: 760px; margin: 28px auto 0 !important; font-family: var(--map-font-body); font-weight: 500; font-size: 24px; line-height: 1.45; text-wrap: balance; }
+.map-root.map-w31 .w31-take-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 48px; row-gap: 64px; margin: 72px 0 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-take-grid li { grid-column: span 2; }
+.map-root.map-w31 .w31-take-grid li:nth-child(4) { grid-column: 2 / span 2; }
+.map-root.map-w31 .w31-take-grid li:nth-child(5) { grid-column: 4 / span 2; }
+.map-root.map-w31 .w31-take-n { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; font-family: var(--map-font-display); font-size: 80px; line-height: 0.8; }
+.map-root.map-w31 .w31-take-n::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--d); }
+.map-root.map-w31 .w31-take-grid h3 { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(24px, 2.2vw, 30px); line-height: 1.08; }
+.map-root.map-w31 .w31-take-grid li p { margin-top: 12px !important; font-family: var(--map-font-body); font-size: 17px; line-height: 1.55; }
+@media (max-width: 860px) {
+  .map-root.map-w31 .w31-take-grid { grid-template-columns: 1fr; row-gap: 48px; }
+  .map-root.map-w31 .w31-take-grid li, .map-root.map-w31 .w31-take-grid li:nth-child(n) { grid-column: auto; }
+  .map-root.map-w31 .w31-take-lead { font-size: 20px; }
+  .map-root.map-w31 .w31-take-n { margin-bottom: 14px; font-size: 52px; }
+}
+
+/* Body-copy emphasis is Medium, not Bold: bold is kept for the data modules (stat findings, top rows). */
+.map-root.map-w31 .map-question-body strong,
+.map-root.map-w31 .map-method-copy strong,
+.map-root.map-w31 .w31-sec-copy strong,
+.map-root.map-w31 .w31-sec-copy p.is-kicker { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
+
+/* The map's instruction line is bold (it's an action, not body copy). */
+.map-root.map-w31 .map-framing-bar strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 700; }
+
+/* Map intro: Meaning and Form stay Bold here (they name the map's two halves). */
+.map-root.map-w31 .map-framing-copy strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 700; }
+
+/* Map sits closer under its intro (Lovie pattern): the field's top band is empty since the ring pills came off,
+   so pull the stage up by part of it. vw so it scales with the field (the field scales with width). */
+@media (min-width: 861px) {
+  .map-root.map-w31 .map-framing + .map-stage-wrap { margin-top: -4.5vw; }
+  /* The intro stays above the stage so its instruction line and rule aren't painted over. */
+  .map-root.map-w31 .map-framing { position: relative; z-index: 1; }
+}
+
+/* Drawer is pinned to the screen (not the map, which is taller than the screen), scrolls on its own, and stops
+   at the screen edge; the page is locked behind it while open (MapStage). */
+.map-root.map-w31 .map-panel { position: fixed; top: 0; right: 0; bottom: 0; height: 100dvh; overscroll-behavior: contain; }
+/* Phones: the drawer takes the whole screen (a side strip is too narrow to read); room at the top for the floating Enter button. */
+@media (max-width: 700px) {
+  .map-root.map-w31 .map-panel { left: 0; width: 100%; border-left: 0; padding: 96px 20px 48px; }
+}
+
+/* Theme drawers in full color (art director, option A): the theme's color as the ground, its contrast ink for text.
+   On color, the pill turns beige and the dots and rules follow the text color so nothing disappears. */
+.map-root.map-w31 .map-panel.is-color { background: var(--panel-bg); color: var(--panel-ink); border-left: 0; }
+.map-root.map-w31 .map-panel.is-color .w31-drawer-pill { background: var(--w31-beige); color: var(--w31-ink); }
+.map-root.map-w31 .map-panel.is-color .w31-drawer-label { border-bottom-color: currentColor; }
+.map-root.map-w31 .map-panel.is-color .w31-drawer-mem figcaption::before { background: currentColor; }
+/* Button under a quote (e.g. "Read His Interview"): black pill in GT Standard, like the section pills. */
+.map-root.map-w31 .w31-sec-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 20px; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 16px; text-decoration: none; }
+.map-root.map-w31 .w31-sec-cta:hover { background: var(--sec); color: var(--w31-ink); }
+.map-root.map-w31 .w31-sec-cta:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 3px; }
+/* Quote + video interview, staggered (designer): the quote runs wide across the top; the video's quote and the
+   video (320px, caption under it) step down to the right, the video rising beside the quote's caption. */
+.map-root.map-w31 .w31-sec-stagger { max-width: 1040px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr) 320px; column-gap: 36px; }
+.map-root.map-w31 .w31-sec-stagger > figure:first-child { grid-column: 1 / 3; grid-row: 1; }
+.map-root.map-w31 .w31-sec-stagger > figure:first-child blockquote { font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(22px, 2vw, 28px); line-height: 1.12; text-wrap: pretty; }
+.map-root.map-w31 .w31-sec-stagger-quote { grid-column: 2; grid-row: 2; align-self: center; margin-top: 48px !important; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: clamp(22px, 2vw, 28px); line-height: 1.12; text-wrap: pretty; }
+.map-root.map-w31 .w31-sec-stagger-video { grid-column: 3; grid-row: 1 / 3; align-self: end; }
+.map-root.map-w31 .w31-sec-stagger-video .w31-sec-by { margin-top: 12px; }
+@media (max-width: 860px) {
+  .map-root.map-w31 .w31-sec-stagger { grid-template-columns: 1fr; row-gap: 32px; }
+  .map-root.map-w31 .w31-sec-stagger > figure:first-child, .map-root.map-w31 .w31-sec-stagger-quote, .map-root.map-w31 .w31-sec-stagger-video { grid-column: 1; grid-row: auto; margin-top: 0 !important; }
+}
+
+/* Section pill text follows the section (beige on forest). */
+.map-root.map-w31 .w31-sec-pill { color: var(--sec-ink, var(--w31-ink)); }
+/* Video interview (designer, 2026-12-02): the quote is centred on the video itself, not on the video + caption,
+   so it sits in the middle of the frame rather than dropping to its bottom edge. */
+.map-root.map-w31 .w31-sec-voice { align-items: start; }
+.map-root.map-w31 .w31-sec-voice > blockquote { align-self: center; margin-bottom: 36px !important; }
+@media (max-width: 860px) { .map-root.map-w31 .w31-sec-voice > blockquote { margin-bottom: 0 !important; } }
+
+/* ---------- Section nav (option C): black pill bottom centre; opens a black menu of every stop ---------- */
+.map-root.map-w31 .w31-snav { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: grid; justify-items: center; gap: 10px; width: max-content; max-width: calc(100vw - 32px); transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity 250ms ease, transform 250ms ease; }
+.map-root.map-w31 .w31-snav.is-shown { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.map-root.map-w31 .w31-snav-pill { display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); cursor: pointer; }
+.map-root.map-w31 .w31-snav-dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(240, 235, 223, 0.35); }
+.map-root.map-w31 .w31-snav-count { font-family: var(--map-font-display); font-size: 17px; opacity: 0.75; white-space: nowrap; }
+.map-root.map-w31 .w31-snav-label { overflow: hidden; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 16px; white-space: nowrap; text-overflow: ellipsis; }
+.map-root.map-w31 .w31-snav-chev { font-size: 12px; opacity: 0.8; }
+.map-root.map-w31 .w31-snav-pill:focus-visible, .map-root.map-w31 .w31-snav-menu button:focus-visible, .map-root.map-w31 .w31-snav-enter:focus-visible { outline: 2px solid var(--w31-yellow); outline-offset: 2px; }
+.map-root.map-w31 .w31-snav-menu { width: 380px; max-width: 100%; box-sizing: border-box; padding: 14px; border-radius: 22px; background: var(--w31-ink); color: var(--w31-beige); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28); }
+.map-root.map-w31 .w31-snav-menu ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-snav-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 12px; background: none; color: inherit; font-family: var(--map-font-body); font-size: 16px; text-align: left; cursor: pointer; }
+.map-root.map-w31 .w31-snav-menu button::before { content: ''; flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(240, 235, 223, 0.35); }
+.map-root.map-w31 .w31-snav-menu button:hover { background: rgba(240, 235, 223, 0.08); }
+.map-root.map-w31 .w31-snav-menu button[aria-current] { background: rgba(240, 235, 223, 0.14); font-weight: 700; }
+.map-root.map-w31 .w31-snav-n { width: 14px; font-family: var(--map-font-display); font-size: 17px; }
+.map-root.map-w31 .w31-snav-enter { display: flex; justify-content: space-between; margin-top: 10px; padding: 12px 10px 4px; border-top: 1px solid rgba(240, 235, 223, 0.3); color: var(--w31-beige); font-family: var(--map-font-body); font-weight: 700; font-size: 15px; text-decoration: none; }
+.map-root.map-w31 .w31-snav-enter:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 700px) { .map-root.map-w31 .w31-snav { width: calc(100vw - 32px); } .map-root.map-w31 .w31-snav-menu { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-snav { transition: none; } }
+/* Emphasis inside a drawer quote is Medium (Aktiv Grotesk 500), like body-copy emphasis. */
+.map-root.map-w31 .w31-drawer-mem blockquote strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
+/* Meaning/Form drawers: the quote sits between the copy and the "Reasons on this side" list. */
+.map-root.map-w31 .w31-drawer-copy + .w31-drawer-mem { margin-top: 32px; padding-top: 0; }
+
+/* ---------- About The Webby Awards: full-bleed black closing block (Anthem pattern) ---------- */
+.map-root.map-w31 .w31-about { padding: clamp(96px, 14vh, 140px) 16px 32px; background: var(--w31-ink); color: var(--w31-beige); text-align: center; }
+.map-root.map-w31 .w31-about-inner { max-width: 760px; margin: 0 auto; display: grid; justify-items: center; }
+.map-root.map-w31 .w31-about p { margin: 0; }
+.map-root.map-w31 .w31-about-logo { width: 150px; height: auto; margin-bottom: 40px; }
+.map-root.map-w31 .w31-about-h { margin: 0 0 28px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-about-p { font-family: var(--map-font-body); font-size: 18px; line-height: 1.6; text-wrap: pretty; }
+.map-root.map-w31 .w31-about-p + .w31-about-p { margin-top: 16px; }
+.map-root.map-w31 .w31-about-p:first-of-type { font-size: 22px; line-height: 1.45; }
+.map-root.map-w31 .w31-about a:not(.w31-about-cta) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.map-root.map-w31 .w31-about strong { font-weight: 500; }
+.map-root.map-w31 .w31-about-deadline { margin-top: 32px !important; font-family: var(--map-font-body); font-size: 18px; }
+.map-root.map-w31 .w31-about-deadline strong { font-weight: 700; color: var(--w31-yellow); }
+.map-root.map-w31 .w31-about-cta { margin-top: 32px; padding: 16px 34px; border-radius: 999px; background: var(--w31-beige); color: var(--w31-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 18px; letter-spacing: 0.02em; text-decoration: none; transition: background-color 200ms ease; }
+.map-root.map-w31 .w31-about-cta:hover { background: var(--w31-yellow); }
+.map-root.map-w31 .w31-about-cta:focus-visible { outline: 2px solid var(--w31-yellow); outline-offset: 4px; }
+.map-root.map-w31 .w31-about-foot { max-width: 1240px; margin: clamp(80px, 12vh, 120px) auto 0 !important; font-family: var(--map-font-body); font-size: 13px; opacity: 0.7; text-align: center; }
+
+/* Drawer case study: label, 16:9 video (poster + play), title in GT, award link, one line. */
+.map-root.map-w31 .w31-drawer-case { margin: 8px 0 0; }
+.map-root.map-w31 .w31-drawer-case-video { position: relative; margin-top: 22px; aspect-ratio: 16 / 9; background: var(--w31-ink); overflow: hidden; }
+.map-root.map-w31 .w31-drawer-case-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.map-root.map-w31 .w31-drawer-case-play { position: absolute; left: 16px; bottom: 16px; width: 54px; height: 54px; border: 0; border-radius: 50%; background: var(--w31-ink); color: var(--w31-beige); font-size: 18px; cursor: pointer; }
+.map-root.map-w31 .w31-drawer-case-play:focus-visible { outline: 2px solid var(--w31-beige); outline-offset: 3px; }
+.map-root.map-w31 .w31-drawer-case-title { margin: 18px 0 0; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.01em; font-size: 24px; line-height: 1.1; }
+.map-root.map-w31 .w31-drawer-case-award { margin: 8px 0 0; font-family: var(--map-font-body); font-weight: 700; font-size: 15px; }
+.map-root.map-w31 .w31-drawer-case-line { margin: 8px 0 0; font-family: var(--map-font-body); font-size: 18px; line-height: 1.5; }
+.map-root.map-w31 .w31-drawer a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Drawer hierarchy (2026-12-02): headline (GT) > body (20) > section labels (Terminal caps) > items.
+   Memories and the case study are items: 18px text with a bold 16px name, not a second headline. */
+.map-root.map-w31 .w31-drawer-label { margin-top: 48px; }
+.map-root.map-w31 .w31-drawer-mem { padding-top: 24px; }
+.map-root.map-w31 .w31-drawer-mem blockquote { font-size: 18px; line-height: 1.45; }
+.map-root.map-w31 .w31-drawer-mem figcaption { margin-top: 8px; font-size: 15px; }
+.map-root.map-w31 .w31-drawer-case-video { margin-top: 24px; }
+.map-root.map-w31 .w31-drawer-case-title { margin-top: 16px; font-family: var(--map-font-body); font-weight: 700; font-style: normal; letter-spacing: 0; font-size: 18px; line-height: 1.35; }
+.map-root.map-w31 .w31-drawer-case-award { margin-top: 4px; font-weight: 500; font-size: 15px; }
+.map-root.map-w31 .w31-drawer-case-line { margin-top: 10px; font-size: 18px; line-height: 1.45; }
+/* Case study, reordered (2026-12-02): label, title + award, then the video with a clear "Watch · length" pill, then a small caption. */
+.map-root.map-w31 .w31-drawer-case-title { margin-top: 20px; }
+.map-root.map-w31 .w31-drawer-case-video { margin-top: 16px; }
+.map-root.map-w31 .w31-drawer-case-play { width: auto; height: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; font-family: var(--map-font-body); font-weight: 700; font-size: 15px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.map-root.map-w31 .w31-drawer-case-play span[aria-hidden] { font-size: 12px; }
+.map-root.map-w31 .w31-drawer-case-len { font-family: var(--map-font-display); font-weight: 400; font-size: 16px; }
+.map-root.map-w31 .w31-drawer-case-line { margin-top: 10px; font-family: var(--map-font-body); font-size: 16px; line-height: 1.45; }
+.map-root.map-w31 .w31-drawer-case-len { padding-left: 10px; margin-left: 2px; border-left: 1px solid rgba(240, 235, 223, 0.35); }
+/* Memories follow each other with one even gap (the second used to add the old item padding on top). */
+.map-root.map-w31 .w31-drawer-mem + .w31-drawer-mem { margin-top: 0; padding-top: 28px; }
+
+/* Quote → name (designer, 2026-12-02): the name sits at the top of its headshot, so it reads with the quote above it
+   (about 28px from the quote, not 52+). Quote groups in the staggered layout keep ~60px between them. */
+.map-root.map-w31 .w31-sec-by.has-photo { align-items: flex-start; margin-top: 20px; }
+.map-root.map-w31 .w31-sec-by.has-photo .w31-sec-who { padding-top: 6px; }
+.map-root.map-w31 .w31-sec-stagger-quote { margin-top: 28px !important; }
+.map-root.map-w31 .w31-sec-quotes .w31-sec-by.has-photo { align-items: flex-start; margin-top: 20px; }
+.map-root.map-w31 .w31-sec-stagger-quote { margin-top: 0 !important; }
+/* Theme drawer order B: memories directly under the headline, then Why It Works, then the case study. */
+.map-root.map-w31 .w31-drawer-label.is-first { margin-top: 32px; }
+.map-root.map-w31 .w31-drawer-copy.is-after-label { margin-top: 20px; font-size: 18px; }
+/* Case study: YouTube still/embed fill the 16:9 frame; a small rights line under it. Attributed memories get a quiet "— Name, Title" line. */
+.map-root.map-w31 .w31-drawer-case-video img, .map-root.map-w31 .w31-drawer-case-video iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.map-root.map-w31 .w31-drawer-case-credit { margin: 8px 0 0; font-family: var(--map-font-body); font-size: 13px; line-height: 1.4; opacity: 0.85; }
+.map-root.map-w31 .w31-drawer-mem-by { margin: 4px 0 0 20px; font-family: var(--map-font-body); font-size: 14px; line-height: 1.4; }
+
+/* Memory count beside the Collective Memories label (Steve: show the count, size alone is vague). */
+.map-root.map-w31 .w31-drawer-count { float: right; font-family: var(--map-font-body); font-size: 14px; text-transform: none; letter-spacing: 0; opacity: 0.85; }
+/* "See all" list: closed by default; a pill to open, compact rows inside (project / their words / who). */
+.map-root.map-w31 .w31-drawer-all { margin-top: 40px; }
+.map-root.map-w31 .w31-drawer-all summary { display: inline-flex; padding: 11px 20px; border: 1.5px solid currentColor; border-radius: 999px; font-family: var(--map-font-body); font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+.map-root.map-w31 .w31-drawer-all summary::-webkit-details-marker { display: none; }
+.map-root.map-w31 .w31-drawer-all summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.map-root.map-w31 .w31-drawer-all-close { display: none; }
+.map-root.map-w31 .w31-drawer-all[open] .w31-drawer-all-open { display: none; }
+.map-root.map-w31 .w31-drawer-all[open] .w31-drawer-all-close { display: inline; }
+.map-root.map-w31 .w31-drawer-all-group { margin-top: 28px; }
+.map-root.map-w31 .w31-drawer-all-h { margin: 0; padding-bottom: 10px; border-bottom: 1px solid currentColor; font-family: var(--map-font-display); font-size: 18px; text-transform: uppercase; }
+.map-root.map-w31 .w31-drawer-all ul { margin: 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-drawer-all li { display: grid; gap: 3px; padding: 14px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent); font-family: var(--map-font-body); }
+.map-root.map-w31 .w31-drawer-all li strong { font-size: 15px; }
+.map-root.map-w31 .w31-drawer-all li span { font-size: 16px; line-height: 1.45; }
+.map-root.map-w31 .w31-drawer-all li small { font-size: 13px; opacity: 0.85; }
+.map-root.map-w31 .w31-drawer-all ul { margin-top: 20px; }
+.map-root.map-w31 .w31-drawer-all-voice { display: grid; gap: 3px; }
+.map-root.map-w31 .w31-drawer-all-voice + .w31-drawer-all-voice { margin-top: 10px; }
+.map-root.map-w31 .w31-drawer-all-times { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); font-family: var(--map-font-display); font-weight: 400; font-size: 14px; }
+
+/* ---------- Color in the copy (Nick, 2026-12-02) ---------- */
+/* Headline: one phrase in the section color, like "Content," / "Memorable?" in the opener. */
+.map-root.map-w31 .w31-sec-head h2 .w31-sec-accent { color: var(--sec); }
+/* Copy: one key phrase per section in Medium, with a thick underline in the section color. */
+.map-root.map-w31 .w31-sec-copy .w31-sec-accent { color: inherit; font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; text-decoration: underline; text-decoration-color: var(--sec); text-decoration-thickness: 0.22em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+/* Numbers in running copy in Terminal. */
+.map-root.map-w31 .w31-sec-num { font-family: var(--map-font-display); font-size: 1.12em; letter-spacing: 0.01em; }
+/* The section's first paragraph is a larger lead, right under the headline. */
+.map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; font-size: 26px; line-height: 1.4; }
+@media (max-width: 700px) { .map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-size: 22px; } }
+.map-root.map-w31 .w31-drawer-copy strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
+.map-root.map-w31 a.w31-drawer-case-video { display: block; text-decoration: none; }
+/* Watch/Visit pill reads on dark stills too (Severance): a thin beige ring around the black pill. */
+.map-root.map-w31 .w31-drawer-case-play { box-shadow: 0 0 0 2px var(--w31-beige), 0 4px 14px rgba(0, 0, 0, 0.3); }
+
+/* ---------- Into the map (Steve, 2026-12-03) ---------- */
+/* Preview: the map opens with Humor picked out and a small card in its color; the rest of the map steps back. */
+.map-root.map-w31 .w31-field.has-peek .w31-blob:not(.is-peek),
+.map-root.map-w31 .w31-field.has-peek .w31-blob-label:not(.is-peek) { opacity: 0.45; }
+.map-root.map-w31 .w31-field.has-peek .w31-blob.is-peek { transform: scale(1.06); }
+.map-root.map-w31 .w31-peek { z-index: 6; box-sizing: border-box; padding: 20px 22px 18px; background: var(--peek-bg); color: var(--peek-ink); text-align: left; }
+.map-root.map-w31 .w31-peek.is-desk { position: absolute; width: 290px; transform: scale(var(--peek-unzoom, 1)); transform-origin: top left; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
+.map-root.map-w31 .w31-peek.is-mob { display: none; margin: 8px 16px 32px; }
+@media (max-width: 860px) {
+  .map-root.map-w31 .w31-peek.is-desk { display: none; }
+  .map-root.map-w31 .w31-peek.is-mob { display: block; }
+}
+.map-root.map-w31 .w31-peek-pill { display: inline-block; margin: 0 0 12px; padding: 5px 14px; border-radius: 999px; background: var(--w31-beige); color: var(--w31-ink);
+  font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 15px; }
+.map-root.map-w31 .w31-peek-headline { margin: 0 0 14px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: 30px; line-height: 1.02; text-wrap: balance; }
+.map-root.map-w31 .w31-peek-mem { margin: 0 0 16px; }
+.map-root.map-w31 .w31-peek-mem blockquote { margin: 0; font-family: var(--map-font-body); font-size: 16px; line-height: 1.4; }
+.map-root.map-w31 .w31-peek-mem figcaption { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-family: var(--map-font-subhead); font-weight: var(--map-subhead-weight); font-size: 14px; }
+.map-root.map-w31 .w31-peek-mem figcaption::before { content: ''; flex-shrink: 0; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.map-root.map-w31 .w31-peek-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+.map-root.map-w31 .w31-peek-count { font-family: var(--map-font-body); font-size: 13px; white-space: nowrap; }
+.map-root.map-w31 .w31-peek-open { padding: 8px 16px; border: 0; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-body); font-weight: 700; font-size: 14px; white-space: nowrap; cursor: pointer; }
+/* Previous / next at the foot of every theme drawer. */
+.map-root.map-w31 .w31-drawer-steps { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1.5px solid currentColor; }
+.map-root.map-w31 .w31-drawer-step { padding: 9px 18px; border-radius: 999px; font-family: var(--map-font-body); font-weight: 700; font-size: 14px; cursor: pointer; }
+.map-root.map-w31 .w31-drawer-step.is-prev { border: 1.5px solid currentColor; background: none; color: inherit; }
+.map-root.map-w31 .w31-drawer-step.is-next { border: 1.5px solid var(--w31-ink); background: var(--w31-ink); color: var(--w31-beige); }
+.map-root.map-w31 .w31-peek-open:focus-visible, .map-root.map-w31 .w31-drawer-step:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* With a drawer open, the map itself is a way back (Jordana, 2026-12-03). */
+.map-root.map-w31 .w31-field.is-drawer-open { cursor: pointer; }
+
+/* ---------- Credits (2026-12-03): the Telly/Anthem credits page in W31 dress ---------- */
+/* Beige page after the black About block; GT headline, Terminal label on the left rail, Aktiv names on the right. */
+.map-root.map-w31 .w31-credits { padding: clamp(96px, 14vh, 140px) 16px 32px; background: var(--w31-beige); color: var(--w31-ink); }
+.map-root.map-w31 .w31-credits-inner { max-width: 1240px; margin: 0 auto; }
+.map-root.map-w31 .w31-credits-h { margin: 0 0 clamp(48px, 8vh, 80px); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(56px, 8vw, 104px); line-height: 1; }
+.map-root.map-w31 .w31-credits-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 56px; padding-top: 20px; border-top: 1.5px solid var(--w31-ink); }
+.map-root.map-w31 .w31-credits-group + .w31-credits-group { margin-top: 64px; }
+.map-root.map-w31 .w31-credits-label { margin: 0; font-family: var(--map-font-display); font-weight: 400; font-size: 22px; line-height: 1; text-transform: uppercase; }
+.map-root.map-w31 .w31-credits-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin: 0; padding: 0; list-style: none; }
+.map-root.map-w31 .w31-credits-people p { margin: 0; }
+.map-root.map-w31 .w31-credits-name { font-family: var(--map-font-body); font-weight: 500; font-size: 17px; line-height: 1.3; }
+.map-root.map-w31 .w31-credits-name a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.map-root.map-w31 .w31-credits-title { margin-top: 4px !important; font-family: var(--map-font-body); font-size: 15px; line-height: 1.45; color: color-mix(in srgb, var(--w31-ink) 62%, var(--w31-beige)); }
+.map-root.map-w31 .w31-credits-foot { max-width: 1240px; margin: clamp(96px, 14vh, 140px) auto 0; font-family: var(--map-font-body); font-size: 13px; color: color-mix(in srgb, var(--w31-ink) 62%, var(--w31-beige)); text-align: center; }
+@media (max-width: 700px) {
+  .map-root.map-w31 .w31-credits-group { grid-template-columns: minmax(0, 1fr); }
+  .map-root.map-w31 .w31-credits-people { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}
+
+/* Rich text lists (CMS bullet / numbered lists): report type, bullets in the section color. */
+.map-root.map-w31 .w31-rich-list { margin: 16px 0 0; padding-left: 1.3em; font-family: var(--map-font-body); font-size: 18px; line-height: 1.6; }
+.map-root.map-w31 .w31-rich-list:first-child { margin-top: 0; }
+.map-root.map-w31 .w31-rich-list.is-bullet { list-style: disc outside; }
+.map-root.map-w31 .w31-rich-list.is-number { list-style: decimal outside; }
+.map-root.map-w31 .w31-rich-list li + li { margin-top: 8px; }
+.map-root.map-w31 .w31-rich-list li::marker { color: var(--sec, currentColor); }
+.map-root.map-w31 .w31-sec-copy .w31-rich-list { font-size: 20px; }
+.map-root.map-w31 .w31-rich-list + p { margin-top: 16px; }
+
+/* CMS Underline in any rich text box: the report's accent underline, in the box's accent color (--sec). */
+.map-root.map-w31 .w31-rich-u { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; text-decoration: underline; text-decoration-color: var(--sec, currentColor); text-decoration-thickness: 0.22em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+/* In a headline, Underline keeps the headline face. */
+.map-root.map-w31 .w31-sec-head h2 .w31-rich-u { font-family: inherit; font-weight: inherit; }
+/* Accent color ("Section color", Underline, list bullets) for rich text boxes outside the numbered sections. */
+.map-root.map-w31 .map-question-body { --sec: var(--w31-orange); }
+.map-root.map-w31 .map-method-copy { --sec: var(--w31-orange); }
+.map-root.map-w31 .map-framing-copy { --sec: var(--w31-blue); }
+.map-root.map-w31 .map-framing-bar { --sec: var(--w31-blue); }
+.map-root.map-w31 .w31-about { --sec: var(--w31-yellow); }
+.map-root.map-w31 .w31-drawer { --sec: var(--fam); }
+/* Full-color theme drawers: the theme color is the background, so the accent is the drawer's ink. */
+.map-root.map-w31 .map-panel.is-color .w31-drawer { --sec: var(--panel-ink); }
+/* A Kicker (bold lead-in) paragraph in any rich text box. */
+.map-root.map-w31 p.is-kicker { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
