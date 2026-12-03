@@ -171,6 +171,14 @@
 .map-root.map-w31 .w31-blob.is-dimmed { opacity: 0.35; }
 .map-root.map-w31 .w31-blob-glow { position: absolute; inset: 0; filter: blur(var(--map-blob-blur)); }
 .map-root.map-w31 .w31-blob-fill { position: absolute; inset: 0; }
+/* Cellular movement (Steve, 2026-12-03): each outline slowly morphs between its shape and two wobbled versions (cellShape.ts). */
+.map-root.map-w31 .w31-blob-fill { animation: w31-cell var(--cell-dur, 12s) ease-in-out var(--cell-delay, 0s) infinite; }
+@keyframes w31-cell {
+  0%, 100% { clip-path: var(--cell-0); }
+  33% { clip-path: var(--cell-a); }
+  66% { clip-path: var(--cell-b); }
+}
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-blob-fill { animation: none; } }
 /* Crisp copy on top, faded out toward one side, so one edge is sharp and the rest glows. */
 .map-root.map-w31 .w31-blob-crisp {
   -webkit-mask-image: linear-gradient(var(--fade), #000 35%, transparent 75%);
