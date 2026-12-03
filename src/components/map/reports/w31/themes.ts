@@ -240,6 +240,7 @@ export const themes: Theme[] = [
     ink: 'var(--w31-beige)',
     shape: 'polygon(96% 57%, 77% 88%, 29% 87%, 13% 45%, 34% 17%, 72% 13%)',
     line: 'Made so well, the Internet takes notice.',
+    copy: 'Artistry and care that you can feel, sometimes at scale. Webby Judges named the human touch, editing, and details as what makes craft apparent.',
     position: { x: 906, y: 368 },
     answers: [
       { project: 'Yung Lean’s ‘Storm’ music video', why: 'Music, movement, and visual storytelling come together so seamlessly… make people feel something.', by: 'Julijus Rebic, Executive Creative Director, Grabarz & Partner' },
