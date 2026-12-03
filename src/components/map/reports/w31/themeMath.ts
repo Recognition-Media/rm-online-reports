@@ -12,15 +12,21 @@ export interface ThemeAnswer {
   why: string
   /** Optional link on the project name. */
   link?: string
+  /** Who said it (name, title, company), when they agreed to be named. */
+  by?: string
 }
 
 /** A Webby-honored project that shows the theme at work, with a playable video. */
 export interface CaseStudy {
   title: string
   /** e.g. "Webby Winner, Health & Wellness" */
-  award: string
+  award?: string
   awardHref?: string
-  line: string
+  line?: string
+  /** YouTube video id: the still shows first; clicking plays it in place. */
+  youtube?: string
+  /** Small rights line under the case study, e.g. "Copyright © …". */
+  credit?: string
   /** Video file (public path); plays in the drawer. */
   src?: string
   poster?: string

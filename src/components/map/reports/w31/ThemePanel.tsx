@@ -68,6 +68,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
               <figure key={a.project} className="w31-drawer-mem">
                 <blockquote>“{a.why}”</blockquote>
                 <figcaption>{a.link ? <a href={a.link} target="_blank" rel="noopener noreferrer">{a.project}</a> : a.project}</figcaption>
+                {a.by && <p className="w31-drawer-mem-by">— {a.by}</p>}
               </figure>
             ))}
           </>
@@ -84,30 +85,41 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
 function CaseStudyBlock({ c }: { c: CaseStudy }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
+  const playable = Boolean(c.src || c.youtube)
+  const play = () => {
+    setStarted(true)
+    if (c.src) ref.current?.play()
+  }
   return (
     <figure className="w31-drawer-case">
       <p className="w31-drawer-label">Case Study</p>
       <h3 className="w31-drawer-case-title">{c.title}</h3>
-      <p className="w31-drawer-case-award">{c.awardHref ? <a href={c.awardHref} target="_blank" rel="noopener noreferrer">{c.award}</a> : c.award}</p>
-      {c.src && (
+      {c.award && <p className="w31-drawer-case-award">{c.awardHref ? <a href={c.awardHref} target="_blank" rel="noopener noreferrer">{c.award}</a> : c.award}</p>}
+      {playable && (
         <div className="w31-drawer-case-video">
-          <video ref={ref} src={assetPath(c.src)} poster={c.poster ? assetPath(c.poster) : undefined} playsInline preload="none" controls={started} aria-label={c.title} />
+          {c.youtube && started ? (
+            // YouTube plays in place once the reader asks for it (privacy-enhanced embed; nothing loads before the click).
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${c.youtube}?autoplay=1&rel=0`}
+              title={c.title}
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+          ) : c.youtube ? (
+            // eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template
+            <img src={c.poster ? assetPath(c.poster) : `https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg`} alt="" />
+          ) : (
+            <video ref={ref} src={assetPath(c.src!)} poster={c.poster ? assetPath(c.poster) : undefined} playsInline preload="none" controls={started} aria-label={c.title} />
+          )}
           {!started && (
-            <button
-              type="button"
-              className="w31-drawer-case-play"
-              aria-label={`Watch the video: ${c.title}${c.length ? ` (${c.length})` : ''}`}
-              onClick={() => {
-                setStarted(true)
-                ref.current?.play()
-              }}
-            >
+            <button type="button" className="w31-drawer-case-play" aria-label={`Watch the video: ${c.title}${c.length ? ` (${c.length})` : ''}`} onClick={play}>
               <span aria-hidden="true">▶</span> Watch{c.length && <span className="w31-drawer-case-len">{c.length}</span>}
             </button>
           )}
         </div>
       )}
-      <figcaption className="w31-drawer-case-line">{c.line}</figcaption>
+      {c.line && <figcaption className="w31-drawer-case-line">{c.line}</figcaption>}
+      {c.credit && <p className="w31-drawer-case-credit">{c.credit}</p>}
     </figure>
   )
 }

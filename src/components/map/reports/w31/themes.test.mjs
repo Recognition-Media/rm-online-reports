@@ -76,3 +76,18 @@ test('Humor drawer copy from the Map Copy tab: why-it-works paragraph, linked Es
   assert.equal(c.poster, '/map/w31/cases/humor-nz-herpes.jpg')
   assert.equal(c.length, '1:41')
 })
+
+test('Craft drawer (Map Copy): new line, three memories (two attributed), Storm case study playing from YouTube with a copyright credit', async () => {
+  const { themes } = await import('./themes.ts')
+  const c = themes.find((x) => x.id === 'craft')
+  assert.equal(c.line, 'Made so well, the Internet takes notice.')
+  assert.deepEqual(c.answers.map((a) => a.project), ['Yung Lean’s ‘Storm’ music video', 'Liquid Death', 'Bad Bunny’s Super Bowl performance'])
+  assert.equal(c.answers[0].by, 'Julijus Rebic, Executive Creative Director, Grabarz & Partner')
+  assert.equal(c.answers[1].by, 'Helinä Willing, Creative, Accenture Song')
+  assert.equal(c.answers[2].by, undefined)
+  const cs = c.caseStudy
+  assert.equal(cs.title, 'Gener8ion & Yung Lean: Storm, directed by Romain Gavras')
+  assert.equal(cs.youtube, 'x6_mbnsh6VU')
+  assert.equal(cs.credit, 'Copyright © Romain Gavras, 2026')
+  assert.equal(cs.poster, '/map/w31/cases/craft-storm.webp')
+})

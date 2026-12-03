@@ -239,12 +239,19 @@ export const themes: Theme[] = [
     color: 'var(--w31-forest)',
     ink: 'var(--w31-beige)',
     shape: 'polygon(96% 57%, 77% 88%, 29% 87%, 13% 45%, 34% 17%, 72% 13%)',
-    line: "Made so well you notice.",
+    line: 'Made so well, the Internet takes notice.',
     position: { x: 906, y: 368 },
     answers: [
-      { project: "Yung Lean, 'Storm' music video", why: "The swag, the quality of execution, the unapologetic nature" },
-      { project: "Subway talks with random people", why: "The production was so low, but the output was insanely good." },
+      { project: 'Yung Lean’s ‘Storm’ music video', why: 'Music, movement, and visual storytelling come together so seamlessly… make people feel something.', by: 'Julijus Rebic, Executive Creative Director, Grabarz & Partner' },
+      { project: 'Liquid Death', why: 'Taste that no AI can do.', by: 'Helinä Willing, Creative, Accenture Song' },
+      { project: 'Bad Bunny’s Super Bowl performance', why: 'Beautifully crafted vision.' },
     ],
+    caseStudy: {
+      title: 'Gener8ion & Yung Lean: Storm, directed by Romain Gavras',
+      youtube: 'x6_mbnsh6VU',
+      poster: '/map/w31/cases/craft-storm.webp',
+      credit: 'Copyright © Romain Gavras, 2026',
+    },
   },
   {
     id: 'participation',
