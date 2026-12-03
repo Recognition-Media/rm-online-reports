@@ -139,8 +139,8 @@ export const themes: Theme[] = [
     copy: 'Audiences can find relief in whimsy and tiny thrills after being inundated with information. A bit of absurdity is a welcome break from the daily scroll: ‘Punch’ the Monkey with his stuffed toy, or a raccoon with magnetic charm. People remembered these moments for the simple pleasure of watching, calling them “something lighthearted to follow along with.”',
     position: { x: 538, y: 518 },
     answers: [
-      { project: '‘Punch’ the Monkey', why: 'So f*cking cute bro. I’d go to war for him.' },
-      { project: 'Jimothy the Raccoon', why: 'It left me with whimsy.' },
+      { project: '‘Punch’ the Monkey', why: 'So fucking cute bro. I’d go to war for him.' },
+      { project: '‘Jimothy’ the Raccoon', why: 'It left me with whimsy.' },
       { project: 'M&S store deep dives', why: 'So fun to see the behind the scenes of grocery store curation.' },
     ],
     caseStudy: {

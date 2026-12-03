@@ -133,7 +133,7 @@ test('Delight drawer (Map Copy): new line, three memories, Fat Bear Week case st
   const { themes } = await import('./themes.ts')
   const d = themes.find((x) => x.id === 'delight')
   assert.equal(d.line, 'Small joys stick in a heavy feed.')
-  assert.deepEqual(d.answers.map((a) => a.project), ['‘Punch’ the Monkey', 'Jimothy the Raccoon', 'M&S store deep dives'])
+  assert.deepEqual(d.answers.map((a) => a.project), ['‘Punch’ the Monkey', '‘Jimothy’ the Raccoon', 'M&S store deep dives'])
   assert.equal(d.caseStudy.title, 'Fat Bear Week by Explore.org')
   assert.equal(d.caseStudy.href, 'https://explore.org/fat-bear-week')
   assert.equal(d.caseStudy.youtube ?? d.caseStudy.vimeo ?? d.caseStudy.src, undefined)
