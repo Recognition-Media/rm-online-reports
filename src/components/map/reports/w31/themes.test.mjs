@@ -225,3 +225,13 @@ test('Narrative drawer (Map Copy): why it works, two memories, Tough Cookie podc
   assert.equal(n.caseStudy.href, 'https://www.vanityfair.com/podcast/tough-cookie-the-wally-famous-amos-story')
   assert.equal(n.caseStudy.cta, 'Listen')
 })
+
+test('Format drawer (Map Copy): why it works, two memories, The Scene by Marc Jacobs case study (YouTube with its own still)', async () => {
+  const { themes } = await import('./themes.ts')
+  const f = themes.find((x) => x.id === 'format')
+  assert.match(f.copy, /^Format is the container people remember/)
+  assert.deepEqual(f.answers.map((a) => a.project), ['FOMO Show', 'Squarespace brand site'])
+  assert.equal(f.caseStudy.title, 'The Scene by Marc Jacobs')
+  assert.equal(f.caseStudy.youtube, 'cQwRMDawmgo')
+  assert.equal(f.caseStudy.poster, '/map/w31/cases/format-marc-jacobs.jpg')
+})

@@ -434,11 +434,18 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(88% 78%, 73% 86%, 22% 89%, 11% 68%, 9% 28%, 41% 6%, 65% 5%, 89% 29%)',
     line: "The format itself was the hook.",
+    copy: 'Format is the container people remember: a tight runtime, a repeatable setup. The right length and structure let a small idea travel.',
     position: { x: 1042, y: 424 },
     answers: [
-      { project: "FOMO Show", why: "Feels natural, easy to binge watch, funny, but also has a layer of getting to know more about the world" },
-      { project: "A New York tour guide reel", why: "the history and the format of the talk" },
+      { project: 'FOMO Show', why: 'Feels natural, easy to binge watch, funny, but also has a layer of getting to know more about the world.' },
+      { project: 'Squarespace brand site', why: 'Brand guidelines turned into an interactive experience.' },
     ],
+    caseStudy: {
+      title: 'The Scene by Marc Jacobs',
+      line: 'Marc Jacobs brought the microdrama format to luxury fashion. In The Scene, Rachel Sennott plays a version of herself racing around Manhattan for a Met Gala invite, in a short-form, soapy series designed to keep viewers coming back.',
+      youtube: 'cQwRMDawmgo',
+      poster: '/map/w31/cases/format-marc-jacobs.jpg',
+    },
   },
   {
     id: 'spectacle',
