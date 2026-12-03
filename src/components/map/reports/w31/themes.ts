@@ -265,10 +265,18 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(41% 9%, 79% 28%, 90% 67%, 42% 86%, 18% 78%, 8% 31%)',
     line: "I saw myself in it.",
+    copy: 'Recognition is the “that’s so me” moment. Audiences remembered Slushy Noobz because they saw their friends reflected in them, and Bad Bunny naming every country because he included theirs. Specific details make people feel seen. The more personally a work resonates, the more meaningful it feels.',
     position: { x: 416, y: 668 },
     answers: [
-      { project: "Slushy Noobz", why: "They are goofy, local, and sweet. I see my friends reflected in them. They make me proud to be young in Toronto." },
+      { project: 'Slushy Noobz', why: 'They are goofy, local, and sweet. I see my friends reflected in them. They make me proud to be young in Toronto.' },
+      { project: 'Marty Supreme on Christmas Day', why: 'I like movies.' },
     ],
+    caseStudy: {
+      title: 'Al-Futtaim IKEA: Proudly Second Best by David and Ingo',
+      line: 'IKEA made its own products the runner-up. In Proudly Second Best, a crib, high chair and other furnishings take a back seat to the parents who use them.',
+      href: 'https://www.ikea.com/global/en/stories/ikea-around-the-world/proudly-second-best-230928/',
+      poster: '/map/w31/cases/recognition-ikea-second-best.jpg',
+    },
   },
   {
     id: 'novelty',

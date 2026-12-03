@@ -168,3 +168,12 @@ test('Shared Moment drawer (Map Copy): why it works, three memories, Gap Better 
   assert.equal(s.caseStudy.youtube, 'mmToVio7ASA')
   assert.match(s.caseStudy.line, /^Gap set KATSEYE to a Kelis track/)
 })
+
+test('Recognition drawer (Map Copy): why it works, two memories, IKEA Proudly Second Best case study (links out)', async () => {
+  const { themes } = await import('./themes.ts')
+  const r = themes.find((x) => x.id === 'recognition')
+  assert.match(r.copy, /^Recognition is the “that’s so me” moment\./)
+  assert.deepEqual(r.answers.map((a) => a.project), ['Slushy Noobz', 'Marty Supreme on Christmas Day'])
+  assert.equal(r.caseStudy.title, 'Al-Futtaim IKEA: Proudly Second Best by David and Ingo')
+  assert.match(r.caseStudy.href, /^https:\/\/www\.ikea\.com\//)
+})
