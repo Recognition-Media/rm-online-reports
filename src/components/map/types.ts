@@ -18,6 +18,8 @@ export interface NavLink {
 export interface TickerItem {
   text: string
   color: string
+  /** Theme drawer this memory lives in: tapping the item opens it on the map. */
+  theme?: string
 }
 
 /** All copy for one map report. Moves into Sanity fields in Phase 3. */

@@ -786,3 +786,32 @@
   /* Opening copy under the question: 20px on phones (28px on desktop). */
   .map-root.map-w31 .map-question-body p, .map-root.map-w31 .map-question-body .map-question-subhead { font-size: 20px; line-height: 1.5; }
 }
+
+/* ---------- "What Stuck" ticker, more places (Steve, 2026-12-03; mock) ---------- */
+/* Clickable items: each opens the drawer where that memory lives; the strip pauses on hover / keyboard focus. */
+.map-root.map-w31 .map-ticker-item.is-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 150ms ease; }
+.map-root.map-w31 .map-ticker-item.is-link:hover, .map-root.map-w31 .map-ticker-item.is-link:focus-visible { text-decoration-color: currentColor; }
+.map-root.map-w31 .map-ticker-item.is-link:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 4px; }
+.map-root.map-w31 .map-ticker.is-clickable:hover .map-ticker-track,
+.map-root.map-w31 .map-ticker.is-clickable:focus-within .map-ticker-track { animation-play-state: paused; }
+/* Option "above the map": a full-width strip between the map intro and the map. */
+.map-root.map-w31 .map-ticker.is-inline { position: relative; margin-top: 40px; }
+/* Option "pinned": fixed to the bottom of the screen while reading; slides away at About and while a drawer is open. */
+.map-root.map-w31 .map-ticker-pin { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--map-surface); transform: translateY(100%); transition: transform 300ms ease; }
+.map-root.map-w31 .map-ticker-pin.is-shown { transform: translateY(0); }
+.map-root.map-w31 .map-ticker.is-pinned { position: relative; height: 48px; box-shadow: 0 -1px 0 color-mix(in srgb, var(--w31-ink) 18%, transparent); }
+.map-root.map-w31 .map-ticker.is-pinned .map-ticker-label { font-size: 13px; }
+.map-root.map-w31 .map-ticker.is-pinned .map-ticker-item { font-size: 14px; }
+/* While it shows, the section nav and the map's black pill sit just above it. */
+.map-root.map-w31.has-pinned-ticker .w31-snav { bottom: calc(48px + 16px + env(safe-area-inset-bottom, 0px)); }
+.map-root.map-w31.has-pinned-ticker .map-field-pill { bottom: calc(48px + 12px + env(safe-area-inset-bottom, 0px)); }
+@media (prefers-reduced-motion: reduce) { .map-root.map-w31 .map-ticker-pin { transition: none; } }
+@media (max-width: 700px) {
+  /* Pinned on phones: one slim row, items only (the label would eat the screen). */
+  .map-root.map-w31 .map-ticker.is-pinned { flex-direction: row; height: 44px; }
+  .map-root.map-w31 .map-ticker.is-pinned .map-ticker-label { display: none; }
+  .map-root.map-w31 .map-ticker.is-pinned .map-ticker-window { padding-left: 16px; }
+  .map-root.map-w31 .map-ticker.is-pinned .map-ticker-item { font-size: 15px; }
+  .map-root.map-w31.has-pinned-ticker .w31-snav { bottom: calc(44px + 12px + env(safe-area-inset-bottom, 0px)); }
+  .map-root.map-w31.has-pinned-ticker .map-field-pill { bottom: calc(44px + 10px + env(safe-area-inset-bottom, 0px)); }
+}

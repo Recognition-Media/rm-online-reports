@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import type { Report } from '@/sanity/types'
 import { AnalyticsScripts } from '@/components/AnalyticsScripts'
 import { getMapReport } from './reports'
 import { Landing } from './Landing'
 import { TopBar } from './TopBar'
 import { Ticker } from './Ticker'
+import { PinnedTicker } from './sections/PinnedTicker'
 import { MapStage } from './MapStage'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
@@ -47,11 +48,39 @@ export function ReportView({ report }: { report: Report }) {
   // on the page at all, so the landing can't be scrolled past (Anthem pattern).
   const [entered, setEntered] = useState(false)
 
-  // Once in, scroll down to the opening question (the landing stays above it, so readers can scroll back up).
-  useEffect(() => {
-    if (entered) document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
-  }, [entered])
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  // A ticker item picked before the report is on the page (from the landing): opened once the reader is in.
+  const [pendingTheme, setPendingTheme] = useState<string | null>(null)
+
+  // Once in, scroll down to the opening question (the landing stays above it, so readers can scroll back up),
+  // or, if they came in by tapping a ticker item, open that item's drawer on the map.
+  useEffect(() => {
+    if (!entered) return
+    if (!pendingTheme) {
+      document.getElementById('question')?.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    const t = window.setTimeout(() => {
+      setSelectedId(pendingTheme)
+      setPendingTheme(null)
+    }, 300)
+    return () => window.clearTimeout(t)
+  }, [entered, pendingTheme])
+
+  // Ticker items open the drawer where that memory lives (Steve, 2026-12-03). From the landing, a new reader signs up first.
+  const pickTheme = (theme: string) => {
+    if (entered) return setSelectedId(theme)
+    setPendingTheme(theme)
+    if (hasAccess) setEntered(true)
+    else setShowGate(true)
+  }
+
+  // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom) or the default (a strip above the map).
+  const tickerMode = useSyncExternalStore(
+    () => () => {},
+    () => (new URLSearchParams(window.location.search).get('ticker') === 'pinned' ? 'pinned' : 'map'),
+    () => 'map',
+  )
 
   return (
     <MapCopyContext.Provider value={mapCopy}>
@@ -66,7 +95,7 @@ export function ReportView({ report }: { report: Report }) {
             else setEntered(true)
           }}
         >
-          <Ticker label={config.content.tickerLabel} items={config.content.ticker} />
+          <Ticker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} />
         </Landing>
         {entered && (
           <>
@@ -75,12 +104,14 @@ export function ReportView({ report }: { report: Report }) {
             <Method s={config.content.intro.method} />
             {config.content.sections && <ReportSections sections={config.content.sections} labels={config.content.labels} />}
             <FieldFraming f={config.content.intro.framing} />
+            {tickerMode === 'map' && <Ticker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} className="is-inline" />}
             <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
             <FieldPill text={config.content.intro.framing.pill} />
             {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}
             {config.content.about && <AboutAwards about={config.content.about} logo={config.content.logoOnDark.src} footer={!config.content.credits} />}
             {config.content.credits && <Credits credits={config.content.credits} />}
             <SectionNav content={config.content} hidden={selectedId !== null} />
+            {tickerMode === 'pinned' && <PinnedTicker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} hidden={selectedId !== null} />}
           </>
         )}
         {showGate && (
@@ -88,7 +119,10 @@ export function ReportView({ report }: { report: Report }) {
             report={report}
             copy={config.content.gate}
             logo={config.content.logo}
-            onClose={() => setShowGate(false)}
+            onClose={() => {
+              setShowGate(false)
+              setPendingTheme(null)
+            }}
             onComplete={() => {
               grantAccess()
               setShowGate(false)
