@@ -154,7 +154,9 @@ test('Takeaways (2026-12-03): five titles, three points each, lead line kept, sh
     'Create Value Beyond the Moment',
     'Give Meaning a Form That Lasts',
   ])
-  assert.ok(t.items.every((i) => i.points.length === 3 && i.line === undefined))
+  assert.deepEqual(t.items.map((i) => i.points.length), [3, 2, 3, 3, 3])
+  assert.ok(t.items.every((i) => i.line === undefined))
+  assert.ok(!t.items[1].points.some((p) => p.startsWith('The better we collectively get')))
   assert.equal(t.items[0].points[0], 'We have become extraordinarily good at capturing and measuring attention. But getting noticed and being remembered are different creative challenges.')
   assert.equal(t.items[1].points[0], 'When everyone can see what works, successful creative approaches quickly become interchangeable and lose their impact. AI is accelerating that cycle, making proven formulas easier to replicate.')
   assert.equal(t.items[4].points[2], 'Meaning is where the magic of creativity lies: in what we notice about the world, what we feel, what we understand, and our ability to connect with others through those insights. Form is how we give that meaning a shape that others can experience and hold onto.')

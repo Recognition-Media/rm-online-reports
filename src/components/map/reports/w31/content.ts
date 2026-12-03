@@ -149,7 +149,6 @@ export const content: MapContent = {
         color: 'var(--w31-orange)',
         points: [
           'When everyone can see what works, successful creative approaches quickly become interchangeable and lose their impact. AI is accelerating that cycle, making proven formulas easier to replicate.',
-          'The better we collectively get at optimizing what works, the faster what works can lose its impact.',
           'When looking at successful work, seek out the underlying human insight that made it resonate. Learn from that insight rather than treating the execution as a creative brief.',
         ],
       },
