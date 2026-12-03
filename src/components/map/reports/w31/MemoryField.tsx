@@ -29,7 +29,16 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
   const peekPlace = peekFamily && placeThemesInFamily(peekFamily, THEME_SIZE_K, THEME_GROW).find((x) => x.theme.id === PREVIEW_THEME_ID)
   const openPeek = () => onSelect(PREVIEW_THEME_ID)
   return (
-    <div ref={fieldRef} className={`w31-field${showPeek ? ' has-peek' : ''}`} style={{ transform: `scale(${fieldZoom})` }}>
+    // With a drawer open, clicking the map itself (anywhere but a shape or label button) goes back to the map, same as "← Back".
+    // Clicking another shape still opens that shape. Keyboard users have Escape and the Back button.
+    <div
+      ref={fieldRef}
+      className={`w31-field${showPeek ? ' has-peek' : ''}${selectedId ? ' is-drawer-open' : ''}`}
+      style={{ transform: `scale(${fieldZoom})` }}
+      onClick={(e) => {
+        if (selectedId && !(e.target as Element).closest('button, a')) onSelect(null)
+      }}
+    >
       {/* Faint color washes behind each side */}
       <div className="w31-wash w31-wash-meaning" aria-hidden="true" />
       <div className="w31-wash w31-wash-form" aria-hidden="true" />

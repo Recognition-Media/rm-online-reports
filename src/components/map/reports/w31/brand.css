@@ -665,3 +665,5 @@
 .map-root.map-w31 .w31-drawer-step.is-prev { border: 1.5px solid currentColor; background: none; color: inherit; }
 .map-root.map-w31 .w31-drawer-step.is-next { border: 1.5px solid var(--w31-ink); background: var(--w31-ink); color: var(--w31-beige); }
 .map-root.map-w31 .w31-peek-open:focus-visible, .map-root.map-w31 .w31-drawer-step:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* With a drawer open, the map itself is a way back (Jordana, 2026-12-03). */
+.map-root.map-w31 .w31-field.is-drawer-open { cursor: pointer; }
