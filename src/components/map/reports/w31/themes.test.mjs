@@ -235,3 +235,14 @@ test('Format drawer (Map Copy): why it works, two memories, The Scene by Marc Ja
   assert.equal(f.caseStudy.youtube, 'cQwRMDawmgo')
   assert.equal(f.caseStudy.poster, '/map/w31/cases/format-marc-jacobs.jpg')
 })
+
+test('Insight drawer (Map Copy): why it works, two memories, National Geographic social case study (links to Instagram)', async () => {
+  const { themes } = await import('./themes.ts')
+  const i = themes.find((x) => x.id === 'insight')
+  assert.match(i.copy, /^Work that changed how people think/)
+  assert.deepEqual(i.answers.map((a) => a.project), ['Nathan Fielder', 'decodethevote.com'])
+  assert.equal(i.caseStudy.title, 'National Geographic')
+  assert.equal(i.caseStudy.award, 'Webby Winner, Science & Education, Social')
+  assert.equal(i.caseStudy.href, 'https://www.instagram.com/reel/DNTl_-lAGXG/')
+  assert.equal(i.caseStudy.poster, '/map/w31/cases/insight-national-geographic.jpg')
+})

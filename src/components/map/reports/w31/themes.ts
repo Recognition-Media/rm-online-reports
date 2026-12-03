@@ -178,11 +178,19 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(99% 59%, 73% 94%, 39% 87%, 7% 39%, 33% 18%, 64% 10%)',
     line: "It changed how I think.",
+    copy: 'Work that changed how people think, and left them with something they didn’t have before. Webby Judges prized explainers that respect the viewer: “I gain knowledge from it, don’t feel like I’m simply being fed it for views, and remember it.”',
     position: { x: 503, y: 634 },
     answers: [
-      { project: "M&S store deep-dives", why: "So fun to see the behind the scenes of grocery store curation." },
-      { project: "decodethevote.com", why: "The democratization of insight via otherwise invisible data... something actually useful" },
+      { project: 'Nathan Fielder', why: 'He made me THINK.' },
+      { project: 'decodethevote.com', why: 'The democratization of insight via otherwise invisible data… something actually useful.' },
     ],
+    caseStudy: {
+      title: 'National Geographic',
+      award: 'Webby Winner, Science & Education, Social',
+      line: 'National Geographic has spent more than a century making curiosity feel urgent, and its 2026 Webby-winning social presence carries that into the feed. Its short videos teach you something in under a minute, and its photography makes you stop to look.',
+      href: 'https://www.instagram.com/reel/DNTl_-lAGXG/',
+      poster: '/map/w31/cases/insight-national-geographic.jpg',
+    },
   },
   {
     id: 'authorship',
