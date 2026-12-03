@@ -89,7 +89,7 @@ export function applyMapCopy(content: MapContent, cms: MapCopy | undefined | nul
     landing: { ...c.landing, headline: paras(l?.headline, c.landing.headline), subtitle: str(l?.subtitle, c.landing.subtitle), cta: str(l?.cta, c.landing.cta), nav: byKey(c.landing.nav, l?.navLabels, (_, i) => k(i), (n, m) => ({ ...n, label: str(m.label, n.label) })) },
     tickerLabel: str(l?.tickerLabel, c.tickerLabel),
     ticker: byKey(c.ticker, l?.ticker, (_, i) => k(i), (it, m) => ({ ...it, text: str(m.text, it.text) })),
-    gate: { ...c.gate, title: str(g?.title, c.gate.title), subhead: str(g?.subhead, c.gate.subhead), submit: str(g?.submit, c.gate.submit) },
+    gate: { ...c.gate, title: str(g?.title, c.gate.title), subhead: str(g?.subhead, c.gate.subhead), submit: str(g?.submit, c.gate.submit), ...opt('keepReading', g?.keepReading, c.gate.keepReading) },
     intro: {
       question: {
         ...c.intro.question,

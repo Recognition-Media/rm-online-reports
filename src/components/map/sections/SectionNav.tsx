@@ -10,7 +10,8 @@ import { currentStop, navStops } from './navStops'
  * as its last line (replacing the floating Enter button). Shows from Section 1 on; steps aside for the map's
  * instruction pill and while a drawer is open.
  */
-export function SectionNav({ content, hidden }: { content: MapContent; hidden: boolean }) {
+/** `onMissing`: a stop whose section isn't on the page (past the teaser gate's wall). */
+export function SectionNav({ content, hidden, onMissing }: { content: MapContent; hidden: boolean; onMissing?: (target: string) => void }) {
   const stops = useMemo(() => navStops(content), [content])
   const enter = content.landing.nav[0]
   const [idx, setIdx] = useState(-1)
@@ -81,7 +82,9 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
   const go = (target: string) => {
     setOpen(false)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    document.getElementById(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    const el = document.getElementById(target)
+    if (!el) return onMissing?.(target)
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }
 
   return (

@@ -116,3 +116,9 @@ test('Takeaways layout A: rows with soft dividers (no black rules), stacking on 
   const b = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1]
   assert.match(b, /\.w31-take-row \{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/)
 })
+
+test('teaser gate wall: the next section fades out under a gradient with a black "keep reading" button', () => {
+  assert.match(css, /\.w31-gate-wall \{[^}]*position:\s*relative/)
+  assert.match(css, /\.w31-gate-wall::after \{[^}]*linear-gradient/)
+  assert.match(css, /\.w31-gate-wall-btn \{[^}]*background:\s*var\(--w31-ink\)/)
+})

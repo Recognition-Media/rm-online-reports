@@ -18,6 +18,8 @@ export interface NavLink {
 export interface TickerItem {
   text: string
   color: string
+  /** Theme drawer this memory lives in: tapping the item opens it on the map. */
+  theme?: string
 }
 
 /** All copy for one map report. Moves into Sanity fields in Phase 3. */
@@ -44,6 +46,9 @@ export interface MapContent {
     subhead: string
     /** Submit button text if the Studio's "Submit Button Text" field is empty. */
     submit: string
+    /** Teaser gate: readers see everything up to this section free, then a wall with this button opens the sign-up form. */
+    freeUntil?: string
+    keepReading?: string
   }
   /** Context after sign-up, before the map: the question, how we answered, and how to read the field. */
   intro: {

@@ -48,7 +48,7 @@ export interface PoleCopy { _key: string; name?: string; headline?: string; copy
 
 export interface MapCopy {
   landing?: { headline?: string[]; subtitle?: string; cta?: string; navLabels?: { _key: string; label?: string }[]; tickerLabel?: string; ticker?: { _key: string; text?: string }[] }
-  gate?: { title?: string; subhead?: string; submit?: string }
+  gate?: { title?: string; subhead?: string; submit?: string; keepReading?: string }
   question?: { lines?: { _key: string; text?: string; accentWord?: string }[]; subhead?: string; copy?: PortableBlock[] }
   method?: {
     headlineLines?: string[]; open?: string; circled?: string; intro?: PortableBlock[]; outro?: PortableBlock[]

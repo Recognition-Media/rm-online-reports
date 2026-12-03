@@ -20,22 +20,26 @@ export const content: MapContent = {
   },
   tickerLabel: 'What Stuck on the Internet This Year?',
   ticker: [
-    { text: 'Punch the monkey', color: 'var(--w31-orange)' },
-    { text: "Bad Bunny's Super Bowl halftime", color: 'var(--w31-blue)' },
-    { text: 'GAP x KATSEYE', color: 'var(--w31-yellow)' },
-    { text: 'Jimothy the raccoon', color: 'var(--w31-forest)' },
-    { text: 'Subway Takes', color: 'var(--w31-pink)' },
-    { text: 'Fat Bear Week', color: 'var(--w31-blue-light)' },
-    { text: 'Mariah opening Christmas season', color: 'var(--w31-green)' },
-    { text: 'Las Culturistas x Nicole Kidman', color: 'var(--w31-yellow)' },
-    { text: 'M&S store deep-dives', color: 'var(--w31-forest)' },
-    { text: "Yung Lean 'Storm'", color: 'var(--w31-orange)' },
-    { text: "Jacquemus x Simon's grandmother", color: 'var(--w31-blue)' },
+    { text: 'Punch the monkey', color: 'var(--w31-orange)', theme: 'delight' },
+    { text: "Bad Bunny's Super Bowl halftime", color: 'var(--w31-blue)', theme: 'emotion' },
+    { text: 'GAP x KATSEYE', color: 'var(--w31-yellow)', theme: 'shared' },
+    { text: 'Jimothy the raccoon', color: 'var(--w31-forest)', theme: 'delight' },
+    // Replaces Subway Takes: remembered at the Amsterdam (Rijksmuseum) Community Talk.
+    { text: 'GTA 6 gameplay special on Netflix', color: 'var(--w31-pink)', theme: 'novelty' },
+    { text: 'Fat Bear Week', color: 'var(--w31-blue-light)', theme: 'delight' },
+    { text: 'Mariah opening Christmas season', color: 'var(--w31-green)', theme: 'nostalgia' },
+    { text: 'Las Culturistas x Nicole Kidman', color: 'var(--w31-yellow)', theme: 'stickiness' },
+    { text: 'M&S store deep-dives', color: 'var(--w31-forest)', theme: 'delight' },
+    { text: "Yung Lean 'Storm'", color: 'var(--w31-orange)', theme: 'craft' },
+    { text: "Jacquemus x Simon's grandmother", color: 'var(--w31-blue)', theme: 'authorship' },
   ],
   gate: {
     title: 'Get By Popular Demand',
     subhead: "What people remembered from this year's Internet, why, and what Webby Judges think makes work last.",
     submit: 'See What Stuck',
+    // Teaser gate (2026-12-03): the opener and Collective Memories are free; the form pops up as Section 1 begins.
+    freeUntil: 'attention',
+    keepReading: 'Sign up to keep reading',
   },
   // Context after sign-up, before the map. Copy from the narrative spine.
   intro: {

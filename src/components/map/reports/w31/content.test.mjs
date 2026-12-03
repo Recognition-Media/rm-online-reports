@@ -387,3 +387,19 @@ test('phones get a second bold instruction above the line: swipe the map', () =>
   assert.equal(tap.phoneOnly, undefined)
   assert.equal(content.intro.framing.swipe, undefined)
 })
+
+test('every ticker item opens the drawer where that memory lives; Subway Takes is replaced by an international-event memory', async () => {
+  const { themes } = await import('./themes.ts')
+  const ids = new Set(themes.map((t) => t.id))
+  for (const t of content.ticker) assert.ok(t.theme && ids.has(t.theme), `${t.text} → ${t.theme}`)
+  assert.ok(!content.ticker.some((t) => /Subway Takes/.test(t.text)))
+  const gta = content.ticker.find((t) => /GTA 6/.test(t.text))
+  assert.equal(gta.theme, 'novelty')
+  assert.ok(themes.find((t) => t.id === 'novelty').answers.some((a) => /GTA 6/.test(a.project)))
+})
+
+test('teaser gate: the report is free up to Section 1, then a wall with a "keep reading" button (2026-12-03)', () => {
+  assert.equal(content.gate.keepReading, 'Sign up to keep reading')
+  assert.equal(content.gate.freeUntil, 'attention')
+  assert.ok(content.sections.some((s) => s.id === content.gate.freeUntil))
+})
