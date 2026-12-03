@@ -122,7 +122,7 @@ export const content: MapContent = {
     {
       id: 'attention',
       pill: '1 · Too Many Tabs',
-      headline: 'It has never been easier to be seen, or {{harder to be remembered}}.',
+      headline: 'It has never been easier to be seen, or {{harder to be remembered.}}',
       color: 'var(--w31-pink)',
       modules: [
         {
@@ -157,7 +157,7 @@ export const content: MapContent = {
       id: 'metrics',
       pill: '2 · The Numbers Game',
       // Placeholder insight headline (the spine has none for Section 2 yet).
-      headline: 'Views and likes are losing their {{meaning}}.',
+      headline: 'Views and likes are losing their {{meaning.}}',
       color: 'var(--w31-orange)',
       modules: [
         {
@@ -198,7 +198,7 @@ export const content: MapContent = {
     {
       id: 'optimization',
       pill: '3 · An Era of Optimization-Maxxing',
-      headline: 'When we optimize for the same numbers, work begins to {{look the same}}.',
+      headline: 'When we optimize for the same numbers, work begins to {{look the same.}}',
       color: 'var(--w31-green)',
       modules: [
         {
@@ -247,7 +247,7 @@ export const content: MapContent = {
     {
       id: 'listening',
       pill: '4 · Still, Read the Room',
-      headline: 'There is still merit in audience feedback; it tells you {{what’s landing}}.',
+      headline: 'There is still merit in audience feedback; it tells you {{what’s landing.}}',
       color: 'var(--w31-watermelon)',
       modules: [
         {
@@ -280,7 +280,7 @@ export const content: MapContent = {
     {
       id: 'signals',
       pill: '5 · Work Worth Passing On',
-      headline: 'The signals worth trusting move {{beyond the view}}.',
+      headline: 'The signals worth trusting move {{beyond the view.}}',
       color: 'var(--w31-blue)',
       modules: [
         {
