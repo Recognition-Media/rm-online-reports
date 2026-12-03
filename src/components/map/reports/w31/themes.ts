@@ -197,7 +197,7 @@ export const themes: Theme[] = [
     caseStudy: {
       title: 'The Dr Pepper Jingle by Deutsch',
       award: 'Webby Winner, Best Creator or Influencer Endorsement',
-      line: 'The year’s biggest jingle started as Romeo Bingham’s 11-second TikTok. Dr Pepper licensed it, paid her, and built a national campaign around her original recording. That’s what makes it traceable: the idea traveled, and its origin traveled with it.',
+      line: 'The year’s biggest jingle started as Romeo Bingham’s 11-second TikTok. Dr Pepper licensed it, paid her, and built a national campaign around her original recording. As the idea traveled, its origin traveled with it.',
       src: '/map/w31/cases/authorship-dr-pepper.mp4',
       poster: '/map/w31/cases/authorship-dr-pepper.jpg',
       length: '0:15',
