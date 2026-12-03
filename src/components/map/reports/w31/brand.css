@@ -552,11 +552,10 @@
 .map-root.map-w31 .w31-drawer-copy + .w31-drawer-mem { margin-top: 32px; padding-top: 0; }
 
 /* ---------- About The Webby Awards: full-bleed black closing block (Anthem pattern) ---------- */
-/* About sits on the pink W31 gradient (2026-12-03) so it stands apart from the cream Credits page after it; text, logo and button in ink. */
-.map-root.map-w31 .w31-about { padding: clamp(96px, 14vh, 140px) 16px 32px; background: var(--w31-pink) url('/map/w31/about-bg.webp') center / cover no-repeat; color: var(--w31-ink); text-align: center; }
+.map-root.map-w31 .w31-about { padding: clamp(96px, 14vh, 140px) 16px 32px; background: var(--w31-ink); color: var(--w31-beige); text-align: center; }
 .map-root.map-w31 .w31-about-inner { max-width: 760px; margin: 0 auto; display: grid; justify-items: center; }
 .map-root.map-w31 .w31-about p { margin: 0; }
-.map-root.map-w31 .w31-about-logo { width: 150px; height: auto; margin-bottom: 40px; filter: brightness(0); }
+.map-root.map-w31 .w31-about-logo { width: 150px; height: auto; margin-bottom: 40px; }
 .map-root.map-w31 .w31-about-h { margin: 0 0 28px; font-family: var(--map-font-intro); font-weight: 900; font-style: italic; letter-spacing: -0.02em; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; text-wrap: balance; }
 .map-root.map-w31 .w31-about-p { font-family: var(--map-font-body); font-size: 18px; line-height: 1.6; text-wrap: pretty; }
 .map-root.map-w31 .w31-about-p + .w31-about-p { margin-top: 16px; }
@@ -564,10 +563,10 @@
 .map-root.map-w31 .w31-about a:not(.w31-about-cta) { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .map-root.map-w31 .w31-about strong { font-weight: 500; }
 .map-root.map-w31 .w31-about-deadline { margin-top: 32px !important; font-family: var(--map-font-body); font-size: 18px; }
-.map-root.map-w31 .w31-about-deadline strong { font-weight: 700; }
-.map-root.map-w31 .w31-about-cta { margin-top: 32px; padding: 16px 34px; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 18px; letter-spacing: 0.02em; text-decoration: none; transition: background-color 200ms ease; }
-.map-root.map-w31 .w31-about-cta:hover { background: var(--w31-beige); color: var(--w31-ink); }
-.map-root.map-w31 .w31-about-cta:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 4px; }
+.map-root.map-w31 .w31-about-deadline strong { font-weight: 700; color: var(--w31-yellow); }
+.map-root.map-w31 .w31-about-cta { margin-top: 32px; padding: 16px 34px; border-radius: 999px; background: var(--w31-beige); color: var(--w31-ink); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 18px; letter-spacing: 0.02em; text-decoration: none; transition: background-color 200ms ease; }
+.map-root.map-w31 .w31-about-cta:hover { background: var(--w31-yellow); }
+.map-root.map-w31 .w31-about-cta:focus-visible { outline: 2px solid var(--w31-yellow); outline-offset: 4px; }
 .map-root.map-w31 .w31-about-foot { max-width: 1240px; margin: clamp(80px, 12vh, 120px) auto 0 !important; font-family: var(--map-font-body); font-size: 13px; opacity: 0.7; text-align: center; }
 
 /* Drawer case study: label, 16:9 video (poster + play), title in GT, award link, one line. */
