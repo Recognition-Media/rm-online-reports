@@ -386,11 +386,19 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(92% 29%, 78% 82%, 32% 87%, 10% 69%, 17% 17%, 58% 2%)',
     line: "Everyone could join in.",
+    copy: '**Participatory work gives people something meaningful to do.** When people help shape an experience, it means more to them, and they’re more likely to remember it.',
     position: { x: 881, y: 648 },
     answers: [
-      { project: "Zendaya's Odyssey press tour looks", why: "Her carpet look created a whole makeup and hairstyle trend that people started to replicate" },
-      { project: "Subway Takes", why: "I love the POVs and people defending it" },
+      { project: 'Donate to Play', why: 'Digital creativity can give people a reason to participate in something that matters.', by: 'Rafael Barbosa, Senior Art Director, Publicis Brazil' },
+      { project: 'Vaseline Verified', why: 'Took something already happening organically online (viral Vaseline hacks) and gave the brand a genuinely useful role in it.', by: 'Ryan Caidic, ECD, TBWA' },
     ],
+    caseStudy: {
+      title: 'Filet-O-Fish Facebook Society by Leo UK',
+      award: 'Webby Winner, Best Community Engagement',
+      line: 'Leo Burnett UK and McDonald’s found a small Facebook group created by Filet-O-Fish fans back in 2012. The campaign revived the group and its love for the sandwich, showing the power of letting fans lead.',
+      href: 'https://indd.adobe.com/view/f0be230b-6a1e-4556-bdb6-b1b2c2156556',
+      poster: '/map/w31/cases/participation-filet-o-fish.jpg',
+    },
   },
   {
     id: 'narrative',

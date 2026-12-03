@@ -187,3 +187,12 @@ test('Stickiness drawer (Map Copy): new line, three memories, InStyle The Intern
   assert.equal(s.caseStudy.title, 'The Intern by InStyle')
   assert.match(s.caseStudy.href, /^https:\/\/www\.tiktok\.com\/@\/video\/7535489200817245470$/)
 })
+
+test('Participation drawer (Map Copy): why it works, two attributed memories, Filet-O-Fish Facebook Society case study (links out)', async () => {
+  const { themes } = await import('./themes.ts')
+  const p = themes.find((x) => x.id === 'participation')
+  assert.match(p.copy, /^\*\*Participatory work gives people something meaningful to do\.\*\*/)
+  assert.deepEqual(p.answers.map((a) => a.by), ['Rafael Barbosa, Senior Art Director, Publicis Brazil', 'Ryan Caidic, ECD, TBWA'])
+  assert.equal(p.caseStudy.title, 'Filet-O-Fish Facebook Society by Leo UK')
+  assert.equal(p.caseStudy.award, 'Webby Winner, Best Community Engagement')
+})
