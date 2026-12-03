@@ -1,21 +1,37 @@
 /* W31 "By Popular Demand": every design value for this report.
    Change a color, font or size here and it applies everywhere. */
 
+/* Fonts load as WOFF2, trimmed to Latin (Steve's slow-connection test, 2026-12-03: the TTF/OTF files were ~1.1 MB).
+   'W31 Aktiv' is this report's own copy of Aktiv Grotesk Regular + Medium, so W31 doesn't pull the site-wide 550 KB TTFs. */
+@font-face {
+  font-family: 'W31 Aktiv';
+  src: url('/map/w31/fonts/aktiv-grotesk-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'W31 Aktiv';
+  src: url('/map/w31/fonts/aktiv-grotesk-medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: 'W31 Terminal Grotesque';
-  src: url('/map/w31/fonts/terminal-grotesque.ttf') format('truetype');
+  src: url('/map/w31/fonts/terminal-grotesque.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
   font-family: 'W31 GT Standard';
-  src: url('/map/w31/fonts/gt-standard-black-oblique.otf') format('opentype');
+  src: url('/map/w31/fonts/gt-standard-black-oblique.woff2') format('woff2');
   font-weight: 900;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'W31 Terminal Grotesque Open';
-  src: url('/map/w31/fonts/terminal-grotesque-open.otf') format('opentype');
+  src: url('/map/w31/fonts/terminal-grotesque-open.woff2') format('woff2');
   font-display: swap;
 }
 
@@ -71,15 +87,15 @@
      display = large headers + data numbers       → Terminal Grotesque
      subhead = subheaders (e.g. About the Report) → Aktiv Grotesk Bold
      body    = body copy, labels, buttons, ticker → Aktiv Grotesk */
-  --map-font-display: 'W31 Terminal Grotesque', 'Aktiv Grotesk', monospace;
+  --map-font-display: 'W31 Terminal Grotesque', 'W31 Aktiv', monospace;
   /* GT Standard L Standard Black Oblique: headers in the context sections before the map. */
-  --map-font-intro: 'W31 GT Standard', 'Aktiv Grotesk', -apple-system, sans-serif;
+  --map-font-intro: 'W31 GT Standard', 'W31 Aktiv', -apple-system, sans-serif;
   --map-font-display-open: 'W31 Terminal Grotesque Open', 'W31 Terminal Grotesque', monospace;
   /* 'aktiv-grotesk' (Adobe Fonts kit in the site layout) has real Bold;
-     the self-hosted 'Aktiv Grotesk' only has Regular + Medium. */
-  --map-font-subhead: 'aktiv-grotesk', 'Aktiv Grotesk', -apple-system, sans-serif;
+     the self-hosted 'W31 Aktiv' only has Regular + Medium. */
+  --map-font-subhead: 'aktiv-grotesk', 'W31 Aktiv', -apple-system, sans-serif;
   --map-subhead-weight: 700;
-  --map-font-body: 'Aktiv Grotesk', 'aktiv-grotesk', -apple-system, sans-serif;
+  --map-font-body: 'W31 Aktiv', 'aktiv-grotesk', -apple-system, sans-serif;
   --map-size-hero: clamp(72px, 12vw, 232px);
   --map-hero-line-height: 0.7;
   --map-hero-tracking: -0.04em;
@@ -112,11 +128,11 @@
   --map-ticker-height: 56px;
 
   /* Landing background */
-  --map-landing-bg: url('/map/w31/landing-bg.jpg');
+  --map-landing-bg: url('/map/w31/landing-bg.webp');
   /* Takeaways finale uses the same key art as the landing */
   --map-finale-bg: var(--map-landing-bg);
   /* Report background: beige with brand color art at the left and bottom-right edges */
-  --map-report-bg: url('/map/w31/report-bg.jpg');
+  --map-report-bg: url('/map/w31/report-bg.webp');
   --map-report-bg-opacity: 0.3;
 
   /* Sign-up gate */
@@ -455,13 +471,13 @@
 .map-root.map-w31 .map-question-body strong,
 .map-root.map-w31 .map-method-copy strong,
 .map-root.map-w31 .w31-sec-copy strong,
-.map-root.map-w31 .w31-sec-copy.is-emphasis p { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
+.map-root.map-w31 .w31-sec-copy.is-emphasis p { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
 
 /* The map's instruction line is bold (it's an action, not body copy). */
-.map-root.map-w31 .map-framing-bar strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 700; }
+.map-root.map-w31 .map-framing-bar strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 700; }
 
 /* Map intro: Meaning and Form stay Bold here (they name the map's two halves). */
-.map-root.map-w31 .map-framing-copy strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 700; }
+.map-root.map-w31 .map-framing-copy strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 700; }
 
 /* Map sits closer under its intro (Lovie pattern): the field's top band is empty since the ring pills came off,
    so pull the stage up by part of it. vw so it scales with the field (the field scales with width). */
@@ -531,7 +547,7 @@
 @media (max-width: 700px) { .map-root.map-w31 .w31-snav { width: calc(100vw - 32px); } .map-root.map-w31 .w31-snav-menu { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .map-root.map-w31 .w31-snav { transition: none; } }
 /* Emphasis inside a drawer quote is Medium (Aktiv Grotesk 500), like body-copy emphasis. */
-.map-root.map-w31 .w31-drawer-mem blockquote strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
+.map-root.map-w31 .w31-drawer-mem blockquote strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
 /* Meaning/Form drawers: the quote sits between the copy and the "Reasons on this side" list. */
 .map-root.map-w31 .w31-drawer-copy + .w31-drawer-mem { margin-top: 32px; padding-top: 0; }
 
@@ -626,13 +642,13 @@
 /* Headline: one phrase in the section color, like "Content," / "Memorable?" in the opener. */
 .map-root.map-w31 .w31-sec-head h2 .w31-sec-accent { color: var(--sec); }
 /* Copy: one key phrase per section in Medium, with a thick underline in the section color. */
-.map-root.map-w31 .w31-sec-copy .w31-sec-accent { color: inherit; font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; text-decoration: underline; text-decoration-color: var(--sec); text-decoration-thickness: 0.22em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+.map-root.map-w31 .w31-sec-copy .w31-sec-accent { color: inherit; font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; text-decoration: underline; text-decoration-color: var(--sec); text-decoration-thickness: 0.22em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
 /* Numbers in running copy in Terminal. */
 .map-root.map-w31 .w31-sec-num { font-family: var(--map-font-display); font-size: 1.12em; letter-spacing: 0.01em; }
 /* The section's first paragraph is a larger lead, right under the headline. */
-.map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; font-size: 26px; line-height: 1.4; }
+.map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; font-size: 26px; line-height: 1.4; }
 @media (max-width: 700px) { .map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-size: 22px; } }
-.map-root.map-w31 .w31-drawer-copy strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
+.map-root.map-w31 .w31-drawer-copy strong { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
 .map-root.map-w31 a.w31-drawer-case-video { display: block; text-decoration: none; }
 /* Watch/Visit pill reads on dark stills too (Severance): a thin beige ring around the black pill. */
 .map-root.map-w31 .w31-drawer-case-play { box-shadow: 0 0 0 2px var(--w31-beige), 0 4px 14px rgba(0, 0, 0, 0.3); }
