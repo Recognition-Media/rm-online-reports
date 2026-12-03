@@ -285,6 +285,7 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
   assert.equal(q.photo, '/map/w31/sections/jason-kwon.jpg')
   const v = s6.modules[1].items[1]
   assert.equal(v.name, 'Jordan Newman')
+  assert.deepEqual([v.role, v.src, v.length], ['Head of Content Partnerships, Spotify', '/map/w31/video/06-jordan-newman.mp4', '00:46'])
   assert.match(v.quote, /^We’re still seeing new podcasts rise to the top of the charts/)
 })
 

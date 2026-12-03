@@ -367,8 +367,10 @@ export const content: MapContent = {
               type: 'video',
               quote: 'We’re still seeing new podcasts rise to the top of the charts that are not hosted by the biggest celebrities or the biggest influencers, but are people who have managed to build really deep relationships with an audience.',
               name: 'Jordan Newman',
-              // TK: title, clip, length and still (shows "Video coming soon" until src is set).
-              role: 'Spotify',
+              role: 'Head of Content Partnerships, Spotify',
+              length: '00:46',
+              src: '/map/w31/video/06-jordan-newman.mp4',
+              poster: '/map/w31/sections/jordan-newman.jpg',
             },
           ],
         },
