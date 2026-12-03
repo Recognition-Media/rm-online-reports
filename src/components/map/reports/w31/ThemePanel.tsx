@@ -132,10 +132,10 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
       )}
       {!playable && c.href && c.poster && (
         // No video: the still links to the project, with a "Visit" pill in place of Watch.
-        <a className="w31-drawer-case-video" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${c.title} (opens in a new tab)`}>
+        <a className="w31-drawer-case-video" href={c.href} target="_blank" rel="noopener noreferrer" aria-label={`${c.cta ?? 'Visit'}: ${c.title} (opens in a new tab)`}>
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template */}
           <img src={assetPath(c.poster)} alt="" />
-          <span className="w31-drawer-case-play" aria-hidden="true">Visit <span>↗</span></span>
+          <span className="w31-drawer-case-play" aria-hidden="true">{c.cta ?? 'Visit'} <span>↗</span></span>
         </a>
       )}
       {c.line && <figcaption className="w31-drawer-case-line">{c.line}</figcaption>}

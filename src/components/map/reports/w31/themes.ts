@@ -421,6 +421,7 @@ export const themes: Theme[] = [
       title: 'Tough Cookie by Vanity Fair',
       award: 'Webby Winner, Best Writing, Podcasts',
       href: 'https://www.vanityfair.com/podcast/tough-cookie-the-wally-famous-amos-story',
+      cta: 'Listen',
       poster: '/map/w31/cases/narrative-tough-cookie.jpg',
     },
   },

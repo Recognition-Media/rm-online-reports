@@ -29,6 +29,8 @@ export interface CaseStudy {
   vimeo?: string
   /** No video: the image links out to this page (opens in a new tab). */
   href?: string
+  /** Label on the link-out button (default "Visit"), e.g. "Listen" for a podcast. */
+  cta?: string
   /** Small rights line under the case study, e.g. "Copyright © …". */
   credit?: string
   /** Video file (public path); plays in the drawer. */

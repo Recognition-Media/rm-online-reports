@@ -223,4 +223,5 @@ test('Narrative drawer (Map Copy): why it works, two memories, Tough Cookie podc
   assert.deepEqual(n.answers.map((a) => a.project), ['Oreogate', 'Scamanda'])
   assert.equal(n.caseStudy.title, 'Tough Cookie by Vanity Fair')
   assert.equal(n.caseStudy.href, 'https://www.vanityfair.com/podcast/tough-cookie-the-wally-famous-amos-story')
+  assert.equal(n.caseStudy.cta, 'Listen')
 })
