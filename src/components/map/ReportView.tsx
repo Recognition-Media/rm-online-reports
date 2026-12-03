@@ -9,6 +9,7 @@ import { TopBar } from './TopBar'
 import { Ticker } from './Ticker'
 import { PinnedTicker } from './sections/PinnedTicker'
 import { GateWall } from './sections/GateWall'
+import { gateMode } from './copy/gateMode'
 import { MapStage } from './MapStage'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
@@ -55,8 +56,7 @@ export function ReportView({ report }: { report: Report }) {
 
   // Teaser gate (2026-12-03): everyone gets in; without access the report stops at a wall before `freeUntil`
   // (Section 1), and the sign-up form pops up there once. Jumping past the wall (ticker, nav) opens the form first.
-  const freeUntil = config.content.gate.freeUntil
-  const teaser = Boolean(freeUntil)
+  const { teaser, freeUntil } = gateMode(report.signupGateStyle, config.content)
   const locked = teaser && !hasAccess
   const [pendingTarget, setPendingTarget] = useState<string | null>(null)
   const openGate = useCallback(() => setShowGate(true), [])

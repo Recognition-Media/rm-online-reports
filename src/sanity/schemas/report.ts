@@ -1,5 +1,5 @@
 import { defineType, type FieldDefinition } from 'sanity'
-import { mapCopyField } from './mapCopy'
+import { gateStyleField, mapCopyField } from './mapCopy'
 
 export default defineType({
   name: 'report',
@@ -182,6 +182,8 @@ export default defineType({
       initialValue: true,
       group: 'signup',
     },
+    // Interactive Map reports: sign up before the report, or after a free preview (see ./mapCopy.ts).
+    gateStyleField as unknown as FieldDefinition,
     { name: 'signupTitle', title: 'Form Title', type: 'text', rows: 2, group: 'signup', description: 'Supports line breaks. e.g. "Welcome to the\\n30th Annual Webby Awards"' },
     { name: 'signupSubhead', title: 'Form Subhead', type: 'text', rows: 2, group: 'signup', description: 'e.g. "Please provide us with some basic info..."' },
     { name: 'formFields', title: 'Signup Form Fields', type: 'array', of: [{ type: 'formField' }], group: 'signup' },

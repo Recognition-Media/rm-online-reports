@@ -85,3 +85,21 @@ export const mapCopyField = {
     obj('labels', 'Small labels', [s('close', 'Close'), s('videoSoon', 'Video coming soon'), s('playVideo', 'Play video'), s('watchVideo', 'Watch video'), s('pauseVideo', 'Pause')]),
   ],
 }
+
+/** Signup Form tab, Interactive Map reports only: when the sign-up form appears (2026-12-03). */
+export const gateStyleField = {
+  name: 'signupGateStyle',
+  title: 'Sign-up style',
+  type: 'string',
+  group: 'signup',
+  options: {
+    list: [
+      { title: 'Before the report: sign up first, no scrolling until then', value: 'upfront' },
+      { title: 'After a free preview: the opening is free, the form pops up as the first section begins', value: 'teaser' },
+    ],
+    layout: 'radio',
+  },
+  description:
+    'Empty = the report’s built-in default. Direct link with no sign-up (always works, for sharing with press or partners): add ?access=direct to the report URL, e.g. https://reports.webbyawards.com/by-popular-demand?access=direct',
+  hidden: ({ document }: { document?: { template?: string; signupGateEnabled?: boolean } }) => document?.template !== 'map' || document?.signupGateEnabled === false,
+}

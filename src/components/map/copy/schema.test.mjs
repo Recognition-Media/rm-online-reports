@@ -51,3 +51,14 @@ test('every field the import writes has a matching field in the "Interactive Map
   assert.equal(mapCopyField.hidden({ document: { template: 'map' } }), false)
   assert.equal(mapCopyField.hidden({ document: { template: 'vertical' } }), true)
 })
+
+test('report schema: map reports get a Sign-up style choice (before the report / after a free preview), with the direct-access URL in its help', async () => {
+  const { gateStyleField } = await import('../../../sanity/schemas/mapCopy.ts')
+  assert.equal(gateStyleField.name, 'signupGateStyle')
+  assert.equal(gateStyleField.group, 'signup')
+  assert.deepEqual(gateStyleField.options.list.map((o) => o.value), ['upfront', 'teaser'])
+  assert.match(gateStyleField.description, /\?access=direct/)
+  assert.equal(gateStyleField.hidden({ document: { template: 'map', signupGateEnabled: true } }), false)
+  assert.equal(gateStyleField.hidden({ document: { template: 'map', signupGateEnabled: false } }), true)
+  assert.equal(gateStyleField.hidden({ document: { template: 'vertical' } }), true)
+})

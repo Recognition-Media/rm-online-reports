@@ -414,4 +414,6 @@ export interface Report {
   judgeQuotes?: ExpertQuote[]
   /** Interactive Map template: all of the report's text ("Interactive Map" tab). */
   mapCopy?: MapCopy | null
+  /** Interactive Map template: when the sign-up form appears. */
+  signupGateStyle?: 'upfront' | 'teaser' | null
 }
