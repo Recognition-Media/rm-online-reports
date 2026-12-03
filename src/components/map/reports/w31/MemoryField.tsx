@@ -16,8 +16,8 @@ const THEME_GROW = 1.42
 export function MemoryField({ selectedId, onSelect }: CenterProps) {
   // Shape under the pointer (or keyboard focus): shows a preview of its memories.
   const [hoverId, setHoverId] = useState<string | null>(null)
-  // The map opens previewing Humor (Steve's feedback, 2026-12-03). The preview ends for good once the reader
-  // opens anything or points at another shape.
+  // The map opens previewing Humor (Steve's feedback, 2026-12-03). The preview stays until the reader clicks
+  // something on the map (hovering doesn't end it), then it's gone for good.
   const [peek, setPeek] = useState(true)
   if (peek && selectedId !== null) setPeek(false)
   const showPeek = peek && selectedId === null
@@ -82,10 +82,7 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
                     ['--float-y' as string]: `${i % 2 ? 6 : -6}px`,
                   }}
                   onClick={() => onSelect(selectedId === t.id ? null : t.id)}
-                  onMouseEnter={() => {
-                    setHoverId(t.id)
-                    if (t.id !== PREVIEW_THEME_ID) setPeek(false)
-                  }}
+                  onMouseEnter={() => setHoverId(t.id)}
                   onMouseLeave={() => setHoverId((h) => (h === t.id ? null : h))}
                   onFocus={() => setHoverId(t.id)}
                   onBlur={() => setHoverId((h) => (h === t.id ? null : h))}
