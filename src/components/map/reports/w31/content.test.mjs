@@ -358,3 +358,18 @@ test('credits page: Created By lists the W31 team in order, with their titles', 
     'Steve Marchese | Chief Production Officer & Executive Producer',
   ])
 })
+
+test('every Created By name links to their LinkedIn', async () => {
+  const { content } = await import('./content.ts')
+  assert.deepEqual(Object.fromEntries(content.credits.groups[0].people.map((p) => [p.name, p.url])), {
+    'Jordana Jarrett': 'https://www.linkedin.com/in/jordanajarrett/',
+    'Jesse Feister': 'https://www.linkedin.com/in/jesse-feister-6552b174/',
+    'Nick Borenstein': 'https://www.linkedin.com/in/nborenstein/',
+    'Nix Shizheng Ni': 'https://www.linkedin.com/in/nixni/',
+    'Nidha Kattil Veettil': 'https://www.linkedin.com/in/nidhakattilveettil',
+    'Jani Dumapit': 'https://www.linkedin.com/in/janielledumapit',
+    'Alice Shu': 'https://www.linkedin.com/in/alice-shu',
+    'Lainey Parker': 'https://www.linkedin.com/in/lainey-parker-69a35b37a',
+    'Steve Marchese': 'https://www.linkedin.com/in/stevemarchese',
+  })
+})
