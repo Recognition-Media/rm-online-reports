@@ -97,6 +97,12 @@ export function ReportView({ report }: { report: Report }) {
   }
 
   // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom) or the default (a strip above the map).
+  // Mock switch: ?gate=asym shows the asymmetric sign-up pop-up corners (default: evenly rounded).
+  const gateShape = useSyncExternalStore(
+    () => () => {},
+    () => (new URLSearchParams(window.location.search).get('gate') === 'asym' ? 'asym' : 'round'),
+    () => 'round',
+  )
   const tickerMode = useSyncExternalStore(
     () => () => {},
     () => (new URLSearchParams(window.location.search).get('ticker') === 'pinned' ? 'pinned' : 'map'),
@@ -105,7 +111,7 @@ export function ReportView({ report }: { report: Report }) {
 
   return (
     <MapCopyContext.Provider value={mapCopy}>
-      <main className={`map-root ${config.className}${entered ? ' is-entered' : ''}`}>
+      <main className={`map-root ${config.className}${entered ? ' is-entered' : ''}${gateShape === 'asym' ? ' gate-asym' : ''}`}>
         <AnalyticsScripts report={report} />
         <TopBar content={config.content} entered={entered} />
         <Landing
