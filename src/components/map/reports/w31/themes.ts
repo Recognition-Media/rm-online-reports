@@ -187,11 +187,21 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(52% 10%, 81% 29%, 80% 76%, 42% 90%, 5% 70%, 15% 23%)',
     line: "You can feel who made it.",
+    copy: '**Authorship makes the human behind the work visible.** In a feed full of generated content, audiences remembered work that felt personal, imperfect and distinctly human.',
     position: { x: 682, y: 329 },
     answers: [
-      { project: "Jacquemus, Simon's grandmother", why: "is human, distinctive and cute" },
-      { project: "Tiny Awards", why: "Awards for people making deeply specific things for the web, for others, for the hell of it. Low ego, no slop!" },
+      { project: 'Jacquemus, Simon’s grandmother', why: 'Human, distinctive and cute.' },
+      { project: 'TBWA’s 2026 rebrand', why: 'All made by hand, by humans.', by: 'Diego Benitez, Senior Art Director, Leo Chicago' },
+      { project: 'Mythical Kitchen’s “Last Meals”', why: 'The human side of the online personalities.' },
     ],
+    caseStudy: {
+      title: 'The Dr Pepper Jingle by Deutsch',
+      award: 'Webby Winner, Best Creator or Influencer Endorsement',
+      line: 'The year’s biggest jingle started as Romeo Bingham’s 11-second TikTok. Dr Pepper licensed it, paid her, and built a national campaign around her original recording. That’s what makes it traceable: the idea traveled, and its origin traveled with it.',
+      src: '/map/w31/cases/authorship-dr-pepper.mp4',
+      poster: '/map/w31/cases/authorship-dr-pepper.jpg',
+      length: '0:15',
+    },
   },
   {
     id: 'stakes',

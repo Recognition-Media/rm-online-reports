@@ -147,3 +147,14 @@ test('Voice drawer (Map Copy): bold lead, three memories, Museum Rizzler case st
   assert.equal(v.caseStudy.title, 'Museum Rizzler by National Gallery of Art')
   assert.equal(v.caseStudy.href, 'https://www.instagram.com/p/DSbLzBLDaBj/')
 })
+
+test('Authorship drawer (Map Copy): bold lead, three memories, Dr Pepper jingle case study (plays the clip)', async () => {
+  const { themes } = await import('./themes.ts')
+  const a = themes.find((x) => x.id === 'authorship')
+  assert.match(a.copy, /^\*\*Authorship makes the human behind the work visible\.\*\*/)
+  assert.deepEqual(a.answers.map((m) => m.project), ['Jacquemus, Simon’s grandmother', 'TBWA’s 2026 rebrand', 'Mythical Kitchen’s “Last Meals”'])
+  assert.equal(a.answers[1].by, 'Diego Benitez, Senior Art Director, Leo Chicago')
+  assert.equal(a.caseStudy.title, 'The Dr Pepper Jingle by Deutsch')
+  assert.equal(a.caseStudy.src, '/map/w31/cases/authorship-dr-pepper.mp4')
+  assert.ok(!a.caseStudy.line.endsWith('”'), 'no stray closing quote')
+})
