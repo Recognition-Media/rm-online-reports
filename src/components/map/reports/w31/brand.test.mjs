@@ -63,3 +63,15 @@ test('the landing and report backgrounds are small WebP files', async () => {
     assert.ok(existsSync(file) && statSync(file).size < 100 * 1024, `${url} should exist and stay under 100 KB`)
   }
 })
+
+test('About The Webby Awards sits on the pink gradient (a small WebP) with black text, logo and button, so it stands apart from the cream Credits page', async () => {
+  const { existsSync, statSync } = await import('node:fs')
+  const rule = css.match(/\.map-root\.map-w31 \.w31-about \{([^}]*)\}/)[1]
+  const url = rule.match(/url\('([^']+)'\)/)[1]
+  assert.match(url, /^\/map\/w31\/about-bg\.webp$/)
+  const file = new URL(`../../../../../public${url}`, import.meta.url)
+  assert.ok(existsSync(file) && statSync(file).size < 250 * 1024, `${url} should exist and stay under 250 KB`)
+  assert.match(rule, /color:\s*var\(--w31-ink\)/)
+  assert.match(css, /\.w31-about-cta \{[^}]*background:\s*var\(--w31-ink\);[^}]*color:\s*var\(--w31-beige\)/)
+  assert.match(css, /\.w31-about-logo \{[^}]*filter:\s*brightness\(0\)/)
+})
