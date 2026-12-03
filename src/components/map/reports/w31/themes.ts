@@ -209,7 +209,6 @@ export const themes: Theme[] = [
       line: 'The year’s biggest jingle started as Romeo Bingham’s 11-second TikTok. Dr Pepper licensed it, paid her, and built a national campaign around her original recording. As the idea traveled, its origin traveled with it.',
       src: '/map/w31/cases/authorship-dr-pepper.mp4',
       poster: '/map/w31/cases/authorship-dr-pepper.jpg',
-      length: '0:15',
     },
   },
   {
