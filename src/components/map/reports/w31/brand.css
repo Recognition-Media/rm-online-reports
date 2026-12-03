@@ -634,3 +634,5 @@
 @media (max-width: 700px) { .map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-size: 22px; } }
 .map-root.map-w31 .w31-drawer-copy strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
 .map-root.map-w31 a.w31-drawer-case-video { display: block; text-decoration: none; }
+/* Watch/Visit pill reads on dark stills too (Severance): a thin beige ring around the black pill. */
+.map-root.map-w31 .w31-drawer-case-play { box-shadow: 0 0 0 2px var(--w31-beige), 0 4px 14px rgba(0, 0, 0, 0.3); }
