@@ -7,7 +7,7 @@ import type { PanelProps } from '../../types'
 import { SidePanel } from '../../SidePanel'
 import { summary } from './summary'
 import { poleCopy } from './content'
-import { rankPole, type CaseStudy, type Pole } from './themeMath'
+import { rankPole, type CaseStudy, type Pole, type Theme } from './themeMath'
 import { splitBold } from '../../sections/inline'
 
 /**
@@ -63,7 +63,9 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         {/* People first (2026-12-02): their memories, then why the theme works, then a Webby-honored example. */}
         {t.answers.length > 0 && (
           <>
-            <p className="w31-drawer-label is-first">Collective Memories</p>
+            <p className="w31-drawer-label is-first">
+              Collective Memories{t.mentions ? <span className="w31-drawer-count">{t.mentions} memories</span> : null}
+            </p>
             {t.answers.map((a) => (
               <figure key={a.project} className="w31-drawer-mem">
                 <blockquote>“{a.why}”</blockquote>
@@ -76,6 +78,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <p className="w31-drawer-label">Why It Works</p>
         <p className="w31-drawer-copy is-after-label">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
         {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
+        {t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} total={t.allMemories.length + t.answers.length} />}
       </div>
     </SidePanel>
   )
@@ -121,5 +124,39 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
       {c.line && <figcaption className="w31-drawer-case-line">{c.line}</figcaption>}
       {c.credit && <p className="w31-drawer-case-credit">{c.credit}</p>}
     </figure>
+  )
+}
+
+/** Every memory in the theme, closed by default; opens under the case study. Judges first, then Community Talks. */
+function AllMemories({ theme, items, total }: { theme: string; items: NonNullable<Theme['allMemories']>; total: number }) {
+  const groups = [
+    { key: 'judge', label: 'From Webby Judges' },
+    { key: 'community', label: 'From Community Talks' },
+  ] as const
+  return (
+    <details className="w31-drawer-all">
+      <summary>
+        <span className="w31-drawer-all-open">See all {total} {theme} memories</span>
+        <span className="w31-drawer-all-close">Hide {theme} memories</span>
+      </summary>
+      {groups.map((g) => {
+        const rows = items.filter((m) => m.group === g.key)
+        if (!rows.length) return null
+        return (
+          <div key={g.key} className="w31-drawer-all-group">
+            <p className="w31-drawer-all-h">{g.label}</p>
+            <ul>
+              {rows.map((m, i) => (
+                <li key={i}>
+                  <strong>{m.project}</strong>
+                  <span>“{m.why}”</span>
+                  {m.by && <small>{m.by}</small>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      })}
+    </details>
   )
 }

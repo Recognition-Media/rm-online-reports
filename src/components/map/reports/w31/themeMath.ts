@@ -55,6 +55,8 @@ export interface Theme {
   position?: { x: number; y: number }
   answers: ThemeAnswer[]
   caseStudy?: CaseStudy
+  /** Every memory filed under the theme, behind "See all" (lightly edited; credited only where people opted in). */
+  allMemories?: (ThemeAnswer & { group: 'judge' | 'community' })[]
 }
 
 export interface ThemeStat extends Theme {

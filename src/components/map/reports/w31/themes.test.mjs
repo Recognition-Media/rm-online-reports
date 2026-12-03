@@ -90,3 +90,15 @@ test('Craft drawer (Map Copy): new line, two attributed memories, Storm case stu
   assert.equal(cs.credit, 'Copyright © Romain Gavras, 2026')
   assert.equal(cs.poster, '/map/w31/cases/craft-storm.webp')
 })
+
+test('Craft has a full memory list behind "See all": judges (credited where they opted in, else anonymous) and Community Talks, without repeating the two highlights', async () => {
+  const { themes } = await import('./themes.ts')
+  const c = themes.find((x) => x.id === 'craft')
+  const all = c.allMemories
+  assert.equal(all.filter((m) => m.group === 'judge').length, 13)
+  assert.equal(all.filter((m) => m.group === 'community').length, 13)
+  assert.equal(all.filter((m) => m.group === 'judge' && !m.by).length, 0, 'every judge row says who, or "Webby Judge"')
+  assert.ok(all.some((m) => m.by === 'Webby Judge'), 'anonymous judges are labeled Webby Judge')
+  for (const h of c.answers) assert.ok(!all.some((m) => m.why === h.why), `highlight repeated: ${h.project}`)
+  assert.equal(c.mentions, 52)
+})
