@@ -17,6 +17,8 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
   const [open, setOpen] = useState(false)
   const [fieldPillUp, setFieldPillUp] = useState(false)
   const [atAbout, setAtAbout] = useState(false)
+  // Appears once the opening question has fully unfurled and its body copy is on screen.
+  const [pastOpener, setPastOpener] = useState(false)
   const ref = useRef<HTMLElement>(null)
 
   // Which stop is being read: the last whose top has passed a line 35% down the screen.
@@ -29,6 +31,8 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
         return el ? el.getBoundingClientRect().top + window.scrollY : Infinity
       })
       setIdx(currentStop(tops, window.scrollY + window.innerHeight * 0.35))
+      const body = document.querySelector('.map-question-body')
+      setPastOpener(!!body && body.getBoundingClientRect().top < window.innerHeight * 0.85)
       // The closing About block has its own Enter button: the pill steps aside there.
       const about = document.getElementById('about')
       setAtAbout(!!about && about.getBoundingClientRect().top < window.innerHeight * 0.75)
@@ -72,7 +76,7 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
     }
   }, [open])
 
-  const shown = idx >= 0 && !hidden && !fieldPillUp && !atAbout
+  const shown = pastOpener && !hidden && !fieldPillUp && !atAbout
   const cur = stops[Math.max(idx, 0)]
   const go = (target: string) => {
     setOpen(false)
@@ -108,11 +112,12 @@ export function SectionNav({ content, hidden }: { content: MapContent; hidden: b
         aria-controls="w31-snav-menu"
         tabIndex={shown ? 0 : -1}
         onClick={() => setOpen((o) => !o)}
-        style={{ ['--c' as string]: cur.color }}
+        style={{ ['--c' as string]: idx >= 0 ? cur.color : 'var(--w31-orange)' }}
       >
         <span className="w31-snav-dot" aria-hidden="true" />
-        <span className="w31-snav-count">{Math.max(idx, 0) + 1} / {stops.length}</span>
-        <span className="w31-snav-label">{cur.label}</span>
+        {idx >= 0 && <span className="w31-snav-count">{idx + 1} / {stops.length}</span>}
+        {/* Before the first stop (still in the opening), the pill names the report. */}
+        <span className="w31-snav-label">{idx >= 0 ? cur.label : 'By Popular Demand'}</span>
         <span className="w31-snav-chev" aria-hidden="true">{open ? '▾' : '▴'}</span>
       </button>
     </nav>
