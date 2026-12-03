@@ -1,7 +1,8 @@
 import type { MapContent } from '../../types'
 
-// ALL COPY for the W31 report. Edit text here; components hold none.
-// Moves into Sanity fields in Phase 3.
+// ALL COPY for the W31 report, used wherever the CMS's "Interactive Map" tab leaves a field empty.
+// The CMS matches most lists (modules, ticker, stats, rows, quotes, takeaways, credit groups) BY POSITION:
+// append new items at the end, don't insert or reorder, or re-run scripts/map-copy-import.ts afterwards.
 
 export const content: MapContent = {
   logo: { src: '/map/w31/webby-logo-black.svg', alt: 'The Webby Awards' },

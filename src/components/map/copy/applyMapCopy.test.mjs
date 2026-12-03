@@ -67,3 +67,24 @@ test('unknown keys are ignored; credits people replace the code list when given'
   assert.equal(out.sections.length, content.sections.length)
   assert.deepEqual(out.credits.groups[0].people, [{ name: 'A Person', title: 'Role' }])
 })
+
+test('question line edited without its colored word: the color is dropped instead of garbling the line', () => {
+  const cms = clone(buildContentCopy(content))
+  cms.question.lines[2].text = 'with Media,'
+  delete cms.question.lines[2].accentWord
+  let out = applyMapCopy(content, cms, noImg)
+  assert.equal(out.intro.question.lines[2].text, 'with Media,')
+  assert.equal(out.intro.question.lines[2].accent, undefined)
+  cms.question.lines[2].accentWord = 'Media,'
+  out = applyMapCopy(content, cms, noImg)
+  assert.deepEqual(out.intro.question.lines[2].accent, { word: 'Media,', color: content.intro.question.lines[2].accent.color })
+})
+
+test('a module whose kind no longer matches its slot keeps the code text (e.g. a module inserted in code after the import)', () => {
+  const cms = clone(buildContentCopy(content))
+  // Simulate a shift: Section 1's meter slot (k2) now holds Section 2's rows stat (both stats share caption/question/big).
+  const rows = cms.sections.find((s) => s._key === 'metrics').modules[1]
+  cms.sections[0].modules[2] = { ...rows, _key: 'k2', caption: 'Shifted caption' }
+  const out = applyMapCopy(content, cms, noImg)
+  assert.deepEqual(out.sections[0].modules[2], content.sections[0].modules[2])
+})

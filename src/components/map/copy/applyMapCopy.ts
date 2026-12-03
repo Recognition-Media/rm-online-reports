@@ -37,7 +37,13 @@ function mergeQuote(q: Quote, m: QuoteCopy, imageUrl: ImageUrl): Quote {
   }
 }
 
+/** Same labels buildContentCopy writes as `kind`. CMS module copy is matched by position, so a kind mismatch means the
+ *  code's modules moved since the import: keep the code text rather than pour copy into the wrong module. */
+const KIND: Record<string, string> = { copy: 'Copy', quote: 'Quote', video: 'Video interview', pair: 'Quote + video', case: 'Case study' }
+const kindOf = (mod: SectionModule) => (mod.type === 'stat' ? `Stat · ${mod.variant}` : KIND[mod.type])
+
 function mergeModule(mod: SectionModule, m: ModuleCopy, imageUrl: ImageUrl): SectionModule {
+  if (m.kind && m.kind !== kindOf(mod)) return mod
   switch (mod.type) {
     case 'copy':
       return { ...mod, paragraphs: paras(m.paragraphs, mod.paragraphs) }
@@ -76,7 +82,13 @@ export function applyMapCopy(content: MapContent, cms: MapCopy | undefined | nul
     intro: {
       question: {
         ...c.intro.question,
-        lines: byKey(c.intro.question.lines, q?.lines, (_, i) => k(i), (ln, m) => ({ ...ln, text: str(m.text, ln.text), ...(ln.accent ? { accent: { ...ln.accent, word: str(m.accentWord, ln.accent.word) } } : {}) })),
+        lines: byKey(c.intro.question.lines, q?.lines, (_, i) => k(i), (ln, m) => {
+          const text = str(m.text, ln.text)
+          const { accent, ...rest } = ln
+          // The colored word must appear in the line (else Question would splice it in); drop the color when it doesn't.
+          const word = accent ? str(m.accentWord, accent.word) : ''
+          return { ...rest, text, ...(accent && text.includes(word) ? { accent: { ...accent, word } } : {}) }
+        }),
         ...opt('subhead', q?.subhead, c.intro.question.subhead),
         ...(c.intro.question.copy ? { copy: paras(q?.copy, c.intro.question.copy) } : {}),
       },
