@@ -96,7 +96,7 @@ export function ReportView({ report }: { report: Report }) {
     if (!hasAccess) setShowGate(true)
   }
 
-  // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom) or the default (a strip above the map).
+  // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom); default = the landing strip only (the strip above the map was dropped, 2026-12-03).
   // Mock switch: ?gate=asym shows the asymmetric sign-up pop-up corners (default: evenly rounded).
   const gateShape = useSyncExternalStore(
     () => () => {},
@@ -105,8 +105,8 @@ export function ReportView({ report }: { report: Report }) {
   )
   const tickerMode = useSyncExternalStore(
     () => () => {},
-    () => (new URLSearchParams(window.location.search).get('ticker') === 'pinned' ? 'pinned' : 'map'),
-    () => 'map',
+    () => (new URLSearchParams(window.location.search).get('ticker') === 'pinned' ? 'pinned' : 'landing'),
+    () => 'landing',
   )
 
   return (
@@ -135,7 +135,6 @@ export function ReportView({ report }: { report: Report }) {
               <>
                 {config.content.sections && <ReportSections sections={config.content.sections} labels={config.content.labels} />}
                 <FieldFraming f={config.content.intro.framing} />
-                {tickerMode === 'map' && <Ticker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} className="is-inline" />}
                 <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
                 <FieldPill text={config.content.intro.framing.pill} />
                 {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}
