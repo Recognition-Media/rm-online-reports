@@ -365,7 +365,7 @@ export const content: MapContent = {
             },
             {
               type: 'video',
-              quote: 'We’re still seeing new podcasts rise to the top of the charts that are not hosted by the biggest celebrities or the biggest influencers, but are people who have managed to build really deep relationships with an audience.',
+              quote: 'People who have managed to build really deep relationships with an audience… that is the content that’s gonna rise to the top.',
               name: 'Jordan Newman',
               role: 'Head of Content Partnerships, Spotify',
               length: '00:46',

@@ -286,7 +286,7 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
   const v = s6.modules[1].items[1]
   assert.equal(v.name, 'Jordan Newman')
   assert.deepEqual([v.role, v.src, v.length], ['Head of Content Partnerships, Spotify', '/map/w31/video/06-jordan-newman.mp4', '00:46'])
-  assert.match(v.quote, /^We’re still seeing new podcasts rise to the top of the charts/)
+  assert.equal(v.quote, 'People who have managed to build really deep relationships with an audience… that is the content that’s gonna rise to the top.')
 })
 
 test('drawer quotes: James Gerde in Meaning (his interview), Jordan Chiles in Form (placeholder)', () => {
