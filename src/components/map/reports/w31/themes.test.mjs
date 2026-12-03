@@ -166,5 +166,5 @@ test('Shared Moment drawer (Map Copy): why it works, three memories, Gap Better 
   assert.deepEqual(s.answers.map((a) => a.project), ['World Cup 2026', 'Artemis II', 'The H3H3 divorce'])
   assert.equal(s.caseStudy.title, 'Gap: Better in Denim by Invisible Dynamics')
   assert.equal(s.caseStudy.youtube, 'mmToVio7ASA')
-  assert.match(s.caseStudy.line, /turned into a reference/)
+  assert.match(s.caseStudy.line, /^Gap set KATSEYE to a Kelis track/)
 })

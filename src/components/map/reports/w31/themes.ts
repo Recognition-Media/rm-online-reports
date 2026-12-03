@@ -89,7 +89,7 @@ export const themes: Theme[] = [
     caseStudy: {
       title: 'Gap: Better in Denim by Invisible Dynamics',
       award: 'Webby Winner, Viral Marketing',
-      line: 'Gap put a newly debuted girl group in denim and set them to a Kelis track, giving the internet something to join in on. The choreography caught on and turned into a reference people could discuss or recreate.',
+      line: 'Gap set KATSEYE to a Kelis track and gave the internet a dance to join in on. The choreography became something everyone recreated.',
       youtube: 'mmToVio7ASA',
       poster: '/map/w31/cases/shared-gap-better-in-denim.jpg',
     },
