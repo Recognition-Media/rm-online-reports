@@ -229,11 +229,19 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(77% 90%, 27% 82%, 7% 66%, 27% 19%, 62% 3%, 85% 27%, 86% 52%)',
     line: "It mattered in the real world.",
+    copy: 'Some work reaches beyond the feed because it linked to something bigger than the internet. Elections, public policy, conflict and social causes give creative work real-world consequences. People remembered it because it allowed them to understand an issue or act.',
     position: { x: 384, y: 588 },
     answers: [
-      { project: "Paramount merger", why: "Real world and applicable industry consequences" },
-      { project: "Australian social media ban", why: "Discussion was eventually positive instead of negative" },
+      { project: 'Australian social media ban', why: 'Discussion was eventually positive instead of negative.' },
+      { project: 'ICE coverage', why: 'Effective uses of satire.' },
     ],
+    caseStudy: {
+      title: 'Zohran for NYC by Melted Solids',
+      award: 'Webby Winner, Politics & Advocacy',
+      line: 'Zohran Mamdani’s mayoral campaign made social video its main stage. Brooklyn-based collective Melted Solids created videos in multiple languages, centering the everyday New Yorkers who stood to be affected by the race.',
+      youtube: 'QyL4PsmA3u8',
+      poster: '/map/w31/cases/stakes-zohran-for-nyc.jpg',
+    },
   },
   {
     id: 'nostalgia',

@@ -246,3 +246,14 @@ test('Insight drawer (Map Copy): why it works, two memories, National Geographic
   assert.equal(i.caseStudy.href, 'https://www.instagram.com/reel/DNTl_-lAGXG/')
   assert.equal(i.caseStudy.poster, '/map/w31/cases/insight-national-geographic.jpg')
 })
+
+test('Stakes drawer (Map Copy): why it works, two memories, Zohran for NYC case study (YouTube with its own still)', async () => {
+  const { themes } = await import('./themes.ts')
+  const s = themes.find((x) => x.id === 'stakes')
+  assert.match(s.copy, /^Some work reaches beyond the feed/)
+  assert.deepEqual(s.answers.map((a) => a.project), ['Australian social media ban', 'ICE coverage'])
+  assert.equal(s.caseStudy.title, 'Zohran for NYC by Melted Solids')
+  assert.equal(s.caseStudy.award, 'Webby Winner, Politics & Advocacy')
+  assert.equal(s.caseStudy.youtube, 'QyL4PsmA3u8')
+  assert.equal(s.caseStudy.poster, '/map/w31/cases/stakes-zohran-for-nyc.jpg')
+})
