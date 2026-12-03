@@ -158,3 +158,13 @@ test('Authorship drawer (Map Copy): bold lead, three memories, Dr Pepper jingle 
   assert.equal(a.caseStudy.src, '/map/w31/cases/authorship-dr-pepper.mp4')
   assert.ok(!a.caseStudy.line.endsWith('”'), 'no stray closing quote')
 })
+
+test('Shared Moment drawer (Map Copy): why it works, three memories, Gap Better in Denim case study (YouTube)', async () => {
+  const { themes } = await import('./themes.ts')
+  const s = themes.find((x) => x.id === 'shared')
+  assert.match(s.copy, /^Some work becomes memorable because it created a shared moment\./)
+  assert.deepEqual(s.answers.map((a) => a.project), ['World Cup 2026', 'Artemis II', 'The H3H3 divorce'])
+  assert.equal(s.caseStudy.title, 'Gap: Better in Denim by Invisible Dynamics')
+  assert.equal(s.caseStudy.youtube, 'mmToVio7ASA')
+  assert.match(s.caseStudy.line, /turned into a reference/)
+})

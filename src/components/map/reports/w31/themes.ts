@@ -79,11 +79,20 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(84% 74%, 61% 98%, 37% 87%, 7% 55%, 8% 37%, 34% 16%, 65% 16%, 90% 28%)',
     line: "Everyone was talking about it.",
+    copy: 'Some work becomes memorable because it created a shared moment. Audiences love the rare moment of experiencing culture together, like the World Cup or a historic mission to space. You remember not just what happened, but the conversations, reactions and feeling of being in on it.',
     position: { x: 629, y: 606 },
     answers: [
-      { project: "World Cup 2026", why: "Camaraderie with strangers, national pride, different approach each brand took to be part of the conversation." },
-      { project: "Kylie Jenner & Timoth\u00e9e Chalamet", why: "There was a lot to talk about" },
+      { project: 'World Cup 2026', why: 'Camaraderie with strangers, national pride, different approach each brand took to be part of the conversation.' },
+      { project: 'Artemis II', why: 'Captivated the world over social media in a way never done before.' },
+      { project: 'The H3H3 divorce', why: 'The incredible amount of people who apparently needed these people yapping in their ear.' },
     ],
+    caseStudy: {
+      title: 'Gap: Better in Denim by Invisible Dynamics',
+      award: 'Webby Winner, Viral Marketing',
+      line: 'Gap put a newly debuted girl group in denim and set them to a Kelis track, giving the internet something to join in on. The choreography caught on and turned into a reference people could discuss or recreate.',
+      youtube: 'mmToVio7ASA',
+      poster: '/map/w31/cases/shared-gap-better-in-denim.jpg',
+    },
   },
   {
     id: 'emotion',
