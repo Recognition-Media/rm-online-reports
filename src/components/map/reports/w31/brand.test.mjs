@@ -68,3 +68,14 @@ test('rich text lists sit in the report type with brand bullets', () => {
   assert.match(css, /\.w31-rich-list \{[^}]*\}/)
   assert.match(css, /\.w31-rich-list li[^{]*\{[^}]*\}/)
 })
+
+test('CMS Underline works in every rich text box, not just section copy: one accent-underline rule, and each box has a default accent color', () => {
+  assert.match(css, /\.w31-rich-u \{[^}]*text-decoration:\s*underline[^}]*text-decoration-color:\s*var\(--sec, currentColor\)/)
+  for (const box of ['.map-question-body', '.map-method-copy', '.map-framing-copy', '.map-framing-bar', '.w31-about', '.w31-drawer', '.map-panel.is-color .w31-drawer']) {
+    assert.ok(css.includes(`${box} { --sec:`), `${box} needs a default --sec`)
+  }
+})
+
+test('a Kicker paragraph is Medium in any rich text box', () => {
+  assert.match(css, /\.map-root\.map-w31 p\.is-kicker \{[^}]*font-weight:\s*500/)
+})

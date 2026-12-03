@@ -30,7 +30,7 @@ function Span({ s, o }: { s: RichSpan; o: Opts }) {
   if (s.marks.includes('em')) node = <em>{node}</em>
   if (s.marks.includes('strong')) node = <strong>{node}</strong>
   const recolor = s.color && s.color !== 'section' ? ({ ['--sec' as string]: colorVar(s.color) } as CSSProperties) : undefined
-  if (underline) node = <span className="w31-sec-accent" style={recolor}>{node}</span>
+  if (underline) node = <span className="w31-sec-accent w31-rich-u" style={recolor}>{node}</span>
   else if (s.color && o.mode === 'color') {
     node = o.accentColor
       ? <span style={{ color: s.color === 'section' ? o.accentColor : colorVar(s.color) }}>{node}</span>
@@ -65,7 +65,9 @@ export function RichParas({ value, pClass, ...o }: { value: RichParas | RichText
       out.push(<List key={start} className={`w31-rich-list is-${b.list}`}>{items.map((it, j) => <li key={j}><Spans spans={it.spans} o={o} /></li>)}</List>)
       continue
     }
-    out.push(<p key={i} className={b.style === 'kicker' ? 'is-kicker' : pClass}><Spans spans={b.spans} o={o} /></p>)
+    // A Kicker keeps its box's paragraph class (size, spacing) and adds the bold lead-in style.
+    const cls = [pClass, b.style === 'kicker' ? 'is-kicker' : undefined].filter(Boolean).join(' ') || undefined
+    out.push(<p key={i} className={cls}><Spans spans={b.spans} o={o} /></p>)
     i++
   }
   return <>{out}</>

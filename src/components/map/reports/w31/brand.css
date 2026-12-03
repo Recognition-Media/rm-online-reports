@@ -714,3 +714,19 @@
 .map-root.map-w31 .w31-rich-list li::marker { color: var(--sec, currentColor); }
 .map-root.map-w31 .w31-sec-copy .w31-rich-list { font-size: 20px; }
 .map-root.map-w31 .w31-rich-list + p { margin-top: 16px; }
+
+/* CMS Underline in any rich text box: the report's accent underline, in the box's accent color (--sec). */
+.map-root.map-w31 .w31-rich-u { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; text-decoration: underline; text-decoration-color: var(--sec, currentColor); text-decoration-thickness: 0.22em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+/* In a headline, Underline keeps the headline face. */
+.map-root.map-w31 .w31-sec-head h2 .w31-rich-u { font-family: inherit; font-weight: inherit; }
+/* Accent color ("Section color", Underline, list bullets) for rich text boxes outside the numbered sections. */
+.map-root.map-w31 .map-question-body { --sec: var(--w31-orange); }
+.map-root.map-w31 .map-method-copy { --sec: var(--w31-orange); }
+.map-root.map-w31 .map-framing-copy { --sec: var(--w31-blue); }
+.map-root.map-w31 .map-framing-bar { --sec: var(--w31-blue); }
+.map-root.map-w31 .w31-about { --sec: var(--w31-yellow); }
+.map-root.map-w31 .w31-drawer { --sec: var(--fam); }
+/* Full-color theme drawers: the theme color is the background, so the accent is the drawer's ink. */
+.map-root.map-w31 .map-panel.is-color .w31-drawer { --sec: var(--panel-ink); }
+/* A Kicker (bold lead-in) paragraph in any rich text box. */
+.map-root.map-w31 p.is-kicker { font-family: 'W31 Aktiv', -apple-system, sans-serif; font-weight: 500; }
