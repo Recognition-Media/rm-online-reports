@@ -118,3 +118,13 @@ test('Emotion drawer (Map Copy): why it works, two highlights, A Plastic Ocean c
   for (const h of e.answers) assert.ok(!e.allMemories.some((m) => m.why === h.why), h.project)
   assert.ok(!e.allMemories.some((m) => /\(|TBC/.test(m.by ?? '')), 'cities only, no companies')
 })
+
+test('Nostalgia drawer (Map Copy): why it works with a bold lead, three memories, Original Forever case study on Vimeo', async () => {
+  const { themes } = await import('./themes.ts')
+  const n = themes.find((x) => x.id === 'nostalgia')
+  assert.match(n.copy, /^\*\*Nostalgia gives people a way into the work\.\*\* A familiar song or an old internet reference brings/)
+  assert.deepEqual(n.answers.map((a) => a.project), ['Mariah Carey opening the Christmas season', 'Justin Bieber at Coachella', 'Madonna’s Times Square album launch'])
+  assert.equal(n.answers[2].by, 'Community Talk, New York')
+  assert.equal(n.caseStudy.title, 'Original Forever by Johannes Leonardo')
+  assert.equal(n.caseStudy.vimeo, '1148067928')
+})

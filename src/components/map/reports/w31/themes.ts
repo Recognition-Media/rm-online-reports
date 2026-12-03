@@ -204,11 +204,19 @@ export const themes: Theme[] = [
     ink: 'var(--w31-ink)',
     shape: 'polygon(49% 90%, 13% 74%, 12% 48%, 35% 16%, 60% 7%, 94% 45%, 93% 73%)',
     line: "It took me back.",
+    copy: '**Nostalgia gives people a way into the work.** A familiar song or an old internet reference brings an audience’s own memories along for the ride. At Coachella, Justin Bieber replaying old YouTube videos made one attendee “feel like a kid again.” And one judge-built ’90s website found that 77% of visitors who stayed past the first minute stayed for at least ten.',
     position: { x: 384, y: 368 },
     answers: [
-      { project: "Mariah Carey opening Christmas season", why: "it is a tradition and reminder at this point :)" },
-      { project: "Justin Bieber at Coachella", why: "Nostalgia, he was playing YouTube videos from when I was younger and it made me feel like a kid again." },
+      { project: 'Mariah Carey opening the Christmas season', why: 'It is a tradition and reminder at this point.' },
+      { project: 'Justin Bieber at Coachella', why: 'He was playing YouTube videos from when I was younger. It made me feel like a kid again.' },
+      { project: 'Madonna’s Times Square album launch', why: 'It felt old school. It was over the top and iconic.', by: 'Community Talk, New York' },
     ],
+    caseStudy: {
+      title: 'Original Forever by Johannes Leonardo',
+      line: 'adidas celebrated the return of Oasis by turning the reunion into a tribute to the fans who kept the band’s legacy alive, not the Gallagher brothers.',
+      vimeo: '1148067928',
+      poster: '/map/w31/cases/nostalgia-original-forever.jpg',
+    },
   },
   {
     id: 'recognition',
