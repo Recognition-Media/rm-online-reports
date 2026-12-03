@@ -245,7 +245,6 @@ export const themes: Theme[] = [
     answers: [
       { project: 'Yung Lean’s ‘Storm’ music video', why: 'Music, movement, and visual storytelling come together so seamlessly… make people feel something.', by: 'Julijus Rebic, Executive Creative Director, Grabarz & Partner' },
       { project: 'Liquid Death', why: 'Taste that no AI can do.', by: 'Helinä Willing, Creative, Accenture Song' },
-      { project: 'Bad Bunny’s Super Bowl performance', why: 'Beautifully crafted vision.' },
     ],
     caseStudy: {
       title: 'Gener8ion & Yung Lean: Storm, directed by Romain Gavras',
