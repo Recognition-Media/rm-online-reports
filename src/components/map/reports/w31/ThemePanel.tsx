@@ -78,7 +78,7 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
         <p className="w31-drawer-label">Why It Works</p>
         <p className="w31-drawer-copy is-after-label">{t.copy ?? '[Copy TK: why this makes work stick, and what it means for people making work.]'}</p>
         {t.caseStudy && <CaseStudyBlock c={t.caseStudy} />}
-        {t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} total={t.allMemories.length + t.answers.length} />}
+        {t.allMemories && t.allMemories.length > 0 && <AllMemories theme={t.name} items={t.allMemories} />}
       </div>
     </SidePanel>
   )
@@ -128,12 +128,12 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
 }
 
 /** Every memory in the theme, closed by default; opens under the case study as one list (each row says who: a judge or a Community Talk). */
-function AllMemories({ theme, items, total }: { theme: string; items: NonNullable<Theme['allMemories']>; total: number }) {
+function AllMemories({ theme, items }: { theme: string; items: NonNullable<Theme['allMemories']> }) {
   return (
     <details className="w31-drawer-all">
       <summary>
-        <span className="w31-drawer-all-open">See all {total} {theme} memories</span>
-        <span className="w31-drawer-all-close">Hide {theme} memories</span>
+        <span className="w31-drawer-all-open">See All {theme} Memories</span>
+        <span className="w31-drawer-all-close">Hide {theme} Memories</span>
       </summary>
       <ul>
         {items.map((m, i) => (
