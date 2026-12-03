@@ -1,3 +1,4 @@
+import type { MapCopy } from '@/components/map/copy/types'
 import type { PortableTextBlock } from '@portabletext/types'
 
 export interface SanityImage {
@@ -411,4 +412,6 @@ export interface Report {
   judgeInsightsEyebrow?: string
   judgeInsightsHeading?: string
   judgeQuotes?: ExpertQuote[]
+  /** Interactive Map template: all of the report's text ("Interactive Map" tab). */
+  mapCopy?: MapCopy | null
 }

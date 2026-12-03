@@ -1,4 +1,5 @@
-import { defineType } from 'sanity'
+import { defineType, type FieldDefinition } from 'sanity'
+import { mapCopyField } from './mapCopy'
 
 export default defineType({
   name: 'report',
@@ -25,6 +26,8 @@ export default defineType({
     { name: 'tellyAbout', title: 'About Page (Telly)', hidden: ({ document }) => document?.property !== 'telly' },
     { name: 'tellyFacts', title: 'Facts Page (Telly)', hidden: ({ document }) => document?.property !== 'telly' },
     { name: 'tellyJudgeInsights', title: 'Judge Insights (Telly)', hidden: ({ document }) => document?.property !== 'telly' },
+    // Interactive Map template only: all of the report's text (see ./mapCopy.ts).
+    { name: 'interactiveMap', title: 'Interactive Map', hidden: ({ document }) => document?.template !== 'map' },
   ],
   fields: [
     // Core / Settings
@@ -232,6 +235,10 @@ export default defineType({
     { name: 'judgeInsightsEyebrow', title: 'Eyebrow', type: 'string', initialValue: 'Insights From The Season', group: 'tellyJudgeInsights' },
     { name: 'judgeInsightsHeading', title: 'Heading', type: 'string', group: 'tellyJudgeInsights' },
     { name: 'judgeQuotes', title: 'Judge Quotes', type: 'array', of: [{ type: 'expertQuote' }], group: 'tellyJudgeInsights' },
+
+    // Interactive Map copy (text only; empty fields fall back to the text in code).
+    // Plain object (so node tests can load it); typed here for defineType.
+    mapCopyField as unknown as FieldDefinition,
   ],
   orderings: [
     { title: 'Year (Newest)', name: 'yearDesc', by: [{ field: 'year', direction: 'desc' }] },
