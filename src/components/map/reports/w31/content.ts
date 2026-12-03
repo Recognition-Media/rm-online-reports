@@ -20,7 +20,7 @@ export const content: MapContent = {
   },
   tickerLabel: 'What Stuck on the Internet This Year?',
   ticker: [
-    { text: "'Punch' the Monkey", color: 'var(--w31-orange)' },
+    { text: 'Punch the monkey', color: 'var(--w31-orange)' },
     { text: "Bad Bunny's Super Bowl halftime", color: 'var(--w31-blue)' },
     { text: 'GAP x KATSEYE', color: 'var(--w31-yellow)' },
     { text: 'Jimothy the raccoon', color: 'var(--w31-forest)' },
@@ -30,7 +30,7 @@ export const content: MapContent = {
     { text: 'Las Culturistas x Nicole Kidman', color: 'var(--w31-yellow)' },
     { text: 'M&S store deep-dives', color: 'var(--w31-forest)' },
     { text: "Yung Lean 'Storm'", color: 'var(--w31-orange)' },
-    { text: "Jacquemus x Simon's grandma", color: 'var(--w31-blue)' },
+    { text: "Jacquemus x Simon's grandmother", color: 'var(--w31-blue)' },
   ],
   gate: {
     title: 'Get By Popular Demand',
@@ -163,7 +163,7 @@ export const content: MapContent = {
           value: 70,
           question: 'Compared with a few years ago, how hard is it to remember specific things you’ve encountered online?',
           minLabel: 'Easier',
-          maxLabel: 'Much harder',
+          maxLabel: 'Harder',
           caption: 'Webby Judges rated the difficulty of remembering things they’ve encountered online at 70 out of 100, compared with a few years ago.',
         },
         {

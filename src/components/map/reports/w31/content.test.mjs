@@ -19,6 +19,8 @@ test('the Q10 stat (Section 1 meter) is rounded to 70', () => {
   assert.equal(meter.value, 70)
   assert.equal(meter.big, '70')
   assert.equal(meter.unit, '/100')
+  assert.equal(meter.minLabel, 'Easier')
+  assert.equal(meter.maxLabel, 'Harder')
   assert.equal(meter.caption, 'Webby Judges rated the difficulty of remembering things they’ve encountered online at 70 out of 100, compared with a few years ago.')
 })
 
@@ -121,8 +123,9 @@ test('two memory images appear around the Collective Memories headline (no Bad B
   for (const x of mm) assert.match(x.src, /^\/map\/w31\/memories\/.+\.jpg$/)
 })
 
-test('the landing ticker calls it ‘Punch’ the Monkey', () => {
-  assert.ok(content.ticker.some((t) => t.text === "'Punch' the Monkey"))
+test('the landing ticker carries Jordana’s Studio edits (2026-12-03): “Punch the monkey”, “Simon’s grandmother”', () => {
+  assert.equal(content.ticker[0].text, 'Punch the monkey')
+  assert.equal(content.ticker[10].text, "Jacquemus x Simon's grandmother")
   assert.ok(!JSON.stringify(content).includes('baby monkey'))
 })
 
