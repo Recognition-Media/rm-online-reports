@@ -9,6 +9,7 @@ import { summary } from './summary'
 import { poleCopy } from './content'
 import { rankPole, type CaseStudy, type Pole, type Theme } from './themeMath'
 import { splitBold } from '../../sections/inline'
+import { groupByProject } from './memoryGroups'
 
 /**
  * Drawers, in the report's type system (2026-12-01): GT pill + GT headline, Aktiv copy,
@@ -136,11 +137,17 @@ function AllMemories({ theme, items }: { theme: string; items: NonNullable<Theme
         <span className="w31-drawer-all-close">Hide {theme} Memories</span>
       </summary>
       <ul>
-        {items.map((m, i) => (
-          <li key={i}>
-            <strong>{m.project}</strong>
-            <span>“{m.why}”</span>
-            {m.by && <small>{m.by}</small>}
+        {groupByProject(items).map((g) => (
+          // A project named by several people appears once: the first person's words, and "×N" for how many named it.
+          <li key={g.project}>
+            <strong>
+              {g.project}
+              {g.voices.length > 1 && (
+                <span className="w31-drawer-all-times" aria-label={`named ${g.voices.length} times`}>×{g.voices.length}</span>
+              )}
+            </strong>
+            <span>“{g.voices[0].why}”</span>
+            {g.voices[0].by && <small>{g.voices[0].by}</small>}
           </li>
         ))}
       </ul>

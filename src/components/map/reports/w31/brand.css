@@ -618,3 +618,6 @@
 .map-root.map-w31 .w31-drawer-all li span { font-size: 16px; line-height: 1.45; }
 .map-root.map-w31 .w31-drawer-all li small { font-size: 13px; opacity: 0.85; }
 .map-root.map-w31 .w31-drawer-all ul { margin-top: 20px; }
+.map-root.map-w31 .w31-drawer-all-voice { display: grid; gap: 3px; }
+.map-root.map-w31 .w31-drawer-all-voice + .w31-drawer-all-voice { margin-top: 10px; }
+.map-root.map-w31 .w31-drawer-all-times { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); font-family: var(--map-font-display); font-weight: 400; font-size: 14px; }
