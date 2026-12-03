@@ -18,3 +18,11 @@ test('reports without the flag are untouched', () => {
   const c = { ...content, takeawaysLocalOnly: undefined }
   assert.equal(visibleContent(c, false), c)
 })
+
+test('phones never show Takeaways (section or nav stop), even in local dev', () => {
+  assert.equal(content.takeawaysDesktopOnly, true)
+  const phoneLocal = visibleContent(content, true, true)
+  assert.equal(phoneLocal.takeaways, undefined)
+  assert.ok(!navStops(phoneLocal).some((s) => s.label === 'Takeaways'))
+  assert.deepEqual(visibleContent(content, true, false).takeaways, content.takeaways)
+})

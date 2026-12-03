@@ -57,6 +57,8 @@ export interface MapContent {
   takeaways?: Omit<TakeawaysModule, 'type'>
   /** Show Takeaways only in local dev (`npm run dev`); live and preview builds leave them out (section and nav stop). */
   takeawaysLocalOnly?: boolean
+  /** Never show Takeaways on phones (section and nav stop), even when they show on desktop. */
+  takeawaysDesktopOnly?: boolean
   /** Closing block after Takeaways: about the awards, the entry deadline and an Enter button. Copy supports **bold** and [link](url). */
   about?: { heading: string; paragraphs: RichParas; deadline?: RichText; cta: { label: string; href: string } }
   /** Credits page after About (Anthem/Telly pattern): labeled groups of people. A name links out when `url` is set. */
@@ -230,11 +232,9 @@ export interface FieldFraming {
   /** One entry per paragraph; **text** marks bold. */
   explainer: RichParas
   /** Control row above the rule: dot + bold label in `color`, then `short` (full `text` for screen readers). */
-  explore: { label?: string; /** **text** marks bold. */ text: RichText; short?: string; color: string }[]
+  explore: { label?: string; /** Phones only (e.g. "Swipe the map…"). */ phoneOnly?: boolean; /** **text** marks bold. */ text: RichText; short?: string; color: string }[]
   /** Shown in a black pill at the bottom of the screen while the map is in view, until the reader first opens a shape or a section. */
   pill: string
-  /** Phones only: a line under the instructions saying the map scrolls sideways. */
-  swipe?: string
 }
 
 /** A vertical report section (Story layout): pill + headline, then its modules in order. */

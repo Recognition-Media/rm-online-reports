@@ -1,7 +1,7 @@
 import type { MapContent } from '../types'
 
-/** What readers see in this build: parts marked local-only (e.g. W31's Takeaways, 2026-12-03) show in local dev and are left out of live builds. */
-export function visibleContent(content: MapContent, isLocalDev: boolean): MapContent {
-  if (!content.takeawaysLocalOnly || isLocalDev) return content
-  return { ...content, takeaways: undefined }
+/** What readers see: Takeaways marked local-only show only in local dev; marked desktop-only, never on phones. */
+export function visibleContent(content: MapContent, isLocalDev: boolean, isPhone = false): MapContent {
+  const hide = (content.takeawaysLocalOnly && !isLocalDev) || (content.takeawaysDesktopOnly && isPhone)
+  return hide ? { ...content, takeaways: undefined } : content
 }

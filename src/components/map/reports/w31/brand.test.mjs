@@ -89,5 +89,9 @@ test('phones: the map scrolls sideways at a bigger size, with the preview card p
   assert.match(b, /\.w31-peek\.is-mob \{[^}]*position:\s*sticky/)
   assert.match(b, /\.map-q-scene \{[^}]*height:\s*auto/)
   assert.match(b, /\.map-q-stage \{[^}]*position:\s*static/)
-  assert.match(b, /\.map-framing-swipe \{[^}]*display:\s*block/)
+  assert.match(b, /\.map-framing-bar li\.is-phone-only \{[^}]*display:\s*(flex|list-item|block)/)
+})
+
+test('phone-only instruction lines are hidden on desktop', () => {
+  assert.match(css, /\.map-root\.map-w31 \.map-framing-bar li\.is-phone-only \{ display: none; \}/)
 })

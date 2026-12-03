@@ -16,7 +16,7 @@ export function FieldFraming({ f }: { f: Framing }) {
       </div>
       <ul className="map-framing-bar">
         {f.explore.map((e, i) => (
-          <li key={i} style={{ ['--dot' as string]: e.color }}>
+          <li key={i} className={e.phoneOnly ? 'is-phone-only' : undefined} style={{ ['--dot' as string]: e.color }}>
             {e.label && <><strong style={{ color: e.color }}>{e.label}</strong>{' '}</>}
             <span aria-hidden={e.short ? true : undefined}>
               {e.short ? tap(e.short) : <RichLine value={tap(e.text)} mode="underline" />}
@@ -25,8 +25,6 @@ export function FieldFraming({ f }: { f: Framing }) {
           </li>
         ))}
       </ul>
-      {/* Phones only (CSS): the map is wider than the screen there. */}
-      {f.swipe && <p className="map-framing-swipe">{f.swipe}</p>}
     </section>
   )
 }
