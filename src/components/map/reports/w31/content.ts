@@ -122,12 +122,12 @@ export const content: MapContent = {
     {
       id: 'attention',
       pill: '1 · Too Many Tabs',
-      headline: 'It has never been easier to be seen, or harder to be remembered.',
+      headline: 'It has never been easier to be seen, or {{harder to be remembered}}.',
       color: 'var(--w31-pink)',
       modules: [
         {
           type: 'copy',
-          paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. Today’s consumer has too many tabs open. Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures. Entire industries have optimized around engagement, reach, and virality.'],
+          paragraphs: ['It is easier than ever to grab consumers’ attention on the Internet but it is less clear what that actually gets brands in today’s ecosystem. That isn’t hyperbole; a Nielsen survey found that American adults consume about 10 hours of media per day. {{Today’s consumer has too many tabs open.}} Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures. Entire industries have optimized around engagement, reach, and virality.'],
         },
         { type: 'copy', emphasis: true, paragraphs: ['And yet, it is harder than ever to create work that is remembered by audiences in 2026 — for creators and brands alike.'] },
         {
@@ -157,14 +157,14 @@ export const content: MapContent = {
       id: 'metrics',
       pill: '2 · The Numbers Game',
       // Placeholder insight headline (the spine has none for Section 2 yet).
-      headline: 'Views and likes are losing their meaning.',
+      headline: 'Views and likes are losing their {{meaning}}.',
       color: 'var(--w31-orange)',
       modules: [
         {
           type: 'copy',
           paragraphs: [
             'Real-time engagement metrics completely changed the creative industry as visible signals of what audiences responded to. Today, those metrics have become targets to optimize towards.',
-            'That shift has a name: **Goodhart’s Law**. When a measure becomes a target, it stops being a good measure. The more creative work is optimized for views, the less those views tell us about its quality. Take the view count: 30 seconds was the industry benchmark, and lowered to 3 seconds in 2016. This year, the [definition of a view count](https://www.forbes.com/sites/gabrielalinzainescu/2026/08/17/youtube-changes-how-it-counts-views-handing-marketers-two-numbers-instead-of-one/) shifted again, with YouTube announcing it will count a public view from the first frame.',
+            'That shift has a name: **Goodhart’s Law**. When a measure becomes a target, it stops being a good measure. The more creative work is optimized for views, {{the less those views tell us about its quality}}. Take the view count: 30 seconds was the industry benchmark, and lowered to 3 seconds in 2016. This year, the [definition of a view count](https://www.forbes.com/sites/gabrielalinzainescu/2026/08/17/youtube-changes-how-it-counts-views-handing-marketers-two-numbers-instead-of-one/) shifted again, with YouTube announcing it will count a public view from the first frame.',
             '**The industry is beginning to question that distinction.** About **57%** of Webby Judges are losing trust in the number of views or likes as proof that creative work is good.',
           ],
         },
@@ -198,14 +198,14 @@ export const content: MapContent = {
     {
       id: 'optimization',
       pill: '3 · An Era of Optimization-Maxxing',
-      headline: 'When we optimize for the same numbers, work begins to look the same.',
+      headline: 'When we optimize for the same numbers, work begins to {{look the same}}.',
       color: 'var(--w31-green)',
       modules: [
         {
           type: 'copy',
           paragraphs: [
             '**Audience feedback is now baked into the creative process.** The [millennial pause](https://www.tiktok.com/@cameo/video/7463577060896787754?lang=en). [Thought slop](https://www.instagram.com/reels/DZaMJ6NRGQl/). [CEOs taste-testing their own food](https://www.businessinsider.com/mcdonalds-big-arch-taste-test-launched-fast-food-ceo-faceoff-2026-3). Deliberately [mispronounced words](https://www.tiktok.com/@bran_flakezz/video/7618349142670265630). These tactics work well, that’s the point!',
-            'Once tactics that spread organically become formulas, audience feeds begin to look and feel similar—even artists aren’t immune from critique. After being tapped for multiple magazine covers this year, Hungarian photographer [Szilveszter Makó faced online criticism](https://www.instagram.com/p/DfFmqVln-Qv/?vrfl=ZWVtMTB6Y2x4cm4y&img_index) as audiences called his recognizable portrait style ‘too repetitive.’',
+            'Once tactics that spread organically become formulas, {{audience feeds begin to look and feel similar}}—even artists aren’t immune from critique. After being tapped for multiple magazine covers this year, Hungarian photographer [Szilveszter Makó faced online criticism](https://www.instagram.com/p/DfFmqVln-Qv/?vrfl=ZWVtMTB6Y2x4cm4y&img_index) as audiences called his recognizable portrait style ‘too repetitive.’',
             'AI has accelerated the cycle, with tools trained on what has performed reproducing familiar formats at scale. We are deep in the era of optimization-maxxing.',
           ],
         },
@@ -247,14 +247,14 @@ export const content: MapContent = {
     {
       id: 'listening',
       pill: '4 · Still, Read the Room',
-      headline: 'There is still merit in audience feedback; it tells you what’s landing.',
+      headline: 'There is still merit in audience feedback; it tells you {{what’s landing}}.',
       color: 'var(--w31-watermelon)',
       modules: [
         {
           type: 'copy',
           paragraphs: [
             'The risk is letting it determine what you say next without finding your voice.',
-            'Anyone who makes work for an audience wants to know what is resonating—whether you are a creator, a filmmaker, a media outlet or a brand. But experimenting and optimizing are different. Experimentation incorporates audience feedback to create something new, while optimization uses it to scale what already worked.',
+            'Anyone who makes work for an audience wants to know what is resonating—whether you are a creator, a filmmaker, a media outlet or a brand. But {{experimenting and optimizing are different}}. Experimentation incorporates audience feedback to create something new, while optimization uses it to scale what already worked.',
             'Even among creative leaders, the pull is real: 72% of Webby Judges say they’ve made something in the past year that performed well but wasn’t their best work.',
             'Listen to your audience but be clear on what you are listening for.',
           ],
@@ -280,14 +280,14 @@ export const content: MapContent = {
     {
       id: 'signals',
       pill: '5 · Work Worth Passing On',
-      headline: 'The signals worth trusting move beyond the view.',
+      headline: 'The signals worth trusting move {{beyond the view}}.',
       color: 'var(--w31-blue)',
       modules: [
         {
           type: 'copy',
           paragraphs: [
             'A view count proves distribution, not memory. About 70% of Webby Judges say a high view count proves work was put in front of people. Only 9% say it proves anyone will remember it. Yet most of those who’ve stopped trusting views still have to report them.',
-            'So what do they trust instead? **Creative leaders say the strongest signals go beyond exposure.** A share means someone thought the work was worth passing on. A search by name means it stayed with them long enough to seek it out. Both are signs that memory is starting to form.',
+            'So what do they trust instead? **Creative leaders say the strongest signals go beyond exposure.** A share means someone thought the work was worth passing on. A search by name means it stayed with them long enough to seek it out. {{Both are signs that memory is starting to form.}}',
             'Being memorable is what makes attention matter, to create lasting value. Yet, it is difficult to achieve.',
           ],
         },
@@ -336,7 +336,7 @@ export const content: MapContent = {
     {
       id: 'why-memorable',
       pill: '6 · Why Being Memorable Matters',
-      headline: 'Work that stays with audiences works long after our feeds move on.',
+      headline: 'Work that stays with audiences works {{long after}} our feeds move on.',
       color: 'var(--w31-forest)',
       pillInk: 'var(--w31-beige)',
       modules: [
@@ -345,7 +345,7 @@ export const content: MapContent = {
           paragraphs: [
             'It shapes their choices, deepens relationships, and integrates into their daily lives.',
             'Memorability is valuable for everyone: in an [analysis of 4,300+ brand observations](https://tolunacorporate.com/mental-availability-brand-growth-framework/), mental availability explained 33% more variation in brand penetration than spontaneous brand awareness. On SoundCloud, superfans made up just 1.9% of the audience but [contributed 42% of income](https://www.midiaresearch.com/reports/building-a-fan-economy-with-fan-powered-royalties) for artists earning more under its Fan-Powered Royalties model, for example.',
-            'So what makes work memorable? Our community points to the feelings and experiences people carry with them.',
+            'So what makes work memorable? {{Our community points to the feelings and experiences people carry with them.}}',
           ],
         },
         {

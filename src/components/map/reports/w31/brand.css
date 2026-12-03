@@ -621,3 +621,14 @@
 .map-root.map-w31 .w31-drawer-all-voice { display: grid; gap: 3px; }
 .map-root.map-w31 .w31-drawer-all-voice + .w31-drawer-all-voice { margin-top: 10px; }
 .map-root.map-w31 .w31-drawer-all-times { margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, currentColor 18%, transparent); font-family: var(--map-font-display); font-weight: 400; font-size: 14px; }
+
+/* ---------- Color in the copy (Nick, 2026-12-02) ---------- */
+/* Headline: one phrase in the section color, like "Content," / "Memorable?" in the opener. */
+.map-root.map-w31 .w31-sec-head h2 .w31-sec-accent { color: var(--sec); }
+/* Copy: one key phrase per section in Medium, with a thick underline in the section color. */
+.map-root.map-w31 .w31-sec-copy .w31-sec-accent { color: inherit; font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; text-decoration: underline; text-decoration-color: var(--sec); text-decoration-thickness: 0.22em; text-underline-offset: 0.12em; text-decoration-skip-ink: none; }
+/* Numbers in running copy in Terminal. */
+.map-root.map-w31 .w31-sec-num { font-family: var(--map-font-display); font-size: 1.12em; letter-spacing: 0.01em; }
+/* The section's first paragraph is a larger lead, right under the headline. */
+.map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; font-size: 26px; line-height: 1.4; }
+@media (max-width: 700px) { .map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-size: 22px; } }

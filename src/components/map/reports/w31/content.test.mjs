@@ -5,6 +5,8 @@ import { validateStops } from '../../modules/validate.ts'
 import { pillRect } from '../../ringGeometry.ts'
 
 const ringStops = content.stops.filter((s) => s.ring !== false)
+/** Visible text: drops the {{color}} markers. */
+const plain = (s) => s.replace(/\{\{(.+?)\}\}/g, '$1')
 
 test('two stops: 06 Meaning, 07 Form (01–05 are report sections; Takeaways closes the report after the map), with valid data', () => {
   assert.deepEqual(content.stops.map((s) => s.number), ['06', '07'])
@@ -134,7 +136,7 @@ test('the report says Webby Judges, never Jurors', () => {
 })
 
 test('every trend pop-up has an insight headline (spine), separate from its pill title', () => {
-  assert.equal(content.sections[0].headline, 'It has never been easier to be seen, or harder to be remembered.')
+  assert.equal(plain(content.sections[0].headline), 'It has never been easier to be seen, or harder to be remembered.')
 })
 
 test('Takeaways come from the narrative spine (five), with its lead line', () => {
@@ -172,8 +174,8 @@ test('Section 1 is a vertical report section built from modules (Story layout)',
   assert.ok(s1, 'content.sections[0] exists')
   assert.equal(s1.id, 'attention')
   assert.equal(s1.pill, '1 · Too Many Tabs')
-  assert.match(s1.modules[0].paragraphs[0], /Today’s consumer has too many tabs open\. Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures\. Entire industries have optimized around engagement, reach, and virality\.$/)
-  assert.equal(s1.headline, 'It has never been easier to be seen, or harder to be remembered.')
+  assert.match(plain(s1.modules[0].paragraphs[0]), /Today’s consumer has too many tabs open\. Culture is fragmented but flat, with audience attention split across an endless amount of platforms, formats and subcultures\. Entire industries have optimized around engagement, reach, and virality\.$/)
+  assert.equal(plain(s1.headline), 'It has never been easier to be seen, or harder to be remembered.')
   assert.deepEqual(s1.modules.map((m) => m.type), ['copy', 'copy', 'stat', 'video'])
   const stat = s1.modules[2]
   assert.equal(stat.variant, 'meter')
@@ -192,12 +194,12 @@ test('Section 2 (spine copy): Goodhart’s Law, the Forbes source link, the 57% 
   assert.equal(s2.pill, '2 · The Numbers Game')
   assert.deepEqual(s2.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
   const copy = s2.modules[0].paragraphs
-  assert.match(copy[0], /^Real-time engagement metrics completely changed the creative industry/)
-  assert.match(copy[1], /\*\*Goodhart’s Law\*\*/)
+  assert.match(plain(copy[0]), /^Real-time engagement metrics completely changed the creative industry/)
+  assert.match(plain(copy[1]), /\*\*Goodhart’s Law\*\*/)
   assert.equal(copy.length, 3)
-  assert.match(copy[0], /Today, those metrics have become targets to optimize towards\.$/)
-  assert.match(copy[1], /\[definition of a view count\]\(https:\/\/www\.forbes\.com\/.+\) shifted again, with YouTube announcing it will count a public view from the first frame\.$/)
-  assert.equal(copy[2], '**The industry is beginning to question that distinction.** About **57%** of Webby Judges are losing trust in the number of views or likes as proof that creative work is good.')
+  assert.match(plain(copy[0]), /Today, those metrics have become targets to optimize towards\.$/)
+  assert.match(plain(copy[1]), /\[definition of a view count\]\(https:\/\/www\.forbes\.com\/.+\) shifted again, with YouTube announcing it will count a public view from the first frame\.$/)
+  assert.equal(plain(copy[2]), '**The industry is beginning to question that distinction.** About **57%** of Webby Judges are losing trust in the number of views or likes as proof that creative work is good.')
   const stat = s2.modules[1]
   assert.equal(stat.big, '57%')
   assert.equal(stat.question, 'Have you stopped treating a high number of views or likes as evidence that work is good or effective?')
@@ -212,11 +214,11 @@ test('Section 3 (Optimization-Maxxing): lead headline, three paragraphs, the Q8 
   const s3 = content.sections[2]
   assert.equal(s3.id, 'optimization')
   assert.equal(s3.pill, '3 · An Era of Optimization-Maxxing')
-  assert.equal(s3.headline, 'When we optimize for the same numbers, work begins to look the same.')
+  assert.equal(plain(s3.headline), 'When we optimize for the same numbers, work begins to look the same.')
   assert.deepEqual(s3.modules.map((m) => m.type), ['copy', 'stat', 'quote'])
   assert.equal(s3.modules[0].paragraphs.length, 3)
-  assert.match(s3.modules[0].paragraphs[1], /\[Szilveszter Makó faced online criticism\]\(https:\/\/www\.instagram\.com\/p\/DfFmqVln-Qv\//)
-  assert.match(s3.modules[0].paragraphs[0], /^\*\*Audience feedback is now baked into the creative process\.\*\* The \[/)
+  assert.match(plain(s3.modules[0].paragraphs[1]), /\[Szilveszter Makó faced online criticism\]\(https:\/\/www\.instagram\.com\/p\/DfFmqVln-Qv\//)
+  assert.match(plain(s3.modules[0].paragraphs[0]), /^\*\*Audience feedback is now baked into the creative process\.\*\* The \[/)
   const links = (s) => [...s.matchAll(/\[([^\]]+)\]\(https?:/g)].map((m) => m[1])
   assert.deepEqual(links(s3.modules[0].paragraphs[0]), ['millennial pause', 'Thought slop', 'CEOs taste-testing their own food', 'mispronounced words'])
   const stat = s3.modules[1]
@@ -236,9 +238,9 @@ test('Section 4 (Still, Read the Room): spine copy, the 72% stat, Gerde quote an
   const s4 = content.sections[3]
   assert.equal(s4.id, 'listening')
   assert.equal(s4.pill, '4 · Still, Read the Room')
-  assert.equal(s4.headline, 'There is still merit in audience feedback; it tells you what’s landing.')
+  assert.equal(plain(s4.headline), 'There is still merit in audience feedback; it tells you what’s landing.')
   assert.deepEqual(s4.modules.map((m) => m.type), ['copy', 'stat', 'video'])
-  assert.equal(s4.modules[0].paragraphs.at(-1), 'Listen to your audience but be clear on what you are listening for.')
+  assert.equal(plain(s4.modules[0].paragraphs.at(-1)), 'Listen to your audience but be clear on what you are listening for.')
   assert.equal(s4.modules[1].big, '72%')
   const v = s4.modules[2]
   assert.match(v.quote, /^There absolutely is that audience feedback loop/)
@@ -251,18 +253,18 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   const s5 = content.sections[4]
   assert.equal(s5.id, 'signals')
   assert.equal(s5.pill, '5 · Work Worth Passing On')
-  assert.equal(s5.headline, 'The signals worth trusting move beyond the view.')
+  assert.equal(plain(s5.headline), 'The signals worth trusting move beyond the view.')
   // Jordan Chiles's quote and Lea's video sit side by side (like Section 3's quote pair).
   assert.deepEqual(s5.modules.map((m) => m.type), ['copy', 'stat', 'pair'])
   const [jq, lv] = s5.modules[2].items
   assert.deepEqual([jq.type, jq.quotes[0].name, jq.quotes[0].link, jq.quotes[0].photo], ['quote', 'Jordan Chiles', 'https://www.instagram.com/jordanchiles/?hl=en', '/map/w31/sections/jordan-chiles.jpg'])
   assert.equal(lv.type, 'video')
   assert.deepEqual(jq.quotes[0].cta, { label: 'Read Her Interview', href: 'https://www.webbyawards.com/jordan-chiles-on-winning-with-sports-storytelling/' })
-  assert.equal(s5.modules[0].paragraphs.at(-1), 'Being memorable is what makes attention matter, to create lasting value. Yet, it is difficult to achieve.')
+  assert.equal(plain(s5.modules[0].paragraphs.at(-1)), 'Being memorable is what makes attention matter, to create lasting value. Yet, it is difficult to achieve.')
   // Nick: only one Lea Karam video in the report (Section 1). Max Zavidow moves here from Section 6.
   assert.equal(lv.name, 'Max Zavidow')
   assert.equal(lv.src, '/map/w31/video/06-max-zavidow.mp4')
-  assert.match(s5.modules[0].paragraphs[1], /^So what do they trust instead\? \*\*Creative leaders say the strongest signals go beyond exposure\.\*\* A share/)
+  assert.match(plain(s5.modules[0].paragraphs[1]), /^So what do they trust instead\? \*\*Creative leaders say the strongest signals go beyond exposure\.\*\* A share/)
   const q5 = s5.modules[1]
   assert.equal(q5.variant, 'bars')
   assert.deepEqual(q5.bars.map((b) => b.value), [85, 75, 66, 39, 34])
@@ -276,9 +278,9 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
   // Jason's quote and Max's video in the staggered pair layout, like Section 5.
   assert.deepEqual(s6.modules.map((m) => m.type), ['copy', 'pair'])
   const copy = s6.modules[0].paragraphs
-  assert.match(copy[1], /\[analysis of 4,300\+ brand observations\]\(https:\/\/tolunacorporate\.com\//)
-  assert.match(copy[1], /\[contributed 42% of income\]\(https:\/\/www\.midiaresearch\.com\//)
-  assert.equal(copy[2], 'So what makes work memorable? Our community points to the feelings and experiences people carry with them.')
+  assert.match(plain(copy[1]), /\[analysis of 4,300\+ brand observations\]\(https:\/\/tolunacorporate\.com\//)
+  assert.match(plain(copy[1]), /\[contributed 42% of income\]\(https:\/\/www\.midiaresearch\.com\//)
+  assert.equal(plain(copy[2]), 'So what makes work memorable? Our community points to the feelings and experiences people carry with them.')
   const q = s6.modules[1].items[0].quotes[0]
   assert.equal(q.text, 'Do they remember the idea and who it came from? Do they share it… talk about it with friends or do something differently because of it? Cultural resonance becomes visible when people carry the work beyond its original placement and make it part of their lives.')
   assert.equal(q.name, 'Jason Kwon')
@@ -319,4 +321,21 @@ test('Form drawer copy (Map Copy)', () => {
 test('Lea Karam has one video in the report (Section 1)', () => {
   const vids = content.sections.flatMap((s) => s.modules.flatMap((m) => (m.type === 'pair' ? m.items : [m]))).filter((m) => m.type === 'video')
   assert.deepEqual(vids.filter((v) => v.name === 'Lea Karam').length, 1)
+})
+
+test('color in the copy (Nick): each section headline colors one phrase, and each section underlines one key phrase in its copy', () => {
+  const acc = (s) => [...s.matchAll(/\{\{(.+?)\}\}/g)].map((m) => m[1])
+  const want = {
+    attention: ['harder to be remembered', 'Today’s consumer has too many tabs open.'],
+    metrics: ['meaning', 'the less those views tell us about its quality'],
+    optimization: ['look the same', 'audience feeds begin to look and feel similar'],
+    listening: ['what’s landing', 'experimenting and optimizing are different'],
+    signals: ['beyond the view', 'Both are signs that memory is starting to form.'],
+    'why-memorable': ['long after', 'Our community points to the feelings and experiences people carry with them.'],
+  }
+  for (const s of content.sections) {
+    assert.deepEqual(acc(s.headline), [want[s.id][0]], s.id + ' headline')
+    const copy = s.modules.filter((m) => m.type === 'copy').flatMap((m) => m.paragraphs).flatMap(acc)
+    assert.deepEqual(copy, [want[s.id][1]], s.id + ' copy')
+  }
 })
