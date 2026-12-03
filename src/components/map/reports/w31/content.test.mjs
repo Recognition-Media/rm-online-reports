@@ -259,9 +259,9 @@ test('Section 5 (If Metrics Aren’t the Signal): copy, Lea video (clip TK), kic
   assert.equal(lv.type, 'video')
   assert.deepEqual(jq.quotes[0].cta, { label: 'Read Her Interview', href: 'https://www.webbyawards.com/jordan-chiles-on-winning-with-sports-storytelling/' })
   assert.equal(s5.modules[0].paragraphs.at(-1), 'Being memorable is what makes attention matter, to create lasting value. Yet, it is difficult to achieve.')
-  assert.equal(lv.name, 'Lea Karam')
-  assert.equal(lv.src, '/map/w31/video/05-lea-karam.mp4')
-  assert.equal(lv.length, '00:49')
+  // Nick: only one Lea Karam video in the report (Section 1). Max Zavidow moves here from Section 6.
+  assert.equal(lv.name, 'Max Zavidow')
+  assert.equal(lv.src, '/map/w31/video/06-max-zavidow.mp4')
   assert.match(s5.modules[0].paragraphs[1], /^So what do they trust instead\? \*\*Creative leaders say the strongest signals go beyond exposure\.\*\* A share/)
   const q5 = s5.modules[1]
   assert.equal(q5.variant, 'bars')
@@ -284,7 +284,8 @@ test('Section 6 (Why Being Memorable Matters): spine copy with both source links
   assert.equal(q.name, 'Jason Kwon')
   assert.equal(q.photo, '/map/w31/sections/jason-kwon.jpg')
   const v = s6.modules[1].items[1]
-  assert.deepEqual([v.name, v.role, v.src, v.length], ['Max Zavidow', 'Creator', '/map/w31/video/06-max-zavidow.mp4', '00:43'])
+  assert.equal(v.name, 'Jordan Newman')
+  assert.match(v.quote, /^We’re still seeing new podcasts rise to the top of the charts/)
 })
 
 test('drawer quotes: James Gerde in Meaning (his interview), Jordan Chiles in Form (placeholder)', () => {
@@ -312,4 +313,9 @@ test('Meaning drawer copy (Map Copy)', () => {
 test('Form drawer copy (Map Copy)', () => {
   assert.equal(poleCopy.form.headline, 'Form: A shape your audience can hold onto.')
   assert.equal(poleCopy.form.copy, 'Form gives life to your idea. It is a shape that helps people hold on to a meaningful idea, and the execution that carries it.')
+})
+
+test('Lea Karam has one video in the report (Section 1)', () => {
+  const vids = content.sections.flatMap((s) => s.modules.flatMap((m) => (m.type === 'pair' ? m.items : [m]))).filter((m) => m.type === 'video')
+  assert.deepEqual(vids.filter((v) => v.name === 'Lea Karam').length, 1)
 })
