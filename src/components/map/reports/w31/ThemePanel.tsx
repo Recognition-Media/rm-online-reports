@@ -89,7 +89,12 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
 function CaseStudyBlock({ c }: { c: CaseStudy }) {
   const ref = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
-  const playable = Boolean(c.src || c.youtube)
+  const playable = Boolean(c.src || c.youtube || c.vimeo)
+  const embed = c.youtube
+    ? `https://www.youtube-nocookie.com/embed/${c.youtube}?autoplay=1&rel=0`
+    : c.vimeo
+      ? `https://player.vimeo.com/video/${c.vimeo}?autoplay=1&dnt=1`
+      : null
   const play = () => {
     setStarted(true)
     if (c.src) ref.current?.play()
@@ -101,17 +106,17 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
       {c.award && <p className="w31-drawer-case-award">{c.awardHref ? <a href={c.awardHref} target="_blank" rel="noopener noreferrer">{c.award}</a> : c.award}</p>}
       {playable && (
         <div className="w31-drawer-case-video">
-          {c.youtube && started ? (
-            // YouTube plays in place once the reader asks for it (privacy-enhanced embed; nothing loads before the click).
+          {embed && started ? (
+            // YouTube/Vimeo play in place once the reader asks for it (privacy-friendly embeds; nothing loads before the click).
             <iframe
-              src={`https://www.youtube-nocookie.com/embed/${c.youtube}?autoplay=1&rel=0`}
+              src={embed}
               title={c.title}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
               allowFullScreen
             />
-          ) : c.youtube ? (
+          ) : embed ? (
             // eslint-disable-next-line @next/next/no-img-element -- static export, plain img like the rest of the template
-            <img src={c.poster ? assetPath(c.poster) : `https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg`} alt="" />
+            <img src={c.poster ? assetPath(c.poster) : c.youtube ? `https://i.ytimg.com/vi/${c.youtube}/hqdefault.jpg` : ''} alt="" />
           ) : (
             <video ref={ref} src={assetPath(c.src!)} poster={c.poster ? assetPath(c.poster) : undefined} playsInline preload="none" controls={started} aria-label={c.title} />
           )}
