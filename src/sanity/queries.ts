@@ -252,7 +252,9 @@ export const reportBySlugQuery = groq`
     footerCtaUrl,
     footerBody,
     creditsCreatedBy[] { name, title, url },
-    creditsContributors[] { name, title, url }
+    creditsContributors[] { name, title, url },
+    // Interactive Map reports only (other templates' results are unchanged).
+    template == "map" => { mapCopy }
   }
 `
 

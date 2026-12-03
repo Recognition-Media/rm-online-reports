@@ -11,6 +11,8 @@ import { rankPole, type CaseStudy, type Pole, type Theme } from './themeMath'
 import { splitBold } from '../../sections/inline'
 import { groupByProject } from './memoryGroups'
 import { drawerNeighbors } from './drawerNav'
+import { useMapCopy } from '../../copy/context'
+import { applyPoleCopy, applyThemeCopy } from './themeCopy'
 
 /**
  * Drawers, in the report's type system (2026-12-01): GT pill + GT headline, Aktiv copy,
@@ -20,10 +22,12 @@ import { drawerNeighbors } from './drawerNav'
 const SHOW_ALL_MEMORIES = false
 
 export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
+  // CMS copy ("Interactive Map" tab) over the text in code.
+  const cms = useMapCopy()
   if (id.startsWith('pole:')) {
     const pole = id.slice(5) as Pole
-    const info = poleCopy[pole]
-    if (!info) return null
+    if (!poleCopy[pole]) return null
+    const info = applyPoleCopy(poleCopy[pole], cms?.poles?.find((p) => p._key === pole))
     return (
       <SidePanel onClose={onClose} closeLabel="← Back">
         <div className="w31-drawer" style={{ ['--fam' as string]: pole === 'meaning' ? 'var(--w31-orange)' : 'var(--w31-blue)' }}>
@@ -51,8 +55,9 @@ export function ThemePanel({ id, onClose, onSelect }: PanelProps) {
     )
   }
 
-  const t = summary.themes.find((x) => x.id === id)
-  if (!t) return null
+  const base = summary.themes.find((x) => x.id === id)
+  if (!base) return null
+  const t = { ...base, ...applyThemeCopy(base, cms?.themes?.find((x) => x._key === base.id)) }
 
   return (
     // Full-color drawer in the theme's color (art director feedback, 2026-12-02); text in the theme's contrast ink.

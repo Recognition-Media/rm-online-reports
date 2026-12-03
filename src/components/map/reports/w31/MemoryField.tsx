@@ -7,6 +7,8 @@ import { CANVAS, placeThemesInFamily } from './themeMath'
 import { families, fieldZoom, summary } from './summary'
 import { PREVIEW_THEME_ID } from './drawerNav'
 import { PreviewCard } from './PreviewCard'
+import { useMapCopy } from '../../copy/context'
+import { applyThemeCopy } from './themeCopy'
 
 /** Theme blob size factor (default 330; enlarged with the clouds on 2026-12-01). */
 const THEME_SIZE_K = 420
@@ -24,7 +26,9 @@ export function MemoryField({ selectedId, onSelect }: CenterProps) {
   // On phones the card sits under the map (the map is too small to hold it), so it's rendered into the map section.
   const [mapSection, setMapSection] = useState<HTMLElement | null>(null)
   const fieldRef = useCallback((el: HTMLDivElement | null) => setMapSection(el?.closest<HTMLElement>('#map') ?? null), [])
-  const peekTheme = summary.themes.find((t) => t.id === PREVIEW_THEME_ID)
+  const cms = useMapCopy()
+  const peekBase = summary.themes.find((t) => t.id === PREVIEW_THEME_ID)
+  const peekTheme = peekBase && applyThemeCopy(peekBase, cms?.themes?.find((x) => x._key === PREVIEW_THEME_ID))
   const peekFamily = families.find((f) => f.themes.some((t) => t.id === PREVIEW_THEME_ID))
   const peekPlace = peekFamily && placeThemesInFamily(peekFamily, THEME_SIZE_K, THEME_GROW).find((x) => x.theme.id === PREVIEW_THEME_ID)
   const openPeek = () => onSelect(PREVIEW_THEME_ID)
