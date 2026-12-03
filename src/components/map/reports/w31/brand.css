@@ -752,6 +752,12 @@
   .map-root.map-w31 .map-ticker-label { justify-content: center; padding: 8px 16px; font-size: 13px; white-space: normal; text-align: center; }
   .map-root.map-w31 .map-ticker-window { flex: 1; padding-left: 16px; }
   .map-root.map-w31 .map-ticker-item { font-size: 16px; }
+  /* Collective Memories headline: the GT lines run together and rewrap into shorter, bigger lines. */
+  .map-root.map-w31 .map-method-head { text-wrap: balance; }
+  /* Sized so "Was Made With" fits one line on any phone (it's ~7.2em wide): "This Report / Was Made With". */
+  .map-root.map-w31 .map-method-gt { display: inline; font-size: min(52px, calc((100vw - 32px) / 7.6)); line-height: 1.02; }
+  .map-root.map-w31 .map-method-gt + .map-method-gt::before { content: ' '; }
+  .map-root.map-w31 .map-method-open { margin-top: 0.18em; font-size: min(56px, calc((100vw - 32px) / 6.8)); }
   /* Opening copy under the question: 20px on phones (28px on desktop). */
   .map-root.map-w31 .map-question-body p, .map-root.map-w31 .map-question-body .map-question-subhead { font-size: 20px; line-height: 1.5; }
 }

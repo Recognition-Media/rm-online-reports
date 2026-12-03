@@ -102,3 +102,10 @@ test('phones: the ticker stacks (label on top, items full width) and the opening
   assert.match(b, /--map-ticker-height:\s*\d+px/)
   assert.match(b, /\.map-question-body p[^{]*\{[^}]*font-size:\s*20px/)
 })
+
+test('phones: the Collective Memories headline is bigger and rewraps into shorter lines', () => {
+  const b = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1]
+  assert.match(b, /\.map-method-gt \{[^}]*display:\s*inline[^}]*font-size:\s*min\(52px, calc\(\(100vw - 32px\) \/ 7\.6\)\)/)
+  assert.match(b, /\.map-method-gt \+ \.map-method-gt::before \{[^}]*content:\s*' '/)
+  assert.match(b, /\.map-method-open \{[^}]*font-size:\s*min\(56px/)
+})
