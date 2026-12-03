@@ -257,3 +257,12 @@ test('Stakes drawer (Map Copy): why it works, two memories, Zohran for NYC case 
   assert.equal(s.caseStudy.youtube, 'QyL4PsmA3u8')
   assert.equal(s.caseStudy.poster, '/map/w31/cases/stakes-zohran-for-nyc.jpg')
 })
+
+test('Novelty drawer (Map Copy): new line, why it works, two memories, no case study yet', async () => {
+  const { themes } = await import('./themes.ts')
+  const n = themes.find((x) => x.id === 'novelty')
+  assert.equal(n.line, 'It is entirely unique and new.')
+  assert.match(n.copy, /^An unusual format, an absurd idea or a familiar world/)
+  assert.deepEqual(n.answers.map((a) => a.project), ['GTA 6 gameplay special on Netflix', 'Rumpelstiltskin AI reviews'])
+  assert.equal(n.caseStudy, undefined)
+})

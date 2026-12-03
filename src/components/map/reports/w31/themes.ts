@@ -302,11 +302,12 @@ export const themes: Theme[] = [
     color: 'var(--w31-blue)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(16% 38%, 27% 7%, 79% 10%, 89% 29%, 90% 73%, 67% 97%, 36% 91%, 2% 57%)',
-    line: "Never seen that before.",
+    line: 'It is entirely unique and new.',
+    copy: 'An unusual format, an absurd idea or a familiar world brought to life in a new way can make work stand out. Participants selected Novelty as the second most common reason work stuck, after humor. But Webby Judges cautioned: novelty can feel “very ‘2 seconds of fame’ today.”',
     position: { x: 786, y: 430 },
     answers: [
-      { project: "GTA 6 gameplay special on Netflix", why: "I've never seen a game with it's own special on a streaming platform." },
-      { project: "Jean Phil, the viral AI creator", why: "He felt very unique and interesting, only to find out he was AI" },
+      { project: 'GTA 6 gameplay special on Netflix', why: 'I’ve never seen a game with its own special on a streaming platform.' },
+      { project: 'Rumpelstiltskin AI reviews', why: 'Absurd style and randomness.' },
     ],
   },
   {
