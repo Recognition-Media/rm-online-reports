@@ -21,6 +21,7 @@ function norm(c) {
   x.intro.framing.explainer = b(x.intro.framing.explainer, 'underline')
   x.intro.framing.explore = x.intro.framing.explore.map((e) => ({ ...e, text: b(e.text, 'underline') }))
   x.about.paragraphs = b(x.about.paragraphs, 'underline')
+  x.takeaways.items = x.takeaways.items.map((it) => (it.points ? { ...it, points: b(it.points, 'underline') } : it))
   if (x.about.deadline !== undefined) x.about.deadline = b(x.about.deadline, 'underline')
   const mod = (m) => (m.type === 'copy' ? { ...m, paragraphs: b(m.paragraphs, 'underline') } : m.type === 'pair' ? { ...m, items: m.items.map(mod) } : m)
   x.sections = x.sections.map((s) => ({ ...s, headline: b(s.headline, 'color'), modules: s.modules.map(mod) }))
@@ -43,13 +44,13 @@ test('CMS text wins over code; empty or whitespace-only falls back (plain and ri
   cms.gate.title = '   '
   cms.sections[0].headline = pt('New {{headline}}', 'color')
   cms.about.paragraphs = [{ _type: 'block', _key: 'e', style: 'normal', markDefs: [], children: [{ _type: 'span', _key: 's', text: '  ', marks: [] }] }]
-  cms.takeaways.items[1].line = 'New line'
+  cms.takeaways.items[1].points = pt('A new point.')
   const out = apply(cms)
   assert.equal(out.landing.subtitle, 'New subtitle')
   assert.equal(out.gate.title, content.gate.title)
   assert.deepEqual(out.sections[0].headline, [{ style: 'normal', spans: [{ text: 'New ', marks: [] }, { text: 'headline', marks: [], color: 'section' }] }])
   assert.deepEqual(out.about.paragraphs, content.about.paragraphs)
-  assert.equal(out.takeaways.items[1].line, 'New line')
+  assert.deepEqual(out.takeaways.items[1].points, [{ style: 'normal', spans: [{ text: 'A new point.', marks: [] }] }])
   assert.equal(out.takeaways.items[1].color, content.takeaways.items[1].color)
 })
 

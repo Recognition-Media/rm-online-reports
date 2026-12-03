@@ -163,7 +163,8 @@ export interface TakeawaysModule {
   /** One-line summary under the title. */
   lead?: string
   /** `color` (brand var) is used by the closing Takeaways section's dots. */
-  items: { headline: string; line: string; color?: string }[]
+  /** `points` (closing Takeaways: three bullet points each) or a single `line` (older map-stop module). */
+  items: { headline: string; line?: string; points?: RichParas; color?: string }[]
 }
 
 export type StopModule = SliderRevealModule | SplitStatModule | RankedBarsModule | CaseStudyModule | TakeawaysModule

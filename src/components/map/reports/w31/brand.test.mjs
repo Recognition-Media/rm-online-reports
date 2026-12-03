@@ -109,3 +109,10 @@ test('phones: the Collective Memories headline is bigger and rewraps into shorte
   assert.match(b, /\.map-method-gt \+ \.map-method-gt::before \{[^}]*content:\s*' '/)
   assert.match(b, /\.map-method-open \{[^}]*font-size:\s*min\(56px/)
 })
+
+test('Takeaways layout A: rows with soft dividers (no black rules), stacking on phones', () => {
+  assert.match(css, /\.w31-take-row \{[^}]*grid-template-columns[^}]*\}/)
+  assert.match(css, /\.w31-take-row \+ \.w31-take-row \{[^}]*border-top:\s*1px solid color-mix\(in srgb, var\(--w31-ink\) 1\d%, transparent\)/)
+  const b = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1]
+  assert.match(b, /\.w31-take-row \{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/)
+})

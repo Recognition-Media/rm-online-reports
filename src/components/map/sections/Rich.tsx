@@ -72,3 +72,8 @@ export function RichParas({ value, pClass, ...o }: { value: RichParas | RichText
   }
   return <>{out}</>
 }
+
+/** One <li> per paragraph (e.g. a takeaway's points); lists inside are flattened to items too. */
+export function RichItems({ value, ...o }: { value: RichParas | RichText | undefined } & Opts) {
+  return <>{toBlocks(value, o.mode).map((b, i) => <li key={i}><Spans spans={b.spans} o={o} /></li>)}</>
+}

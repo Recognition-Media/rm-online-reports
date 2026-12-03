@@ -122,7 +122,7 @@ export function applyMapCopy(content: MapContent, cms: MapCopy | undefined | nul
     labels: { ...c.labels, close: str(lb?.close, c.labels.close), videoSoon: str(lb?.videoSoon, c.labels.videoSoon), playVideo: str(lb?.playVideo, c.labels.playVideo), watchVideo: str(lb?.watchVideo, c.labels.watchVideo), pauseVideo: str(lb?.pauseVideo, c.labels.pauseVideo) },
   }
   if (c.sections) out.sections = byKey(c.sections, sections, (s) => s.id, (s, m) => ({ ...s, pill: str(m.pill, s.pill), headline: rich(kit, m.headline, s.headline), modules: byKey(s.modules, m.modules, (_, i) => k(i), (mod, mc) => mergeModule(mod, mc, imageUrl, kit)) }))
-  if (c.takeaways) out.takeaways = { ...c.takeaways, title: str(t?.title, c.takeaways.title), ...opt('lead', t?.lead, c.takeaways.lead), items: byKey(c.takeaways.items, t?.items, (_, i) => k(i), (it, m) => ({ ...it, headline: str(m.headline, it.headline), line: str(m.line, it.line) })) }
+  if (c.takeaways) out.takeaways = { ...c.takeaways, title: str(t?.title, c.takeaways.title), ...opt('lead', t?.lead, c.takeaways.lead), items: byKey(c.takeaways.items, t?.items, (_, i) => k(i), (it, m) => ({ ...it, headline: str(m.headline, it.headline), ...opt('line', m.line, it.line), ...(it.points ? { points: rich(kit, m.points, it.points) } : {}) })) }
   if (c.about) out.about = { ...c.about, heading: str(a?.heading, c.about.heading), paragraphs: rich(kit, a?.paragraphs, c.about.paragraphs), ...richOpt(kit, 'deadline', a?.deadline, c.about.deadline), cta: { label: str(a?.ctaLabel, c.about.cta.label), href: str(a?.ctaHref, c.about.cta.href) } }
   if (c.credits) out.credits = {
     heading: str(cr?.heading, c.credits.heading),
