@@ -746,4 +746,12 @@
   .map-root.map-w31 .map-q-scene { height: auto; }
   .map-root.map-w31 .map-q-stage { position: static; height: auto; min-height: 0; padding: 72px 16px 32px; }
   .map-root.map-w31 .map-q-cue { display: none; }
+  /* Ticker: the label sits on its own line on top, so the remembered items get the full width. */
+  .map-root.map-w31 { --map-ticker-height: 80px; }
+  .map-root.map-w31 .map-ticker { flex-direction: column; }
+  .map-root.map-w31 .map-ticker-label { justify-content: center; padding: 8px 16px; font-size: 13px; white-space: normal; text-align: center; }
+  .map-root.map-w31 .map-ticker-window { flex: 1; padding-left: 16px; }
+  .map-root.map-w31 .map-ticker-item { font-size: 16px; }
+  /* Opening copy under the question: 20px on phones (28px on desktop). */
+  .map-root.map-w31 .map-question-body p, .map-root.map-w31 .map-question-body .map-question-subhead { font-size: 20px; line-height: 1.5; }
 }

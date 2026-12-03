@@ -95,3 +95,10 @@ test('phones: the map scrolls sideways at a bigger size, with the preview card p
 test('phone-only instruction lines are hidden on desktop', () => {
   assert.match(css, /\.map-root\.map-w31 \.map-framing-bar li\.is-phone-only \{ display: none; \}/)
 })
+
+test('phones: the ticker stacks (label on top, items full width) and the opening copy is 20px', () => {
+  const b = css.match(/\/\* Phones \(mobile review 2026-12-03\)[\s\S]*?@media \(max-width: 700px\) \{([\s\S]*?)\n\}/)[1]
+  assert.match(b, /\.map-ticker \{[^}]*flex-direction:\s*column/)
+  assert.match(b, /--map-ticker-height:\s*\d+px/)
+  assert.match(b, /\.map-question-body p[^{]*\{[^}]*font-size:\s*20px/)
+})
