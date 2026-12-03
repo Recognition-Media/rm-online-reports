@@ -122,8 +122,3 @@ test('teaser gate wall: the next section fades out under a gradient with a black
   assert.match(css, /\.w31-gate-wall::after \{[^}]*linear-gradient/)
   assert.match(css, /\.w31-gate-wall-btn \{[^}]*background:\s*var\(--w31-ink\)/)
 })
-
-test('sign-up pop-up has softened corners (Steve): rounded by default, an asymmetric "leaf" option to compare', () => {
-  assert.match(css, /--map-gate-radius:\s*2\dpx/)
-  assert.match(css, /\.gate-asym \{[^}]*--map-gate-radius:\s*\d+px \d+px \d+px \d+px/)
-})

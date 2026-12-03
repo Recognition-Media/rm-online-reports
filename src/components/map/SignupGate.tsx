@@ -144,8 +144,7 @@ export function SignupGate({ report, copy, logo, onComplete, onClose }: { report
     >
       <div
         className={`w-full max-w-[575px] p-[3px] md:p-[4px] text-center flex flex-col max-h-full`}
-        // Corner shape comes from the report's brand.css (--map-gate-radius); square when a report sets none.
-        style={{ background: theme.frame, borderRadius: 'var(--map-gate-radius, 0)' }}
+        style={{ background: theme.frame }}
       >
         {/* The card is a flex column capped at the viewport height: the header
             and fields scroll internally while the consent line and submit
@@ -156,7 +155,6 @@ export function SignupGate({ report, copy, logo, onComplete, onClose }: { report
           style={{
             background: theme.card,
             fontFamily: theme.font,
-            borderRadius: 'var(--map-gate-card-radius, 0)',
           }}
         >
           {onClose && (

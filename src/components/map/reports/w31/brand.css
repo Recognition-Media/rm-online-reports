@@ -140,9 +140,6 @@
   /* The one accent allowed outside the data: orange frame, submit button,
      required-field asterisks and focus line (like Anthem's purple / Telly's pink). */
   --map-gate-frame: var(--w31-orange);
-  /* Softer corners on the sign-up pop-up (Steve, 2026-12-03); the card inside is inset by the 4px orange frame. */
-  --map-gate-radius: 28px;
-  --map-gate-card-radius: 24px;
   --map-gate-card: var(--map-surface);
   --map-gate-text: var(--w31-ink);
   --map-gate-accent: var(--w31-orange);
@@ -826,10 +823,3 @@
 .map-root.map-w31 .w31-gate-wall::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--map-ground) 0%, transparent) 0%, color-mix(in srgb, var(--map-ground) 70%, transparent) 45%, var(--map-ground) 75%); }
 .map-root.map-w31 .w31-gate-wall-btn { position: relative; z-index: 1; margin-top: -24px; padding: 16px 30px; border: 0; border-radius: 999px; background: var(--w31-ink); color: var(--w31-beige); font-family: var(--map-font-intro); font-weight: 900; font-style: italic; font-size: 19px; cursor: pointer; }
 .map-root.map-w31 .w31-gate-wall-btn:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 4px; }
-
-/* Sign-up pop-up, asymmetric option to compare (?gate=asym): a "leaf", big round corners top-left and bottom-right. */
-.map-root.map-w31.gate-asym { --map-gate-radius: 56px 12px 56px 12px; --map-gate-card-radius: 52px 8px 52px 8px; }
-@media (max-width: 700px) {
-  .map-root.map-w31 { --map-gate-radius: 22px; --map-gate-card-radius: 19px; }
-  .map-root.map-w31.gate-asym { --map-gate-radius: 40px 10px 40px 10px; --map-gate-card-radius: 37px 7px 37px 7px; }
-}
