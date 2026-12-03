@@ -196,3 +196,13 @@ test('Participation drawer (Map Copy): why it works, two attributed memories, Fi
   assert.equal(p.caseStudy.title, 'Filet-O-Fish Facebook Society by Leo UK')
   assert.equal(p.caseStudy.award, 'Webby Winner, Best Community Engagement')
 })
+
+test('Concept drawer (Map Copy): new line, three memories, Field Barcode case study (YouTube)', async () => {
+  const { themes } = await import('./themes.ts')
+  const c = themes.find((x) => x.id === 'concept')
+  assert.equal(c.line, 'The idea was crystal clear.')
+  assert.match(c.copy, /^The strongest concepts make their point in an instant\./)
+  assert.deepEqual(c.answers.map((a) => a.project), ['decodethevote.com', 'Kit Kat’s reply to the Outlook outage', 'Columbia’s ‘Expedition Impossible’ flat-earth ad'])
+  assert.equal(c.caseStudy.title, 'Field Barcode by GUT São Paulo')
+  assert.equal(c.caseStudy.youtube, '446yzkeQ8Wc')
+})

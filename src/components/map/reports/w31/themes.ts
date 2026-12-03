@@ -461,10 +461,19 @@ export const themes: Theme[] = [
     color: 'var(--w31-blue)',
     ink: 'var(--w31-ink)',
     shape: 'polygon(27% 14%, 66% 18%, 96% 54%, 72% 83%, 26% 89%, 6% 45%)',
-    line: "The idea was clear and big.",
+    line: 'The idea was crystal clear.',
+    copy: 'The strongest concepts make their point in an instant. A football pitch turned into a scannable barcode. A furniture brand proudly taking second place to a parent’s arms. One Webby Judge described a memorable idea as “simple but great that could have been killed.”',
     position: { x: 1088, y: 326 },
     answers: [
-      { project: "Kit Kat's reply to the Outlook outage", why: "just smart and spiffy, easy to remember" },
+      { project: 'decodethevote.com', why: 'The democratization of insight via otherwise invisible data.' },
+      { project: 'Kit Kat’s reply to the Outlook outage', why: 'Just smart and spiffy, easy to remember.' },
+      { project: 'Columbia’s ‘Expedition Impossible’ flat-earth ad', why: 'Genius idea and one where embracing low production value made sense.' },
     ],
+    caseStudy: {
+      title: 'Field Barcode by GUT São Paulo',
+      line: 'Mercado Livre turned the synthetic turf of the Pacaembu pitch into a 104-meter-wide barcode that fans could scan from the stands, on TV or on social to unlock a discount. 53,000 coupons were redeemed.',
+      youtube: '446yzkeQ8Wc',
+      poster: '/map/w31/cases/concept-field-barcode.jpg',
+    },
   },
 ]
