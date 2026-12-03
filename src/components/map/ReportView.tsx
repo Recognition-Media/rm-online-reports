@@ -9,6 +9,7 @@ import { TopBar } from './TopBar'
 import { Ticker } from './Ticker'
 import { PinnedTicker } from './sections/PinnedTicker'
 import { GateWall } from './sections/GateWall'
+import { gateMode } from './copy/gateMode'
 import { MapStage } from './MapStage'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
@@ -55,8 +56,7 @@ export function ReportView({ report }: { report: Report }) {
 
   // Teaser gate (2026-12-03): everyone gets in; without access the report stops at a wall before `freeUntil`
   // (Section 1), and the sign-up form pops up there once. Jumping past the wall (ticker, nav) opens the form first.
-  const freeUntil = config.content.gate.freeUntil
-  const teaser = Boolean(freeUntil)
+  const { teaser, freeUntil } = gateMode(report.signupGateStyle, config.content)
   const locked = teaser && !hasAccess
   const [pendingTarget, setPendingTarget] = useState<string | null>(null)
   const openGate = useCallback(() => setShowGate(true), [])
@@ -96,11 +96,11 @@ export function ReportView({ report }: { report: Report }) {
     if (!hasAccess) setShowGate(true)
   }
 
-  // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom) or the default (a strip above the map).
+  // Mock switch while Jordana and Steve compare: ?ticker=pinned (pinned to the bottom); default = the landing strip only (the strip above the map was dropped, 2026-12-03).
   const tickerMode = useSyncExternalStore(
     () => () => {},
-    () => (new URLSearchParams(window.location.search).get('ticker') === 'pinned' ? 'pinned' : 'map'),
-    () => 'map',
+    () => (new URLSearchParams(window.location.search).get('ticker') === 'pinned' ? 'pinned' : 'landing'),
+    () => 'landing',
   )
 
   return (
@@ -129,7 +129,6 @@ export function ReportView({ report }: { report: Report }) {
               <>
                 {config.content.sections && <ReportSections sections={config.content.sections} labels={config.content.labels} />}
                 <FieldFraming f={config.content.intro.framing} />
-                {tickerMode === 'map' && <Ticker label={config.content.tickerLabel} items={config.content.ticker} onPick={pickTheme} className="is-inline" />}
                 <MapStage config={config} selectedId={selectedId} onSelect={setSelectedId} />
                 <FieldPill text={config.content.intro.framing.pill} />
                 {config.content.takeaways && <ClosingTakeaways t={config.content.takeaways} />}

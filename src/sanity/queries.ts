@@ -254,7 +254,7 @@ export const reportBySlugQuery = groq`
     creditsCreatedBy[] { name, title, url },
     creditsContributors[] { name, title, url },
     // Interactive Map reports only (other templates' results are unchanged).
-    template == "map" => { mapCopy }
+    template == "map" => { mapCopy, signupGateStyle }
   }
 `
 

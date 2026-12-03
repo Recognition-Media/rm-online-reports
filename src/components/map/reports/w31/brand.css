@@ -794,8 +794,6 @@
 .map-root.map-w31 .map-ticker-item.is-link:focus-visible { outline: 2px solid var(--w31-ink); outline-offset: 4px; }
 .map-root.map-w31 .map-ticker.is-clickable:hover .map-ticker-track,
 .map-root.map-w31 .map-ticker.is-clickable:focus-within .map-ticker-track { animation-play-state: paused; }
-/* Option "above the map": a full-width strip between the map intro and the map. */
-.map-root.map-w31 .map-ticker.is-inline { position: relative; margin-top: 40px; }
 /* Option "pinned": fixed to the bottom of the screen while reading; slides away at About and while a drawer is open. */
 .map-root.map-w31 .map-ticker-pin { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--map-surface); transform: translateY(100%); transition: transform 300ms ease; }
 .map-root.map-w31 .map-ticker-pin.is-shown { transform: translateY(0); }
