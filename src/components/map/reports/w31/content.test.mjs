@@ -326,11 +326,11 @@ test('Lea Karam has one video in the report (Section 1)', () => {
 test('color in the copy (Nick): each section headline colors one phrase, and each section underlines one key phrase in its copy', () => {
   const acc = (s) => [...s.matchAll(/\{\{(.+?)\}\}/g)].map((m) => m[1])
   const want = {
-    attention: ['harder to be remembered', 'Today’s consumer has too many tabs open.'],
-    metrics: ['meaning', 'the less those views tell us about its quality'],
-    optimization: ['look the same', 'audience feeds begin to look and feel similar'],
-    listening: ['what’s landing', 'experimenting and optimizing are different'],
-    signals: ['beyond the view', 'Both are signs that memory is starting to form.'],
+    attention: ['harder to be remembered.', 'Today’s consumer has too many tabs open.'],
+    metrics: ['meaning.', 'the less those views tell us about its quality'],
+    optimization: ['look the same.', 'audience feeds begin to look and feel similar'],
+    listening: ['what’s landing.', 'experimenting and optimizing are different'],
+    signals: ['beyond the view.', 'Both are signs that memory is starting to form.'],
     'why-memorable': ['long after', 'Our community points to the feelings and experiences people carry with them.'],
   }
   for (const s of content.sections) {
