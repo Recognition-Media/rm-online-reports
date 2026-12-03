@@ -127,36 +127,23 @@ function CaseStudyBlock({ c }: { c: CaseStudy }) {
   )
 }
 
-/** Every memory in the theme, closed by default; opens under the case study. Judges first, then Community Talks. */
+/** Every memory in the theme, closed by default; opens under the case study as one list (each row says who: a judge or a Community Talk). */
 function AllMemories({ theme, items, total }: { theme: string; items: NonNullable<Theme['allMemories']>; total: number }) {
-  const groups = [
-    { key: 'judge', label: 'From Webby Judges' },
-    { key: 'community', label: 'From Community Talks' },
-  ] as const
   return (
     <details className="w31-drawer-all">
       <summary>
         <span className="w31-drawer-all-open">See all {total} {theme} memories</span>
         <span className="w31-drawer-all-close">Hide {theme} memories</span>
       </summary>
-      {groups.map((g) => {
-        const rows = items.filter((m) => m.group === g.key)
-        if (!rows.length) return null
-        return (
-          <div key={g.key} className="w31-drawer-all-group">
-            <p className="w31-drawer-all-h">{g.label}</p>
-            <ul>
-              {rows.map((m, i) => (
-                <li key={i}>
-                  <strong>{m.project}</strong>
-                  <span>“{m.why}”</span>
-                  {m.by && <small>{m.by}</small>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      })}
+      <ul>
+        {items.map((m, i) => (
+          <li key={i}>
+            <strong>{m.project}</strong>
+            <span>“{m.why}”</span>
+            {m.by && <small>{m.by}</small>}
+          </li>
+        ))}
+      </ul>
     </details>
   )
 }
