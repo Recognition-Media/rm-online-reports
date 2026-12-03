@@ -128,3 +128,13 @@ test('Nostalgia drawer (Map Copy): why it works with a bold lead, three memories
   assert.equal(n.caseStudy.title, 'Original Forever by Johannes Leonardo')
   assert.equal(n.caseStudy.vimeo, '1148067928')
 })
+
+test('Delight drawer (Map Copy): new line, three memories, Fat Bear Week case study linking out (no video)', async () => {
+  const { themes } = await import('./themes.ts')
+  const d = themes.find((x) => x.id === 'delight')
+  assert.equal(d.line, 'Small joys stick in a heavy feed.')
+  assert.deepEqual(d.answers.map((a) => a.project), ['‘Punch’ the Monkey', 'Jimothy the Raccoon', 'M&S store deep dives'])
+  assert.equal(d.caseStudy.title, 'Fat Bear Week by Explore.org')
+  assert.equal(d.caseStudy.href, 'https://explore.org/fat-bear-week')
+  assert.equal(d.caseStudy.youtube ?? d.caseStudy.vimeo ?? d.caseStudy.src, undefined)
+})

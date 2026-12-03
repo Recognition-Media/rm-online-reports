@@ -27,6 +27,8 @@ export interface CaseStudy {
   youtube?: string
   /** Vimeo video id: same as youtube (still first, plays in place on click). */
   vimeo?: string
+  /** No video: the image links out to this page (opens in a new tab). */
+  href?: string
   /** Small rights line under the case study, e.g. "Copyright © …". */
   credit?: string
   /** Video file (public path); plays in the drawer. */

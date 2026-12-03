@@ -633,3 +633,4 @@
 .map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; font-size: 26px; line-height: 1.4; }
 @media (max-width: 700px) { .map-root.map-w31 .w31-sec-head + .w31-sec-copy p:first-child { font-size: 22px; } }
 .map-root.map-w31 .w31-drawer-copy strong { font-family: 'Aktiv Grotesk', -apple-system, sans-serif; font-weight: 500; }
+.map-root.map-w31 a.w31-drawer-case-video { display: block; text-decoration: none; }
