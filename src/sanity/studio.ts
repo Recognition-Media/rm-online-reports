@@ -3,7 +3,6 @@ import { structureTool } from 'sanity/structure'
 import { visionTool } from '@sanity/vision'
 import { schemaTypes } from './schemas'
 import { projectId, dataset } from './config'
-import { signupExportPlugin } from './plugins/signupExport'
 import { duplicateReportAction } from './actions/duplicateReport'
 
 export default defineConfig({
@@ -14,7 +13,6 @@ export default defineConfig({
   basePath: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/studio`,
   plugins: [
     structureTool(),
-    signupExportPlugin(),
     visionTool({
       defaultApiVersion: '2024-01-01',
     }),

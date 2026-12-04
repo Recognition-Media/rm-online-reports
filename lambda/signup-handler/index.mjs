@@ -1,5 +1,5 @@
 import { DynamoDBClient } from '@aws-sdk/client-dynamodb'
-import { DynamoDBDocumentClient, PutCommand, ScanCommand, DeleteCommand } from '@aws-sdk/lib-dynamodb'
+import { DynamoDBDocumentClient, PutCommand } from '@aws-sdk/lib-dynamodb'
 import { randomUUID } from 'crypto'
 
 const ddbClient = new DynamoDBClient({ region: process.env.AWS_REGION || 'us-east-1' })
@@ -30,7 +30,7 @@ export function corsHeaders(origin) {
   const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0]
   return {
     'Access-Control-Allow-Origin': allowed,
-    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
   }
 }
@@ -149,30 +149,9 @@ export async function handler(event) {
       return response(200, { success: true }, origin)
     }
 
-    if (method === 'GET' && path.endsWith('/signups')) {
-      const params = event.queryStringParameters || {}
-      const scanParams = { TableName: TABLE_NAME }
-
-      if (params.reportSlug) {
-        scanParams.FilterExpression = 'reportSlug = :slug'
-        scanParams.ExpressionAttributeValues = { ':slug': params.reportSlug }
-      }
-
-      const result = await docClient.send(new ScanCommand(scanParams))
-      return response(200, { signups: result.Items || [] }, origin)
-    }
-
-    if (method === 'DELETE' && path.endsWith('/signup')) {
-      const params = event.queryStringParameters || {}
-      if (!params.id) {
-        return response(400, { error: 'Missing id parameter' }, origin)
-      }
-      await docClient.send(new DeleteCommand({
-        TableName: TABLE_NAME,
-        Key: { id: params.id },
-      }))
-      return response(200, { success: true }, origin)
-    }
+    // The public GET /signups (list every sign-up) and DELETE /signup routes were removed 2026-12-04:
+    // they had no login and exposed sign-up personal data. Their API Gateway routes are deleted too.
+    // Need a list? Customer.io, or ask for a DynamoDB export.
 
     return response(404, { error: 'Not found' }, origin)
   } catch (err) {
