@@ -96,10 +96,11 @@ export const gateStyleField = {
     list: [
       { title: 'Before the report: sign up first, no scrolling until then', value: 'upfront' },
       { title: 'After a free preview: the opening is free, the form pops up as the first section begins', value: 'teaser' },
+      { title: 'Split test (50/50): half of new visitors get each of the two above; each keeps theirs for 90 days', value: 'split' },
     ],
     layout: 'radio',
   },
   description:
-    'Empty = the report’s built-in default. Direct link with no sign-up (always works, for sharing with press or partners): add ?access=direct to the report URL, e.g. https://reports.webbyawards.com/by-popular-demand?access=direct',
+    'Empty = the report’s built-in default. Split test: visits, form views and sign-ups per side are counted in the A/B Tests database (view web_ab_results). Direct link with no sign-up (always works, for sharing with press or partners): add ?access=direct to the report URL, e.g. https://reports.webbyawards.com/by-popular-demand?access=direct',
   hidden: ({ document }: { document?: { template?: string; signupGateEnabled?: boolean } }) => document?.template !== 'map' || document?.signupGateEnabled === false,
 }

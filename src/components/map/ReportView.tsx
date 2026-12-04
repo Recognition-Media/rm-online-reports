@@ -13,6 +13,7 @@ import { gateMode } from './copy/gateMode'
 import { MapStage } from './MapStage'
 import { SignupGate } from './SignupGate'
 import { useReportAccess } from './useReportAccess'
+import { useGateSplit } from './useGateSplit'
 import { Question } from './sections/Question'
 import { Method } from './sections/Method'
 import { FieldFraming } from './sections/FieldFraming'
@@ -56,10 +57,16 @@ export function ReportView({ report }: { report: Report }) {
 
   // Teaser gate (2026-12-03): everyone gets in; without access the report stops at a wall before `freeUntil`
   // (Section 1), and the sign-up form pops up there once. Jumping past the wall (ticker, nav) opens the form first.
-  const { teaser, freeUntil } = gateMode(report.signupGateStyle, config.content)
+  // Sign-up style "Split test (50/50)": each visitor gets one of the two styles (see ./gateSplit.ts).
+  const split = useGateSplit(report)
+  const { teaser, freeUntil } = gateMode(report.signupGateStyle, config.content, split.variant)
   const locked = teaser && !hasAccess
   const [pendingTarget, setPendingTarget] = useState<string | null>(null)
   const openGate = useCallback(() => setShowGate(true), [])
+  const { formShown } = split
+  useEffect(() => {
+    if (showGate) formShown()
+  }, [showGate, formShown])
 
 
   // Once in, scroll down to the opening question (the landing stays above it, so readers can scroll back up),
@@ -151,6 +158,8 @@ export function ReportView({ report }: { report: Report }) {
         {showGate && (
           <SignupGate
             report={report}
+            gateVariant={split.variant}
+            onSignedUp={split.signedUp}
             copy={config.content.gate}
             logo={config.content.logo}
             onClose={() => {

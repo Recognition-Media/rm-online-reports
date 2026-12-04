@@ -52,7 +52,8 @@ function FieldInput({ field, value, onChange, markRequired = false }: { field: F
   )
 }
 
-export function SignupGate({ report, copy, logo, onComplete, onClose }: { report: Report; copy: MapContent['gate']; logo: MapContent['logo']; onComplete: () => void; onClose?: () => void }) {
+/** `gateVariant` / `onSignedUp`: the sign-up style split test (see ./gateSplit.ts); `onSignedUp` runs only when the sign-up API says OK. */
+export function SignupGate({ report, copy, logo, onComplete, onClose, gateVariant, onSignedUp }: { report: Report; copy: MapContent['gate']; logo: MapContent['logo']; onComplete: () => void; onClose?: () => void; gateVariant?: string | null; onSignedUp?: () => void }) {
   const [formData, setFormData] = useState<Record<string, string>>({})
   const [consented, setConsented] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -91,7 +92,7 @@ export function SignupGate({ report, copy, logo, onComplete, onClose }: { report
       const shareLink = reportUrl
       const privateLink = `${reportUrl}?access=direct`
 
-      await fetch(`${process.env.NEXT_PUBLIC_SIGNUP_API_URL}/signup`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_SIGNUP_API_URL}/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -105,8 +106,10 @@ export function SignupGate({ report, copy, logo, onComplete, onClose }: { report
           specifier: report.specifier,
           privateLink,
           shareLink,
+          ...(gateVariant ? { gateVariant } : {}),
         }),
-      }).catch(() => {})
+      }).catch(() => null)
+      if (res?.ok) onSignedUp?.()
 
       trackSignupConversion()
       if (cioIdentity) {
