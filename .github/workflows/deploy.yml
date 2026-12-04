@@ -35,6 +35,10 @@ jobs:
           SANITY_API_TOKEN: ${{ secrets.SANITY_API_TOKEN }}
           NEXT_PUBLIC_SIGNUP_API_URL: ${{ secrets.SIGNUP_API_URL }}
           NEXT_PUBLIC_BASE_PATH: ${{ github.ref_name == 'preview' && '/preview/report-redesign' || '' }}
+          # Sign-up form split test counts (A/B Tests app's Supabase project; both values are public, browser-side).
+          # Production only: unset = nothing is counted. preview.yml leaves them out so staff previews don't skew results.
+          NEXT_PUBLIC_AB_SUPABASE_URL: ${{ github.ref_name == 'main' && secrets.AB_SUPABASE_URL || '' }}
+          NEXT_PUBLIC_AB_SUPABASE_ANON_KEY: ${{ github.ref_name == 'main' && secrets.AB_SUPABASE_ANON_KEY || '' }}
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
