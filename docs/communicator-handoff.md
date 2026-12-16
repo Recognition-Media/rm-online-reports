@@ -16,6 +16,13 @@ Set up 2026-12-16 (Airtable request `recutQi3Bak9dT3lv`, "Human or Tech", launch
 - A safety test fails if any Communicator file starts importing Webby's components, or if Webby's files change: `node --test src/components/communicator/`.
 - To add something new (for example the "01 / 07" section menu or the media-type chart with its side drawer), build it as a new file inside `src/components/communicator/`.
 
+## Seeing your work in progress
+
+- **On your computer:** `npm run dev`, then open `http://localhost:3000/<your-slug>/?access=direct`. Shows drafts and Studio edits right away.
+- **A link to share (Steve, Josh):** push your work to a branch (any branch except `main`). A few minutes later it's at `https://reports.webbyawards.com/preview/<branch-name>/<your-slug>/?access=direct`, and draft reports are included. Watch progress under the repo's Actions tab ("Preview Deploy"). These links aren't password-protected, so only share them internally.
+- `?access=direct` skips the sign-up popup. Leave it off to test the popup.
+- **Nothing reaches the live site until it's merged to `main` AND the report's Status is Live.**
+
 ## Setting up the report in the Studio
 
 1. **Settings tab:** Property (brand) = Communicator, Layout Template = Horizontal (Webby-style). Pick a slug, e.g. `human-or-tech`; the live address becomes `reports.communicatorawards.com/human-or-tech`.
