@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import type { Report, CarouselImage } from '@/sanity/types'
 import { urlFor } from '@/sanity/image'
 import { assetPath } from '@/lib/assetPath'
-import { ImageCarousel } from '../ImageCarousel'
+import { HeroCarousel } from './HeroCarousel'
 
 interface HeroSectionProps {
   report: Report
@@ -19,9 +19,9 @@ interface HeroSectionProps {
 export function HeroSection({ report, carouselImages, onSeeReport }: HeroSectionProps) {
   return (
     <section id="hero" className="anthem-hero flex flex-col md:flex-row w-full h-screen">
-      {/* Left panel — 2/3 width, image carousel */}
-      <div className="w-full md:w-2/3 relative overflow-hidden anthem-bg-deep">
-        {carouselImages && carouselImages.length > 0 && <ImageCarousel variant="hero" images={carouselImages} />}
+      {/* Left panel — 2/3 width, winner portraits on their berry studio backdrop */}
+      <div className="w-full md:w-2/3 relative overflow-hidden anthem-hero-photo">
+        {carouselImages && carouselImages.length > 0 && <HeroCarousel images={carouselImages} />}
       </div>
 
       {/* Right panel — 1/3 width, three stacked rows */}
