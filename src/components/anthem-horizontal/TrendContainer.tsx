@@ -26,10 +26,13 @@ function useIsMobile() {
 export function TrendContainer({
   trendCount,
   trendTitles,
+  showNav = true,
   children,
 }: {
   trendCount: number
   trendTitles: string[]
+  /** False while the landing page is showing, so the bottom nav bar can't pop up over it. */
+  showNav?: boolean
   children: React.ReactNode
 }) {
   const isMobile = useIsMobile()
@@ -121,7 +124,7 @@ export function TrendContainer({
       </motion.div>
 
       {/* Subnav — all pages */}
-      {isActive && (
+      {isActive && showNav && (
         <TrendSubnav
           titles={trendTitles}
           activeTrend={activeTrend}

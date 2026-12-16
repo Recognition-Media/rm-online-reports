@@ -25,14 +25,33 @@ body.anthem-horizontal-template .gradient-bar { background: var(--ah-red); }
 body.anthem-horizontal-template .anthem-bg-deep { background: var(--ah-deep); }
 body.anthem-horizontal-template .anthem-bg-yellow { background: var(--ah-yellow); }
 
-/* Hero */
-body.anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--ah-red); }
-body.anthem-horizontal-template .anthem-hero-lead { display: block; font-size: 19px; line-height: 1.2; margin-bottom: 10px; }
-body.anthem-horizontal-template .anthem-hero-photo { background: #8C3E4E; }
-body.anthem-horizontal-template .anthem-hero-rule { width: 40px; height: 2px; background: var(--ah-red); }
-body.anthem-horizontal-template .anthem-hero-subtitle { font-size: 16px; line-height: 1.45; color: var(--ah-deep); }
-body.anthem-horizontal-template .anthem-hero-button { background: var(--ah-deep); color: var(--ah-cream); }
+/* Hero — landing page from the designer's mockup (1920×1080). Desktop sizes use --u, 1/100 of the
+   width of a 16:9 frame that fits the window, so the composition scales without cropping. */
+body.anthem-horizontal-template .anthem-hero { --u: min(1vw, 1.7778vh); position: relative; width: 100%; height: 100vh; overflow: hidden; background: var(--ah-yellow); }
+body.anthem-horizontal-template .anthem-hero-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 64%; background: #8C3E4E; }
+body.anthem-horizontal-template .anthem-hero-curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+body.anthem-horizontal-template .anthem-hero-panel { position: absolute; top: 0; bottom: 0; left: 65.5%; right: 4.2%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4.2); }
+body.anthem-horizontal-template .anthem-hero-logos { display: flex; align-items: center; gap: calc(var(--u) * 1.8); }
+body.anthem-horizontal-template .anthem-hero-sticker { height: calc(var(--u) * 8.2); width: auto; }
+body.anthem-horizontal-template .anthem-hero-iadas { height: calc(var(--u) * 7.8); width: auto; }
+body.anthem-horizontal-template .anthem-hero-lead { font-family: var(--font-sans); font-variation-settings: 'wdth' 120; font-weight: 500; text-transform: uppercase; font-size: calc(var(--u) * 1.9); line-height: 1.02; letter-spacing: 0.02em; color: var(--ah-deep); margin: 0 0 calc(var(--u) * 0.9); }
+body.anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: calc(var(--u) * 4.05); line-height: 0.98; color: var(--ah-red); margin: 0; }
+body.anthem-horizontal-template .anthem-hero-subtitle { font-size: calc(var(--u) * 1.1); line-height: 1.45; color: var(--ah-deep); margin-top: calc(var(--u) * 1.2); }
+body.anthem-horizontal-template .anthem-hero-button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: calc(var(--u) * 7.1); padding: 0 calc(var(--u) * 2.8); background: var(--ah-deep); color: var(--ah-cream); font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 500; font-size: calc(var(--u) * 1.15); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; }
+body.anthem-horizontal-template .anthem-hero-button span:last-child { font-size: 1.4em; }
 body.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); }
+@media (max-width: 767px) {
+  body.anthem-horizontal-template .anthem-hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+  body.anthem-horizontal-template .anthem-hero-photo { position: relative; width: 100%; height: 52svh; flex-shrink: 0; }
+  body.anthem-horizontal-template .anthem-hero-curve { display: none; }
+  body.anthem-horizontal-template .anthem-hero-panel { position: relative; left: auto; right: auto; flex: 1; padding: 28px 24px 40px; gap: 24px; justify-content: flex-start; }
+  body.anthem-horizontal-template .anthem-hero-sticker, body.anthem-horizontal-template .anthem-hero-iadas { height: 64px; }
+  body.anthem-horizontal-template .anthem-hero-logos { gap: 16px; }
+  body.anthem-horizontal-template .anthem-hero-lead { font-size: 15px; margin-bottom: 8px; }
+  body.anthem-horizontal-template .anthem-hero-headline { font-size: 34px; }
+  body.anthem-horizontal-template .anthem-hero-subtitle { font-size: 16px; }
+  body.anthem-horizontal-template .anthem-hero-button { height: 64px; padding: 0 22px; font-size: 14px; }
+}
 
 /* Footer */
 body.anthem-horizontal-template .anthem-footer { background: var(--ah-deep); color: var(--ah-cream); }

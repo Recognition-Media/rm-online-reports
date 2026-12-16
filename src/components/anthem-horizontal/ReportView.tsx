@@ -295,7 +295,7 @@ export function ReportView({ report }: { report: Report }) {
 
             {/* ── Desktop: fully horizontal carousel ── */}
             {!isMobile && (
-              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles}>
+              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered}>
                 {/* Slide 1: Welcome Letter */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0, overflow: 'auto', paddingBottom: 50 }}>
                   <IntroLetter report={report} />
