@@ -116,12 +116,12 @@ body.anthem-horizontal-template .ah-frame h2 { color: var(--ah-accent) !importan
    DECOY (--font-display) — the voice moments, never body copy:
      1. Landing title ............ Decoy Bold (.anthem-hero-headline)
      2. Slide / section headlines  Decoy Bold (all h1, h2 — rule above)
-     3. Big numbers .............. Decoy Bold (.ah-type-number: By the Numbers, IADAS stats, trends-intro stats)
-     4. Big statements ........... Decoy Regular (.ah-type-statement: the By the Numbers sentence)
-     5. Judge pull quotes ........ Decoy Regular, incl. the quote mark (.ah-type-quote)
-     6. Footer tagline ........... Decoy Bold (.anthem-footer-tagline)
-   ROC GROTESK VARIABLE — everything else: body text, eyebrow labels (uppercase, letter-spaced), the landing
+     3. Big statements ........... Decoy Regular (.ah-type-statement: the By the Numbers sentence)
+     4. Judge pull quotes ........ Decoy Regular, incl. the quote mark (.ah-type-quote)
+     5. Footer tagline ........... Decoy Bold (.anthem-footer-tagline)
+   ROC GROTESK VARIABLE — everything else: big numbers in Bold (.ah-type-number: By the Numbers, IADAS stats,
+   trends-intro stats — even, easy-to-scan figures, chosen over Decoy's old-style ones), body text, eyebrow labels (uppercase, letter-spaced), the landing
    lead-in and buttons (uppercase, wide), names and titles, stat labels, captions, form fields, navigation. */
-body.anthem-horizontal-template .ah-type-number { font-family: var(--font-display); font-weight: 700 !important; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums !important; font-feature-settings: "lnum" 1, "tnum" 1; }
+body.anthem-horizontal-template .ah-type-number { font-family: var(--font-sans); font-weight: 700 !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 body.anthem-horizontal-template .ah-type-statement { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em !important; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 body.anthem-horizontal-template .ah-type-quote { font-family: var(--font-display); font-weight: 400 !important; }
