@@ -307,10 +307,10 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
               <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
                 {quotes.map((quote, i) => (
                   <div key={i}>
-                    <div style={{ fontSize: 48, lineHeight: 0.8, color: `${trendColor}25`, fontWeight: 700, marginBottom: -10, userSelect: 'none' }}>
+                    <div className="ah-type-quote" style={{ fontSize: 48, lineHeight: 0.8, color: `${trendColor}25`, fontWeight: 700, marginBottom: -10, userSelect: 'none' }}>
                       &ldquo;
                     </div>
-                    <div data-content style={{ fontSize: 16, lineHeight: 1.6, color: '#21261A', marginBottom: 12 }}>
+                    <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: '#21261A', marginBottom: 12 }}>
                       <div className="report-links [&_p]:inline">
                         <PortableText value={quote.quoteText} />
                       </div>
@@ -820,10 +820,10 @@ function PhaseQuote({
 
       {/* Quote mark + text + attribution */}
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: -24, userSelect: 'none' }}>
+        <div className="ah-type-quote" style={{ fontSize: 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: -24, userSelect: 'none' }}>
           &ldquo;
         </div>
-        <div data-content style={{ fontSize: 19, lineHeight: 1.45, color: '#21261A', fontWeight: 400, marginBottom: 20 }}>
+        <div data-content className="ah-type-quote" style={{ fontSize: 19, lineHeight: 1.45, color: '#21261A', fontWeight: 400, marginBottom: 20 }}>
           <div className="report-links [&_p]:inline">
             <PortableText value={quote.quoteText} />
           </div>
@@ -844,11 +844,11 @@ function PhaseQuote({
   ) : (
     <>
       {/* Quote mark */}
-      <div style={{ fontSize: isMobile ? 60 : 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: isMobile ? -16 : -24, userSelect: 'none' }}>
+      <div className="ah-type-quote" style={{ fontSize: isMobile ? 60 : 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: isMobile ? -16 : -24, userSelect: 'none' }}>
         &ldquo;
       </div>
       {/* Quote text */}
-      <div data-content style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: '#21261A', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
+      <div data-content className="ah-type-quote" style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: '#21261A', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
         <div className="report-links [&_p]:inline">
           <PortableText value={quote.quoteText} />
         </div>

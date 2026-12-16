@@ -50,6 +50,7 @@ function CountUpNumber({
 
   return (
     <span
+      className="ah-type-number"
       style={{
         fontSize: 'clamp(36px, 8vw, 88px)',
         fontWeight: 400,
@@ -196,7 +197,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
               lineHeight: 1.2,
               letterSpacing: -1,
             }}
-            className="[&_strong]:text-[#00B469] [&_strong]:font-normal [&_em]:text-[#066DBA] [&_em]:not-italic [&_em]:font-normal"
+            className="ah-type-statement [&_strong]:text-[#00B469] [&_strong]:font-normal [&_em]:text-[#066DBA] [&_em]:not-italic [&_em]:font-normal"
           >
             <PortableText value={statement} />
           </div>

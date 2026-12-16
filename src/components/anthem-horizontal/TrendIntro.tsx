@@ -21,7 +21,7 @@ function AnimatedNumber({ value, color }: { value: number; color: string }) {
   }, [isInView, value, count])
 
   return (
-    <span ref={ref} className="text-[40px] md:text-[clamp(56px,8vw,88px)]" style={{ color, fontWeight: 400, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>
+    <span ref={ref} className="ah-type-number text-[40px] md:text-[clamp(56px,8vw,88px)]" style={{ color, fontWeight: 400, fontVariantNumeric: 'tabular-nums', lineHeight: 1 }}>
       <motion.span>{display}</motion.span>%
     </span>
   )

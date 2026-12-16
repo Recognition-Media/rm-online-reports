@@ -110,3 +110,18 @@ body.anthem-horizontal-template .ah-frame-content [data-content] { margin-left: 
 body.anthem-horizontal-template .ah-frame .gradient-bar { background: var(--ah-accent); }
 body.anthem-horizontal-template .ah-frame h1,
 body.anthem-horizontal-template .ah-frame h2 { color: var(--ah-accent) !important; }
+
+/* ---------- Type hierarchy (2026-12-16) ----------
+   Two typefaces, as on the other Anthem reports (e.g. Shared Influence):
+   DECOY (--font-display) — the voice moments, never body copy:
+     1. Landing title ............ Decoy Bold (.anthem-hero-headline)
+     2. Slide / section headlines  Decoy Bold (all h1, h2 — rule above)
+     3. Big numbers .............. Decoy Bold (.ah-type-number: By the Numbers, IADAS stats, trends-intro stats)
+     4. Big statements ........... Decoy Regular (.ah-type-statement: the By the Numbers sentence)
+     5. Judge pull quotes ........ Decoy Regular, incl. the quote mark (.ah-type-quote)
+     6. Footer tagline ........... Decoy Bold (.anthem-footer-tagline)
+   ROC GROTESK VARIABLE — everything else: body text, eyebrow labels (uppercase, letter-spaced), the landing
+   lead-in and buttons (uppercase, wide), names and titles, stat labels, captions, form fields, navigation. */
+body.anthem-horizontal-template .ah-type-number { font-family: var(--font-display); font-weight: 700 !important; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums !important; font-feature-settings: "lnum" 1, "tnum" 1; }
+body.anthem-horizontal-template .ah-type-statement { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em !important; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+body.anthem-horizontal-template .ah-type-quote { font-family: var(--font-display); font-weight: 400 !important; }

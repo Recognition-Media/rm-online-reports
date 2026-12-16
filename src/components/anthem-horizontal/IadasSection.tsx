@@ -42,6 +42,7 @@ function AnimatedNumber({ value, color, inView }: { value: string; color: string
 
   return (
     <span
+      className="ah-type-number"
       style={{
         fontSize: 'clamp(36px, 8vw, 88px)',
         fontWeight: 400,
