@@ -27,6 +27,7 @@ body.anthem-horizontal-template .anthem-bg-yellow { background: var(--ah-yellow)
 
 /* Hero */
 body.anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: 34px; line-height: 1.05; color: var(--ah-red); }
+body.anthem-horizontal-template .anthem-hero-lead { display: block; font-size: 19px; line-height: 1.2; margin-bottom: 10px; }
 body.anthem-horizontal-template .anthem-hero-rule { width: 40px; height: 2px; background: var(--ah-red); }
 body.anthem-horizontal-template .anthem-hero-subtitle { font-size: 16px; line-height: 1.45; color: var(--ah-deep); }
 body.anthem-horizontal-template .anthem-hero-button { background: var(--ah-deep); color: var(--ah-cream); }

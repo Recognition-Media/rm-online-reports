@@ -54,8 +54,9 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
+              {/* A line break in the CMS headline splits it in two: the first line is a smaller lead-in. */}
               {report.heroHeadline.split('\n').map((line, i, arr) => (
-                <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
+                <span key={i} className={i === 0 && arr.length > 1 ? 'anthem-hero-lead' : 'block'}>{line}</span>
               ))}
             </motion.h1>
           )}
