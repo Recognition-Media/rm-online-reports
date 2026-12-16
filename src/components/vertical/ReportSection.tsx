@@ -79,7 +79,7 @@ interface ReportSectionCoverProps {
   copy?: string
   accentColor?: string
   compact?: boolean
-  property?: 'webby' | 'anthem' | 'telly' | 'lovie'
+  property?: 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
   /** Path to an SVG to render in place of the numeric `sectionNumber` text
    * (e.g. the Lovie heart-token assets in /public/lovie/no-*.svg). */
   sectionNumberSvg?: string
@@ -351,7 +351,7 @@ interface TrendContentProps {
   background?: string
   /** Drives text-color theming (Telly reads white instead of the
    * default Anthem near-black). Other properties are unaffected. */
-  property?: 'webby' | 'anthem' | 'telly' | 'lovie'
+  property?: 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
 }
 
 export function TrendContent({

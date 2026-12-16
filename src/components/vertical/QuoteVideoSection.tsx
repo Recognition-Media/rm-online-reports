@@ -26,7 +26,7 @@ interface QuoteVideoSectionProps {
   background?: string
   /** Drives text-color theming (Telly reads white instead of the
    * default Anthem near-black). Other properties are unaffected. */
-  property?: 'webby' | 'anthem' | 'telly' | 'lovie'
+  property?: 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
 }
 
 export function QuoteVideoSection({

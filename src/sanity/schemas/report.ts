@@ -53,6 +53,7 @@ export default defineType({
           { title: 'Anthem', value: 'anthem' },
           { title: 'Telly', value: 'telly' },
           { title: 'Lovie', value: 'lovie' },
+          { title: 'Communicator', value: 'communicator' },
         ],
       },
       initialValue: 'webby',

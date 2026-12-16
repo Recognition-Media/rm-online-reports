@@ -311,7 +311,7 @@ export interface Report {
   year: number
   title: string
   slug: { current: string }
-  property?: 'webby' | 'anthem' | 'telly' | 'lovie'
+  property?: 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
   template?: 'vertical' | 'horizontal' | 'map'
   signupGateEnabled?: boolean
   status: 'draft' | 'live'

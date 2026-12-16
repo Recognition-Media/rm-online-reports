@@ -29,7 +29,7 @@ const LOVIE_SECTIONS = [
   { id: 'section-takeaways', label: 'Takeaways', color: '#ff6000' },
 ]
 
-type Property = 'webby' | 'anthem' | 'telly' | 'lovie'
+type Property = 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
 
 export function AnthemBottomNav({
   active,

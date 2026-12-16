@@ -12,6 +12,7 @@ const PRIVACY_BY_PROPERTY: Record<string, { url: string; name: string }> = {
   anthem: { url: 'https://www.anthemawards.com/privacy-policy/', name: 'Anthem Awards' },
   lovie: { url: 'https://www.lovieawards.com/privacy-policy/', name: 'Lovie Awards' },
   telly: { url: 'https://www.tellyawards.com/privacy-policy/', name: 'Telly Awards' },
+  communicator: { url: 'https://www.communicatorawards.com/contact-us/privacy/', name: 'Communicator Awards' },
 }
 
 function FieldInput({ field, value, onChange }: { field: FormField; value: string; onChange: (v: string) => void }) {

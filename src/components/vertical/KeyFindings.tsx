@@ -219,7 +219,7 @@ type ResolvedSection = {
 
 interface KeyFindingsProps {
   findings?: KeyFinding[]
-  property?: 'webby' | 'anthem' | 'telly' | 'lovie'
+  property?: 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
   slug?: string
   /** CMS-driven small label above the subtitle paragraph — Telly only. */
   eyebrow?: string

@@ -7,7 +7,7 @@ import { TREND_COLORS, TREND_OVERRIDES } from './TrendSection'
 interface MobileNavProps {
   active: boolean
   trendTitles: string[]
-  property?: 'webby' | 'anthem' | 'telly' | 'lovie'
+  property?: 'webby' | 'anthem' | 'telly' | 'lovie' | 'communicator'
 }
 
 interface NavSection {
