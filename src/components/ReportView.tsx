@@ -1,6 +1,7 @@
 import type { Report } from '@/sanity/types'
 import { ReportView as VerticalReportView } from './vertical/ReportView'
 import { ReportView as HorizontalReportView } from './horizontal/ReportView'
+import { ReportView as CommunicatorReportView } from './communicator/ReportView'
 import dynamic from 'next/dynamic'
 import { pickLayout } from '@/lib/pickLayout'
 
@@ -21,13 +22,15 @@ const MapReportView = dynamic(() => import('./map/ReportView').then((m) => m.Rep
  * (Anthem → vertical, everything else → horizontal).
  */
 export function ReportView({ report }: { report: Report }) {
-  // 'communicator' renders the horizontal layout until its own copy exists.
   const template = pickLayout(report)
   if (template === 'map') {
     return <MapReportView report={report} />
   }
   if (template === 'vertical') {
     return <VerticalReportView report={report} />
+  }
+  if (template === 'communicator') {
+    return <CommunicatorReportView report={report} />
   }
   return <HorizontalReportView report={report} />
 }

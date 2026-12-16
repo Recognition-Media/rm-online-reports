@@ -1,0 +1,30 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const WEBBY_VISUAL = ['HeroSection', 'IntroLetter', 'TrendSection', 'TrendContainer', 'TrendIntro', 'EntryStats', 'IadasSection', 'ReportFooter', 'AnimatedBg', 'IdleArrows']
+const files = () => readdirSync(here).filter((f) => f.endsWith('.tsx'))
+
+test('the Communicator layout exists', () => {
+  assert.ok(files().includes('ReportView.tsx'))
+})
+
+test('Communicator files never import Webby visual components or the horizontal layout', () => {
+  for (const f of files()) {
+    const src = readFileSync(join(here, f), 'utf8')
+    for (const name of WEBBY_VISUAL) {
+      assert.ok(!new RegExp(`from ['"](\\.\\./|@/components/)${name}['"]`).test(src), `${f} imports ${name}`)
+    }
+    assert.ok(!/from ['"](\.\.\/|@\/components\/)horizontal\//.test(src), `${f} imports the horizontal layout`)
+  }
+})
+
+test('Webby horizontal layout files are unchanged from main', () => {
+  const paths = ['src/components/horizontal', ...WEBBY_VISUAL.map((n) => `src/components/${n}.tsx`)]
+  const out = execFileSync('git', ['diff', '--name-only', 'origin/main', '--', ...paths], { cwd: join(here, '../../..') }).toString().trim()
+  assert.equal(out, '')
+})
