@@ -17,6 +17,7 @@ import { ScrollReveal } from '../ScrollReveal'
 import { ReportScroll } from '../SmoothScroll'
 import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
+import { SlideFrame } from './SlideFrame'
 import { TrendIntro } from './TrendIntro'
 import { MobileNav } from '../MobileNav'
 import './anthem.css'
@@ -297,13 +298,17 @@ export function ReportView({ report }: { report: Report }) {
             {!isMobile && (
               <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered}>
                 {/* Slide 1: Welcome Letter */}
-                <div style={{ width: '100vw', height: '100vh', flexShrink: 0, overflow: 'auto', paddingBottom: 50 }}>
-                  <IntroLetter report={report} />
+                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                  <SlideFrame>
+                    <IntroLetter report={report} />
+                  </SlideFrame>
                 </div>
 
                 {/* Slide 2: By the Numbers */}
-                <div style={{ width: '100vw', height: '100vh', flexShrink: 0, overflow: 'auto', paddingBottom: 50 }}>
-                  <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
+                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                  <SlideFrame art="trophy">
+                    <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
+                  </SlideFrame>
                 </div>
 
                 {/* Slide 3: How We Judge */}

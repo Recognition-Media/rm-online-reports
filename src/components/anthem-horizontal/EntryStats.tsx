@@ -18,10 +18,10 @@ import type { HeroStat } from '@/sanity/types'
 
 // Per-position colors for the stat blocks. No built-in numbers or labels: they come from the CMS (By the Numbers).
 const STAT_STYLE: { color: string; description: string }[] = [
-  { color: '#8C001C', description: '' },
+  { color: 'var(--ah-accent)', description: '' },
   { color: '#066DBA', description: '' },
-  { color: '#21261A', description: '' },
-  { color: '#8C001C', description: '' },
+  { color: 'var(--ah-text)', description: '' },
+  { color: 'var(--ah-accent)', description: '' },
 ]
 type StatData = HeroStat & { suffix?: string; color: string; description: string }
 
@@ -86,7 +86,7 @@ function StatBlock({
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.12, ease: 'easeOut' }}
-      className="md:flex-1 md:border-l md:border-[#21261A]/[0.14] first:md:border-l-0 md:pl-6 md:pr-6 first:md:pl-0 py-4 md:py-0"
+      className="md:flex-1 md:border-l md:border-[color:var(--ah-rule)] first:md:border-l-0 md:pl-6 md:pr-6 first:md:pl-0 py-4 md:py-0"
       style={{
         borderBottom: 'none',
       }}
@@ -104,7 +104,7 @@ function StatBlock({
           fontWeight: 500,
           textTransform: 'uppercase',
           letterSpacing: '0.08em',
-          color: '#4A4E40',
+          color: 'var(--ah-text-muted)',
         }}
       >
         {stat.label}
@@ -113,7 +113,7 @@ function StatBlock({
         style={{
           marginTop: 4,
           fontSize: 13,
-          color: '#4A4E40',
+          color: 'var(--ah-text-muted)',
         }}
       >
         {stat.description}
@@ -151,7 +151,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
       ref={ref}
       className="px-5 md:px-[60px] pt-24 md:pt-0"
       style={{
-        background: '#FDC04F',
+        background: 'var(--ah-slide-bg)',
         minHeight: '100vh',
         paddingBottom: 50,
         overflow: 'hidden',
@@ -192,7 +192,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
             style={{
               fontSize: 'clamp(32px, 4vw, 52px)',
               fontWeight: 400,
-              color: '#21261A',
+              color: 'var(--ah-text)',
               lineHeight: 1.2,
               letterSpacing: -1,
             }}

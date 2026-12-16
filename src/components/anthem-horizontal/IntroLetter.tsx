@@ -11,7 +11,7 @@ export function IntroLetter({ report }: { report: Report }) {
       data-snap
       className="relative overflow-hidden px-5 md:px-[60px] pt-16 md:pt-[calc(13vh+5px)]"
       style={{
-        background: '#FDC04F',
+        background: 'var(--ah-slide-bg)',
         minHeight: '100vh',
         paddingBottom: 50,
       }}
@@ -31,7 +31,7 @@ export function IntroLetter({ report }: { report: Report }) {
           style={{
             fontSize: 11,
             letterSpacing: 4,
-            color: '#8C001C',
+            color: 'var(--ah-accent)',
             marginBottom: 32,
           }}
         >
@@ -43,13 +43,13 @@ export function IntroLetter({ report }: { report: Report }) {
           data-content
           className="pl-5 md:pl-10"
           style={{
-            borderLeft: '3px solid #8C001C',
+            borderLeft: '3px solid var(--ah-accent)',
           }}
         >
           <div
-            className="font-normal prose max-w-none [&_p]:mb-5 [&_p]:text-[16px] [&_p]:text-[#21261A] [&_p]:leading-[28px] [&_strong]:text-[#21261A] [&_strong]:font-medium"
+            className="font-normal prose max-w-none [&_p]:mb-5 [&_p]:text-[16px] [&_p]:text-[color:var(--ah-text)] [&_p]:leading-[28px] [&_strong]:text-[color:var(--ah-text)] [&_strong]:font-medium"
             style={{
-              color: '#21261A',
+              color: 'var(--ah-text)',
               fontSize: 16,
               lineHeight: '28px',
             }}
@@ -68,20 +68,20 @@ export function IntroLetter({ report }: { report: Report }) {
               style={{
                 marginTop: 48,
                 paddingTop: 32,
-                borderTop: '1px solid rgba(33,38,26,0.12)',
+                borderTop: '1px solid var(--ah-rule)',
               }}
             >
               {report.letterAuthors.map((author, i) => (
                 <div key={i}>
-                  <p className="font-medium" style={{ fontSize: 14, color: '#21261A' }}>
+                  <p className="font-medium" style={{ fontSize: 14, color: 'var(--ah-text)' }}>
                     {author.linkedInUrl ? (
-                      <a href={author.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }} className="hover:underline">
+                      <a href={author.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }} className="hover:underline">
                         {author.name}
                       </a>
                     ) : author.name}
                   </p>
                   {author.title && (
-                    <p className="font-normal" style={{ fontSize: 12, color: '#4A4E40' }}>
+                    <p className="font-normal" style={{ fontSize: 12, color: 'var(--ah-text-muted)' }}>
                       {author.title}
                     </p>
                   )}
