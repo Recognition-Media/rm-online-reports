@@ -177,7 +177,8 @@ export function IadasSection({ report }: { report: Report }) {
             <img
               src={`${basePath}/iadas-logo.png`}
               alt="IADAS"
-              style={{ width: 48, height: 'auto', opacity: 0.9, flexShrink: 0 }}
+              // The IADAS logo file is white; on Anthem yellow it's shown dark.
+              style={{ width: 48, height: 'auto', opacity: 0.85, flexShrink: 0, filter: 'brightness(0)' }}
             />
             <div>
               <h4 style={{ fontSize: 13, fontWeight: 500, color: '#21261A', margin: 0 }}>

@@ -41,3 +41,10 @@ body.anthem-horizontal-template .anthem-footer-link:hover { color: var(--ah-yell
 body.anthem-horizontal-template .anthem-footer-tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 9vw, 140px); line-height: 1; color: var(--ah-yellow); }
 body.anthem-horizontal-template .anthem-footer-bar { background: #161a11; color: rgba(227, 221, 202, 0.8); }
 
+
+/* Headers in red Decoy (brief: Winners Announcement — red header text). The copied components set their
+   heading colors inline, so these two rules win with !important, scoped to this layout only. */
+body.anthem-horizontal-template h1,
+body.anthem-horizontal-template h2 { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--ah-red) !important; letter-spacing: -0.01em !important; }
+/* The footer's campaign line stays yellow on deep green. */
+body.anthem-horizontal-template .anthem-footer-tagline { color: var(--ah-yellow) !important; }
