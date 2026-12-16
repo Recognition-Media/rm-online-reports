@@ -65,50 +65,6 @@ function CountUpNumber({
 }
 
 /* ------------------------------------------------------------------ */
-/*  Cause strip (replaces the Webby 1996 → 2026 year strip)           */
-/* ------------------------------------------------------------------ */
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
-
-// Anthem's seven causes, in the brief's order. Each icon is a stencil (CSS mask) so it can be recolored.
-const CAUSES: { file: string; name: string }[] = [
-  { file: 'diversity', name: 'Belonging & Inclusion' },
-  { file: 'education', name: 'Education, Art & Culture' },
-  { file: 'health', name: 'Health' },
-  { file: 'humanrights', name: 'Human & Civil Rights' },
-  { file: 'humanitarian', name: 'Humanitarian Action & Services' },
-  { file: 'sustainability', name: 'Sustainability, Environment & Climate' },
-  { file: 'technology', name: 'Technology' },
-]
-
-/** One cause icon: muted until the scroll reaches its turn, then it lights up in Anthem red. */
-function CauseIcon({ cause, index, progress }: { cause: (typeof CAUSES)[number]; index: number; progress: MotionValue<number> }) {
-  // The seven icons light up one after another across the same stretch of scroll as the numbers count up.
-  const start = 0.05 + (index / CAUSES.length) * 0.4
-  const lit = useTransform(progress, [start, start + 0.05], [0, 1])
-  const color = useTransform(lit, [0, 1], ['rgba(33,38,26,0.22)', '#8C001C'])
-  const scale = useTransform(lit, [0, 1], [0.88, 1])
-  const labelOpacity = useTransform(lit, [0, 1], [0.45, 1])
-  const mask = `url(${basePath}/anthem-horizontal/causes/${cause.file}.svg) center / contain no-repeat`
-  return (
-    <motion.li className="anthem-cause" style={{ scale }}>
-      <motion.span className="anthem-cause-icon" aria-hidden style={{ backgroundColor: color, WebkitMask: mask, mask }} />
-      <motion.span className="anthem-cause-name" style={{ opacity: labelOpacity }}>{cause.name}</motion.span>
-    </motion.li>
-  )
-}
-
-function CauseStrip({ progress }: { progress: MotionValue<number> }) {
-  return (
-    <ul className="anthem-causes" aria-label="Anthem Awards causes">
-      {CAUSES.map((c, i) => (
-        <CauseIcon key={c.file} cause={c} index={i} progress={progress} />
-      ))}
-    </ul>
-  )
-}
-
-/* ------------------------------------------------------------------ */
 /*  Stat block                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -206,8 +162,6 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
       }}
     >
 
-      {/* 1. Anthem's seven causes light up as the numbers count */}
-      <CauseStrip progress={scrollYProgress} />
       {/* 2. Big typography statement */}
       <motion.div
         data-content

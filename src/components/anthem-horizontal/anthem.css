@@ -41,11 +41,3 @@ body.anthem-horizontal-template .anthem-footer-link:hover { color: var(--ah-yell
 body.anthem-horizontal-template .anthem-footer-tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 9vw, 140px); line-height: 1; color: var(--ah-yellow); }
 body.anthem-horizontal-template .anthem-footer-bar { background: #161a11; color: rgba(227, 221, 202, 0.8); }
 
-/* By the Numbers: Anthem's seven causes light up as the numbers count (replaces Webby's year strip). */
-body.anthem-horizontal-template .anthem-causes { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; max-width: 1000px; width: 100%; margin: 0 auto 32px; padding: 0; list-style: none; }
-body.anthem-horizontal-template .anthem-cause { display: grid; justify-items: center; gap: 10px; text-align: center; }
-body.anthem-horizontal-template .anthem-cause-icon { display: block; width: 100%; max-width: 120px; aspect-ratio: 16 / 9; }
-body.anthem-horizontal-template .anthem-cause-name { font-size: 11px; line-height: 1.3; letter-spacing: 0.02em; color: var(--ah-deep); }
-@media (max-width: 768px) {
-  body.anthem-horizontal-template .anthem-causes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
-}
