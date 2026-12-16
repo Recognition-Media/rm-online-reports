@@ -31,7 +31,7 @@ const FALLBACK_STATS: (HeroStat & {
   {
     label: 'Countries',
     value: '71',
-    color: '#82D8EB',
+    color: '#6e91d6',
     description: 'Represented',
   },
   {
@@ -338,7 +338,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
             marginBottom: 24,
           }}
         >
-          {eyebrow || 'Webby 30: By the Numbers'}
+          {eyebrow || 'Communicator 33: By the Numbers'}
         </p>
         {statement && statement.length > 0 ? (
           <div
@@ -349,7 +349,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
               lineHeight: 1.2,
               letterSpacing: -1,
             }}
-            className="[&_strong]:text-[#80D064] [&_strong]:font-normal [&_em]:text-[#82D8EB] [&_em]:not-italic [&_em]:font-normal"
+            className="[&_strong]:text-[#80D064] [&_strong]:font-normal [&_em]:text-[#6e91d6] [&_em]:not-italic [&_em]:font-normal"
           >
             <PortableText value={statement} />
           </div>
@@ -364,7 +364,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
             }}
           >
             This year, <span style={{ color: '#80D064' }}>13,000+</span> projects
-            were entered from <span style={{ color: '#82D8EB' }}>71 countries</span> and
+            were entered from <span style={{ color: '#6e91d6' }}>71 countries</span> and
             all <span style={{ color: '#8B70D1' }}>50 US states</span>, making this the
             most globally represented season in our 30-year history. Only{' '}
             <span style={{ color: '#FFB763' }}>11%</span> were selected as Nominees.

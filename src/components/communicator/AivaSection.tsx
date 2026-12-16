@@ -8,15 +8,12 @@ import type { Report, HeroStat } from '@/sanity/types'
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 
 const FALLBACK_DESCRIPTION =
-  'An invitation-only body of 3,300+ innovators and visionaries across 77 countries, with the mission to drive the creative, technical, and professional growth of the Internet and evolving forms of digital media.'
+  'The AIVA Jury: industry leaders and experts across media, marketing, design and communications who evaluate the Communicator Awards.'
 
-const FALLBACK_STATS: (HeroStat & { color: string; description?: string })[] = [
-  { label: 'IADAS Members', value: '3,300+', color: '#8B70D1' },
-  { label: 'Countries', value: '77', color: '#82D8EB' },
-  { label: 'Year Founded', value: '1998', color: '#FFB763' },
-]
+// No default numbers: add the academy's stats in the Studio if wanted.
+const FALLBACK_STATS: (HeroStat & { color: string; description?: string })[] = []
 
-const STAT_COLORS = ['#8B70D1', '#82D8EB', '#FFB763']
+const STAT_COLORS = ['#8B70D1', '#6e91d6', '#FFB763']
 
 function AnimatedNumber({ value, color, inView }: { value: string; color: string; inView: boolean }) {
   const [display, setDisplay] = useState('0')
@@ -93,7 +90,7 @@ export function AivaSection({ report }: { report: Report }) {
             marginBottom: 24,
           }}
         >
-          How the Webby Awards Are Judged
+          How the Communicator Awards Are Judged
         </p>
 
         {/* Heading */}
@@ -156,9 +153,9 @@ export function AivaSection({ report }: { report: Report }) {
 
         {/* Credential cards */}
         <div className="flex flex-col gap-4 md:flex-row md:gap-6" style={{ marginTop: 26 }}>
-          {/* IADAS card */}
+          {/* AIVA card */}
           <a
-            href={report.iadasCardUrl || 'https://www.iadas.net'}
+            href={report.iadasCardUrl || 'https://www.aiva.org'}
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -174,48 +171,16 @@ export function AivaSection({ report }: { report: Report }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`${basePath}/iadas-logo.png`}
-              alt="IADAS"
+              src={`${basePath}/communicator/aiva-logo-white.svg`}
+              alt="AIVA"
               style={{ width: 48, height: 'auto', opacity: 0.9, flexShrink: 0 }}
             />
             <div>
               <h4 style={{ fontSize: 13, fontWeight: 500, color: '#FFFFFF', margin: 0 }}>
-                {report.iadasCardTitle || 'International Academy of Digital Arts & Sciences'}
+                {report.iadasCardTitle || 'Academy of Interactive & Visual Arts'}
               </h4>
               <p style={{ fontSize: 12, color: '#999', lineHeight: 1.6, margin: '4px 0 0' }}>
-                {report.iadasCardDescription || 'The judging body responsible for selecting all Webby Award Winners and Nominees.'}
-              </p>
-            </div>
-          </a>
-
-          {/* Auditor card */}
-          <a
-            href={report.auditorCardUrl || 'https://www.kpmg.com'}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              flex: 1,
-              border: '1px solid rgba(255,255,255,0.12)',
-              padding: '28px 32px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 24,
-              textDecoration: 'none',
-              color: 'inherit',
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${basePath}/kpmg-logo.svg`}
-              alt="Auditor"
-              style={{ width: 72, height: 'auto', opacity: 0.9, flexShrink: 0 }}
-            />
-            <div>
-              <h4 style={{ fontSize: 13, fontWeight: 500, color: '#FFFFFF', margin: 0 }}>
-                {report.auditorCardTitle || 'Official Tabulation Consultant'}
-              </h4>
-              <p style={{ fontSize: 12, color: '#999', lineHeight: 1.6, margin: '4px 0 0' }}>
-                {report.auditorCardDescription || 'KPMG ensures the accuracy and integrity of the Webby Awards voting process.'}
+                {report.iadasCardDescription || 'The Academy of Interactive & Visual Arts (AIVA) evaluates all Communicator Awards entries.'}
               </p>
             </div>
           </a>

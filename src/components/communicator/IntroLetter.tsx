@@ -58,11 +58,7 @@ export function IntroLetter({ report }: { report: Report }) {
               <div className="report-links [&_p]:mb-5">
                 <PortableText value={report.letterBody} />
               </div>
-            ) : (
-              <>
-                <p>Welcome to the 30th Annual Webby Awards Report.</p>
-              </>
-            )}
+            ) : null}
           </div>
 
           {/* Authors */}

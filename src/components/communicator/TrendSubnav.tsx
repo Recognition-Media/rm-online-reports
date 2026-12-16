@@ -10,9 +10,9 @@ const SLIDE_COLORS: Record<number, string> = {
   0: '#8B70D1',  // Welcome Letter — purple
   1: '#80D064',  // By the Numbers — green
   2: '#8B70D1',  // How We Judge — purple
-  3: '#82D8EB',  // Quick Summary — blue
+  3: '#6e91d6',  // Quick Summary — blue
   4: '#8B70D1',  // Trend 1 — purple
-  5: '#82D8EB',  // Trend 2 — blue
+  5: '#6e91d6',  // Trend 2 — blue
   6: '#FF7F63',  // Trend 3 — red/coral
   7: '#80D064',  // Trend 4 — green
   8: '#FFB763',  // Trend 5 — orange

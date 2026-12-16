@@ -23,22 +23,13 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
           <div className="absolute inset-0 bg-black" />
         )}
 
-        {/* Webby spiral overlay */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden>
-          <img
-            src="/webby-spiral.png"
-            alt=""
-            className="absolute object-contain opacity-10"
-            style={{ top: '50%', left: '50%', width: '200%', height: '200%', transform: 'translate(-50%, -50%) rotate(-45deg)' }}
-          />
-        </div>
       </div>
 
       {/* Right panel — 1/3 width, three stacked rows */}
       <div className="w-full md:w-1/3 flex flex-col h-full">
         {/* Top row — logo on black (20%) */}
         <div className="h-[20%] bg-black flex items-center justify-center px-8">
-          {report.headerImage && (
+          {report.headerImage ? (
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -53,18 +44,21 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
                 priority
               />
             </motion.div>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/communicator/communicator-logo-white.svg" alt="The Communicator Awards" className="w-auto max-h-[44px]" />
           )}
         </div>
 
         {/* Middle row — CTA on light blue (55%) */}
-        <div className="h-[55%] bg-[#82D8EB] flex flex-col items-center justify-center px-8 text-center text-black">
+        <div className="h-[55%] bg-[#6e91d6] flex flex-col items-center justify-center px-8 text-center text-black">
           <motion.h1
             className="text-[28px] font-medium leading-tight"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            {(report.heroHeadline || 'Webby 30:\nIn Review').split('\n').map((line, i, arr) => (
+            {(report.heroHeadline || 'Human or Tech:\nThe Biggest Creative Decision of 2027').split('\n').map((line, i, arr) => (
               <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
             ))}
           </motion.h1>
@@ -84,7 +78,7 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            {report.heroSubtitle || 'A deeper look into the 30th Annual Webby Awards'}
+            {report.heroSubtitle || 'Experts uncover when they make the call to use or lose AI and generative tools in their creative work.'}
           </motion.p>
 
           <motion.button
@@ -99,15 +93,8 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
           </motion.button>
         </div>
 
-        {/* Bottom row — trophy photo (25%) */}
-        <div className="h-[25%] bg-black relative overflow-hidden">
-          <Image
-            src="/webby-trophy.png"
-            alt="Webby Award Trophy"
-            fill
-            className="object-cover object-center rotate-45 scale-150"
-          />
-        </div>
+        {/* Bottom row — brand block (25%) */}
+        <div className="h-[25%] bg-[#121212]" />
       </div>
     </section>
   )

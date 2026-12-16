@@ -28,3 +28,13 @@ test('Webby horizontal layout files are unchanged from main', () => {
   const out = execFileSync('git', ['diff', '--name-only', 'origin/main', '--', ...paths], { cwd: join(here, '../../..') }).toString().trim()
   assert.equal(out, '')
 })
+
+test('no Webby names, assets or links outside comments', () => {
+  const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/([^:])\/\/[^\n'"`]*$/gm, '$1')
+  for (const f of files()) {
+    const code = stripComments(readFileSync(join(here, f), 'utf8'))
+    // report.iadas* are Sanity field names shared with Webby docs (the AIVA card reads them).
+    const hit = code.replace(/report\.iadas\w*/g, '').match(/webby|kpmg|iadas|aktiv/i)
+    assert.equal(hit, null, `${f} still mentions "${hit?.[0]}" near: ${hit ? code.slice(Math.max(0, hit.index - 60), hit.index + 60) : ''}`)
+  }
+})

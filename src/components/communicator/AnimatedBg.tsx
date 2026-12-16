@@ -1,6 +1,6 @@
 'use client'
 
-const COLORS = ['#8B70D1', '#FF7F63', '#FFDE67', '#FF67CB', '#82D8EB']
+const COLORS = ['#8B70D1', '#FF7F63', '#FFDE67', '#FF67CB', '#6e91d6']
 
 const SHAPES = [
   { viewBox: '0 0 80 250', width: 400, height: 750, blur: 60, animation: 'blobDrift1 20s', path: 'M40 0 L75 35 L40 70 L75 105 L40 140 L75 175 L40 210 L40 250 L5 215 L40 180 L5 145 L40 110 L5 75 L40 40 Z' },

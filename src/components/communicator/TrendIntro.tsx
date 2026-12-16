@@ -6,7 +6,7 @@ import { motion, useInView, useMotionValue, useTransform, animate } from 'framer
 import type { PortableTextBlock } from '@portabletext/types'
 import type { DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
-const INTRO_COLORS = ['#82D8EB', '#8B70D1', '#FF7F63'] // blue, purple, coral/red
+const INTRO_COLORS = ['#6e91d6', '#8B70D1', '#FF7F63'] // blue, purple, coral/red
 
 function AnimatedNumber({ value, color }: { value: number; color: string }) {
   const ref = useRef(null)
@@ -70,7 +70,7 @@ export function TrendIntro({
               fontSize: 11,
               letterSpacing: 4,
               textTransform: 'uppercase',
-              color: '#82D8EB',
+              color: '#6e91d6',
               fontWeight: 500,
             }}>
               {eyebrow}

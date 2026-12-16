@@ -490,3 +490,33 @@ body.report-shared-influence-creator-partnerships-nonprofit {
   background: color-mix(in srgb, var(--gate-text, #ffffff) 35%, transparent);
   border-radius: 3px;
 }
+
+/* =========================================================================
+   Communicator (own copy of the horizontal layout)
+   Applied when body has class `communicator-template` (set by
+   communicator/ReportView). Brand from communicatorawards.com's
+   Communicator-2023 theme: Poppins + Avenir, near-black / off-white / blue.
+   Nothing outside this block affects other reports.
+   ========================================================================= */
+
+@font-face { font-family: 'Poppins'; src: url('/communicator/fonts/Poppins-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/communicator/fonts/Poppins-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Poppins'; src: url('/communicator/fonts/Poppins-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Avenir'; src: url('/communicator/fonts/Avenir-Book-01.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Avenir'; src: url('/communicator/fonts/Avenir-Medium-09.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Avenir'; src: url('/communicator/fonts/Avenir-Black-03.woff2') format('woff2'); font-weight: 900; font-style: normal; font-display: swap; }
+
+:root {
+  --communicator-black: #121212;
+  --communicator-white: #fefefe;
+  --communicator-blue: #6e91d6;
+}
+
+body.communicator-template {
+  background: var(--communicator-black);
+  font-family: 'Poppins', -apple-system, sans-serif;
+  --font-sans: 'Poppins', -apple-system, sans-serif;
+  --font-display: 'Avenir', 'Poppins', -apple-system, sans-serif;
+  --color-primary-blue: var(--communicator-blue);
+  --color-blue-gradient: var(--communicator-blue);
+}
