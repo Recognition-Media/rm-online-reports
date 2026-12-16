@@ -1,0 +1,1292 @@
+'use client'
+
+import { useRef, useState, useEffect, useCallback } from 'react'
+import Image from 'next/image'
+import { PortableText } from '@portabletext/react'
+import { motion } from 'framer-motion'
+import type { TrendSection as TrendSectionType, DataStat, TrendVideo } from '@/sanity/types'
+import { AnimatedBg } from './AnimatedBg'
+import { urlFor } from '@/sanity/image'
+
+// Use Next.js basePath from config — works at build time for static export
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
+// Runtime basePath hook for client-side rendering
+function useBasePath() {
+  const [bp, setBp] = useState(basePath)
+  useEffect(() => {
+    // Detect from current page URL if the env var was empty at build time
+    if (!bp && typeof window !== 'undefined') {
+      const match = window.location.pathname.match(/^(\/preview\/[^/]+)/)
+      if (match) setBp(match[1])
+    }
+  }, [bp])
+  return bp
+}
+
+
+export const TREND_COLORS = [
+  '#8C001C', // purple
+  '#066DBA', // cyan
+  '#D17DD0', // coral
+  '#00B469', // green
+  '#21261A', // orange
+  '#D17DD0', // pink
+  '#8C001C', // yellow
+]
+
+
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() => {
+    if (typeof window !== 'undefined') return window.matchMedia('(max-width: 768px)').matches
+    return false
+  })
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)')
+    setIsMobile(mq.matches)
+    // If mobile, immediately clear any scroll locks that may have been set
+    if (mq.matches) {
+      document.body.style.overflow = ''
+      document.documentElement.classList.remove('snap-active')
+    }
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+  return isMobile
+}
+
+export function TrendSection({ section, index, forceMobile }: { section: TrendSectionType; index: number; forceMobile?: boolean }) {
+  const _isMobile = useIsMobile()
+  const isMobile = forceMobile || _isMobile
+  const resolvedBasePath = useBasePath()
+  const trendColor = TREND_COLORS[index % TREND_COLORS.length]
+
+  // Quotes — from CMS, respecting toggle
+  const allQuotes = (section.showQuotes !== false && section.expertQuotes) ? section.expertQuotes : []
+  const quotes = allQuotes.slice(0, 3)
+
+  // Data module — from CMS, respecting toggle
+  const dataStats = section.showData !== false && section.dataStats && section.dataStats.length > 0
+    ? section.dataStats
+    : undefined
+  const dataHeadline = section.dataHeadline || section.dataContext
+  const dataSubheadline = section.dataSubheadline
+  const hasData = !!dataStats && dataStats.length > 0
+
+  // Video — from CMS trendVideo (primary) or legacy videoType/videoUrl fields
+  const videoConfig = section.showVideo && section.videoUrl
+    ? {
+        type: (section.videoType || 'youtube') as 'local' | 'youtube',
+        src: section.videoType === 'local' ? `${resolvedBasePath}${section.videoUrl}` : section.videoUrl,
+      }
+    : undefined
+  const hasVideo = section.showVideo !== false && (!!section.trendVideo || !!videoConfig)
+
+  // Build ordered module list based on CMS moduleOrder
+  const defaultOrder = ['data', 'quotes', 'video']
+  const rawOrder = section.moduleOrder && section.moduleOrder.length > 0
+    ? section.moduleOrder.map((m) => typeof m === 'string' ? m : m.module).filter(Boolean)
+    : []
+  const moduleOrder = rawOrder.length > 0 ? rawOrder : defaultOrder
+
+  // Build phase list: always starts with 'title', then ordered modules
+  type PhaseType = 'title' | 'data' | 'quote' | 'video'
+  const phaseList: PhaseType[] = ['title']
+  for (const mod of moduleOrder) {
+    if (mod === 'data' && hasData) phaseList.push('data')
+    if (mod === 'quotes') {
+      for (let q = 0; q < quotes.length; q++) phaseList.push('quote')
+    }
+    if (mod === 'video' && hasVideo) phaseList.push('video')
+  }
+
+  const totalPhases = phaseList.length
+  const dataPhase = phaseList.indexOf('data')
+  const quoteStartPhase = phaseList.indexOf('quote')
+  const [phase, setPhase] = useState(0)
+  const [isActive, setIsActive] = useState(false)
+  const [completed, setCompleted] = useState(false)
+  const [videoClosed, setVideoClosed] = useState(false)
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const lockRef = useRef(false)
+  const enterCooldownRef = useRef(false)
+
+  // Track when this section is the active slide (desktop only)
+  // Use both IntersectionObserver AND container data-active-trend for reliability
+  useEffect(() => {
+    if (isMobile) return
+    const el = sectionRef.current
+    if (!el) return
+
+    function checkActive() {
+      const container = document.getElementById('trends')
+      if (!container) return
+      // The trend's slide index = index + 4 (letter=0, numbers=1, judge=2, summary=3, then trends)
+      const activeSlideIndex = parseInt(container.getAttribute('data-active-trend') || '0', 10)
+      const mySlideIndex = index + 4
+      const shouldBeActive = activeSlideIndex === mySlideIndex
+      setIsActive(shouldBeActive)
+      if (shouldBeActive) {
+        enterCooldownRef.current = true
+        setTimeout(() => { enterCooldownRef.current = false }, 800)
+        setVideoClosed(false)
+      }
+    }
+
+    // Check immediately and on attribute changes
+    checkActive()
+    const observer = new MutationObserver(checkActive)
+    const container = document.getElementById('trends')
+    if (container) observer.observe(container, { attributes: true, attributeFilter: ['data-active-trend'] })
+
+    return () => observer.disconnect()
+  }, [])
+
+  const advancePhase = useCallback(() => {
+    if (lockRef.current) return
+    if (phase < totalPhases - 1) {
+      lockRef.current = true
+      const nextPhase = phase + 1
+      // Skip video if it was closed — go straight to next trend
+      if (hasVideo && nextPhase === totalPhases - 1 && videoClosed) {
+        setCompleted(true)
+        setTimeout(() => { lockRef.current = false }, 600)
+        window.dispatchEvent(new CustomEvent('trend-next-or-exit'))
+        return
+      }
+      setPhase(nextPhase)
+      if (nextPhase === totalPhases - 1) {
+        setCompleted(true)
+      }
+      setTimeout(() => { lockRef.current = false }, 600)
+    } else if (phase === totalPhases - 1) {
+      // Already on last phase — go to next trend or exit
+      window.dispatchEvent(new CustomEvent('trend-next-or-exit'))
+    }
+  }, [phase, totalPhases, hasVideo, videoClosed])
+
+  const retreatPhase = useCallback(() => {
+    if (lockRef.current) return
+    if (phase > 0) {
+      lockRef.current = true
+      setPhase((p) => p - 1)
+      setTimeout(() => { lockRef.current = false }, 600)
+      return true
+    }
+    // At phase 0 — go to previous trend
+    if (index > 0) {
+      window.dispatchEvent(new Event('trend-prev'))
+    }
+    return false
+  }, [phase, index])
+
+  // Lock scrolling while inside an incomplete trend (desktop only)
+  useEffect(() => {
+    if (!isActive || isMobile) return
+    document.documentElement.classList.remove('snap-active')
+    return () => {}
+  }, [isActive, phase, isMobile])
+
+  // Expose advance/retreat for click-to-navigate (via custom events, desktop only)
+  const mySlideIndex = index + 4
+  useEffect(() => {
+    if (!isActive || isMobile) return
+    function handleAdvance(e: Event) {
+      const detail = (e as CustomEvent).detail
+      if (detail?.slideIndex !== undefined && detail.slideIndex !== mySlideIndex) return
+      advancePhase()
+    }
+    function handleRetreat() { retreatPhase() }
+    window.addEventListener('trend-advance', handleAdvance)
+    window.addEventListener('trend-retreat', handleRetreat)
+    return () => {
+      window.removeEventListener('trend-advance', handleAdvance)
+      window.removeEventListener('trend-retreat', handleRetreat)
+    }
+  }, [isActive, advancePhase, retreatPhase])
+
+  // Touch swipe support (desktop horizontal carousel only — mobile uses vertical scroll)
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+  useEffect(() => {
+    if (!isActive || isMobile) return
+    const el = sectionRef.current
+    if (!el) return
+
+    function handleTouchStart(e: TouchEvent) {
+      touchStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }
+    }
+
+    function handleTouchEnd(e: TouchEvent) {
+      if (!touchStartRef.current) return
+      const dx = e.changedTouches[0].clientX - touchStartRef.current.x
+      const dy = e.changedTouches[0].clientY - touchStartRef.current.y
+      touchStartRef.current = null
+
+      // Only handle horizontal swipes (dx > dy)
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return
+
+      if (dx < 0) {
+        // Swipe left = advance
+        advancePhase()
+      } else {
+        // Swipe right = retreat
+        retreatPhase()
+      }
+    }
+
+    el.addEventListener('touchstart', handleTouchStart, { passive: true })
+    el.addEventListener('touchend', handleTouchEnd, { passive: true })
+    return () => {
+      el.removeEventListener('touchstart', handleTouchStart)
+      el.removeEventListener('touchend', handleTouchEnd)
+    }
+  }, [isActive, advancePhase, retreatPhase])
+
+  // Reset to phase 0 when navigating via subnav (desktop only)
+  useEffect(() => {
+    if (isMobile) return
+    function handleReset(e: Event) {
+      const detail = (e as CustomEvent).detail
+      // Reset this trend if specifically targeted, or if reset-all
+      if (detail?.index === index || detail?.all) {
+        setPhase(0)
+        setCompleted(false)
+        setVideoClosed(false)
+      }
+    }
+    window.addEventListener('trend-reset-phase', handleReset)
+    return () => window.removeEventListener('trend-reset-phase', handleReset)
+  }, [index])
+
+  // ── Mobile: vertical stacked layout ──
+  if (isMobile) {
+    return (
+      <div
+        ref={sectionRef}
+        id={`mobile-trend-${index}`}
+        data-mobile-trend={index}
+        data-nav-id={`mobile-trend-${index}`}
+        style={{
+          padding: '60px 20px',
+          position: 'relative',
+          overflow: 'hidden',
+          borderTop: index > 0 ? '1px solid rgba(33,38,26,0.08)' : 'none',
+        }}
+      >
+        <AnimatedBg variant={index} />
+
+        <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative' }}>
+          {/* Title + Body + Projects */}
+          <PhaseTitle
+            title={section.trendTitle}
+            body={section.trendBody}
+            featuredProjects={section.showFeaturedProjects !== false ? section.featuredProjects : undefined}
+            index={index}
+            color={trendColor}
+            isMobile={true}
+          />
+
+          {/* Modules — rendered in CMS-defined order */}
+          {moduleOrder.map((mod) => {
+            if (mod === 'data' && hasData) return (
+              <div key="data" style={{ marginTop: 48 }}>
+                <PhaseData
+                  stats={dataStats!}
+                  eyebrow={section.dataEyebrow}
+                  headline={dataHeadline}
+                  subheadline={dataSubheadline}
+                  color={trendColor}
+                  isActive={true}
+                  isMobile={true}
+                />
+              </div>
+            )
+            if (mod === 'quotes' && quotes.length > 0) return (
+              <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
+                {quotes.map((quote, i) => (
+                  <div key={i}>
+                    <div style={{ fontSize: 48, lineHeight: 0.8, color: `${trendColor}25`, fontWeight: 700, marginBottom: -10, userSelect: 'none' }}>
+                      &ldquo;
+                    </div>
+                    <div data-content style={{ fontSize: 16, lineHeight: 1.6, color: '#21261A', marginBottom: 12 }}>
+                      <div className="report-links [&_p]:inline">
+                        <PortableText value={quote.quoteText} />
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      {(quote.headshot || quote.headshotUrl) ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={quote.headshot ? urlFor(quote.headshot).width(100).height(100).fit('crop').url() : `${resolvedBasePath}${quote.headshotUrl}`}
+                          alt={quote.name}
+                          style={{
+                            width: 36, height: 36, borderRadius: '50%',
+                            objectFit: 'cover', objectPosition: 'center 20%',
+                            flexShrink: 0, border: `2px solid ${trendColor}`,
+                          }}
+                        />
+                      ) : (
+                        <div style={{ width: 24, height: 2, background: trendColor, borderRadius: 2 }} />
+                      )}
+                      <div>
+                        <p style={{ fontSize: 14, fontWeight: 500, color: '#21261A' }}>
+                          {quote.linkedInUrl ? (
+                            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }}>{quote.name}</a>
+                          ) : quote.name}
+                        </p>
+                        {quote.title && <p style={{ fontSize: 11, color: '#4A4E40', marginTop: 2 }}>{quote.title}</p>}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )
+            if (mod === 'video' && hasVideo && (section.trendVideo || videoConfig)) return (
+            <div style={{ marginTop: 48, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+              <div style={{ width: '100%', maxWidth: 400, position: 'relative' }}>
+                {(() => {
+                  // CMS trendVideo (primary)
+                  if (section.trendVideo) {
+                    const tv = section.trendVideo
+                    const isYT = tv.sourceType === 'youtube'
+                    const ytId = isYT && tv.youtubeUrl
+                      ? tv.youtubeUrl.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?#]+)/)?.[1]
+                      : null
+                    const cssAR = tv.aspectRatio.replace(':', ' / ')
+                    return isYT && ytId ? (
+                      <iframe
+                        src={`https://www.youtube.com/embed/${ytId}?rel=0`}
+                        allow="autoplay; encrypted-media"
+                        allowFullScreen
+                        style={{ width: '100%', aspectRatio: cssAR, borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                      />
+                    ) : (
+                      <video
+                        src={`${tv.videoFile?.url}#t=0.1`}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        style={{ width: '100%', aspectRatio: cssAR, borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                      />
+                    )
+                  }
+                  // Legacy videoConfig fallback
+                  if (videoConfig) {
+                    return videoConfig.type === 'youtube' ? (() => {
+                      const youtubeId = videoConfig.src.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?#]+)/)?.[1]
+                      return youtubeId ? (
+                        <iframe
+                          src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
+                          allow="autoplay; encrypted-media"
+                          allowFullScreen
+                          style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                        />
+                      ) : null
+                    })() : (
+                      <video
+                        src={`${videoConfig.src}#t=0.1`}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        style={{ width: '100%', borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                      />
+                    )
+                  }
+                  return null
+                })()}
+              </div>
+              {/* Caption on mobile */}
+              {section.trendVideo && (
+                <div style={{ width: '100%', maxWidth: 400, marginTop: 12, paddingTop: 10, borderTop: `2px solid ${trendColor}` }}>
+                  <p style={{ fontSize: 14, fontWeight: 500, color: '#21261A', margin: 0 }}>{section.trendVideo.name}</p>
+                  {section.trendVideo.title && <p style={{ fontSize: 12, color: '#4A4E40', margin: '2px 0 0' }}>{section.trendVideo.title}</p>}
+                  {section.trendVideo.description && <p style={{ fontSize: 13, color: '#4A4E40', lineHeight: 1.5, margin: '6px 0 0' }}>{section.trendVideo.description}</p>}
+                </div>
+              )}
+            </div>
+            )
+            return null
+          })}
+        </div>
+      </div>
+    )
+  }
+
+  // ── Desktop: horizontal carousel with phases ──
+  return (
+    <div
+      data-trend-active={isActive ? 'true' : undefined}
+      data-trend-completed={completed ? 'true' : undefined}
+      data-trend-total-phases={totalPhases}
+      data-trend-index={index}
+      data-trend-phase={phase}
+      ref={sectionRef}
+      style={{
+        width: '100vw',
+        height: '100vh',
+        flexShrink: 0,
+        display: 'flex',
+        alignItems: 'safe center',
+        padding: '0 60px 50px',
+        position: 'relative',
+        overflowX: 'hidden',
+        overflowY: 'auto',
+      }}
+    >
+      <AnimatedBg variant={index} />
+
+      <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '80vh' }}>
+
+        {/* Page 0: Title + Body — always rendered */}
+        <motion.div
+          animate={{ opacity: phase === 0 ? 1 : 0, x: phase === 0 ? 0 : -200 }}
+          transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+          style={{
+            position: phase === 0 ? 'relative' : 'absolute',
+            top: phase === 0 ? 0 : 12,
+            left: 0, right: 0,
+            bottom: phase === 0 ? undefined : 0,
+            pointerEvents: phase === 0 ? 'auto' : 'none',
+          }}
+        >
+          <PhaseTitle
+            title={section.trendTitle}
+            body={section.trendBody}
+            featuredProjects={section.showFeaturedProjects !== false ? section.featuredProjects : undefined}
+            index={index}
+            color={trendColor}
+          />
+        </motion.div>
+
+        {/* Data module phase */}
+        {hasData && (
+          <motion.div
+            animate={{
+              opacity: phase === dataPhase ? 1 : 0,
+              x: phase < dataPhase ? 200 : phase > dataPhase ? -200 : 0,
+            }}
+            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            style={{
+              position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+              display: 'flex', flexDirection: 'column', justifyContent: 'center',
+              pointerEvents: phase === dataPhase ? 'auto' : 'none',
+            }}
+          >
+            <PhaseData
+              stats={dataStats!}
+              headline={dataHeadline}
+              subheadline={dataSubheadline}
+              color={trendColor}
+              isActive={phase === dataPhase}
+            />
+          </motion.div>
+        )}
+
+        {/* Quote pages — each always rendered, accumulating on screen */}
+        {quotes.map((quote, i) => {
+          const quotePhase = quoteStartPhase + i
+          const isCurrentPage = phase === quotePhase
+          const isVisible = phase >= quotePhase && phase < (hasVideo ? totalPhases - 1 : totalPhases)
+          const isVideoPhase = hasVideo && phase === totalPhases - 1
+          const visibleCount = Math.max(0, Math.min(phase - quoteStartPhase + 1, quotes.length))
+          const position = visibleCount - (i + 1)
+
+          return (
+            <div
+              key={`quote-wrapper-${i}`}
+              style={{
+                position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
+                pointerEvents: isCurrentPage ? 'auto' : 'none',
+              }}
+            >
+              <PhaseQuote
+                quote={quote}
+                position={position}
+                visibleCount={visibleCount}
+                isNew={phase === quotePhase}
+                visible={isVisible || isVideoPhase}
+                videoActive={isVideoPhase}
+                color={trendColor}
+              />
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Video page — always rendered if trend has video */}
+      {hasVideo && section.trendVideo && (
+        <motion.div
+          animate={{
+            opacity: phase === totalPhases - 1 ? 1 : 0,
+          }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+          style={{
+            position: 'absolute', inset: 0,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            pointerEvents: phase === totalPhases - 1 ? 'auto' : 'none',
+            zIndex: 20,
+          }}
+        >
+          <PhaseVideo
+            trendVideo={section.trendVideo!}
+            trendColor={trendColor}
+            onClose={() => { setVideoClosed(true); setPhase(totalPhases - 2) }}
+            isActive={isActive && phase === totalPhases - 1}
+          />
+        </motion.div>
+      )}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Phase: Title + Body                                                */
+/* ------------------------------------------------------------------ */
+
+function PhaseTitle({
+  title,
+  body,
+  featuredProjects,
+  index,
+  color,
+  isMobile,
+}: {
+  title: string
+  body?: any[]
+  featuredProjects?: { title: string; url?: string }[]
+  index: number
+  color: string
+  isMobile?: boolean
+}) {
+  // Strip emojis from title
+  const cleanTitle = title.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim()
+  const trendNumber = String(index + 1).padStart(2, '0')
+
+  return (
+    <div style={{ position: 'relative' }}>
+
+
+      {/* Content */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* Eyebrow with trend number */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 40 }}>
+          <span
+            style={{
+              fontSize: 11,
+              letterSpacing: 4,
+              textTransform: 'uppercase',
+              color: color,
+              fontWeight: 500,
+            }}
+          >
+            Trend {trendNumber}
+          </span>
+          <div style={{ width: 60, height: 2, background: color, borderRadius: 2 }} />
+        </div>
+
+        {/* Title — large, editorial */}
+        <h2
+          style={{
+            fontSize: isMobile ? 28 : 48,
+            fontWeight: 400,
+            color: '#21261A',
+            lineHeight: isMobile ? '36px' : '58px',
+            letterSpacing: isMobile ? '-1px' : '-2px',
+            marginBottom: isMobile ? 24 : 32,
+            maxWidth: '100%',
+          }}
+        >
+          {cleanTitle}
+        </h2>
+
+        {/* Divider line */}
+        <div
+          style={{
+            width: 80,
+            height: 1,
+            background: 'rgba(33,38,26,0.14)',
+            marginBottom: 32,
+          }}
+        />
+
+        {/* Body — two column feel with narrower text */}
+        {body && (
+          <div style={{ display: 'flex', gap: isMobile ? 0 : 60 }}>
+            <div
+              data-content
+              style={{
+                fontSize: isMobile ? 15 : 16,
+                lineHeight: '28px',
+                color: '#21261A',
+                maxWidth: '100%',
+                flex: isMobile ? '1 1 auto' : '0 0 auto',
+                minWidth: 0,
+              }}
+            >
+              <div className="report-links [&_p]:mb-4">
+                <PortableText value={body} />
+              </div>
+
+              {/* Featured projects */}
+              {featuredProjects && featuredProjects.length > 0 && (
+                <div style={{ marginTop: 20, paddingTop: 20, borderTop: '1px solid rgba(33,38,26,0.08)' }}>
+                  <p style={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: color, fontWeight: 500, marginBottom: isMobile ? 12 : 8 }}>
+                    Standout Projects
+                  </p>
+                  {isMobile ? (
+                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      {featuredProjects.map((project, i) => (
+                        <li key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                          <div style={{ width: 4, height: 4, borderRadius: '50%', background: color, flexShrink: 0 }} />
+                          {project.url ? (
+                            <a
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="report-link"
+                              style={{ color: '#21261A', fontWeight: 500, fontSize: 14, lineHeight: 1.4 }}
+                            >
+                              {project.title}
+                            </a>
+                          ) : (
+                            <span style={{ color: '#21261A', fontSize: 14 }}>{project.title}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p style={{ fontSize: 14, color: '#4A4E40', lineHeight: 1.6 }}>
+                      {featuredProjects.map((project, i) => (
+                        <span key={i}>
+                          {i > 0 && '  ·  '}
+                          {project.url ? (
+                            <a
+                              href={project.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="report-link"
+                              style={{ color: '#21261A', fontWeight: 500 }}
+                            >
+                              {project.title}
+                            </a>
+                          ) : (
+                            <span style={{ color: '#21261A' }}>{project.title}</span>
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Phase: Quote                                                       */
+/* ------------------------------------------------------------------ */
+
+// Positions for quotes as they accumulate
+// Counter-clockwise: newest enters right-center, older ones rotate left and up
+function getQuoteLayout(position: number, visibleCount: number) {
+  if (visibleCount === 1) {
+    return { top: '50%', left: 'calc(50% - 103px)', xOffset: '-50%', yOffset: '-50%', scale: 1, opacity: 1, maxWidth: 'min(87vw, 1195px)' }
+  }
+  if (visibleCount === 2) {
+    if (position === 0) {
+      return { top: '45%', left: 'calc(50% - 103px)', xOffset: '-50%', yOffset: '-50%', scale: 1, opacity: 1, maxWidth: 'min(87vw, 1195px)' }
+    }
+    return { top: '20%', left: '0%', xOffset: '0%', yOffset: '0%', scale: 0.8, opacity: 0.35, maxWidth: 'min(35vw, 500px)' }
+  }
+  // 3 quotes
+  if (position === 0) {
+    return { top: '2%', left: 'calc(50% - 103px)', xOffset: '-50%', yOffset: '0%', scale: 1, opacity: 1, maxWidth: 'min(87vw, 1195px)' }
+  }
+  if (position === 1) {
+    return { top: '57%', left: 'calc(35% - 50px)', xOffset: '-50%', yOffset: '-50%', scale: 0.8, opacity: 0.35, maxWidth: 'min(65vw, 900px)' }
+  }
+  return { top: '20%', left: '0%', xOffset: '0%', yOffset: '0%', scale: 0.8, opacity: 0.35, maxWidth: 'min(35vw, 500px)' }
+}
+
+function PhaseQuote({
+  quote,
+  position,
+  visibleCount,
+  isNew,
+  visible = false,
+  videoActive = false,
+  color,
+  isMobile,
+}: {
+  quote: { name: string; title?: string; quoteText: any[]; linkedInUrl?: string; headshot?: any; headshotUrl?: string }
+  position: number
+  visibleCount: number
+  isNew: boolean
+  visible?: boolean
+  videoActive?: boolean
+  color: string
+  isMobile?: boolean
+}) {
+  const layout = getQuoteLayout(position, visibleCount)
+  const isLatest = position === 0
+
+  // When video is active, all quotes dim further and the newest shrinks too
+  const finalOpacity = !visible ? 0 : videoActive ? 0.15 : layout.opacity
+  const finalScale = videoActive && isLatest ? 0.8 : layout.scale
+
+  const isNewest = position === 0
+  // Resolve headshot: prefer Sanity image upload, fall back to URL path
+  const bp = typeof window !== 'undefined' ? (window.location.pathname.match(/^(\/preview\/[^/]+)/)?.[1] || basePath) : basePath
+  const resolvedHeadshot = quote.headshot
+    ? urlFor(quote.headshot).width(250).height(250).fit('crop').url()
+    : quote.headshotUrl
+      ? `${bp}${quote.headshotUrl}`
+      : undefined
+  const hasImage = !!resolvedHeadshot
+
+  // Attribution line (shared)
+  const attributionLine = (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      {hasImage && !isNewest && !isMobile ? (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={resolvedHeadshot}
+          alt={quote.name}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: '50%',
+            objectFit: 'cover',
+            objectPosition: 'center 20%',
+            flexShrink: 0,
+            border: `2px solid ${color}`,
+          }}
+        />
+      ) : hasImage && isMobile ? (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img
+          src={resolvedHeadshot}
+          alt={quote.name}
+          style={{
+            width: 40,
+            height: 40,
+            borderRadius: '50%',
+            objectFit: 'cover',
+            objectPosition: 'center 20%',
+            flexShrink: 0,
+            border: `2px solid ${color}`,
+          }}
+        />
+      ) : (
+        <div style={{ width: 40, height: 2, background: color, borderRadius: 2 }} />
+      )}
+      <div>
+        <p style={{ fontSize: isMobile ? 14 : 16, fontWeight: 500, color: '#21261A' }}>
+          {quote.linkedInUrl ? (
+            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }}>{quote.name}</a>
+          ) : quote.name}
+        </p>
+        {quote.title && (
+          <p style={{ fontSize: isMobile ? 11 : 13, color: '#4A4E40', marginTop: 2 }}>{quote.title}</p>
+        )}
+      </div>
+    </div>
+  )
+
+  // Desktop newest quote with large image: image to the left, everything else to the right
+  const quoteContent = !isMobile && isNewest && hasImage ? (
+    <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+      {/* Large portrait — centered vertically against the whole quote block */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={resolvedHeadshot}
+        alt={quote.name}
+        style={{
+          width: 125,
+          height: 125,
+          borderRadius: '50%',
+          objectFit: 'cover',
+          objectPosition: 'center 20%',
+          flexShrink: 0,
+          border: `3px solid ${color}`,
+        }}
+      />
+
+      {/* Quote mark + text + attribution */}
+      <div style={{ flex: 1 }}>
+        <div style={{ fontSize: 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: -24, userSelect: 'none' }}>
+          &ldquo;
+        </div>
+        <div data-content style={{ fontSize: 19, lineHeight: 1.45, color: '#21261A', fontWeight: 400, marginBottom: 20 }}>
+          <div className="report-links [&_p]:inline">
+            <PortableText value={quote.quoteText} />
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 40, height: 2, background: color, borderRadius: 2 }} />
+          <div>
+            <p style={{ fontSize: 16, fontWeight: 500, color: '#21261A' }}>
+              {quote.linkedInUrl ? (
+                <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }}>{quote.name}</a>
+              ) : quote.name}
+            </p>
+            {quote.title && <p style={{ fontSize: 13, color: '#4A4E40', marginTop: 2 }}>{quote.title}</p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <>
+      {/* Quote mark */}
+      <div style={{ fontSize: isMobile ? 60 : 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: isMobile ? -16 : -24, userSelect: 'none' }}>
+        &ldquo;
+      </div>
+      {/* Quote text */}
+      <div data-content style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: '#21261A', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
+        <div className="report-links [&_p]:inline">
+          <PortableText value={quote.quoteText} />
+        </div>
+      </div>
+      {attributionLine}
+    </>
+  )
+
+  if (isMobile) {
+    // Mobile: only show the current (newest) quote, centered
+    const mobileOpacity = !visible ? 0 : isLatest ? 1 : 0.2
+    return (
+      <motion.div
+        initial={isNew ? { opacity: 0, x: 100 } : false}
+        animate={{ opacity: mobileOpacity, x: 0 }}
+        transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+        style={{
+          position: 'absolute',
+          top: '5%',
+          left: 0,
+          right: 0,
+          padding: '0 4px',
+          transform: isLatest ? 'none' : 'scale(0.85)',
+          transformOrigin: 'top center',
+          pointerEvents: isLatest ? 'auto' : 'none',
+        }}
+      >
+        {quoteContent}
+      </motion.div>
+    )
+  }
+
+  return (
+    <motion.div
+      initial={isNew ? { opacity: 0, x: 300, scale: 1 } : false}
+      animate={{
+        opacity: finalOpacity,
+        scale: finalScale,
+        x: 0,
+        top: layout.top,
+        left: layout.left,
+        maxWidth: layout.maxWidth,
+      }}
+      transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
+      style={{
+        position: 'absolute',
+        transform: `translate(${layout.xOffset}, ${layout.yOffset})`,
+        transformOrigin: 'top left',
+      }}
+    >
+      {quoteContent}
+    </motion.div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Phase: Data Module — Editorial Spread                              */
+/* ------------------------------------------------------------------ */
+
+function PhaseData({
+  stats,
+  eyebrow,
+  headline,
+  subheadline,
+  color,
+  isActive,
+  isMobile,
+}: {
+  stats: DataStat[]
+  eyebrow?: string
+  headline?: string
+  subheadline?: string
+  color: string
+  isActive: boolean
+  isMobile?: boolean
+}) {
+  const [hasAnimated, setHasAnimated] = useState(false)
+  const [visibleItems, setVisibleItems] = useState<Set<number>>(new Set())
+  const [barWidths, setBarWidths] = useState<Record<number, boolean>>({})
+
+  const maxValue = Math.max(...stats.map((s) => s.value))
+
+  useEffect(() => {
+    if (!isActive || hasAnimated) return
+    setHasAnimated(true)
+
+    stats.forEach((_, i) => {
+      const delay = 100 + i * 120
+      setTimeout(() => {
+        setVisibleItems((prev) => new Set(prev).add(i))
+      }, delay)
+      setTimeout(() => {
+        setBarWidths((prev) => ({ ...prev, [i]: true }))
+      }, delay + 200)
+    })
+  }, [isActive, hasAnimated, stats])
+
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
+        gap: isMobile ? 32 : 80,
+        alignItems: 'center',
+      }}
+    >
+      {/* Left — Header + Subheader */}
+      <div>
+        <div
+          style={{
+            fontSize: 11,
+            letterSpacing: 4,
+            textTransform: 'uppercase',
+            color: color,
+            fontWeight: 500,
+            marginBottom: 24,
+          }}
+        >
+          {eyebrow || 'What Judges Said'}
+        </div>
+        {headline && (
+          <h2
+            style={{
+              fontSize: isMobile ? 24 : 42,
+              fontWeight: 400,
+              color: '#21261A',
+              lineHeight: 1.15,
+              letterSpacing: isMobile ? '-0.5px' : '-1.5px',
+              marginBottom: isMobile ? 12 : 20,
+            }}
+          >
+            {headline}
+          </h2>
+        )}
+        {subheadline && (
+          <p
+            style={{
+              fontSize: 16,
+              lineHeight: 1.6,
+              color: '#21261A',
+            }}
+          >
+            {subheadline}
+          </p>
+        )}
+      </div>
+
+      {/* Right — Stats with bars */}
+      <div>
+        {stats.map((stat, i) => {
+          const fillPct = (stat.value / maxValue) * 100
+          const isVisible = visibleItems.has(i)
+          const barExpanded = barWidths[i]
+
+          return (
+            <div
+              key={i}
+              style={{
+                padding: '28px 0',
+                borderBottom: i < stats.length - 1 ? '1px solid rgba(33,38,26,0.06)' : 'none',
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(16px)',
+                transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+              }}
+            >
+              {/* Number */}
+              <div
+                style={{
+                  fontSize: isMobile ? 40 : 64,
+                  fontWeight: 400,
+                  color: '#21261A',
+                  lineHeight: 1,
+                  fontVariantNumeric: 'tabular-nums',
+                  letterSpacing: '-0.03em',
+                  marginBottom: 10,
+                }}
+              >
+                {stat.value}%
+              </div>
+
+              {/* Bar */}
+              <div
+                style={{
+                  height: 6,
+                  background: 'rgba(33,38,26,0.06)',
+                  borderRadius: 3,
+                  overflow: 'hidden',
+                  marginBottom: 10,
+                }}
+              >
+                <div
+                  style={{
+                    height: '100%',
+                    borderRadius: 3,
+                    background: color,
+                    width: barExpanded ? `${fillPct}%` : '0%',
+                    transition: 'width 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
+                />
+              </div>
+
+              {/* Label */}
+              <div
+                style={{
+                  fontSize: 13,
+                  color: '#21261A',
+                  letterSpacing: 0.5,
+                }}
+              >
+                {stat.label}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/*  Phase: Video                                                       */
+/* ------------------------------------------------------------------ */
+
+function PhaseVideo({
+  trendVideo,
+  trendColor,
+  onClose,
+  isActive,
+}: {
+  trendVideo: TrendVideo
+  trendColor: string
+  onClose: () => void
+  isActive: boolean
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [muted, setMuted] = useState(false)
+
+  const isYoutube = trendVideo.sourceType === 'youtube'
+  const youtubeId = isYoutube && trendVideo.youtubeUrl
+    ? trendVideo.youtubeUrl.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?#]+)/)?.[1]
+    : null
+
+  useEffect(() => {
+    if (isYoutube) return
+    const el = videoRef.current
+    if (!el) return
+    if (isActive) {
+      el.currentTime = 0
+      el.muted = false
+      el.play().catch(() => {
+        el.muted = true
+        setMuted(true)
+        el.play()
+      })
+      setMuted(false)
+    } else {
+      el.pause()
+      el.currentTime = 0
+    }
+  }, [isActive, isYoutube])
+
+  function toggleMute() {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted
+      setMuted(videoRef.current.muted)
+    }
+  }
+
+  function replay() {
+    if (videoRef.current) {
+      videoRef.current.currentTime = 0
+      videoRef.current.play()
+    }
+  }
+
+  // Map CMS aspect ratio to CSS and constraints
+  const cssAspectRatio = trendVideo.aspectRatio.replace(':', '/')
+  const videoConstraints: React.CSSProperties =
+    trendVideo.aspectRatio === '16:9'
+      ? { maxWidth: '66vw', maxHeight: '57vh' }
+      : trendVideo.aspectRatio === '1:1'
+        ? { maxHeight: '50vh', maxWidth: '50vh' }
+        : { maxHeight: '57vh', maxWidth: '33vh' } // 9:16
+
+  return (
+    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      {/* Close button */}
+      <button
+        onClick={(e) => { e.stopPropagation(); onClose() }}
+        className="no-custom-cursor"
+        style={{
+          position: 'absolute',
+          top: -40,
+          right: 0,
+          width: 32,
+          height: 32,
+          borderRadius: '50%',
+          border: '1px solid rgba(33,38,26,0.3)',
+          background: 'rgba(0,0,0,0.6)',
+          color: '#21261A',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 30,
+          pointerEvents: 'auto',
+        }}
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" strokeWidth="1.5">
+          <line x1="2" y1="2" x2="12" y2="12" />
+          <line x1="12" y1="2" x2="2" y2="12" />
+        </svg>
+      </button>
+
+      {/* YouTube embed */}
+      {isYoutube && youtubeId ? (
+        <iframe
+          src={isActive ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0` : `https://www.youtube.com/embed/${youtubeId}?rel=0`}
+          allow="autoplay; encrypted-media"
+          allowFullScreen
+          style={{
+            aspectRatio: cssAspectRatio,
+            width: '100%',
+            height: 'auto',
+            ...videoConstraints,
+            borderRadius: 4,
+            border: '1px solid rgba(33,38,26,0.12)',
+          }}
+        />
+      ) : (
+        /* Uploaded video */
+        <video
+          ref={videoRef}
+          src={trendVideo.videoFile?.url}
+          playsInline
+          style={{
+            aspectRatio: cssAspectRatio,
+            width: 'auto',
+            height: 'auto',
+            ...videoConstraints,
+            borderRadius: 4,
+            border: '1px solid rgba(33,38,26,0.12)',
+          }}
+        />
+      )}
+
+      {/* Controls — only for uploaded videos */}
+      {!isYoutube && (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: trendVideo.name ? 80 : 12,
+            right: 12,
+            display: 'flex',
+            gap: 8,
+            pointerEvents: 'auto',
+          }}
+        >
+          <button
+            onClick={toggleMute}
+            className="no-custom-cursor"
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: '50%',
+              border: '1px solid rgba(33,38,26,0.3)',
+              background: 'rgba(0,0,0,0.6)',
+              color: '#21261A',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 14,
+            }}
+          >
+            {muted ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+            )}
+          </button>
+          <button
+            onClick={replay}
+            className="no-custom-cursor"
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: '50%',
+              border: '1px solid rgba(33,38,26,0.3)',
+              background: 'rgba(0,0,0,0.6)',
+              color: '#21261A',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 14,
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+            </svg>
+          </button>
+        </div>
+      )}
+
+      {/* Context caption below video */}
+      <div
+        style={{
+          marginTop: 12,
+          paddingTop: 10,
+          borderTop: `2px solid ${trendColor}`,
+          width: '100%',
+          maxWidth: trendVideo.aspectRatio === '16:9' ? '80vw' : trendVideo.aspectRatio === '1:1' ? '60vh' : '40vh',
+        }}
+      >
+        <p style={{ fontSize: 16, fontWeight: 500, color: '#21261A', margin: 0 }}>
+          {trendVideo.name}
+        </p>
+        {trendVideo.title && (
+          <p style={{ fontSize: 13, color: '#4A4E40', margin: '2px 0 0' }}>
+            {trendVideo.title}
+          </p>
+        )}
+        {trendVideo.description && (
+          <p style={{ fontSize: 14, color: '#4A4E40', lineHeight: 1.5, margin: '8px 0 0' }}>
+            {trendVideo.description}
+          </p>
+        )}
+      </div>
+    </div>
+  )
+}

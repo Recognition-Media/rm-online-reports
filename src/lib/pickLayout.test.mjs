@@ -24,3 +24,11 @@ test('other properties route as before', () => {
   assert.equal(pickLayout({ property: 'webby', template: 'map' }), 'map')
   assert.equal(pickLayout({ property: 'webby' }), 'horizontal')
 })
+test('Anthem horizontal report gets its own copy of the horizontal layout (6th Annual Anthem report)', () => {
+  assert.equal(pickLayout({ property: 'anthem', template: 'horizontal' }), 'anthem-horizontal')
+})
+test('existing Anthem reports keep the vertical layout', () => {
+  assert.equal(pickLayout({ property: 'anthem', template: 'vertical' }), 'vertical')
+  assert.equal(pickLayout({ property: 'anthem' }), 'vertical')
+  assert.equal(pickLayout({ property: 'anthem', template: 'map' }), 'map')
+})

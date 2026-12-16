@@ -2,6 +2,7 @@ import type { Report } from '@/sanity/types'
 import { ReportView as VerticalReportView } from './vertical/ReportView'
 import { ReportView as HorizontalReportView } from './horizontal/ReportView'
 import { ReportView as CommunicatorReportView } from './communicator/ReportView'
+import { ReportView as AnthemHorizontalReportView } from './anthem-horizontal/ReportView'
 import dynamic from 'next/dynamic'
 import { pickLayout } from '@/lib/pickLayout'
 
@@ -31,6 +32,9 @@ export function ReportView({ report }: { report: Report }) {
   }
   if (template === 'communicator') {
     return <CommunicatorReportView report={report} />
+  }
+  if (template === 'anthem-horizontal') {
+    return <AnthemHorizontalReportView report={report} />
   }
   return <HorizontalReportView report={report} />
 }
