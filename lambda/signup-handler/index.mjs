@@ -15,6 +15,7 @@ export const ALLOWED_ORIGINS = [
   'https://reports.anthemawards.com',
   'https://reports.lovieawards.com',
   'https://reports.tellyawards.com',
+  'https://reports.communicatorawards.com',
   'http://localhost:3000',
   'http://localhost:3001',
 ]
@@ -24,6 +25,7 @@ const PROPERTY_DISPLAY_NAMES = {
   anthem: 'Anthem Awards',
   lovie: 'Lovie Awards',
   telly: 'Telly Awards',
+  communicator: 'Communicator Awards',
 }
 
 export function corsHeaders(origin) {

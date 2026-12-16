@@ -84,6 +84,17 @@ test('buildEventPayload carries privateLink and shareLink through to the event',
   assert.ok(!payload.attributes.shareLink.includes('access=direct'))
 })
 
+test('buildEventPayload names the Communicator Awards', () => {
+  const payload = buildEventPayload({
+    cioIdentity: { email: 'jane@example.com' },
+    property: 'communicator',
+    reportSlug: 'human-or-tech',
+    reportTitle: 'Human or Tech',
+  })
+
+  assert.equal(payload.attributes.propertyName, 'Communicator Awards')
+})
+
 test('buildEventPayload falls back to an empty propertyName for an unrecognized property', () => {
   const payload = buildEventPayload({
     cioIdentity: { email: 'jane@example.com' },
@@ -106,12 +117,13 @@ test('buildEventPayload defaults specifier to an empty string when omitted', () 
   assert.equal(payload.attributes.specifier, '')
 })
 
-test('corsHeaders allows all four report origins', () => {
+test('corsHeaders allows all five report origins', () => {
   for (const origin of [
     'https://reports.webbyawards.com',
     'https://reports.anthemawards.com',
     'https://reports.lovieawards.com',
     'https://reports.tellyawards.com',
+    'https://reports.communicatorawards.com',
   ]) {
     assert.equal(corsHeaders(origin)['Access-Control-Allow-Origin'], origin)
   }
