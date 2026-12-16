@@ -21,8 +21,9 @@ Set up 2026-12-16 (Airtable request `recutQi3Bak9dT3lv`, "Human or Tech", launch
 1. **Settings tab:** Property (brand) = Communicator, Layout Template = Horizontal (Webby-style). Pick a slug, e.g. `human-or-tech`; the live address becomes `reports.communicatorawards.com/human-or-tech`.
 2. **How We Judge tab:** the fields are labelled "IADAS …" because they're shared with the Webby report. For Communicator they fill the **AIVA** card: put the AIVA wording, link and any stats there. Leave the auditor fields empty (there's no KPMG card).
 3. **Signup Form tab** (fields per the brief): first name\*, last name\*, email\*, title, organization\*. The required terms checkbox is already built into the popup and links to the Communicator privacy policy, so don't add it as a field. Set every field's **CIO Field** (Customer.io) mapping, otherwise sign-ups don't reach Customer.io.
-4. **Analytics tab:** paste the write key from the Segment source **"Communicator - Reports"** (Steve creates it) **before launch**. Nothing is tracked without it, and nothing is filled in afterwards.
-5. **Going live:** set Status = Live and Publish. The site rebuilds itself in a few minutes; check the address once the "Build and Deploy" run finishes.
+4. **Fill every section you use.** The Communicator layout has no built-in fallback text or numbers, so an empty field shows nothing (never another brand's copy). In "By the Numbers" type the sign into the value, e.g. `13,000+` or `11%`; the number counts up and keeps the sign.
+5. **Analytics tab:** paste the write key from the Segment source **"Communicator - Reports"** (Steve creates it) **before launch**. Nothing is tracked without it, and nothing is filled in afterwards.
+6. **Going live:** set Status = Live and Publish. The site rebuilds itself in a few minutes; check the address once the "Build and Deploy" run finishes.
 
 ## Ask Steve or Claude before
 

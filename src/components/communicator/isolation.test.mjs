@@ -38,3 +38,11 @@ test('no Webby names, assets or links outside comments', () => {
     assert.equal(hit, null, `${f} still mentions "${hit?.[0]}" near: ${hit ? code.slice(Math.max(0, hit.index - 60), hit.index + 60) : ''}`)
   }
 })
+
+test('no Webby or IADAS fallback copy (Internet, Digital Arts, 30-year, Webby numbers)', () => {
+  for (const f of files()) {
+    const code = readFileSync(join(here, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+    const hit = code.match(/Digital Arts|\bInternet\b|30-year|13,000\+|Best of the Web|\b1996\b/i)
+    assert.equal(hit, null, `${f} still has Webby copy "${hit?.[0]}" near: ${hit ? code.slice(Math.max(0, hit.index - 80), hit.index + 60) : ''}`)
+  }
+})

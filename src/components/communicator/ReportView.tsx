@@ -279,12 +279,12 @@ export function ReportView({ report }: { report: Report }) {
                         <div style={{ width: 60, height: 2, background: '#8B70D1', borderRadius: 2 }} />
                       </div>
                       <h2 className="text-[28px] leading-[36px]" style={{ fontWeight: 400, color: '#fff', letterSpacing: '-2px', marginBottom: 40, maxWidth: 750 }}>
-                        {report.thankYouHeading || "You're Part of What Makes the Internet Worth Being On."}
+                        {report.thankYouHeading || "If Your Work Makes an Impact, Prove It."}
                       </h2>
                       <div style={{ width: 80, height: 1, background: 'rgba(255,255,255,0.14)', marginBottom: 32 }} />
                       <div data-content style={{ fontSize: 16, lineHeight: '28px', color: '#D4D4D4', maxWidth: 749, marginBottom: 40 }} className="[&_p]:mb-5">
                         {report.thankYouBody ? <PortableText value={report.thankYouBody} /> : (
-                          <p>Your participation helps us recognize the best of the Internet each year.</p>
+                          <p>The Communicator Awards honors the craft and people behind the best marketing, communications and creative work from every industry.</p>
                         )}
                       </div>
                     </div>
@@ -342,13 +342,13 @@ export function ReportView({ report }: { report: Report }) {
                       <div style={{ width: 60, height: 2, background: '#8B70D1', borderRadius: 2 }} />
                     </div>
                     <h2 style={{ fontSize: 48, fontWeight: 400, color: '#fff', lineHeight: '58px', letterSpacing: '-2px', marginBottom: 40, maxWidth: 1000 }}>
-                      {report.thankYouHeading || "You're Part of What Makes the Internet Worth Being On."}
+                      {report.thankYouHeading || "If Your Work Makes an Impact, Prove It."}
                     </h2>
                     <div style={{ width: 80, height: 1, background: 'rgba(255,255,255,0.14)', marginBottom: 32 }} />
                     <div data-content style={{ fontSize: 16, lineHeight: '28px', color: '#D4D4D4', maxWidth: 1000, marginBottom: 40 }} className="[&_p]:mb-5">
                       {report.thankYouBody ? <PortableText value={report.thankYouBody} /> : (
                         <>
-                          <p style={{ marginBottom: 20 }}>Your participation helps us recognize the best of the Internet each year.</p>
+                          <p style={{ marginBottom: 20 }}>The Communicator Awards honors the craft and people behind the best marketing, communications and creative work from every industry.</p>
                           <p>Use what you&rsquo;ve read here. The insights in this report come directly from the judges who will evaluate your next entry.</p>
                         </>
                       )}
@@ -356,7 +356,7 @@ export function ReportView({ report }: { report: Report }) {
                     <a href={report.thankYouLinkUrl || 'https://www.communicatorawards.com/about/categories/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_learn_more', report.thankYouLinkUrl || 'https://www.communicatorawards.com/about/categories/', report.property, report.slug.current)} className="no-custom-cursor" style={{ maxWidth: 700, padding: '32px 0', borderTop: '1px solid rgba(255,255,255,0.06)', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40, textAlign: 'left', textDecoration: 'none' }}>
                       <div>
                         <div style={{ fontSize: 10, letterSpacing: 3, textTransform: 'uppercase', color: '#8B70D1', fontWeight: 500, marginBottom: 10 }}>{report.thankYouLinkEyebrow || 'Learn More'}</div>
-                        <div style={{ fontSize: 18, fontWeight: 400, color: '#fff', lineHeight: 1.3, marginBottom: 6 }}>{report.thankYouLinkTitle || "How We Judge the Internet's Best Work"}</div>
+                        <div style={{ fontSize: 18, fontWeight: 400, color: '#fff', lineHeight: 1.3, marginBottom: 6 }}>{report.thankYouLinkTitle || "Explore the Categories"}</div>
                         <div style={{ fontSize: 14, color: '#888', lineHeight: 1.5 }}>{report.thankYouLinkDescription || 'Find the right fit for your projects at the Communicator Awards.'}</div>
                       </div>
                       <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>

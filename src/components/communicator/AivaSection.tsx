@@ -55,7 +55,7 @@ export function AivaSection({ report }: { report: Report }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, amount: 0.3 })
 
-  const heading = report.howWeJudgeHeading || 'All work is reviewed by the International Academy of Digital Arts & Sciences.'
+  const heading = report.howWeJudgeHeading || 'All work is reviewed by the AIVA Jury.'
   const description = report.iadasDescription || FALLBACK_DESCRIPTION
   const rawStats = report.iadasStats && report.iadasStats.length > 0 ? report.iadasStats : FALLBACK_STATS
   const stats = rawStats.map((s, i) => ({
