@@ -46,3 +46,10 @@ test('no Webby or IADAS fallback copy (Internet, Digital Arts, 30-year, Webby nu
     assert.equal(hit, null, `${f} still has Webby copy "${hit?.[0]}" near: ${hit ? code.slice(Math.max(0, hit.index - 80), hit.index + 60) : ''}`)
   }
 })
+
+test('Communicator image paths go through the base path', () => {
+  for (const f of files()) {
+    const code = readFileSync(join(here, f), 'utf8')
+    assert.doesNotMatch(code, /src="\/communicator\//, `${f} uses a root-only /communicator/ path`)
+  }
+})

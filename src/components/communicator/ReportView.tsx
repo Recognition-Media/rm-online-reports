@@ -19,6 +19,7 @@ import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
 import { TrendIntro } from './TrendIntro'
 import { MobileNav } from '../MobileNav'
+import { fontFaceCss } from './fonts'
 import { trackCtaClick } from '@/lib/analytics'
 
 function getCookie(name: string): string | undefined {
@@ -184,6 +185,7 @@ export function ReportView({ report }: { report: Report }) {
 
   return (
     <main>
+      <style dangerouslySetInnerHTML={{ __html: fontFaceCss(process.env.NEXT_PUBLIC_BASE_PATH ?? '') }} />
       <AnalyticsScripts report={report} />
 
       {/* Hero — hidden once you've entered the report */}

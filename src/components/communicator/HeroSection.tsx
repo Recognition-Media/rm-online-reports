@@ -46,7 +46,7 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
             </motion.div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src="/communicator/communicator-logo-white.svg" alt="The Communicator Awards" className="w-auto max-h-[44px]" />
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/communicator/communicator-logo-white.svg`} alt="The Communicator Awards" className="w-auto max-h-[44px]" />
           )}
         </div>
 
