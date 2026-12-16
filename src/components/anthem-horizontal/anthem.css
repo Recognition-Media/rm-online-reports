@@ -69,3 +69,17 @@ body.anthem-horizontal-template h1,
 body.anthem-horizontal-template h2 { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--ah-red) !important; letter-spacing: -0.01em !important; }
 /* The footer's campaign line stays yellow on deep green. */
 body.anthem-horizontal-template .anthem-footer-tagline { color: var(--ah-yellow) !important; }
+
+/* Sign-up pop-up (anthem-horizontal/SignupGate) — the W31 pop-up's design in Anthem colours: deep-green tinted
+   overlay, thin red frame, asymmetric "leaf" corners (big round top-left and bottom-right), cream card, red pill
+   button. --gate-* feed the shared .signup-gate-scope input rules in globals.css. */
+body.anthem-horizontal-template .anthem-gate { background: color-mix(in srgb, var(--ah-deep) 60%, transparent); --gate-text: var(--ah-deep); --gate-accent: var(--ah-red); --gate-font: 'roc-grotesk-variable', -apple-system, sans-serif; }
+body.anthem-horizontal-template .anthem-gate-frame { background: var(--ah-red); border-radius: 56px 12px 56px 12px; }
+body.anthem-horizontal-template .anthem-gate-card { background: #F6F2E7; color: var(--ah-deep); border-radius: 52px 8px 52px 8px; }
+body.anthem-horizontal-template .anthem-gate-accent { color: var(--ah-red); }
+body.anthem-horizontal-template .anthem-gate-button { background: var(--ah-red); color: #F6F2E7; }
+body.anthem-horizontal-template .anthem-gate-button:not(:disabled):hover { background: var(--ah-deep); }
+@media (max-width: 700px) {
+  body.anthem-horizontal-template .anthem-gate-frame { border-radius: 40px 10px 40px 10px; }
+  body.anthem-horizontal-template .anthem-gate-card { border-radius: 37px 7px 37px 7px; }
+}

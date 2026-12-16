@@ -2,7 +2,7 @@
 
 // Anthem copy of the shared SignupGate (6th Annual Anthem report). The form logic — fields, Customer.io
 // identity, signup POST, consent — is identical to ../SignupGate.tsx; only the look is Anthem's
-// (palette border, sticker logo, Roc Grotesk / Decoy, deep-green button). Keep the logic in step with the
+// (W31-style pop-up in Anthem colours, sticker logo). Keep the logic in step with the
 // shared file if it changes.
 
 import { useState } from 'react'
@@ -17,7 +17,7 @@ const PRIVACY = { url: 'https://www.anthemawards.com/privacy-policy/', name: 'Th
 const FONT = { fontFamily: "'roc-grotesk-variable', -apple-system, sans-serif" }
 
 function FieldInput({ field, value, onChange, markRequired = false }: { field: FormField; value: string; onChange: (v: string) => void; markRequired?: boolean }) {
-  const baseClass = "w-full border-0 border-b-2 border-[#21261A]/25 bg-transparent px-1 py-2 text-base text-[#21261A] placeholder:text-[#4A4E40]/70 outline-none focus:border-[#8C001C] transition-colors"
+  const baseClass = "w-full border-0 border-b-2 bg-transparent px-1 py-2 text-base outline-none transition-colors"
   const fontStyle = FONT
   // Phones show no labels, so required fields carry the asterisk in the placeholder.
   const placeholder = markRequired && field.required ? `${field.label} *` : field.label
@@ -27,7 +27,7 @@ function FieldInput({ field, value, onChange, markRequired = false }: { field: F
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full border-2 border-[#21261A]/25 bg-transparent px-1 py-2 text-base text-[#21261A] outline-none focus:border-[#8C001C] transition-colors"
+        className="w-full border-2 bg-transparent px-1 py-2 text-base outline-none transition-colors"
         style={fontStyle}
       >
         <option value="">{placeholder}</option>
@@ -117,110 +117,100 @@ export function SignupGate({ report, onComplete }: { report: Report; onComplete:
   }
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center px-3 md:px-4 overflow-y-auto">
-      <div
-        className="w-full max-w-[575px] p-[6px] md:p-[10px] text-center text-[#21261A] my-4"
-        style={{
-          background: 'linear-gradient(270deg, #8C001C, #FDC04F, #00B469, #066DBA, #D17DD0, #8C001C)',
-          backgroundSize: '300% 300%',
-          animation: 'gradientBorder 6s linear infinite',
-        }}
-      >
-        <style>{`
-          @keyframes gradientBorder {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 300% 50%; }
-          }
-        `}</style>
-        <div className="bg-[#F6F2E7] p-5 md:p-10" style={FONT}>
-        {/* Logo — the CMS Header Image if set, otherwise the Anthem sticker */}
-        <div className="mb-4 md:mb-6">
-          {report.headerImage ? (
-            <Image
-              src={urlFor(report.headerImage).width(300).url()}
-              alt="The Anthem Awards"
-              width={120}
-              height={60}
-              className="mx-auto w-auto h-auto max-h-[48px] md:max-h-[72px]"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
-            <img src={assetPath('/anthem-horizontal/sticker-red.svg')} alt="The Anthem Awards" className="mx-auto h-[48px] md:h-[72px] w-auto" />
-          )}
-        </div>
-
-        {report.signupTitle && (
-          <h3 className="pb-3 md:pb-4 whitespace-pre-line text-[22px] md:text-[28px] leading-[1.05] text-[#8C001C]" style={{ fontFamily: "'decoy', Georgia, serif", fontWeight: 700 }}>
-            {report.signupTitle}
-          </h3>
-        )}
-        {report.signupSubhead && (
-          <p className="text-sm md:text-[15px] mb-5 md:mb-8 leading-relaxed whitespace-pre-line">
-            {report.signupSubhead}
-          </p>
-        )}
-
-        <form onSubmit={handleSubmit}>
-          {/* Mobile: compact stacked inputs with placeholder labels */}
-          <div className="md:hidden flex flex-col gap-3 text-left">
-            {fields.map((field) => (
-              <div key={field.label} className="w-full">
-                <FieldInput
-                  field={field}
-                  value={formData[field.label] || ''}
-                  onChange={(v) => updateField(field.label, v)}
-                  markRequired
-                />
-              </div>
-            ))}
-          </div>
-
-          {/* Desktop: side-by-side label + input */}
-          <div className="hidden md:block">
-            {fields.map((field) => (
-              <div key={field.label} className="flex flex-row items-center mb-5 text-left">
-                <label className="w-[30%] text-sm font-bold text-right pr-4">
-                  {field.label}{field.required ? <span className="text-[#8C001C] ml-0.5">*</span> : ''}
-                </label>
-                <div className="w-[70%]">
-                  <FieldInput
-                    field={field}
-                    value={formData[field.label] || ''}
-                    onChange={(v) => updateField(field.label, v)}
+    // Layout follows the W31 sign-up pop-up (map/SignupGate): thin one-colour frame, asymmetric "leaf" corners,
+    // brand-tinted overlay, quiet uppercase header, pill button; on phones the fields scroll inside the card
+    // while the consent line and button stay pinned, so the button is always reachable. Colours in anthem.css.
+    <div className="signup-gate-scope anthem-gate fixed inset-0 z-50 flex items-center justify-center px-3 md:px-4 py-4" style={{ height: '100dvh' }}>
+      <div className="anthem-gate-frame w-full max-w-[575px] p-[3px] md:p-[4px] text-center flex flex-col max-h-full">
+        <div className="anthem-gate-card relative flex flex-col min-h-0 overflow-hidden" style={FONT}>
+          <form onSubmit={handleSubmit} className="flex flex-col min-h-0">
+            <div className="min-h-0 overflow-y-auto px-5 md:px-10 pt-5 md:pt-8">
+              {/* Logo — the CMS Header Image if set, otherwise the Anthem sticker */}
+              <div className="mb-3 md:mb-5">
+                {report.headerImage ? (
+                  <Image
+                    src={urlFor(report.headerImage).width(300).url()}
+                    alt="The Anthem Awards"
+                    width={120}
+                    height={60}
+                    className="mx-auto w-auto h-auto max-h-[50px] md:max-h-[64px]"
                   />
-                </div>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+                  <img src={assetPath('/anthem-horizontal/sticker-red.svg')} alt="The Anthem Awards" className="mx-auto h-[50px] md:h-[64px] w-auto" />
+                )}
               </div>
-            ))}
-          </div>
 
-          {error && <p className="text-xs md:text-sm text-[#8C001C]">{error}</p>}
+              {report.signupTitle && (
+                <h3 className="uppercase font-bold text-xs md:text-sm tracking-wider pb-2 whitespace-pre-line">{report.signupTitle}</h3>
+              )}
+              {report.signupSubhead && (
+                <p className="text-xs md:text-sm mb-4 leading-relaxed whitespace-pre-line opacity-70">{report.signupSubhead}</p>
+              )}
 
-          <label className="flex items-start gap-2 text-left text-[10px] md:text-xs text-[#4A4E40] mt-3 md:mt-4 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={consented}
-              onChange={(e) => setConsented(e.target.checked)}
-              required
-              className="mt-0.5"
-            />
-            <span>
-              I agree to the{' '}
-              <a href={privacy.url} target="_blank" rel="noopener noreferrer" className="underline text-[#21261A]">
-                Privacy Policy
-              </a>{' '}
-              and consent to receive communications from {privacy.name}.
-            </span>
-          </label>
+              {/* Mobile: compact stacked inputs */}
+              <div className="md:hidden flex flex-col gap-2.5 text-left">
+                {fields.map((field) => (
+                  <div key={field.label} className="w-full">
+                    <FieldInput
+                      field={field}
+                      value={formData[field.label] || ''}
+                      onChange={(v) => updateField(field.label, v)}
+                      markRequired
+                    />
+                  </div>
+                ))}
+              </div>
 
-          <button
-            type="submit"
-            disabled={submitting || !consented}
-            className="flex items-center justify-center gap-2 w-full max-w-[280px] mx-auto bg-[#21261A] text-[#E3DDCA] uppercase font-medium py-3 md:py-4 px-5 md:px-6 mt-4 md:mt-6 text-xs md:text-sm tracking-wider hover:bg-[#8C001C] transition-colors disabled:opacity-50 cursor-pointer"
-          >
-            <span>{submitting ? 'Submitting...' : (report.submitButtonText || 'Access Report')}</span>
-            <span className="text-base md:text-lg">→</span>
-          </button>
-        </form>
+              {/* Desktop: side-by-side label + input */}
+              <div className="hidden md:block">
+                {fields.map((field) => (
+                  <div key={field.label} className="flex flex-row items-center mb-3 text-left">
+                    <label className="w-[30%] text-sm font-bold text-right pr-4">
+                      {field.label}{field.required ? <span className="anthem-gate-accent ml-0.5">*</span> : ''}
+                    </label>
+                    <div className="w-[70%]">
+                      <FieldInput
+                        field={field}
+                        value={formData[field.label] || ''}
+                        onChange={(v) => updateField(field.label, v)}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="shrink-0 px-5 md:px-10 pb-5 md:pb-8 pt-2">
+              {error && <p className="anthem-gate-accent text-xs md:text-sm">{error}</p>}
+
+              <label className="flex items-start gap-2 text-left text-[10px] md:text-xs mt-2 md:mt-3 cursor-pointer opacity-70">
+                <input
+                  type="checkbox"
+                  checked={consented}
+                  onChange={(e) => setConsented(e.target.checked)}
+                  required
+                  className="mt-0.5"
+                />
+                <span>
+                  I agree to the{' '}
+                  <a href={privacy.url} target="_blank" rel="noopener noreferrer" className="underline">
+                    Privacy Policy
+                  </a>{' '}
+                  and consent to receive communications from {privacy.name}.
+                </span>
+              </label>
+
+              <button
+                type="submit"
+                disabled={submitting || !consented}
+                className="anthem-gate-button flex items-center justify-between w-full max-w-[280px] mx-auto uppercase font-medium py-3 md:py-[14px] px-5 md:px-6 mt-3 md:mt-4 text-xs md:text-sm tracking-wider transition-colors disabled:opacity-50 cursor-pointer rounded-full"
+              >
+                <span>{submitting ? 'Submitting...' : (report.submitButtonText || 'Access the Report')}</span>
+                <span className="text-base md:text-lg">→</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
