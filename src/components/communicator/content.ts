@@ -312,6 +312,7 @@ export const CREDITS = {
   thanks: 'Special thank you to all of the Jurors who contributed to this report',
   teamHeading: 'The Communicator Awards Team',
   team: [
+    ['Steve Marchese', 'Chief Production Officer & Executive Producer'],
     ['Josh Campbell', 'AIVA General Manager'],
     ['Kari Gillenwater', 'AIVA Jury Manager'],
     ['Anika Bjarnadottir', 'AIVA Social Media Manager'],
