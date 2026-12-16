@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import type { Report } from '@/sanity/types'
 import { SignupGate } from '../SignupGate'
 import { AnalyticsScripts } from '../AnalyticsScripts'
-import { ReportFooter } from './ReportFooter'
 import { fontFaceCss } from './fonts'
 import { HumanOrTechHero } from './HumanOrTechHero'
 import { CraftSection } from './CraftSection'
@@ -102,7 +101,6 @@ export function ReportView({ report }: { report: Report }) {
           <ForwardSection />
           <ClosingSection property={report.property} slug={report.slug.current} />
           <CreditsSection />
-          <ReportFooter report={report} />
         </>
       )}
 
