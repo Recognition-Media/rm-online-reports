@@ -2,6 +2,10 @@
 // the live site serves them from /communicator/fonts/, branch previews from
 // /preview/<branch>/communicator/fonts/. (A url() in globals.css can't.)
 const FACES: [family: string, file: string, weight: number][] = [
+  // Unbounded: the Season 33 "Prove It." campaign headline face (SIL Open Font License).
+  ['Unbounded', 'Unbounded-400', 400],
+  ['Unbounded', 'Unbounded-600', 600],
+  ['Unbounded', 'Unbounded-700', 700],
   ['Poppins', 'Poppins-Regular', 400],
   ['Poppins', 'Poppins-Medium', 500],
   ['Poppins', 'Poppins-SemiBold', 600],

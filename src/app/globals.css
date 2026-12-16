@@ -515,3 +515,26 @@ body.communicator-template {
   --color-primary-blue: var(--communicator-blue);
   --color-blue-gradient: var(--communicator-blue);
 }
+
+/* Season 33 "Prove It." campaign look for "Human or Tech" (Figma: Communicator 33 "Prove It.").
+   Gradient #902666 → #E9494D → #FAA73E, lime highlight #E2FF23, Unbounded headlines. */
+body.communicator-template {
+  background: #000;
+  --comm-magenta: #902666;
+  --comm-red: #E9494D;
+  --comm-orange: #FAA73E;
+  --comm-lime: #E2FF23;
+}
+body.communicator-template .comm-display {
+  font-family: 'Unbounded', 'Poppins', -apple-system, sans-serif;
+  font-weight: 600;
+}
+body.communicator-template .comm-gradient {
+  background: linear-gradient(100deg, var(--comm-orange) 0%, var(--comm-red) 55%, var(--comm-magenta) 100%);
+}
+body.communicator-template .comm-gradient-photo {
+  background-color: var(--comm-red);
+  background-size: cover;
+  background-position: center;
+}
+
