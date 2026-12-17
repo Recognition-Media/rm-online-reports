@@ -559,7 +559,7 @@ function PhaseTitle({
 }) {
   // Strip emojis from title
   const cleanTitle = title.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim()
-  const trendNumber = String(index + 1).padStart(2, '0')
+  const trendNumber = String(index + 1) // plain numbers, never "01"
 
   return (
     <div style={{ position: 'relative' }}>

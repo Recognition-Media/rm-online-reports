@@ -20,7 +20,7 @@ import { IdleArrows } from './IdleArrows'
 import { SlideFrame } from './SlideFrame'
 import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
-import { PhoneSectionNav } from './SectionNav'
+import { PhoneSectionNav, type NavTab } from './SectionNav'
 import './anthem.css'
 import { trackCtaClick } from '@/lib/analytics'
 
@@ -230,14 +230,16 @@ export function ReportView({ report }: { report: Report }) {
 
         // Desktop: all slides in one horizontal carousel
         const desktopSlideCount = 2 + (hasNumbers ? 1 : 0) + 1 + allTrends.length + (hasAdvice ? 1 : 0) + 1 // letter, iadas, stats, intro, trends, advice, thank you
-        const desktopSlideTitles = [
-          'Opening Letter',
-          'How the Anthem Awards Are Judged',
-          ...(hasNumbers ? [report.byTheNumbersEyebrow || 'By the Numbers'] : []),
-          report.trendIntroEyebrow || 'Quick Summary',
-          ...trendTitles.map((t, i) => `Trend ${String(i + 1).padStart(2, '0')}: ${t}`),
-          ...(hasAdvice ? [report.adviceHeadline || 'Advice'] : []),
-          'Thank You',
+        // Nav tabs, in slide order: a short label for the bar, and the full section name shown on hover.
+        // Numbers are plain ("Trend 1", never "Trend 01").
+        const navTabs: NavTab[] = [
+          { label: 'Opening Letter', title: 'Opening Letter' },
+          { label: 'How It’s Judged', title: 'How the Anthem Awards Are Judged' },
+          ...(hasNumbers ? [{ label: 'By the Numbers', title: report.byTheNumbersEyebrow || 'By the Numbers' }] : []),
+          { label: 'At a Glance', title: report.trendIntroEyebrow || 'Trends at a Glance' },
+          ...trendTitles.map((t, i) => ({ label: `Trend ${i + 1}`, title: `Trend ${i + 1}: ${t}` })),
+          ...(hasAdvice ? [{ label: 'Advice', title: report.adviceHeadline || 'Advice' }] : []),
+          { label: 'Thank You', title: 'Thank You' },
         ]
 
         // Phone section stops follow the same order as the desktop slides (and the same titles in the pill).
@@ -249,7 +251,7 @@ export function ReportView({ report }: { report: Report }) {
         return (
           <div ref={reportRef}>
             {/* ── Mobile: vertical scroll ── */}
-            {isMobile && <PhoneSectionNav titles={desktopSlideTitles} shown={entered} />}
+            {isMobile && <PhoneSectionNav tabs={navTabs} shown={entered} />}
             {isMobile && (
               <ReportScroll active={entered} trendCount={allTrends.length}>
                 {/* Each slide sits in the dark frame, a rounded card on phones */}
@@ -272,7 +274,7 @@ export function ReportView({ report }: { report: Report }) {
                 </SlideFrame>
 
                 {allTrends.length > 0 && (
-                  <TrendContainer trendCount={allTrends.length} trendTitles={trendTitles}>
+                  <TrendContainer trendCount={allTrends.length}>
                     {allTrends.map((section, i) => (
                       <SlideFrame key={`mobile-${i}`} navId={`ah-stop-${firstPhoneTrendStop + i}`}><TrendSection section={section} index={i} forceMobile /></SlideFrame>
                     ))}
@@ -315,7 +317,7 @@ export function ReportView({ report }: { report: Report }) {
 
             {/* ── Desktop: fully horizontal carousel ── */}
             {!isMobile && (
-              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered}>
+              <TrendContainer trendCount={desktopSlideCount} navTabs={navTabs} showNav={entered}>
                 {/* Slide 1: Welcome Letter */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
                   <SlideFrame index={0}>

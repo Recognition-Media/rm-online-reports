@@ -25,7 +25,7 @@ export function AdviceSection({ report }: { report: Report }) {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 + i * 0.08 }}
             >
-              <span className="ah-advice-num ah-type-number">{String(i + 1).padStart(2, '0')}</span>
+              <span className="ah-advice-num ah-type-number">{i + 1}</span>
               <div>
                 {item.title && <h3 className="ah-advice-title">{item.title}</h3>}
                 {item.body && <p className="ah-advice-body">{item.body}</p>}

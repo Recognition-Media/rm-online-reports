@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { SectionNav } from './SectionNav'
+import { SectionNav, type NavTab } from './SectionNav'
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => {
@@ -25,12 +25,13 @@ function useIsMobile() {
 
 export function TrendContainer({
   trendCount,
-  trendTitles,
+  navTabs = [],
   showNav = true,
   children,
 }: {
   trendCount: number
-  trendTitles: string[]
+  /** The sections shown as tabs in the bottom nav bar (desktop). */
+  navTabs?: NavTab[]
   /** False while the landing page is showing, so the bottom nav bar can't pop up over it. */
   showNav?: boolean
   children: React.ReactNode
@@ -124,7 +125,7 @@ export function TrendContainer({
       </motion.div>
 
       {/* Section nav — the By Popular Demand pill: where you are, and a menu to jump to any section */}
-      <SectionNav titles={trendTitles} current={activeTrend} go={navigateToTrend} shown={isActive && showNav} />
+      <SectionNav tabs={navTabs} current={activeTrend} go={navigateToTrend} shown={isActive && showNav} />
     </section>
   )
 }
