@@ -122,6 +122,7 @@ export function IadasSection({ report }: { report: Report }) {
             fontWeight: 400,
             maxWidth: 750,
             marginBottom: 40,
+            whiteSpace: 'pre-line',
           }}
         >
           {description}

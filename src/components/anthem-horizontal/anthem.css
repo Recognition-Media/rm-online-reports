@@ -147,3 +147,24 @@ body.anthem-horizontal-template .ah-frame .ah-iadas-logo { filter: none; }
 }
 body.anthem-horizontal-template .ah-frame .ah-type-statement { font-size: clamp(28px, 3.2vw, 46px) !important; }
 body.anthem-horizontal-template .ah-frame--trophy .ah-type-number { font-size: clamp(36px, 3.6vw, 60px) !important; }
+
+/* Trends-intro highlights and pull quote (CMS: Trend Intro → Highlights / Pull Quote). */
+body.anthem-horizontal-template .ah-highlight-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.05; color: var(--ah-highlight, var(--ah-accent)); margin: 0 0 10px; }
+body.anthem-horizontal-template .ah-highlight-text { font-size: 15px; line-height: 1.5; color: var(--ah-text); margin: 0; }
+body.anthem-horizontal-template .ah-intro-quote { margin-left: 0; margin-right: 0; padding-left: 20px; border-left: 3px solid var(--ah-accent); max-width: 760px; }
+body.anthem-horizontal-template .ah-intro-quote blockquote { margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; color: var(--ah-text); }
+body.anthem-horizontal-template .ah-intro-quote figcaption { margin-top: 10px; font-size: 13px; color: var(--ah-text-muted); }
+
+/* Advice for Future Projects slide (AdviceSection). */
+body.anthem-horizontal-template .ah-advice { display: flex; flex-direction: column; justify-content: center; }
+body.anthem-horizontal-template .ah-advice-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 500; color: var(--ah-accent); margin: 0 0 20px; }
+body.anthem-horizontal-template .ah-advice-headline { font-size: clamp(28px, 3vw, 44px); line-height: 1.1; margin: 0 0 14px; }
+body.anthem-horizontal-template .ah-advice-intro { font-size: 15px; line-height: 1.6; color: var(--ah-text); max-width: 720px; margin: 0 0 28px; }
+body.anthem-horizontal-template .ah-advice-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 22px; }
+body.anthem-horizontal-template .ah-advice-list li { display: flex; gap: 16px; padding-top: 16px; border-top: 1px solid var(--ah-rule); }
+body.anthem-horizontal-template .ah-advice-num { font-size: 22px !important; line-height: 1.2; color: var(--ah-accent); flex-shrink: 0; min-width: 30px; }
+body.anthem-horizontal-template .ah-advice-title { font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ah-text); margin: 0 0 6px; }
+body.anthem-horizontal-template .ah-advice-body { font-size: 13.5px; line-height: 1.55; color: var(--ah-text-muted); margin: 0; }
+@media (max-width: 767px) {
+  body.anthem-horizontal-template .ah-advice-list { grid-template-columns: 1fr; }
+}

@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PortableText } from '@portabletext/react'
 import { AnimatedBg } from './AnimatedBg'
 import {
@@ -8,6 +8,7 @@ import {
   useScroll,
   useTransform,
   useInView,
+  animate,
   type MotionValue,
 } from 'framer-motion'
 import type { HeroStat } from '@/sanity/types'
@@ -40,16 +41,29 @@ function CountUpNumber({
   color: string
   progress: MotionValue<number>
 }) {
-  const num = parseFloat(value.replace(/,/g, ''))
-  const count = useTransform(progress, [0.15, 0.5], [0, num])
-  const display = useTransform(count, (v) =>
-    num >= 1000
-      ? Math.round(v).toLocaleString('en-US')
-      : Math.round(v).toString()
-  )
+  // Keep any text around the number from the CMS ("~70%", "50%+", "1 in 5"): only the first number counts up.
+  // Counts on a timer once the number is on screen (the scroll-linked count stopped short on horizontal slides).
+  void progress
+  const parts = value.match(/^(\D*)([\d,.]+)(.*)$/)
+  const prefix = parts?.[1] ?? ''
+  const rest = parts?.[3] ?? ''
+  const num = parts ? parseFloat(parts[2].replace(/,/g, '')) : NaN
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true })
+  const [display, setDisplay] = useState('0')
+  useEffect(() => {
+    if (!inView || Number.isNaN(num)) return
+    const controls = animate(0, num, {
+      duration: 1.5,
+      ease: 'easeOut',
+      onUpdate: (v) => setDisplay(num >= 1000 ? Math.round(v).toLocaleString('en-US') : Math.round(v).toString()),
+    })
+    return () => controls.stop()
+  }, [inView, num])
 
   return (
     <span
+      ref={ref}
       className="ah-type-number"
       style={{
         fontSize: 'clamp(36px, 8vw, 88px)',
@@ -59,7 +73,13 @@ function CountUpNumber({
         color,
       }}
     >
-      <motion.span>{display}</motion.span>
+      {Number.isNaN(num) ? value : (
+        <>
+          {prefix}
+          {display}
+          {rest}
+        </>
+      )}
       {suffix ?? ''}
     </span>
   )

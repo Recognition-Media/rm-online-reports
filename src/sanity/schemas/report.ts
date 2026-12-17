@@ -14,6 +14,7 @@ export default defineType({
     { name: 'byTheNumbers', title: 'By the Numbers', hidden: ({ document }) => document?.template === 'vertical' },
     { name: 'howWeJudge', title: 'How We Judge', hidden: ({ document }) => document?.template === 'vertical' },
     { name: 'trendIntro', title: 'Trend Intro' },
+    { name: 'advice', title: 'Advice', hidden: ({ document }) => document?.property !== 'anthem' || document?.template !== 'horizontal' },
     { name: 'keyFindings', title: 'Key Findings' },
     { name: 'sectionCovers', title: 'Section Covers' },
     { name: 'trends', title: 'Trends' },
@@ -124,6 +125,29 @@ export default defineType({
     { name: 'trendIntroHeadline', title: 'Headline', type: 'string', group: 'trendIntro' },
     { name: 'trendIntroBody', title: 'Body', type: 'array', of: [{ type: 'block' }], group: 'trendIntro' },
     { name: 'trendIntroStats', title: 'Stats', type: 'array', of: [{ type: 'dataStat' }], group: 'trendIntro', description: 'Percentage bars (same as trend data modules)' },
+    // Anthem horizontal (6th Annual Anthem report): big headers with one-line descriptions, and a pull quote, on the trends-intro slide.
+    {
+      name: 'trendIntroHighlights',
+      title: 'Highlights (Anthem)',
+      type: 'array',
+      group: 'trendIntro',
+      description: 'Big headers with a one-line description each (e.g. "Measurable Impact").',
+      hidden: ({ document }) => document?.property !== 'anthem',
+      of: [{ type: 'object', name: 'trendIntroHighlight', fields: [{ name: 'title', title: 'Header', type: 'string' }, { name: 'description', title: 'One-line description', type: 'string' }], preview: { select: { title: 'title', subtitle: 'description' } } }],
+    },
+    { name: 'trendIntroQuote', title: 'Pull Quote (Anthem)', type: 'text', rows: 3, group: 'trendIntro', hidden: ({ document }) => document?.property !== 'anthem' },
+    { name: 'trendIntroQuoteAttribution', title: 'Pull Quote Attribution (Anthem)', type: 'string', group: 'trendIntro', description: 'e.g. "Trovon Williams, SVP, Marketing and Communications, NAACP"', hidden: ({ document }) => document?.property !== 'anthem' },
+    // Anthem horizontal: "Advice for Future Projects" slide before the closing page.
+    { name: 'adviceEyebrow', title: 'Eyebrow', type: 'string', group: 'advice' },
+    { name: 'adviceHeadline', title: 'Headline', type: 'string', group: 'advice' },
+    { name: 'adviceIntro', title: 'Intro', type: 'text', rows: 2, group: 'advice' },
+    {
+      name: 'adviceItems',
+      title: 'Advice Items',
+      type: 'array',
+      group: 'advice',
+      of: [{ type: 'object', name: 'adviceItem', fields: [{ name: 'title', title: 'Lead-in (bold)', type: 'string' }, { name: 'body', title: 'Text', type: 'text', rows: 3 }], preview: { select: { title: 'title', subtitle: 'body' } } }],
+    },
     { name: 'trendIntroCta', title: 'CTA Button Text', type: 'string', group: 'trendIntro', initialValue: 'SEE THE TRENDS', description: 'Button that starts the trend journey' },
 
     // Key Findings (Anthem vertical template — preview grid above section 01)

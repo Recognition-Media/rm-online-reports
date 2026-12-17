@@ -348,6 +348,14 @@ export interface Report {
   trendIntroBody?: PortableTextBlock[]
   trendIntroStats?: DataStat[]
   trendIntroCta?: string
+  // Anthem horizontal only
+  trendIntroHighlights?: { title?: string; description?: string }[]
+  trendIntroQuote?: string
+  trendIntroQuoteAttribution?: string
+  adviceEyebrow?: string
+  adviceHeadline?: string
+  adviceIntro?: string
+  adviceItems?: { title?: string; body?: string }[]
   keyFindingsEyebrow?: string
   keyFindingsHeading?: string
   keyFindingsSubtitle?: string

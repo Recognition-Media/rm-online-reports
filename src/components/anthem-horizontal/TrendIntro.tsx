@@ -32,6 +32,9 @@ export function TrendIntro({
   headline,
   body,
   stats,
+  highlights,
+  quote,
+  quoteAttribution,
   ctaText,
   onCta,
 }: {
@@ -39,6 +42,10 @@ export function TrendIntro({
   headline?: string
   body?: PortableTextBlock[]
   stats?: DataStat[]
+  /** Big headers with one-line descriptions (CMS: Trend Intro → Highlights). */
+  highlights?: { title?: string; description?: string }[]
+  quote?: string
+  quoteAttribution?: string
   ctaText?: string
   onCta: () => void
 }) {
@@ -105,6 +112,31 @@ export function TrendIntro({
               <PortableText value={body} />
             </div>
           </div>
+        )}
+
+        {/* Highlights — big Decoy headers, one line each underneath */}
+        {highlights && highlights.length > 0 && (
+          <div data-content className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 mb-8 md:mb-10">
+            {highlights.map((h, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 + i * 0.15 }}
+              >
+                {h.title && <h3 className="ah-highlight-title">{h.title}</h3>}
+                {h.description && <p className="ah-highlight-text">{h.description}</p>}
+              </motion.div>
+            ))}
+          </div>
+        )}
+
+        {/* Pull quote */}
+        {quote && (
+          <figure data-content className="ah-intro-quote mb-8 md:mb-10">
+            <blockquote className="ah-type-quote">&ldquo;{quote.replace(/^[“"]|[”"]$/g, '')}&rdquo;</blockquote>
+            {quoteAttribution && <figcaption>{quoteAttribution.replace(/^[—–-]\s*/, '')}</figcaption>}
+          </figure>
         )}
 
         {/* Stats */}

@@ -66,7 +66,9 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
     : undefined
   const dataHeadline = section.dataHeadline || section.dataContext
   const dataSubheadline = section.dataSubheadline
-  const hasData = !!dataStats && dataStats.length > 0
+  // Anthem: a trend's stat can be a single big number + sentence (Data Headline / Subheadline) with no bars.
+  const hasStatOnly = section.showData === true && !dataStats && !!(dataHeadline || dataSubheadline)
+  const hasData = (!!dataStats && dataStats.length > 0) || hasStatOnly
 
   // Video — from CMS trendVideo (primary) or legacy videoType/videoUrl fields
   const videoConfig = section.showVideo && section.videoUrl
@@ -286,7 +288,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
             if (mod === 'data' && hasData) return (
               <div key="data" style={{ marginTop: 48 }}>
                 <PhaseData
-                  stats={dataStats!}
+                  stats={dataStats ?? []}
                   eyebrow={section.dataEyebrow}
                   headline={dataHeadline}
                   subheadline={dataSubheadline}
@@ -468,7 +470,8 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
             }}
           >
             <PhaseData
-              stats={dataStats!}
+              stats={dataStats ?? []}
+              eyebrow={section.dataEyebrow}
               headline={dataHeadline}
               subheadline={dataSubheadline}
               color={trendColor}
@@ -924,6 +927,7 @@ function PhaseData({
 
   const maxValue = Math.max(...stats.map((s) => s.value))
 
+
   useEffect(() => {
     if (!isActive || hasAnimated) return
     setHasAnimated(true)
@@ -938,6 +942,27 @@ function PhaseData({
       }, delay + 200)
     })
   }, [isActive, hasAnimated, stats])
+
+  // No bars: the stat is one big number (headline) and its sentence (subheadline).
+  if (stats.length === 0) {
+    return (
+      <div style={{ maxWidth: 820 }}>
+        <div style={{ fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color, fontWeight: 500, marginBottom: isMobile ? 16 : 28 }}>
+          {eyebrow || 'What Judges Said'}
+        </div>
+        {headline && (
+          <div className="ah-type-number" style={{ fontSize: isMobile ? 64 : 'clamp(72px, 9vw, 132px)', lineHeight: 0.95, color, marginBottom: isMobile ? 16 : 24 }}>
+            {headline}
+          </div>
+        )}
+        {subheadline && (
+          <p className="ah-type-statement" style={{ fontSize: isMobile ? 22 : 'clamp(24px, 2.4vw, 34px)', lineHeight: 1.25, color: 'var(--ah-text)', margin: 0 }}>
+            {subheadline}
+          </p>
+        )}
+      </div>
+    )
+  }
 
   return (
     <div

@@ -18,6 +18,7 @@ import { ReportScroll } from '../SmoothScroll'
 import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
 import { SlideFrame } from './SlideFrame'
+import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
 import { MobileNav } from '../MobileNav'
 import './anthem.css'
@@ -225,14 +226,17 @@ export function ReportView({ report }: { report: Report }) {
           s.trendTitle.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim()
         )
 
+        const hasAdvice = !!(report.adviceHeadline || report.adviceItems?.length)
+
         // Desktop: all slides in one horizontal carousel
-        const desktopSlideCount = 3 + 1 + allTrends.length + 1 // letter, stats, iadas, intro, trends, thank you
+        const desktopSlideCount = 3 + 1 + allTrends.length + (hasAdvice ? 1 : 0) + 1 // letter, iadas, stats, intro, trends, advice, thank you
         const desktopSlideTitles = [
-          'Welcome Letter',
-          'By the Numbers',
-          'How We Judge',
+          'Opening Letter',
+          'How the Anthem Awards Are Judged',
+          report.byTheNumbersEyebrow || 'By the Numbers',
           report.trendIntroEyebrow || 'Quick Summary',
           ...trendTitles.map((t, i) => `Trend ${String(i + 1).padStart(2, '0')}: ${t}`),
+          ...(hasAdvice ? [report.adviceEyebrow || 'Advice'] : []),
           'Thank You',
         ]
 
@@ -243,8 +247,8 @@ export function ReportView({ report }: { report: Report }) {
               <ReportScroll active={entered} trendCount={allTrends.length}>
                 {/* Each slide sits in the dark frame, a rounded card on phones */}
                 <SlideFrame><IntroLetter report={report} /></SlideFrame>
-                <SlideFrame><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>
                 <SlideFrame><IadasSection report={report} /></SlideFrame>
+                <SlideFrame><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>
 
                 <SlideFrame>
                   <TrendIntro
@@ -252,6 +256,9 @@ export function ReportView({ report }: { report: Report }) {
                     headline={report.trendIntroHeadline}
                     body={report.trendIntroBody}
                     stats={report.trendIntroStats}
+                    highlights={report.trendIntroHighlights}
+                    quote={report.trendIntroQuote}
+                    quoteAttribution={report.trendIntroQuoteAttribution}
                     ctaText={report.trendIntroCta}
                     onCta={() => {}}
                   />
@@ -264,6 +271,8 @@ export function ReportView({ report }: { report: Report }) {
                     ))}
                   </TrendContainer>
                 )}
+
+                {hasAdvice && <SlideFrame><AdviceSection report={report} /></SlideFrame>}
 
                 {/* Mobile Thank You */}
                 {showGoodbye && (
@@ -307,17 +316,17 @@ export function ReportView({ report }: { report: Report }) {
                   </SlideFrame>
                 </div>
 
-                {/* Slide 2: By the Numbers */}
-                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame art="trophy">
-                    <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
-                  </SlideFrame>
-                </div>
-
-                {/* Slide 3: How We Judge */}
+                {/* Slide 2: How the Anthem Awards Are Judged */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
                   <SlideFrame>
                     <IadasSection report={report} />
+                  </SlideFrame>
+                </div>
+
+                {/* Slide 3: By the Numbers (Trends at a Glance stats) */}
+                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                  <SlideFrame art="trophy">
+                    <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
                   </SlideFrame>
                 </div>
 
@@ -329,6 +338,9 @@ export function ReportView({ report }: { report: Report }) {
                       headline={report.trendIntroHeadline}
                       body={report.trendIntroBody}
                       stats={report.trendIntroStats}
+                    highlights={report.trendIntroHighlights}
+                    quote={report.trendIntroQuote}
+                    quoteAttribution={report.trendIntroQuoteAttribution}
                       ctaText={report.trendIntroCta}
                       onCta={() => window.dispatchEvent(new CustomEvent('trend-next-or-exit'))}
                     />
@@ -343,6 +355,15 @@ export function ReportView({ report }: { report: Report }) {
                     </SlideFrame>
                   </div>
                 ))}
+
+                {/* Advice for Future Projects */}
+                {hasAdvice && (
+                  <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                    <SlideFrame>
+                      <AdviceSection report={report} />
+                    </SlideFrame>
+                  </div>
+                )}
 
                 {/* Last slide: Thank You */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
