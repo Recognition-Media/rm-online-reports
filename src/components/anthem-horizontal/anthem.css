@@ -252,35 +252,29 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-video-play { width: 68px; height: 68px; }
 }
 
-/* Video decorations (mock-ups ?vdeco=a|b|c), from the quote templates: stickers overlapping the clip's corners, a
-   round cream badge in maroon Decoy, a tilted yellow card or the trophy outline behind. */
+/* Video decoration (InterviewVideo): round cream badge in maroon Decoy on the clip's top-left corner, one cause sticker
+   on its bottom-right. Slide decoration (SlideFrame videoDeco): trophy bottom right, stickers across the ribbon's top
+   and bottom edges — shown only while the trend's video step is up. */
 .anthem-horizontal-template .ah-video-stage { position: relative; flex-shrink: 0; }
 .anthem-horizontal-template .ah-video--stacked .ah-video-stage { width: 100%; display: flex; justify-content: center; }
 .anthem-horizontal-template .ah-video-stage .ah-video-frame { position: relative; z-index: 1; }
 .anthem-horizontal-template .ah-vdeco { position: absolute; z-index: 2; pointer-events: none; height: auto; }
-.anthem-horizontal-template .ah-vdeco-tl { width: 34%; left: -17%; top: -6%; transform: rotate(-14deg); }
 .anthem-horizontal-template .ah-vdeco-br { width: 36%; right: -18%; bottom: -5%; transform: rotate(10deg); }
-.anthem-horizontal-template .ah-vdeco-badge { right: -30%; top: -7%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--ah-cream); display: flex; align-items: center; justify-content: center; padding: 10%; box-sizing: border-box; transform: rotate(-12deg); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+.anthem-horizontal-template .ah-vdeco-badge { left: -16%; top: -6%; width: clamp(96px, 8.6vw, 140px); height: clamp(96px, 8.6vw, 140px); border-radius: 50%; background: var(--ah-cream); display: flex; align-items: center; justify-content: center; padding: 0 12px; box-sizing: border-box; transform: rotate(-12deg); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
 .anthem-horizontal-template .ah-vdeco-badge span { font-family: var(--font-display); font-weight: 700; color: var(--ah-red); font-size: clamp(14px, 1.35vw, 21px); line-height: 1; text-align: center; }
-.anthem-horizontal-template .ah-vdeco-card { z-index: 0; inset: 0; border-radius: 22px; background: var(--ah-yellow); transform: translate(7%, 4%) rotate(6deg); }
-.anthem-horizontal-template .ah-vdeco--b .ah-video-frame { transform: rotate(-2.5deg); }
-.anthem-horizontal-template .ah-vdeco-trophy { z-index: 0; height: 112%; width: auto; left: 52%; bottom: -6%; }
-.anthem-horizontal-template .ah-video--wide .ah-vdeco-tl { width: 16%; left: -7%; top: -12%; }
 .anthem-horizontal-template .ah-video--wide .ah-vdeco-br { width: 17%; right: -7%; bottom: -12%; }
-.anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { width: 17%; right: -7%; top: -13%; }
-.anthem-horizontal-template .ah-video--wide .ah-vdeco-trophy { left: 78%; }
-/* On the slide, keep the name block clear of the badge and stickers */
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { left: -6%; top: -16%; }
+/* The badge carries the label, so the small label above the name is left out (no repeat). */
+.anthem-horizontal-template .ah-video-stage ~ .ah-video-info .ah-video-label { display: none; }
 .anthem-horizontal-template .ah-video:not(.ah-video--stacked) { gap: clamp(90px, 9vw, 150px); }
+.anthem-horizontal-template .ah-frame-videodeco { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.6s ease; }
+.anthem-horizontal-template .ah-frame:has([data-video-step="true"]) .ah-frame-videodeco { opacity: 1; }
+.anthem-horizontal-template .ah-vd-trophy { position: absolute; left: 78.5%; bottom: 7.5%; height: 44%; width: auto; }
+.anthem-horizontal-template .ah-vd-top { position: absolute; left: 70.5%; top: 0.5%; width: 6.4%; height: auto; transform: rotate(-14deg); }
+.anthem-horizontal-template .ah-vd-bottom { position: absolute; left: 14.5%; bottom: 6%; width: 6.8%; height: auto; transform: rotate(14deg); }
 @media (max-width: 767px) {
-  .anthem-horizontal-template .ah-vdeco-tl { width: 26%; left: -2%; top: -4%; }
   .anthem-horizontal-template .ah-vdeco-br { width: 28%; right: -2%; bottom: -4%; }
-  .anthem-horizontal-template .ah-vdeco-badge { width: 27%; right: -3%; top: -3%; padding: 6%; }
+  .anthem-horizontal-template .ah-vdeco-badge { width: 92px; height: 92px; left: -2%; top: -3%; padding: 0 10px; }
   .anthem-horizontal-template .ah-vdeco-badge span { font-size: 13px; }
-  .anthem-horizontal-template .ah-vdeco-trophy { display: none; }
+  .anthem-horizontal-template .ah-frame-videodeco { display: none; }
 }
-/* When the round badge carries the label, the small label above the name is left out (no repeat). */
-.anthem-horizontal-template .ah-vdeco--a ~ .ah-video-info .ah-video-label,
-.anthem-horizontal-template .ah-vdeco--b ~ .ah-video-info .ah-video-label { display: none; }
-.anthem-horizontal-template .ah-vdeco-badge { width: clamp(96px, 8.6vw, 140px); height: clamp(96px, 8.6vw, 140px); aspect-ratio: auto; padding: 0 12px; }
-.anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { width: clamp(96px, 8.6vw, 140px); right: -6%; top: -16%; }
-@media (max-width: 767px) { .anthem-horizontal-template .ah-vdeco-badge { width: 92px; height: 92px; padding: 0 10px; } }

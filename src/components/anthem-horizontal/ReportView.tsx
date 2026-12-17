@@ -361,7 +361,7 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Slides 5+: Trend sections */}
                 {allTrends.map((section, i) => (
                   <div key={i} style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                    <SlideFrame index={firstTrendSlide + i}>
+                    <SlideFrame index={firstTrendSlide + i} videoDeco>
                       <TrendSection section={section} index={i} slideOffset={firstTrendSlide} />
                     </SlideFrame>
                   </div>

@@ -26,7 +26,20 @@ const STICKERS = [
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
  *  `index` is the slide's position, which picks its swell. Content colours switch to the dark theme through the
  *  --ah-* variables set on .ah-frame (anthem.css). */
-export function SlideFrame({ art = 'plain', index = 0, navId, children }: { art?: 'plain' | 'trophy' | 'stickers'; index?: number; navId?: string; children: React.ReactNode }) {
+// Trend slides: during the video step, the trophy stands at the bottom right and two cause stickers sit across the
+// ribbon's top and bottom yellow edges (Jordana's mockup, 2026-12-17). Different stickers per trend.
+const EDGE_STICKERS = ['health', 'humanitarian', 'education', 'diversity', 'technology', 'human-rights']
+
+export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, children }: {
+  art?: 'plain' | 'trophy' | 'stickers'
+  index?: number
+  navId?: string
+  /** Trend slide: show the trophy and edge stickers while its video step is up. */
+  videoDeco?: boolean
+  children: React.ReactNode
+}) {
+  const top = EDGE_STICKERS[(index * 2) % EDGE_STICKERS.length]
+  const bottom = EDGE_STICKERS[(index * 2 + 1) % EDGE_STICKERS.length]
   return (
     <div id={navId} className={`ah-frame ah-frame--${art}`}>
       <svg className="ah-frame-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
@@ -50,6 +63,16 @@ export function SlideFrame({ art = 'plain', index = 0, navId, children }: { art?
             style={{ left: `${st.left}%`, top: `${st.top}%`, width: `${st.width}%`, transform: `rotate(${st.rotate}deg)` }}
           />
         ))}
+      {videoDeco && (
+        <div className="ah-frame-videodeco" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+          <img className="ah-vd-trophy" src={assetPath('/anthem-horizontal/trophy-outline.webp')} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+          <img className="ah-vd-top" src={assetPath(`/anthem-horizontal/cause-${top}.svg`)} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+          <img className="ah-vd-bottom" src={assetPath(`/anthem-horizontal/cause-${bottom}.svg`)} alt="" />
+        </div>
+      )}
       <div className="ah-frame-content">{children}</div>
     </div>
   )
