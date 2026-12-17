@@ -294,3 +294,6 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-video--wide .ah-video-frame { width: 100%; max-height: none; }
   .anthem-horizontal-template .ah-video--wide .ah-video-stage { margin-top: 0; }
 }
+/* Judge names link to LinkedIn: underline on hover so they read as links. */
+.anthem-horizontal-template .ah-quote-name { color: var(--ah-text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ah-accent) 45%, transparent); text-underline-offset: 4px; transition: color 0.2s, text-decoration-color 0.2s; }
+.anthem-horizontal-template .ah-quote-name:hover { color: var(--ah-accent); text-decoration-color: var(--ah-accent); }

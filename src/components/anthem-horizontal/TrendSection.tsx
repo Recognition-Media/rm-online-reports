@@ -330,7 +330,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
                       <div>
                         <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--ah-text)' }}>
                           {quote.linkedInUrl ? (
-                            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }}>{quote.name}</a>
+                            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-quote-name" aria-label={`${quote.name} on LinkedIn`}>{quote.name}</a>
                           ) : quote.name}
                         </p>
                         {quote.title && <p style={{ fontSize: 11, color: 'var(--ah-text-muted)', marginTop: 2 }}>{quote.title}</p>}
@@ -792,7 +792,7 @@ function PhaseQuote({
       <div>
         <p style={{ fontSize: isMobile ? 14 : 16, fontWeight: 500, color: 'var(--ah-text)' }}>
           {quote.linkedInUrl ? (
-            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }}>{quote.name}</a>
+            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-quote-name" aria-label={`${quote.name} on LinkedIn`}>{quote.name}</a>
           ) : quote.name}
         </p>
         {quote.title && (
@@ -836,7 +836,7 @@ function PhaseQuote({
           <div>
             <p style={{ fontSize: 16, fontWeight: 500, color: 'var(--ah-text)' }}>
               {quote.linkedInUrl ? (
-                <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }}>{quote.name}</a>
+                <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-quote-name" aria-label={`${quote.name} on LinkedIn`}>{quote.name}</a>
               ) : quote.name}
             </p>
             {quote.title && <p style={{ fontSize: 13, color: 'var(--ah-text-muted)', marginTop: 2 }}>{quote.title}</p>}
