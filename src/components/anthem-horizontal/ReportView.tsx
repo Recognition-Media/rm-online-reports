@@ -185,7 +185,7 @@ export function ReportView({ report }: { report: Report }) {
   }
 
   return (
-    <main>
+    <main className="anthem-horizontal-template">
       <AnalyticsScripts report={report} />
 
       {/* Hero — hidden once you've entered the report */}

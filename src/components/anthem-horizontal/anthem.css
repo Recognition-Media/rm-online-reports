@@ -1,11 +1,13 @@
 /* =========================================================================
    Anthem horizontal layout (6th Annual Anthem Awards report, 2026-12)
-   Applied when body has class `anthem-horizontal-template` (set by anthem-horizontal/ReportView).
+   Applied inside the report's <main class="anthem-horizontal-template"> (in the pre-rendered HTML, so styles hold
+   before JavaScript runs); ReportView also puts the class on <body> for the page background.
    Look: the Winners Announcement — yellow ground, red display headers, deep green text.
    Fonts: Anthem's own (Roc Grotesk body, Decoy display), already loaded site-wide via the Adobe kits.
    Everything is scoped to the class, so no other report changes.
    ========================================================================= */
-body.anthem-horizontal-template {
+body.anthem-horizontal-template,
+.anthem-horizontal-template {
   --ah-yellow: #FDC04F;
   --ah-red: #8C001C;
   --ah-deep: #21261A;
@@ -19,71 +21,72 @@ body.anthem-horizontal-template {
 }
 
 /* Section accent bar: Webby's multicolor gradient becomes Anthem red. */
-body.anthem-horizontal-template .gradient-bar { background: var(--ah-red); }
+.anthem-horizontal-template .gradient-bar { background: var(--ah-red); }
 
 /* Utility grounds used by the hero and footer. */
-body.anthem-horizontal-template .anthem-bg-deep { background: var(--ah-deep); }
-body.anthem-horizontal-template .anthem-bg-yellow { background: var(--ah-yellow); }
+.anthem-horizontal-template .anthem-bg-deep { background: var(--ah-deep); }
+.anthem-horizontal-template .anthem-bg-yellow { background: var(--ah-yellow); }
 
 /* Hero — landing page from the designer's mockup (1920×1080). Desktop sizes use --u, 1/100 of the
    width of a 16:9 frame that fits the window, so the composition scales without cropping. */
-body.anthem-horizontal-template .anthem-hero { --u: min(1vw, 1.7778vh); position: relative; width: 100%; height: 100vh; overflow: hidden; background: var(--ah-yellow); }
-body.anthem-horizontal-template .anthem-hero-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 64%; background: #8C3E4E; }
-body.anthem-horizontal-template .anthem-hero-curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-body.anthem-horizontal-template .anthem-hero-panel { position: absolute; top: 0; bottom: 0; left: 65.5%; right: 4.2%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4.2); }
-body.anthem-horizontal-template .anthem-hero-logos { display: flex; align-items: center; gap: calc(var(--u) * 1.8); }
-body.anthem-horizontal-template .anthem-hero-sticker { height: calc(var(--u) * 8.2); width: auto; }
-body.anthem-horizontal-template .anthem-hero-iadas { height: calc(var(--u) * 7.8); width: auto; }
-body.anthem-horizontal-template .anthem-hero-lead { font-family: var(--font-sans); font-variation-settings: 'wdth' 120; font-weight: 500; text-transform: uppercase; font-size: calc(var(--u) * 1.9); line-height: 1.02; letter-spacing: 0.02em; color: var(--ah-deep); margin: 0 0 calc(var(--u) * 0.9); }
-body.anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: calc(var(--u) * 4.05); line-height: 0.98; color: var(--ah-red); margin: 0; }
-body.anthem-horizontal-template .anthem-hero-subtitle { font-size: calc(var(--u) * 1.1); line-height: 1.45; color: var(--ah-deep); margin-top: calc(var(--u) * 1.2); }
-body.anthem-horizontal-template .anthem-hero-button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: calc(var(--u) * 7.1); padding: 0 calc(var(--u) * 2.8); background: var(--ah-deep); color: var(--ah-cream); font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 500; font-size: calc(var(--u) * 1.15); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; }
-body.anthem-horizontal-template .anthem-hero-button span:last-child { font-size: 1.4em; }
-body.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); }
+.anthem-horizontal-template .anthem-hero { --u: min(1vw, 1.7778vh); position: relative; width: 100%; height: 100vh; overflow: hidden; background: var(--ah-yellow); }
+.anthem-horizontal-template .anthem-hero-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 64%; background: #8C3E4E; }
+.anthem-horizontal-template .anthem-hero-curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.anthem-horizontal-template .anthem-hero-panel { position: absolute; top: 0; bottom: 0; left: 65.5%; right: 4.2%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4.2); }
+.anthem-horizontal-template .anthem-hero-logos { display: flex; align-items: center; gap: calc(var(--u) * 1.8); }
+.anthem-horizontal-template .anthem-hero-sticker { height: calc(var(--u) * 8.2); width: auto; }
+.anthem-horizontal-template .anthem-hero-iadas { height: calc(var(--u) * 7.8); width: auto; }
+.anthem-horizontal-template .anthem-hero-lead { font-family: var(--font-sans); font-variation-settings: 'wdth' 120; font-weight: 500; text-transform: uppercase; font-size: calc(var(--u) * 1.9); line-height: 1.02; letter-spacing: 0.02em; color: var(--ah-deep); margin: 0 0 calc(var(--u) * 0.9); }
+.anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: calc(var(--u) * 4.05); line-height: 0.98; color: var(--ah-red); margin: 0; }
+.anthem-horizontal-template .anthem-hero-subtitle { font-size: calc(var(--u) * 1.1); line-height: 1.45; color: var(--ah-deep); margin-top: calc(var(--u) * 1.2); }
+.anthem-horizontal-template .anthem-hero-button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: calc(var(--u) * 7.1); padding: 0 calc(var(--u) * 2.8); background: var(--ah-deep); color: var(--ah-cream); font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 500; font-size: calc(var(--u) * 1.15); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; }
+.anthem-horizontal-template .anthem-hero-button span:last-child { font-size: 1.4em; }
+.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); }
 @media (max-width: 767px) {
-  body.anthem-horizontal-template .anthem-hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
-  body.anthem-horizontal-template .anthem-hero-photo { position: relative; width: 100%; height: 52svh; flex-shrink: 0; }
-  body.anthem-horizontal-template .anthem-hero-curve { display: none; }
-  body.anthem-horizontal-template .anthem-hero-panel { position: relative; left: auto; right: auto; flex: 1; padding: 28px 24px 40px; gap: 24px; justify-content: flex-start; }
-  body.anthem-horizontal-template .anthem-hero-sticker, body.anthem-horizontal-template .anthem-hero-iadas { height: 64px; }
-  body.anthem-horizontal-template .anthem-hero-logos { gap: 16px; }
-  body.anthem-horizontal-template .anthem-hero-lead { font-size: 15px; margin-bottom: 8px; }
-  body.anthem-horizontal-template .anthem-hero-headline { font-size: 34px; }
-  body.anthem-horizontal-template .anthem-hero-subtitle { font-size: 16px; }
-  body.anthem-horizontal-template .anthem-hero-button { height: 64px; padding: 0 22px; font-size: 14px; }
+  .anthem-horizontal-template .anthem-hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+  .anthem-horizontal-template .anthem-hero-photo { position: relative; width: 100%; height: 52svh; flex-shrink: 0; }
+  .anthem-horizontal-template .anthem-hero-curve { display: none; }
+  .anthem-horizontal-template .anthem-hero-panel { position: relative; left: auto; right: auto; flex: 1; padding: 28px 24px 40px; gap: 24px; justify-content: flex-start; }
+  .anthem-horizontal-template .anthem-hero-sticker, .anthem-horizontal-template .anthem-hero-iadas { height: 64px; }
+  .anthem-horizontal-template .anthem-hero-logos { gap: 16px; }
+  .anthem-horizontal-template .anthem-hero-lead { font-size: 15px; margin-bottom: 8px; }
+  .anthem-horizontal-template .anthem-hero-headline { font-size: 34px; }
+  .anthem-horizontal-template .anthem-hero-subtitle { font-size: 16px; }
+  .anthem-horizontal-template .anthem-hero-button { height: 64px; padding: 0 22px; font-size: 14px; }
 }
 
 /* Footer */
-body.anthem-horizontal-template .anthem-footer { background: var(--ah-deep); color: var(--ah-cream); }
-body.anthem-horizontal-template .anthem-footer-rule { border-top: 1px solid rgba(227, 221, 202, 0.2); }
-body.anthem-horizontal-template .anthem-footer-head { color: var(--ah-cream); }
-body.anthem-horizontal-template .anthem-footer-link { color: rgba(227, 221, 202, 0.7); }
-body.anthem-horizontal-template .anthem-footer-link:hover { color: var(--ah-yellow); }
-body.anthem-horizontal-template .anthem-footer-tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 9vw, 140px); line-height: 1; color: var(--ah-yellow); }
-body.anthem-horizontal-template .anthem-footer-bar { background: #161a11; color: rgba(227, 221, 202, 0.8); }
+.anthem-horizontal-template .anthem-footer { background: var(--ah-deep); color: var(--ah-cream); }
+.anthem-horizontal-template .anthem-footer-rule { border-top: 1px solid rgba(227, 221, 202, 0.2); }
+.anthem-horizontal-template .anthem-footer-head { color: var(--ah-cream); }
+.anthem-horizontal-template .anthem-footer-link { color: rgba(227, 221, 202, 0.7); }
+.anthem-horizontal-template .anthem-footer-link:hover { color: var(--ah-yellow); }
+.anthem-horizontal-template .anthem-footer-tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 9vw, 140px); line-height: 1; color: var(--ah-yellow); }
+.anthem-horizontal-template .anthem-footer-bar { background: #161a11; color: rgba(227, 221, 202, 0.8); }
 
 
 /* Headers in red Decoy (brief: Winners Announcement — red header text). The copied components set their
    heading colors inline, so these two rules win with !important, scoped to this layout only. */
-body.anthem-horizontal-template h1,
-body.anthem-horizontal-template h2 { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--ah-red) !important; letter-spacing: -0.01em !important; }
+.anthem-horizontal-template h1,
+.anthem-horizontal-template h2 { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--ah-red) !important; letter-spacing: -0.01em !important; }
 /* The footer's campaign line stays yellow on deep green. */
-body.anthem-horizontal-template .anthem-footer-tagline { color: var(--ah-yellow) !important; }
+.anthem-horizontal-template .anthem-footer-tagline { color: var(--ah-yellow) !important; }
 
 /* Sign-up pop-up (anthem-horizontal/SignupGate) — the W31 pop-up's design in Anthem colours: deep-green tinted
    overlay, thin red frame, rounded corners, cream card; the button is the landing page's Anthem button. --gate-* feed the shared .signup-gate-scope input rules in globals.css. */
-body.anthem-horizontal-template .anthem-gate { background: color-mix(in srgb, var(--ah-deep) 60%, transparent); --gate-text: var(--ah-deep); --gate-accent: var(--ah-red); --gate-font: 'roc-grotesk-variable', -apple-system, sans-serif; }
-body.anthem-horizontal-template .anthem-gate-frame { background: var(--ah-red); border-radius: 20px; }
-body.anthem-horizontal-template .anthem-gate-card { background: #F6F2E7; color: var(--ah-deep); border-radius: 16px; }
-body.anthem-horizontal-template .anthem-gate-accent { color: var(--ah-red); }
+.anthem-horizontal-template .anthem-gate { background: color-mix(in srgb, var(--ah-deep) 60%, transparent); --gate-text: var(--ah-deep); --gate-accent: var(--ah-red); --gate-font: 'roc-grotesk-variable', -apple-system, sans-serif; }
+.anthem-horizontal-template .anthem-gate-frame { background: var(--ah-red); border-radius: 20px; }
+.anthem-horizontal-template .anthem-gate-card { background: #F6F2E7; color: var(--ah-deep); border-radius: 16px; }
+.anthem-horizontal-template .anthem-gate-accent { color: var(--ah-red); }
 /* Button matches the landing page's: square, deep green, cream uppercase text, red on hover. */
-body.anthem-horizontal-template .anthem-gate-button { background: var(--ah-deep); color: var(--ah-cream); }
-body.anthem-horizontal-template .anthem-gate-button:not(:disabled):hover { background: var(--ah-red); }
+.anthem-horizontal-template .anthem-gate-button { background: var(--ah-deep); color: var(--ah-cream); }
+.anthem-horizontal-template .anthem-gate-button:not(:disabled):hover { background: var(--ah-red); }
 
 /* ---------- Slide colour theme + dark slide frame (designer mockups, 2026-12-16) ----------
    Slide components colour themselves from these variables; the defaults are the light (yellow) look, and
    .ah-frame switches them to the dark look so the content reads inside the dark shape. */
-body.anthem-horizontal-template {
+body.anthem-horizontal-template,
+.anthem-horizontal-template {
   --ah-text: #21261A;
   --ah-text-muted: #4A4E40;
   --ah-accent: #8C001C;
@@ -91,7 +94,7 @@ body.anthem-horizontal-template {
   --ah-slide-bg: #FDC04F;
   --ah-frame-dark: #151811;
 }
-body.anthem-horizontal-template .ah-frame {
+.anthem-horizontal-template .ah-frame {
   --ah-text: #E3DDCA;
   --ah-text-muted: rgba(227, 221, 202, 0.68);
   --ah-accent: #FDC04F;
@@ -99,17 +102,17 @@ body.anthem-horizontal-template .ah-frame {
   --ah-slide-bg: transparent;
   position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ah-yellow);
 }
-body.anthem-horizontal-template .ah-frame-shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ah-frame-dark); }
-body.anthem-horizontal-template .ah-frame-logo { position: absolute; left: 6.7%; top: 12%; height: 10.2%; width: auto; }
-body.anthem-horizontal-template .ah-frame-trophy { position: absolute; left: 64.6%; bottom: 0; height: 65.6%; width: auto; }
+.anthem-horizontal-template .ah-frame-shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ah-frame-dark); }
+.anthem-horizontal-template .ah-frame-logo { position: absolute; left: 6.7%; top: 12%; height: 10.2%; width: auto; }
+.anthem-horizontal-template .ah-frame-trophy { position: absolute; left: 64.6%; bottom: 0; height: 65.6%; width: auto; }
 /* Content area: inside the dark shape, right of the logo (and clear of the trophy / stickers). Scrolls if a slide runs long. */
-body.anthem-horizontal-template .ah-frame-content { position: absolute; top: 9%; bottom: 4.5%; left: 15%; right: 17%; overflow-y: auto; display: flex; flex-direction: column; }
-body.anthem-horizontal-template .ah-frame--trophy .ah-frame-content { right: 38%; }
-body.anthem-horizontal-template .ah-frame-content > * { min-height: 100% !important; padding: 0 !important; margin: auto 0; flex-shrink: 0; }
-body.anthem-horizontal-template .ah-frame-content [data-content] { margin-left: 0 !important; }
-body.anthem-horizontal-template .ah-frame .gradient-bar { background: var(--ah-accent); }
-body.anthem-horizontal-template .ah-frame h1,
-body.anthem-horizontal-template .ah-frame h2 { color: var(--ah-accent) !important; }
+.anthem-horizontal-template .ah-frame-content { position: absolute; top: 9%; bottom: 4.5%; left: 15%; right: 17%; overflow-y: auto; display: flex; flex-direction: column; }
+.anthem-horizontal-template .ah-frame--trophy .ah-frame-content { right: 38%; }
+.anthem-horizontal-template .ah-frame-content > * { min-height: 100% !important; padding: 0 !important; margin: auto 0; flex-shrink: 0; }
+.anthem-horizontal-template .ah-frame-content [data-content] { margin-left: 0 !important; }
+.anthem-horizontal-template .ah-frame .gradient-bar { background: var(--ah-accent); }
+.anthem-horizontal-template .ah-frame h1,
+.anthem-horizontal-template .ah-frame h2 { color: var(--ah-accent) !important; }
 
 /* ---------- Type hierarchy (2026-12-16) ----------
    Two typefaces, as on the other Anthem reports (e.g. Shared Influence):
@@ -122,61 +125,61 @@ body.anthem-horizontal-template .ah-frame h2 { color: var(--ah-accent) !importan
    ROC GROTESK VARIABLE — everything else: big numbers in Bold (.ah-type-number: By the Numbers, IADAS stats,
    trends-intro stats — even, easy-to-scan figures, chosen over Decoy's old-style ones), body text, eyebrow labels (uppercase, letter-spaced), the landing
    lead-in and buttons (uppercase, wide), names and titles, stat labels, captions, form fields, navigation. */
-body.anthem-horizontal-template .ah-type-number { font-family: var(--font-sans); font-weight: 700 !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-body.anthem-horizontal-template .ah-type-statement { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em !important; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
-body.anthem-horizontal-template .ah-type-quote { font-family: var(--font-display); font-weight: 400 !important; }
-body.anthem-horizontal-template .ah-frame--stickers .ah-frame-content { right: 30%; }
-body.anthem-horizontal-template .ah-frame-sticker { position: absolute; height: auto; }
+.anthem-horizontal-template .ah-type-number { font-family: var(--font-sans); font-weight: 700 !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.anthem-horizontal-template .ah-type-statement { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em !important; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.anthem-horizontal-template .ah-type-quote { font-family: var(--font-display); font-weight: 400 !important; }
+.anthem-horizontal-template .ah-frame--stickers .ah-frame-content { right: 30%; }
+.anthem-horizontal-template .ah-frame-sticker { position: absolute; height: auto; }
 /* Inside the frame: no colour glows (the report keeps to dark, yellow and cream), sections fill the content box. */
-body.anthem-horizontal-template .ah-frame .ah-animated-bg { display: none; }
-body.anthem-horizontal-template .ah-frame-content > * { width: 100% !important; height: auto !important; overflow: visible !important; }
-body.anthem-horizontal-template .ah-iadas-logo { filter: brightness(0); }
-body.anthem-horizontal-template .ah-frame .ah-iadas-logo { filter: none; }
+.anthem-horizontal-template .ah-frame .ah-animated-bg { display: none; }
+.anthem-horizontal-template .ah-frame-content > * { width: 100% !important; height: auto !important; overflow: visible !important; }
+.anthem-horizontal-template .ah-iadas-logo { filter: brightness(0); }
+.anthem-horizontal-template .ah-frame .ah-iadas-logo { filter: none; }
 
 /* Phones: each slide is a dark rounded card on a thin yellow edge; the corner art is left out so text has room. */
 @media (max-width: 767px) {
-  body.anthem-horizontal-template .ah-frame { height: auto; padding: 8px 10px; }
-  body.anthem-horizontal-template .ah-frame-shape,
-  body.anthem-horizontal-template .ah-frame-logo,
-  body.anthem-horizontal-template .ah-frame-trophy,
-  body.anthem-horizontal-template .ah-frame-sticker { display: none; }
-  body.anthem-horizontal-template .ah-frame-content,
-  body.anthem-horizontal-template .ah-frame--trophy .ah-frame-content,
-  body.anthem-horizontal-template .ah-frame--stickers .ah-frame-content { position: relative; inset: auto; display: block; overflow: visible; background: var(--ah-frame-dark); border-radius: 24px; padding: 40px 20px; }
-  body.anthem-horizontal-template .ah-frame-content > * { min-height: 0 !important; }
+  .anthem-horizontal-template .ah-frame { height: auto; padding: 8px 10px; }
+  .anthem-horizontal-template .ah-frame-shape,
+  .anthem-horizontal-template .ah-frame-logo,
+  .anthem-horizontal-template .ah-frame-trophy,
+  .anthem-horizontal-template .ah-frame-sticker { display: none; }
+  .anthem-horizontal-template .ah-frame-content,
+  .anthem-horizontal-template .ah-frame--trophy .ah-frame-content,
+  .anthem-horizontal-template .ah-frame--stickers .ah-frame-content { position: relative; inset: auto; display: block; overflow: visible; background: var(--ah-frame-dark); border-radius: 24px; padding: 40px 20px; }
+  .anthem-horizontal-template .ah-frame-content > * { min-height: 0 !important; }
 }
-body.anthem-horizontal-template .ah-frame .ah-type-statement { font-size: clamp(28px, 3.2vw, 46px) !important; }
-body.anthem-horizontal-template .ah-frame--trophy .ah-type-number { font-size: clamp(36px, 3.6vw, 60px) !important; }
+.anthem-horizontal-template .ah-frame .ah-type-statement { font-size: clamp(28px, 3.2vw, 46px) !important; }
+.anthem-horizontal-template .ah-frame--trophy .ah-type-number { font-size: clamp(36px, 3.6vw, 60px) !important; }
 
 /* Trends-intro highlights and pull quote (CMS: Trend Intro → Highlights / Pull Quote). */
-body.anthem-horizontal-template .ah-highlight-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.05; color: var(--ah-highlight, var(--ah-accent)); margin: 0 0 10px; }
-body.anthem-horizontal-template .ah-highlight-text { font-size: 15px; line-height: 1.5; color: var(--ah-text); margin: 0; }
-body.anthem-horizontal-template .ah-intro-quote { margin-left: 0; margin-right: 0; padding-left: 20px; border-left: 3px solid var(--ah-accent); max-width: 760px; }
-body.anthem-horizontal-template .ah-intro-quote blockquote { margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; color: var(--ah-text); }
-body.anthem-horizontal-template .ah-intro-quote figcaption { margin-top: 10px; font-size: 13px; color: var(--ah-text-muted); }
+.anthem-horizontal-template .ah-highlight-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.05; color: var(--ah-highlight, var(--ah-accent)); margin: 0 0 10px; }
+.anthem-horizontal-template .ah-highlight-text { font-size: 15px; line-height: 1.5; color: var(--ah-text); margin: 0; }
+.anthem-horizontal-template .ah-intro-quote { margin-left: 0; margin-right: 0; padding-left: 20px; border-left: 3px solid var(--ah-accent); max-width: 760px; }
+.anthem-horizontal-template .ah-intro-quote blockquote { margin: 0; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; color: var(--ah-text); }
+.anthem-horizontal-template .ah-intro-quote figcaption { margin-top: 10px; font-size: 13px; color: var(--ah-text-muted); }
 
 /* Advice for Future Projects slide (AdviceSection). */
-body.anthem-horizontal-template .ah-advice { display: flex; flex-direction: column; justify-content: center; }
-body.anthem-horizontal-template .ah-advice-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 500; color: var(--ah-accent); margin: 0 0 20px; }
-body.anthem-horizontal-template .ah-advice-headline { font-size: clamp(28px, 3vw, 44px); line-height: 1.1; margin: 0 0 14px; }
-body.anthem-horizontal-template .ah-advice-intro { font-size: 15px; line-height: 1.6; color: var(--ah-text); max-width: 720px; margin: 0 0 28px; }
-body.anthem-horizontal-template .ah-advice-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 22px; }
-body.anthem-horizontal-template .ah-advice-list li { display: flex; gap: 16px; padding-top: 16px; border-top: 1px solid var(--ah-rule); }
-body.anthem-horizontal-template .ah-advice-num { font-size: 22px !important; line-height: 1.2; color: var(--ah-accent); flex-shrink: 0; min-width: 30px; }
-body.anthem-horizontal-template .ah-advice-title { font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ah-text); margin: 0 0 6px; }
-body.anthem-horizontal-template .ah-advice-body { font-size: 13.5px; line-height: 1.55; color: var(--ah-text-muted); margin: 0; }
+.anthem-horizontal-template .ah-advice { display: flex; flex-direction: column; justify-content: center; }
+.anthem-horizontal-template .ah-advice-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; font-weight: 500; color: var(--ah-accent); margin: 0 0 20px; }
+.anthem-horizontal-template .ah-advice-headline { font-size: clamp(28px, 3vw, 44px); line-height: 1.1; margin: 0 0 14px; }
+.anthem-horizontal-template .ah-advice-intro { font-size: 15px; line-height: 1.6; color: var(--ah-text); max-width: 720px; margin: 0 0 28px; }
+.anthem-horizontal-template .ah-advice-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; row-gap: 22px; }
+.anthem-horizontal-template .ah-advice-list li { display: flex; gap: 16px; padding-top: 16px; border-top: 1px solid var(--ah-rule); }
+.anthem-horizontal-template .ah-advice-num { font-size: 22px !important; line-height: 1.2; color: var(--ah-accent); flex-shrink: 0; min-width: 30px; }
+.anthem-horizontal-template .ah-advice-title { font-family: var(--font-sans); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--ah-text); margin: 0 0 6px; }
+.anthem-horizontal-template .ah-advice-body { font-size: 13.5px; line-height: 1.55; color: var(--ah-text-muted); margin: 0; }
 @media (max-width: 767px) {
-  body.anthem-horizontal-template .ah-advice-list { grid-template-columns: 1fr; }
+  .anthem-horizontal-template .ah-advice-list { grid-template-columns: 1fr; }
 }
 
 /* How It's Judged headline: cream, with the Academy's name highlighted in yellow. */
-body.anthem-horizontal-template .ah-judged-heading,
-body.anthem-horizontal-template .ah-frame h2.ah-judged-heading { color: var(--ah-text) !important; }
-body.anthem-horizontal-template .ah-judged-highlight { color: var(--ah-accent); }
+.anthem-horizontal-template .ah-judged-heading,
+.anthem-horizontal-template .ah-frame h2.ah-judged-heading { color: var(--ah-text) !important; }
+.anthem-horizontal-template .ah-judged-highlight { color: var(--ah-accent); }
 /* Trends at a Glance: bold words in the intro copy show in yellow (the highlight). */
-body.anthem-horizontal-template #trend-intro [data-content] strong { color: var(--ah-accent); font-weight: inherit; }
+.anthem-horizontal-template #trend-intro [data-content] strong { color: var(--ah-accent); font-weight: inherit; }
 /* Trends at a Glance holds a lot of copy: a slightly smaller headline and tighter spacing so it fits one slide. */
-body.anthem-horizontal-template .ah-frame #trend-intro h2 { font-size: clamp(28px, 2.6vw, 38px) !important; line-height: 1.15 !important; letter-spacing: -0.5px !important; margin-bottom: 18px !important; }
-body.anthem-horizontal-template .ah-frame #trend-intro .mb-6.md\:mb-10 { margin-bottom: 18px; }
-body.anthem-horizontal-template .ah-frame #trend-intro .report-links p { margin-bottom: 12px; }
-body.anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote { margin-bottom: 26px; }
+.anthem-horizontal-template .ah-frame #trend-intro h2 { font-size: clamp(28px, 2.6vw, 38px) !important; line-height: 1.15 !important; letter-spacing: -0.5px !important; margin-bottom: 18px !important; }
+.anthem-horizontal-template .ah-frame #trend-intro .mb-6.md\:mb-10 { margin-bottom: 18px; }
+.anthem-horizontal-template .ah-frame #trend-intro .report-links p { margin-bottom: 12px; }
+.anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote { margin-bottom: 26px; }
