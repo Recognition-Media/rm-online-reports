@@ -90,8 +90,8 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
   const moduleOrder = rawOrder.length > 0 ? rawOrder : defaultOrder
 
   // Build phase list: always starts with 'title', then ordered modules
-  // Standout projects with images get their own step as image cards (2026-12-17), after the quotes and before the
-  // video; without images they stay a text list on the title step.
+  // Standout projects with images get their own step as image cards (2026-12-17), placed by the CMS Module Order
+  // ("Project Cards"; at the end if it isn't listed). Without images they stay a text list on the title step.
   const projectCards = section.showFeaturedProjects !== false ? (section.featuredProjects || []).filter((p) => p.image) : []
   const hasProjectCards = projectCards.length > 0
 
@@ -102,10 +102,8 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
     if (mod === 'quotes') {
       for (let q = 0; q < quotes.length; q++) phaseList.push('quote')
     }
-    if (mod === 'video' && hasVideo) {
-      if (hasProjectCards) phaseList.push('projects')
-      phaseList.push('video')
-    }
+    if (mod === 'video' && hasVideo) phaseList.push('video')
+    if (mod === 'projects' && hasProjectCards) phaseList.push('projects')
   }
   if (hasProjectCards && !phaseList.includes('projects')) phaseList.push('projects')
 
@@ -114,6 +112,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
   const quoteStartPhase = phaseList.indexOf('quote')
   const lastQuotePhase = phaseList.lastIndexOf('quote')
   const projectsPhase = phaseList.indexOf('projects')
+  const videoPhase = phaseList.indexOf('video')
   const [phase, setPhase] = useState(0)
   const [isActive, setIsActive] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -159,7 +158,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
       lockRef.current = true
       const nextPhase = phase + 1
       // Skip video if it was closed — go straight to next trend
-      if (hasVideo && nextPhase === totalPhases - 1 && videoClosed) {
+      if (hasVideo && nextPhase === videoPhase && videoClosed) {
         setCompleted(true)
         setTimeout(() => { lockRef.current = false }, 600)
         window.dispatchEvent(new CustomEvent('trend-next-or-exit'))
@@ -298,7 +297,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
           />
 
           {/* Modules — rendered in CMS-defined order */}
-          {moduleOrder.map((mod) => {
+          {[...moduleOrder, ...(moduleOrder.includes('projects') ? [] : ['projects'])].map((mod) => {
             if (mod === 'data' && hasData) return (
               <div key="data" style={{ marginTop: 48 }}>
                 <PhaseData
@@ -352,9 +351,12 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
                 ))}
               </div>
             )
+            if (mod === 'projects' && hasProjectCards) return (
+              <div key="projects" style={{ marginTop: 48 }}><ProjectCards projects={projectCards} /></div>
+            )
             if (mod === 'video' && hasVideo && section.trendVideo) return (
               <div key="video" style={{ marginTop: 48 }}>
-                {hasProjectCards && <div style={{ marginBottom: 56 }}><ProjectCards projects={projectCards} /></div>}
+
                 <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked />
               </div>
             )
@@ -437,7 +439,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
       data-trend-total-phases={totalPhases}
       data-trend-index={index}
       data-trend-phase={phase}
-      data-video-step={hasVideo && phase === totalPhases - 1 ? 'true' : undefined}
+      data-video-step={hasVideo && phase === videoPhase ? 'true' : undefined}
       ref={sectionRef}
       style={{
         width: '100vw',
@@ -553,20 +555,21 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
       {hasVideo && section.trendVideo && (
         <motion.div
           animate={{
-            opacity: phase === totalPhases - 1 ? 1 : 0,
+            opacity: phase === videoPhase ? 1 : 0,
+            x: phase > videoPhase ? -200 : 0,
           }}
           transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
           style={{
             position: 'absolute', inset: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            pointerEvents: phase === totalPhases - 1 ? 'auto' : 'none',
+            pointerEvents: phase === videoPhase ? 'auto' : 'none',
             zIndex: 20,
           }}
         >
           <InterviewVideo
             video={section.trendVideo!}
             label={section.videoFeatureLabel}
-            active={isActive && phase === totalPhases - 1}
+            active={isActive && phase === videoPhase}
           />
         </motion.div>
       )}

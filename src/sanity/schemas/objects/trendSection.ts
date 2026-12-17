@@ -54,6 +54,7 @@ export default defineType({
               { title: 'Tips Module', value: 'tips' },
               { title: 'Expert Quotes', value: 'quotes' },
               { title: 'Video Module', value: 'video' },
+              { title: 'Project Cards (Anthem)', value: 'projects' },
             ]},
             validation: (r) => r.required(),
           },
@@ -61,7 +62,7 @@ export default defineType({
         preview: {
           select: { module: 'module' },
           prepare({ module }) {
-            const labels: Record<string, string> = { data: 'Data Module', tips: 'Tips Module', quotes: 'Expert Quotes', video: 'Video Module' }
+            const labels: Record<string, string> = { data: 'Data Module', tips: 'Tips Module', quotes: 'Expert Quotes', video: 'Video Module', projects: 'Project Cards (Anthem)' }
             return { title: labels[module] || module }
           },
         },
