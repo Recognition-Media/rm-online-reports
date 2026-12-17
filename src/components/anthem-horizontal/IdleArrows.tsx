@@ -11,12 +11,10 @@ const arrowPath = {
   chevron2: 'M100,60 L54,106',
 }
 
-// Arrow button colours (2026-12-17, comparing): maroon with a white arrow (default), or blue with a cream arrow
-// (?arrows=blue). Solid and fully opaque so readers notice them; the arrow is drawn chunky with round ends to sit
-// with Decoy, which has no arrow character of its own.
+// Arrow buttons (2026-12-17): solid Anthem maroon with a slim white arrow, so readers notice them on the dark slides.
+// (Decoy has no arrow character, so the arrow is drawn.)
 function arrowColors() {
-  const blue = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('arrows') === 'blue'
-  return blue ? { bg: '#066DBA', hover: '#0A5A97', fg: '#E3DDCA' } : { bg: '#8C001C', hover: '#6E0016', fg: '#FFFFFF' }
+  return { bg: '#8C001C', hover: '#6E0016', fg: '#FFFFFF' }
 }
 
 function Arrow({ rotation, onClick, position, isTouch }: {
@@ -59,7 +57,7 @@ function Arrow({ rotation, onClick, position, isTouch }: {
         fill="none"
         style={{ transform: `rotate(${rotation}deg)` }}
       >
-        <path d="M14 60 H98 M60 22 L98 60 L60 98" stroke={arrowColors().fg} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14 60 H98 M60 22 L98 60 L60 98" stroke={arrowColors().fg} strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </motion.button>
   )
