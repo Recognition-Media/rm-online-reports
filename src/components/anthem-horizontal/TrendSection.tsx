@@ -342,7 +342,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             )
             if (mod === 'video' && hasVideo && section.trendVideo) return (
               <div key="video" style={{ marginTop: 48 }}>
-                <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked seed={index} />
+                <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked />
               </div>
             )
             if (mod === 'video' && hasVideo && videoConfig) return (
@@ -537,7 +537,6 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             video={section.trendVideo!}
             label={section.videoFeatureLabel}
             active={isActive && phase === totalPhases - 1}
-            seed={index}
           />
         </motion.div>
       )}

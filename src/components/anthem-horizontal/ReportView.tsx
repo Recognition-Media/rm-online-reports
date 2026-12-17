@@ -361,7 +361,8 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Slides 5+: Trend sections */}
                 {allTrends.map((section, i) => (
                   <div key={i} style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                    <SlideFrame index={firstTrendSlide + i} videoDeco>
+                    {/* Trend 1's video has no sticker on the bottom edge (Jordana, 2026-12-17) */}
+                    <SlideFrame index={firstTrendSlide + i} videoDeco videoCause={section.trendVideo?.cause} bottomSticker={i !== 0}>
                       <TrendSection section={section} index={i} slideOffset={firstTrendSlide} />
                     </SlideFrame>
                   </div>

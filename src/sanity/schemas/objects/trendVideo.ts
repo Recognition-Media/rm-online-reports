@@ -55,6 +55,23 @@ export default defineType({
       hidden: ({ parent }) => parent?.sourceType !== 'image',
     },
     {
+      // Anthem horizontal: the cause area of the person / project — picks the cause sticker on the video's corner.
+      name: 'cause',
+      title: 'Cause Area (Anthem)',
+      type: 'string',
+      options: { list: [
+        { title: 'Belonging & Inclusion', value: 'diversity' },
+        { title: 'Education, Art & Culture', value: 'education' },
+        { title: 'Health', value: 'health' },
+        { title: 'Human & Civil Rights', value: 'human-rights' },
+        { title: 'Humanitarian Action & Services', value: 'humanitarian' },
+        { title: 'Sustainability, Environment & Climate', value: 'sustainability' },
+        { title: 'Technology', value: 'technology' },
+      ] },
+      description: 'Shows that cause’s sticker on the video. Leave empty for no sticker.',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
       // Anthem horizontal (6th Annual Anthem report): the still shown with the play button before the clip starts.
       name: 'poster',
       title: 'Still Image (Anthem)',

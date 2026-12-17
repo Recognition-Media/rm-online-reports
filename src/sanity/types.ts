@@ -89,6 +89,8 @@ export interface TrendVideo {
   videoFile?: { url: string }
   /** Anthem: still shown with the play button */
   poster?: { url: string }
+  /** Anthem: cause area sticker key (e.g. 'health') */
+  cause?: string
   youtubeUrl?: string
   image?: { url: string; alt?: string }
   linkUrl?: string

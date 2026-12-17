@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import { assetPath } from '@/lib/assetPath'
 
 // Desktop background = one continuous dark "ribbon" (chosen 2026-12-17). Every slide's band meets the next at the
@@ -26,20 +27,30 @@ const STICKERS = [
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
  *  `index` is the slide's position, which picks its swell. Content colours switch to the dark theme through the
  *  --ah-* variables set on .ah-frame (anthem.css). */
-// Trend slides: during the video step, the trophy stands at the bottom right and two cause stickers sit across the
-// ribbon's top and bottom yellow edges (Jordana's mockup, 2026-12-17). Different stickers per trend.
-const EDGE_STICKERS = ['health', 'humanitarian', 'education', 'diversity', 'technology', 'human-rights']
+// Trend slides: during the video step, the trophy stands at the bottom right and cause stickers sit across the
+// ribbon's top and bottom yellow edges (Jordana's mockup, 2026-12-17). The edge stickers are picked at random on each
+// visit, never repeating the video's own cause sticker.
+const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
-export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, children }: {
+export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, children }: {
   art?: 'plain' | 'trophy' | 'stickers'
   index?: number
   navId?: string
   /** Trend slide: show the trophy and edge stickers while its video step is up. */
   videoDeco?: boolean
+  /** The video's own cause sticker, left out of the random picks. */
+  videoCause?: string
+  /** False drops the sticker on the bottom edge (Trend 1). */
+  bottomSticker?: boolean
   children: React.ReactNode
 }) {
-  const top = EDGE_STICKERS[(index * 2) % EDGE_STICKERS.length]
-  const bottom = EDGE_STICKERS[(index * 2 + 1) % EDGE_STICKERS.length]
+  // Random picks happen after the page loads, so the pre-rendered page and the browser agree.
+  const [picks, setPicks] = useState<string[] | null>(null)
+  useEffect(() => {
+    if (!videoDeco) return
+    const pool = ALL_CAUSES.filter((c) => c !== videoCause).sort(() => Math.random() - 0.5)
+    setPicks(pool.slice(0, 2))
+  }, [videoDeco, videoCause])
   return (
     <div id={navId} className={`ah-frame ah-frame--${art}`}>
       <svg className="ah-frame-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
@@ -67,10 +78,14 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
         <div className="ah-frame-videodeco" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
           <img className="ah-vd-trophy" src={assetPath('/anthem-horizontal/trophy-outline.webp')} alt="" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
-          <img className="ah-vd-top" src={assetPath(`/anthem-horizontal/cause-${top}.svg`)} alt="" />
-          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
-          <img className="ah-vd-bottom" src={assetPath(`/anthem-horizontal/cause-${bottom}.svg`)} alt="" />
+          {picks && (
+            // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+            <img className="ah-vd-top" src={assetPath(`/anthem-horizontal/cause-${picks[0]}.svg`)} alt="" />
+          )}
+          {picks && bottomSticker && (
+            // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+            <img className="ah-vd-bottom" src={assetPath(`/anthem-horizontal/cause-${picks[1]}.svg`)} alt="" />
+          )}
         </div>
       )}
       <div className="ah-frame-content">{children}</div>

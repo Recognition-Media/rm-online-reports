@@ -4,10 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import type { TrendVideo } from '@/sanity/types'
 import { assetPath } from '@/lib/assetPath'
 
-// Decoration (2026-12-17, from Jordana's mockup): the round label badge on the clip's top-left corner and one cause
-// sticker on its bottom-right; each trend gets a different sticker. The slide's trophy and edge stickers are in
-// SlideFrame (art="video").
-export const CAUSES = ['sustainability', 'human-rights', 'health', 'diversity', 'education', 'humanitarian', 'technology']
+// Decoration (2026-12-17, from Jordana's mockup): the round label badge on the clip's top-left corner, and on its
+// bottom-right the sticker for the person's cause area (CMS: Video Module → Cause Area; none if empty). The slide's
+// trophy and edge stickers are in SlideFrame (videoDeco).
 
 /**
  * Trend video module (2026-12-17), By Popular Demand style: the clip shows its still with a play button, and plays
@@ -15,17 +14,15 @@ export const CAUSES = ['sustainability', 'human-rights', 'health', 'diversity', 
  * organization. No quote. Judge interviews are 9:16; a case study is 16:9. All from the CMS (Video Module):
  * label = the trend's Feature Label, name / title / description(organization) / poster on the video itself.
  */
-export function InterviewVideo({ video, label, active = true, stacked = false, seed = 0 }: {
+export function InterviewVideo({ video, label, active = true, stacked = false }: {
   video: TrendVideo
   label?: string
   /** False when the slide or step isn't showing: the clip pauses. */
   active?: boolean
   /** Info under the video instead of beside it (phones). */
   stacked?: boolean
-  /** Picks this trend's sticker. */
-  seed?: number
 }) {
-  const sticker = CAUSES[seed % CAUSES.length]
+  const sticker = video.cause
   const badge = label ? (
     <div className="ah-vdeco ah-vdeco-badge" aria-hidden="true">
       <span>{label}</span>
@@ -117,8 +114,10 @@ export function InterviewVideo({ video, label, active = true, stacked = false, s
           <div className="ah-video-pending">Video coming soon</div>
         )}
       </div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
-      <img className="ah-vdeco ah-vdeco-br" src={assetPath(`/anthem-horizontal/cause-${sticker}.svg`)} alt="" aria-hidden="true" />
+      {sticker && (
+        // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+        <img className="ah-vdeco ah-vdeco-br" src={assetPath(`/anthem-horizontal/cause-${sticker}.svg`)} alt="" aria-hidden="true" />
+      )}
       {badge}
       </div>
       <figcaption className="ah-video-info">
