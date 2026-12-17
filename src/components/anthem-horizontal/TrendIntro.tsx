@@ -114,6 +114,14 @@ export function TrendIntro({
           </div>
         )}
 
+        {/* Pull quote */}
+        {quote && (
+          <figure data-content className="ah-intro-quote mb-8 md:mb-10">
+            <blockquote className="ah-type-quote">&ldquo;{quote.replace(/^[“"]|[”"]$/g, '')}&rdquo;</blockquote>
+            {quoteAttribution && <figcaption>{quoteAttribution.replace(/^[—–-]\s*/, '')}</figcaption>}
+          </figure>
+        )}
+
         {/* Highlights — big Decoy headers, one line each underneath */}
         {highlights && highlights.length > 0 && (
           <div data-content className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 mb-8 md:mb-10">
@@ -129,14 +137,6 @@ export function TrendIntro({
               </motion.div>
             ))}
           </div>
-        )}
-
-        {/* Pull quote */}
-        {quote && (
-          <figure data-content className="ah-intro-quote mb-8 md:mb-10">
-            <blockquote className="ah-type-quote">&ldquo;{quote.replace(/^[“"]|[”"]$/g, '')}&rdquo;</blockquote>
-            {quoteAttribution && <figcaption>{quoteAttribution.replace(/^[—–-]\s*/, '')}</figcaption>}
-          </figure>
         )}
 
         {/* Stats */}

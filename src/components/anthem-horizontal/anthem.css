@@ -173,3 +173,5 @@ body.anthem-horizontal-template .ah-advice-body { font-size: 13.5px; line-height
 body.anthem-horizontal-template .ah-judged-heading,
 body.anthem-horizontal-template .ah-frame h2.ah-judged-heading { color: var(--ah-text) !important; }
 body.anthem-horizontal-template .ah-judged-highlight { color: var(--ah-accent); }
+/* Trends at a Glance: bold words in the intro copy show in yellow (the highlight). */
+body.anthem-horizontal-template #trend-intro [data-content] strong { color: var(--ah-accent); font-weight: inherit; }

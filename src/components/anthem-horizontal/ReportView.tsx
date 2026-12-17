@@ -227,13 +227,14 @@ export function ReportView({ report }: { report: Report }) {
         )
 
         const hasAdvice = !!(report.adviceHeadline || report.adviceItems?.length)
+        const hasNumbers = !!(report.entryStats?.length || report.byTheNumbersStatement?.length)
 
         // Desktop: all slides in one horizontal carousel
-        const desktopSlideCount = 3 + 1 + allTrends.length + (hasAdvice ? 1 : 0) + 1 // letter, iadas, stats, intro, trends, advice, thank you
+        const desktopSlideCount = 2 + (hasNumbers ? 1 : 0) + 1 + allTrends.length + (hasAdvice ? 1 : 0) + 1 // letter, iadas, stats, intro, trends, advice, thank you
         const desktopSlideTitles = [
           'Opening Letter',
           'How the Anthem Awards Are Judged',
-          report.byTheNumbersEyebrow || 'By the Numbers',
+          ...(hasNumbers ? [report.byTheNumbersEyebrow || 'By the Numbers'] : []),
           report.trendIntroEyebrow || 'Quick Summary',
           ...trendTitles.map((t, i) => `Trend ${String(i + 1).padStart(2, '0')}: ${t}`),
           ...(hasAdvice ? [report.adviceEyebrow || 'Advice'] : []),
@@ -248,7 +249,7 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Each slide sits in the dark frame, a rounded card on phones */}
                 <SlideFrame><IntroLetter report={report} /></SlideFrame>
                 <SlideFrame><IadasSection report={report} /></SlideFrame>
-                <SlideFrame><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>
+                {hasNumbers && <SlideFrame><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>}
 
                 <SlideFrame>
                   <TrendIntro
@@ -323,12 +324,14 @@ export function ReportView({ report }: { report: Report }) {
                   </SlideFrame>
                 </div>
 
-                {/* Slide 3: By the Numbers (Trends at a Glance stats) */}
-                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame art="trophy">
-                    <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
-                  </SlideFrame>
-                </div>
+                {/* Slide 3: By the Numbers — only when the CMS has stats or a statement */}
+                {hasNumbers && (
+                  <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                    <SlideFrame art="trophy">
+                      <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
+                    </SlideFrame>
+                  </div>
+                )}
 
                 {/* Slide 4: Trend Intro */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
