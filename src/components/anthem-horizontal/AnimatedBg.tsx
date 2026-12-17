@@ -1,5 +1,6 @@
 'use client'
 
+const DISABLED = true
 const COLORS = ['#8C001C', '#D17DD0', '#8C001C', '#D17DD0', '#066DBA']
 
 const SHAPES = [
@@ -8,6 +9,8 @@ const SHAPES = [
 ]
 
 export function AnimatedBg({ variant = 0 }: { variant?: number }) {
+  // This report keeps to dark, yellow and cream (2026-12-16): no colour glows behind the slides.
+  if (DISABLED) return null
   const color1 = COLORS[variant % COLORS.length]
   const color2 = COLORS[(variant + 1) % COLORS.length]
   const flipped = variant % 2 === 1
