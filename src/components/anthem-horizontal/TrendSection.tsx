@@ -7,6 +7,7 @@ import { motion } from 'framer-motion'
 import type { TrendSection as TrendSectionType, DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
 import { InterviewVideo } from './InterviewVideo'
+import { ProjectCards } from './ProjectCards'
 import { urlFor } from '@/sanity/image'
 
 // Use Next.js basePath from config — works at build time for static export
@@ -89,19 +90,30 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
   const moduleOrder = rawOrder.length > 0 ? rawOrder : defaultOrder
 
   // Build phase list: always starts with 'title', then ordered modules
-  type PhaseType = 'title' | 'data' | 'quote' | 'video'
+  // Standout projects with images get their own step as image cards (2026-12-17), after the quotes and before the
+  // video; without images they stay a text list on the title step.
+  const projectCards = section.showFeaturedProjects !== false ? (section.featuredProjects || []).filter((p) => p.image) : []
+  const hasProjectCards = projectCards.length > 0
+
+  type PhaseType = 'title' | 'data' | 'quote' | 'projects' | 'video'
   const phaseList: PhaseType[] = ['title']
   for (const mod of moduleOrder) {
     if (mod === 'data' && hasData) phaseList.push('data')
     if (mod === 'quotes') {
       for (let q = 0; q < quotes.length; q++) phaseList.push('quote')
     }
-    if (mod === 'video' && hasVideo) phaseList.push('video')
+    if (mod === 'video' && hasVideo) {
+      if (hasProjectCards) phaseList.push('projects')
+      phaseList.push('video')
+    }
   }
+  if (hasProjectCards && !phaseList.includes('projects')) phaseList.push('projects')
 
   const totalPhases = phaseList.length
   const dataPhase = phaseList.indexOf('data')
   const quoteStartPhase = phaseList.indexOf('quote')
+  const lastQuotePhase = phaseList.lastIndexOf('quote')
+  const projectsPhase = phaseList.indexOf('projects')
   const [phase, setPhase] = useState(0)
   const [isActive, setIsActive] = useState(false)
   const [completed, setCompleted] = useState(false)
@@ -279,7 +291,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
           <PhaseTitle
             title={section.trendTitle}
             body={section.trendBody}
-            featuredProjects={section.showFeaturedProjects !== false ? section.featuredProjects : undefined}
+            featuredProjects={section.showFeaturedProjects !== false && !hasProjectCards ? section.featuredProjects : undefined}
             index={index}
             color={trendColor}
             isMobile={true}
@@ -342,6 +354,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             )
             if (mod === 'video' && hasVideo && section.trendVideo) return (
               <div key="video" style={{ marginTop: 48 }}>
+                {hasProjectCards && <div style={{ marginBottom: 56 }}><ProjectCards projects={projectCards} /></div>}
                 <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked />
               </div>
             )
@@ -457,7 +470,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
           <PhaseTitle
             title={section.trendTitle}
             body={section.trendBody}
-            featuredProjects={section.showFeaturedProjects !== false ? section.featuredProjects : undefined}
+            featuredProjects={section.showFeaturedProjects !== false && !hasProjectCards ? section.featuredProjects : undefined}
             index={index}
             color={trendColor}
           />
@@ -492,8 +505,9 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         {quotes.map((quote, i) => {
           const quotePhase = quoteStartPhase + i
           const isCurrentPage = phase === quotePhase
-          const isVisible = phase >= quotePhase && phase < (hasVideo ? totalPhases - 1 : totalPhases)
-          const isVideoPhase = hasVideo && phase === totalPhases - 1
+          const isVisible = phase >= quotePhase && phase <= lastQuotePhase
+          // Past the quotes (project cards, video): the quotes clear away
+          const isVideoPhase = phase > lastQuotePhase
           const visibleCount = Math.max(0, Math.min(phase - quoteStartPhase + 1, quotes.length))
           const position = visibleCount - (i + 1)
 
@@ -518,6 +532,22 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
           )
         })}
       </div>
+
+      {/* Standout projects — image cards */}
+      {hasProjectCards && (
+        <motion.div
+          animate={{ opacity: phase === projectsPhase ? 1 : 0, x: phase < projectsPhase ? 200 : phase > projectsPhase ? -200 : 0 }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+          style={{
+            position: 'absolute', inset: 0,
+            display: 'flex', flexDirection: 'column', justifyContent: 'center',
+            pointerEvents: phase === projectsPhase ? 'auto' : 'none',
+            zIndex: 15,
+          }}
+        >
+          <ProjectCards projects={projectCards} active={isActive && phase === projectsPhase} />
+        </motion.div>
+      )}
 
       {/* Video page — always rendered if trend has video */}
       {hasVideo && section.trendVideo && (

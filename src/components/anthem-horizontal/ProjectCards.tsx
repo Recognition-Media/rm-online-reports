@@ -1,0 +1,55 @@
+'use client'
+
+import { motion } from 'framer-motion'
+import type { FeaturedProject } from '@/sanity/types'
+import { urlFor } from '@/sanity/image'
+
+/**
+ * Standout projects as image cards (2026-12-17, Telly Watchlist style): image with the award pill, title in Decoy,
+ * organization and category. A card with a URL opens it in a new tab. Desktop: a row of 2–3; phones: a swipeable row.
+ * All from the CMS (trend → Featured Projects).
+ */
+export function ProjectCards({ projects, label = 'Standout Projects', active = true }: {
+  projects: FeaturedProject[]
+  label?: string
+  active?: boolean
+}) {
+  return (
+    <div className="ah-projects">
+      <p className="ah-projects-label">{label}</p>
+      <ul className={`ah-projects-row ah-projects-row--${projects.length}`}>
+        {projects.map((p, i) => {
+          const body = (
+            <>
+              <div className="ah-project-img">
+                {p.image && (
+                  // eslint-disable-next-line @next/next/no-img-element -- sized by the Sanity CDN
+                  <img src={urlFor(p.image).width(900).height(600).fit('crop').auto('format').url()} alt="" loading="lazy" />
+                )}
+                {p.award && <span className={`ah-project-award ah-project-award--${p.award.toLowerCase()}`}>{p.award}</span>}
+                {p.url && <span className="ah-project-open" aria-hidden="true">↗</span>}
+              </div>
+              <h3 className="ah-project-title">{p.title}</h3>
+              {p.organization && <p className="ah-project-org">{p.organization}</p>}
+              {p.category && <p className="ah-project-cat">{p.category}</p>}
+            </>
+          )
+          return (
+            <motion.li
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              transition={{ duration: 0.5, delay: active ? 0.1 + i * 0.1 : 0 }}
+            >
+              {p.url ? (
+                <a className="ah-project" href={p.url} target="_blank" rel="noopener noreferrer">{body}</a>
+              ) : (
+                <div className="ah-project">{body}</div>
+              )}
+            </motion.li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}

@@ -37,6 +37,10 @@ export interface FeaturedProject {
   title: string
   url?: string
   image?: SanityImage
+  /** Anthem project cards */
+  organization?: string
+  award?: 'Gold' | 'Silver' | 'Bronze'
+  category?: string
 }
 
 export interface WinEntry {
