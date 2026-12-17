@@ -241,53 +241,56 @@ export function ReportView({ report }: { report: Report }) {
             {/* ── Mobile: vertical scroll ── */}
             {isMobile && (
               <ReportScroll active={entered} trendCount={allTrends.length}>
-                <IntroLetter report={report} />
-                <div style={{ height: 1, background: '#B8862E' }} />
-                <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
-                <div style={{ height: 1, background: '#B8862E' }} />
-                <IadasSection report={report} />
+                {/* Each slide sits in the dark frame, a rounded card on phones */}
+                <SlideFrame><IntroLetter report={report} /></SlideFrame>
+                <SlideFrame><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>
+                <SlideFrame><IadasSection report={report} /></SlideFrame>
 
-                <TrendIntro
-                  eyebrow={report.trendIntroEyebrow}
-                  headline={report.trendIntroHeadline}
-                  body={report.trendIntroBody}
-                  stats={report.trendIntroStats}
-                  ctaText={report.trendIntroCta}
-                  onCta={() => {}}
-                />
+                <SlideFrame>
+                  <TrendIntro
+                    eyebrow={report.trendIntroEyebrow}
+                    headline={report.trendIntroHeadline}
+                    body={report.trendIntroBody}
+                    stats={report.trendIntroStats}
+                    ctaText={report.trendIntroCta}
+                    onCta={() => {}}
+                  />
+                </SlideFrame>
 
                 {allTrends.length > 0 && (
                   <TrendContainer trendCount={allTrends.length} trendTitles={trendTitles}>
                     {allTrends.map((section, i) => (
-                      <TrendSection key={`mobile-${i}`} section={section} index={i} forceMobile />
+                      <SlideFrame key={`mobile-${i}`}><TrendSection section={section} index={i} forceMobile /></SlideFrame>
                     ))}
                   </TrendContainer>
                 )}
 
                 {/* Mobile Thank You */}
                 {showGoodbye && (
+                  <SlideFrame>
                   <section
                     id="thank-you"
                     className="px-5"
-                    style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', backgroundColor: '#FDC04F', position: 'relative', overflow: 'hidden' }}
+                    style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', backgroundColor: 'var(--ah-slide-bg)', position: 'relative', overflow: 'hidden' }}
                   >
                     <AnimatedBg variant={3} />
                     <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', zIndex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 40 }}>
-                        <span style={{ fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color: '#8C001C', fontWeight: 500 }}>
+                        <span style={{ fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color: 'var(--ah-accent)', fontWeight: 500 }}>
                           {report.thankYouEyebrow || 'Thank You'}
                         </span>
-                        <div style={{ width: 60, height: 2, background: '#8C001C', borderRadius: 2 }} />
+                        <div style={{ width: 60, height: 2, background: 'var(--ah-accent)', borderRadius: 2 }} />
                       </div>
-                      <h2 className="text-[28px] leading-[36px]" style={{ fontWeight: 400, color: '#21261A', letterSpacing: '-2px', marginBottom: 40, maxWidth: 750 }}>
+                      <h2 className="text-[28px] leading-[36px]" style={{ fontWeight: 400, color: 'var(--ah-text)', letterSpacing: '-2px', marginBottom: 40, maxWidth: 750 }}>
                         {report.thankYouHeading}
                       </h2>
-                      <div style={{ width: 80, height: 1, background: 'rgba(33,38,26,0.14)', marginBottom: 32 }} />
-                      <div data-content style={{ fontSize: 16, lineHeight: '28px', color: '#21261A', maxWidth: 749, marginBottom: 40 }} className="[&_p]:mb-5">
+                      <div style={{ width: 80, height: 1, background: 'color-mix(in srgb, var(--ah-text) 14%, transparent)', marginBottom: 32 }} />
+                      <div data-content style={{ fontSize: 16, lineHeight: '28px', color: 'var(--ah-text)', maxWidth: 749, marginBottom: 40 }} className="[&_p]:mb-5">
                         {report.thankYouBody && <PortableText value={report.thankYouBody} />}
                       </div>
                     </div>
                   </section>
+                  </SlideFrame>
                 )}
 
                 {showGoodbye && <ReportFooter report={report} />}
@@ -312,26 +315,38 @@ export function ReportView({ report }: { report: Report }) {
                 </div>
 
                 {/* Slide 3: How We Judge */}
-                <div style={{ width: '100vw', height: '100vh', flexShrink: 0, overflow: 'auto', paddingBottom: 50 }}>
-                  <IadasSection report={report} />
+                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                  <SlideFrame>
+                    <IadasSection report={report} />
+                  </SlideFrame>
                 </div>
 
                 {/* Slide 4: Trend Intro */}
-                <TrendIntro
-                  eyebrow={report.trendIntroEyebrow}
-                  headline={report.trendIntroHeadline}
-                  body={report.trendIntroBody}
-                  stats={report.trendIntroStats}
-                  ctaText={report.trendIntroCta}
-                  onCta={() => window.dispatchEvent(new CustomEvent('trend-next-or-exit'))}
-                />
+                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                  <SlideFrame art="stickers">
+                    <TrendIntro
+                      eyebrow={report.trendIntroEyebrow}
+                      headline={report.trendIntroHeadline}
+                      body={report.trendIntroBody}
+                      stats={report.trendIntroStats}
+                      ctaText={report.trendIntroCta}
+                      onCta={() => window.dispatchEvent(new CustomEvent('trend-next-or-exit'))}
+                    />
+                  </SlideFrame>
+                </div>
 
                 {/* Slides 5+: Trend sections */}
                 {allTrends.map((section, i) => (
-                  <TrendSection key={i} section={section} index={i} />
+                  <div key={i} style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                    <SlideFrame>
+                      <TrendSection section={section} index={i} />
+                    </SlideFrame>
+                  </div>
                 ))}
 
                 {/* Last slide: Thank You */}
+                <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
+                <SlideFrame>
                 <div
                   id="thank-you-desktop"
                   style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'safe center', position: 'relative', overflowX: 'hidden', overflowY: 'auto', padding: '0 60px', paddingBottom: 50 }}
@@ -339,36 +354,38 @@ export function ReportView({ report }: { report: Report }) {
                   <AnimatedBg variant={3} />
                   <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', zIndex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 40 }}>
-                      <span style={{ fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color: '#8C001C', fontWeight: 500 }}>
+                      <span style={{ fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color: 'var(--ah-accent)', fontWeight: 500 }}>
                         {report.thankYouEyebrow || 'Thank You'}
                       </span>
-                      <div style={{ width: 60, height: 2, background: '#8C001C', borderRadius: 2 }} />
+                      <div style={{ width: 60, height: 2, background: 'var(--ah-accent)', borderRadius: 2 }} />
                     </div>
-                    <h2 style={{ fontSize: 48, fontWeight: 400, color: '#21261A', lineHeight: '58px', letterSpacing: '-2px', marginBottom: 40, maxWidth: 1000 }}>
+                    <h2 style={{ fontSize: 48, fontWeight: 400, color: 'var(--ah-text)', lineHeight: '58px', letterSpacing: '-2px', marginBottom: 40, maxWidth: 1000 }}>
                       {report.thankYouHeading}
                     </h2>
-                    <div style={{ width: 80, height: 1, background: 'rgba(33,38,26,0.14)', marginBottom: 32 }} />
-                    <div data-content style={{ fontSize: 16, lineHeight: '28px', color: '#21261A', maxWidth: 1000, marginBottom: 40 }} className="[&_p]:mb-5">
+                    <div style={{ width: 80, height: 1, background: 'color-mix(in srgb, var(--ah-text) 14%, transparent)', marginBottom: 32 }} />
+                    <div data-content style={{ fontSize: 16, lineHeight: '28px', color: 'var(--ah-text)', maxWidth: 1000, marginBottom: 40 }} className="[&_p]:mb-5">
                       {report.thankYouBody && <PortableText value={report.thankYouBody} />}
                     </div>
-                    <a href={report.thankYouLinkUrl || 'https://www.anthemawards.com/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_learn_more', report.thankYouLinkUrl || 'https://www.anthemawards.com/', report.property, report.slug.current)} className="no-custom-cursor" style={{ maxWidth: 700, padding: '32px 0', borderTop: '1px solid rgba(33,38,26,0.06)', borderBottom: '1px solid rgba(33,38,26,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40, textAlign: 'left', textDecoration: 'none' }}>
+                    <a href={report.thankYouLinkUrl || 'https://www.anthemawards.com/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_learn_more', report.thankYouLinkUrl || 'https://www.anthemawards.com/', report.property, report.slug.current)} className="no-custom-cursor" style={{ maxWidth: 700, padding: '32px 0', borderTop: '1px solid color-mix(in srgb, var(--ah-text) 6%, transparent)', borderBottom: '1px solid color-mix(in srgb, var(--ah-text) 6%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40, textAlign: 'left', textDecoration: 'none' }}>
                       <div>
-                        <div style={{ fontSize: 10, letterSpacing: 3, textTransform: 'uppercase', color: '#8C001C', fontWeight: 500, marginBottom: 10 }}>{report.thankYouLinkEyebrow || 'Learn More'}</div>
-                        <div style={{ fontSize: 18, fontWeight: 400, color: '#21261A', lineHeight: 1.3, marginBottom: 6 }}>{report.thankYouLinkTitle}</div>
-                        <div style={{ fontSize: 14, color: '#4A4E40', lineHeight: 1.5 }}>{report.thankYouLinkDescription}</div>
+                        <div style={{ fontSize: 10, letterSpacing: 3, textTransform: 'uppercase', color: 'var(--ah-accent)', fontWeight: 500, marginBottom: 10 }}>{report.thankYouLinkEyebrow || 'Learn More'}</div>
+                        <div style={{ fontSize: 18, fontWeight: 400, color: 'var(--ah-text)', lineHeight: 1.3, marginBottom: 6 }}>{report.thankYouLinkTitle}</div>
+                        <div style={{ fontSize: 14, color: 'var(--ah-text-muted)', lineHeight: 1.5 }}>{report.thankYouLinkDescription}</div>
                       </div>
-                      <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid rgba(33,38,26,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C001C" strokeWidth="1.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+                      <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ah-accent)" strokeWidth="1.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
                       </div>
                     </a>
-                    <a href={report.thankYouCtaUrl || 'https://www.anthemawards.com/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_get_in_touch', report.thankYouCtaUrl || 'https://www.anthemawards.com/', report.property, report.slug.current)} data-content style={{ display: 'inline-flex', alignItems: 'center', gap: 24, border: '1px solid rgba(33,38,26,0.12)', padding: '28px 32px', textDecoration: 'none', color: 'inherit', marginTop: 40 }}>
-                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(33,38,26,0.9)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
+                    <a href={report.thankYouCtaUrl || 'https://www.anthemawards.com/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_get_in_touch', report.thankYouCtaUrl || 'https://www.anthemawards.com/', report.property, report.slug.current)} data-content style={{ display: 'inline-flex', alignItems: 'center', gap: 24, border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)', padding: '28px 32px', textDecoration: 'none', color: 'inherit', marginTop: 40 }}>
+                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="color-mix(in srgb, var(--ah-text) 90%, transparent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
                       <div>
-                        <h4 style={{ fontSize: 13, fontWeight: 500, color: '#21261A', margin: 0 }}>{report.thankYouCtaTitle || 'Get in Touch'}</h4>
-                        <p style={{ fontSize: 12, color: '#4A4E40', lineHeight: 1.6, margin: '4px 0 0' }}>{report.thankYouCtaDescription}</p>
+                        <h4 style={{ fontSize: 13, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>{report.thankYouCtaTitle || 'Get in Touch'}</h4>
+                        <p style={{ fontSize: 12, color: 'var(--ah-text-muted)', lineHeight: 1.6, margin: '4px 0 0' }}>{report.thankYouCtaDescription}</p>
                       </div>
                     </a>
                   </div>
+                </div>
+                </SlideFrame>
                 </div>
               </TrendContainer>
             )}

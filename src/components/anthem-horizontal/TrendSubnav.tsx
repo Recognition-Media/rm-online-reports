@@ -6,23 +6,11 @@ import { useShowOnScroll } from '@/lib/useShowOnScroll'
 // Colors by slide index:
 // 0=Welcome Letter, 1=By the Numbers, 2=How We Judge, 3=Quick Summary,
 // 4=Trend1, 5=Trend2, 6=Trend3, 7=Trend4, 8=Trend5, 9=Trend6, 10=Trend7, 11=Thank You
-const SLIDE_COLORS: Record<number, string> = {
-  0: '#8C001C',  // Welcome Letter — purple
-  1: '#00B469',  // By the Numbers — green
-  2: '#8C001C',  // How We Judge — purple
-  3: '#066DBA',  // Quick Summary — blue
-  4: '#8C001C',  // Trend 1 — purple
-  5: '#066DBA',  // Trend 2 — blue
-  6: '#D17DD0',  // Trend 3 — red/coral
-  7: '#00B469',  // Trend 4 — green
-  8: '#21261A',  // Trend 5 — orange
-  9: '#D17DD0',  // Trend 6 — pink
-  10: '#8C001C', // Trend 7 — yellow
-  11: '#8C001C', // Thank You — purple
-}
+// One colour for every slide: this report keeps to dark, yellow and cream (2026-12-16).
+const NAV_COLOR = '#21261A'
 
-function getColor(index: number): string {
-  return SLIDE_COLORS[index] || '#8C001C'
+function getColor(): string {
+  return NAV_COLOR
 }
 
 interface TrendSubnavProps {
@@ -33,7 +21,7 @@ interface TrendSubnavProps {
 
 export function TrendSubnav({ titles, activeTrend, onNavigate }: TrendSubnavProps) {
   const activeTitle = titles[activeTrend] || ''
-  const activeColor = getColor(activeTrend)
+  const activeColor = getColor()
   const { visible, pin, unpin } = useShowOnScroll()
   return (
     <motion.div

@@ -25,15 +25,8 @@ function useBasePath() {
 }
 
 
-export const TREND_COLORS = [
-  '#8C001C', // purple
-  '#066DBA', // cyan
-  '#D17DD0', // coral
-  '#00B469', // green
-  '#21261A', // orange
-  '#D17DD0', // pink
-  '#8C001C', // yellow
-]
+// One accent for every trend: this report keeps to dark, yellow and cream (2026-12-16).
+export const TREND_COLORS = ['var(--ah-accent)']
 
 
 
@@ -272,7 +265,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
           padding: '60px 20px',
           position: 'relative',
           overflow: 'hidden',
-          borderTop: index > 0 ? '1px solid rgba(33,38,26,0.08)' : 'none',
+          borderTop: index > 0 ? '1px solid color-mix(in srgb, var(--ah-text) 8%, transparent)' : 'none',
         }}
       >
         <AnimatedBg variant={index} />
@@ -307,10 +300,10 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
               <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
                 {quotes.map((quote, i) => (
                   <div key={i}>
-                    <div className="ah-type-quote" style={{ fontSize: 48, lineHeight: 0.8, color: `${trendColor}25`, fontWeight: 700, marginBottom: -10, userSelect: 'none' }}>
+                    <div className="ah-type-quote" style={{ fontSize: 48, lineHeight: 0.8, color: `color-mix(in srgb, ${trendColor} 15%, transparent)`, fontWeight: 700, marginBottom: -10, userSelect: 'none' }}>
                       &ldquo;
                     </div>
-                    <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: '#21261A', marginBottom: 12 }}>
+                    <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ah-text)', marginBottom: 12 }}>
                       <div className="report-links [&_p]:inline">
                         <PortableText value={quote.quoteText} />
                       </div>
@@ -331,12 +324,12 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
                         <div style={{ width: 24, height: 2, background: trendColor, borderRadius: 2 }} />
                       )}
                       <div>
-                        <p style={{ fontSize: 14, fontWeight: 500, color: '#21261A' }}>
+                        <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--ah-text)' }}>
                           {quote.linkedInUrl ? (
-                            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }}>{quote.name}</a>
+                            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }}>{quote.name}</a>
                           ) : quote.name}
                         </p>
-                        {quote.title && <p style={{ fontSize: 11, color: '#4A4E40', marginTop: 2 }}>{quote.title}</p>}
+                        {quote.title && <p style={{ fontSize: 11, color: 'var(--ah-text-muted)', marginTop: 2 }}>{quote.title}</p>}
                       </div>
                     </div>
                   </div>
@@ -360,7 +353,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
                         src={`https://www.youtube.com/embed/${ytId}?rel=0`}
                         allow="autoplay; encrypted-media"
                         allowFullScreen
-                        style={{ width: '100%', aspectRatio: cssAR, borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                        style={{ width: '100%', aspectRatio: cssAR, borderRadius: 8, border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)' }}
                       />
                     ) : (
                       <video
@@ -368,7 +361,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
                         controls
                         playsInline
                         preload="metadata"
-                        style={{ width: '100%', aspectRatio: cssAR, borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                        style={{ width: '100%', aspectRatio: cssAR, borderRadius: 8, border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)' }}
                       />
                     )
                   }
@@ -381,7 +374,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
                           src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
                           allow="autoplay; encrypted-media"
                           allowFullScreen
-                          style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                          style={{ width: '100%', aspectRatio: '16 / 9', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)' }}
                         />
                       ) : null
                     })() : (
@@ -390,7 +383,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
                         controls
                         playsInline
                         preload="metadata"
-                        style={{ width: '100%', borderRadius: 8, border: '1px solid rgba(33,38,26,0.12)' }}
+                        style={{ width: '100%', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)' }}
                       />
                     )
                   }
@@ -400,9 +393,9 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
               {/* Caption on mobile */}
               {section.trendVideo && (
                 <div style={{ width: '100%', maxWidth: 400, marginTop: 12, paddingTop: 10, borderTop: `2px solid ${trendColor}` }}>
-                  <p style={{ fontSize: 14, fontWeight: 500, color: '#21261A', margin: 0 }}>{section.trendVideo.name}</p>
-                  {section.trendVideo.title && <p style={{ fontSize: 12, color: '#4A4E40', margin: '2px 0 0' }}>{section.trendVideo.title}</p>}
-                  {section.trendVideo.description && <p style={{ fontSize: 13, color: '#4A4E40', lineHeight: 1.5, margin: '6px 0 0' }}>{section.trendVideo.description}</p>}
+                  <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>{section.trendVideo.name}</p>
+                  {section.trendVideo.title && <p style={{ fontSize: 12, color: 'var(--ah-text-muted)', margin: '2px 0 0' }}>{section.trendVideo.title}</p>}
+                  {section.trendVideo.description && <p style={{ fontSize: 13, color: 'var(--ah-text-muted)', lineHeight: 1.5, margin: '6px 0 0' }}>{section.trendVideo.description}</p>}
                 </div>
               )}
             </div>
@@ -437,7 +430,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
     >
       <AnimatedBg variant={index} />
 
-      <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '80vh' }}>
+      <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '100%' }}>
 
         {/* Page 0: Title + Body — always rendered */}
         <motion.div
@@ -591,7 +584,7 @@ function PhaseTitle({
           style={{
             fontSize: isMobile ? 28 : 48,
             fontWeight: 400,
-            color: '#21261A',
+            color: 'var(--ah-text)',
             lineHeight: isMobile ? '36px' : '58px',
             letterSpacing: isMobile ? '-1px' : '-2px',
             marginBottom: isMobile ? 24 : 32,
@@ -606,7 +599,7 @@ function PhaseTitle({
           style={{
             width: 80,
             height: 1,
-            background: 'rgba(33,38,26,0.14)',
+            background: 'color-mix(in srgb, var(--ah-text) 14%, transparent)',
             marginBottom: 32,
           }}
         />
@@ -619,7 +612,7 @@ function PhaseTitle({
               style={{
                 fontSize: isMobile ? 15 : 16,
                 lineHeight: '28px',
-                color: '#21261A',
+                color: 'var(--ah-text)',
                 maxWidth: '100%',
                 flex: isMobile ? '1 1 auto' : '0 0 auto',
                 minWidth: 0,
@@ -631,7 +624,7 @@ function PhaseTitle({
 
               {/* Featured projects */}
               {featuredProjects && featuredProjects.length > 0 && (
-                <div style={{ marginTop: 20, paddingTop: 20, borderTop: '1px solid rgba(33,38,26,0.08)' }}>
+                <div style={{ marginTop: 20, paddingTop: 20, borderTop: '1px solid color-mix(in srgb, var(--ah-text) 8%, transparent)' }}>
                   <p style={{ fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: color, fontWeight: 500, marginBottom: isMobile ? 12 : 8 }}>
                     Standout Projects
                   </p>
@@ -646,18 +639,18 @@ function PhaseTitle({
                               target="_blank"
                               rel="noopener noreferrer"
                               className="report-link"
-                              style={{ color: '#21261A', fontWeight: 500, fontSize: 14, lineHeight: 1.4 }}
+                              style={{ color: 'var(--ah-text)', fontWeight: 500, fontSize: 14, lineHeight: 1.4 }}
                             >
                               {project.title}
                             </a>
                           ) : (
-                            <span style={{ color: '#21261A', fontSize: 14 }}>{project.title}</span>
+                            <span style={{ color: 'var(--ah-text)', fontSize: 14 }}>{project.title}</span>
                           )}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p style={{ fontSize: 14, color: '#4A4E40', lineHeight: 1.6 }}>
+                    <p style={{ fontSize: 14, color: 'var(--ah-text-muted)', lineHeight: 1.6 }}>
                       {featuredProjects.map((project, i) => (
                         <span key={i}>
                           {i > 0 && '  ·  '}
@@ -667,12 +660,12 @@ function PhaseTitle({
                               target="_blank"
                               rel="noopener noreferrer"
                               className="report-link"
-                              style={{ color: '#21261A', fontWeight: 500 }}
+                              style={{ color: 'var(--ah-text)', fontWeight: 500 }}
                             >
                               {project.title}
                             </a>
                           ) : (
-                            <span style={{ color: '#21261A' }}>{project.title}</span>
+                            <span style={{ color: 'var(--ah-text)' }}>{project.title}</span>
                           )}
                         </span>
                       ))}
@@ -787,13 +780,13 @@ function PhaseQuote({
         <div style={{ width: 40, height: 2, background: color, borderRadius: 2 }} />
       )}
       <div>
-        <p style={{ fontSize: isMobile ? 14 : 16, fontWeight: 500, color: '#21261A' }}>
+        <p style={{ fontSize: isMobile ? 14 : 16, fontWeight: 500, color: 'var(--ah-text)' }}>
           {quote.linkedInUrl ? (
-            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }}>{quote.name}</a>
+            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }}>{quote.name}</a>
           ) : quote.name}
         </p>
         {quote.title && (
-          <p style={{ fontSize: isMobile ? 11 : 13, color: '#4A4E40', marginTop: 2 }}>{quote.title}</p>
+          <p style={{ fontSize: isMobile ? 11 : 13, color: 'var(--ah-text-muted)', marginTop: 2 }}>{quote.title}</p>
         )}
       </div>
     </div>
@@ -820,10 +813,10 @@ function PhaseQuote({
 
       {/* Quote mark + text + attribution */}
       <div style={{ flex: 1 }}>
-        <div className="ah-type-quote" style={{ fontSize: 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: -24, userSelect: 'none' }}>
+        <div className="ah-type-quote" style={{ fontSize: 100, lineHeight: 0.8, color: 'color-mix(in srgb, var(--ah-accent) 15%, transparent)', fontWeight: 700, marginBottom: -24, userSelect: 'none' }}>
           &ldquo;
         </div>
-        <div data-content className="ah-type-quote" style={{ fontSize: 19, lineHeight: 1.45, color: '#21261A', fontWeight: 400, marginBottom: 20 }}>
+        <div data-content className="ah-type-quote" style={{ fontSize: 19, lineHeight: 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: 20 }}>
           <div className="report-links [&_p]:inline">
             <PortableText value={quote.quoteText} />
           </div>
@@ -831,12 +824,12 @@ function PhaseQuote({
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ width: 40, height: 2, background: color, borderRadius: 2 }} />
           <div>
-            <p style={{ fontSize: 16, fontWeight: 500, color: '#21261A' }}>
+            <p style={{ fontSize: 16, fontWeight: 500, color: 'var(--ah-text)' }}>
               {quote.linkedInUrl ? (
-                <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#21261A', textDecoration: 'none' }}>{quote.name}</a>
+                <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }}>{quote.name}</a>
               ) : quote.name}
             </p>
-            {quote.title && <p style={{ fontSize: 13, color: '#4A4E40', marginTop: 2 }}>{quote.title}</p>}
+            {quote.title && <p style={{ fontSize: 13, color: 'var(--ah-text-muted)', marginTop: 2 }}>{quote.title}</p>}
           </div>
         </div>
       </div>
@@ -844,11 +837,11 @@ function PhaseQuote({
   ) : (
     <>
       {/* Quote mark */}
-      <div className="ah-type-quote" style={{ fontSize: isMobile ? 60 : 100, lineHeight: 0.8, color: 'rgba(140,0,28, 0.15)', fontWeight: 700, marginBottom: isMobile ? -16 : -24, userSelect: 'none' }}>
+      <div className="ah-type-quote" style={{ fontSize: isMobile ? 60 : 100, lineHeight: 0.8, color: 'color-mix(in srgb, var(--ah-accent) 15%, transparent)', fontWeight: 700, marginBottom: isMobile ? -16 : -24, userSelect: 'none' }}>
         &ldquo;
       </div>
       {/* Quote text */}
-      <div data-content className="ah-type-quote" style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: '#21261A', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
+      <div data-content className="ah-type-quote" style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
         <div className="report-links [&_p]:inline">
           <PortableText value={quote.quoteText} />
         </div>
@@ -974,7 +967,7 @@ function PhaseData({
             style={{
               fontSize: isMobile ? 24 : 42,
               fontWeight: 400,
-              color: '#21261A',
+              color: 'var(--ah-text)',
               lineHeight: 1.15,
               letterSpacing: isMobile ? '-0.5px' : '-1.5px',
               marginBottom: isMobile ? 12 : 20,
@@ -988,7 +981,7 @@ function PhaseData({
             style={{
               fontSize: 16,
               lineHeight: 1.6,
-              color: '#21261A',
+              color: 'var(--ah-text)',
             }}
           >
             {subheadline}
@@ -1008,7 +1001,7 @@ function PhaseData({
               key={i}
               style={{
                 padding: '28px 0',
-                borderBottom: i < stats.length - 1 ? '1px solid rgba(33,38,26,0.06)' : 'none',
+                borderBottom: i < stats.length - 1 ? '1px solid color-mix(in srgb, var(--ah-text) 6%, transparent)' : 'none',
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible ? 'translateY(0)' : 'translateY(16px)',
                 transition: 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -1019,7 +1012,7 @@ function PhaseData({
                 style={{
                   fontSize: isMobile ? 40 : 64,
                   fontWeight: 400,
-                  color: '#21261A',
+                  color: 'var(--ah-text)',
                   lineHeight: 1,
                   fontVariantNumeric: 'tabular-nums',
                   letterSpacing: '-0.03em',
@@ -1033,7 +1026,7 @@ function PhaseData({
               <div
                 style={{
                   height: 6,
-                  background: 'rgba(33,38,26,0.06)',
+                  background: 'color-mix(in srgb, var(--ah-text) 6%, transparent)',
                   borderRadius: 3,
                   overflow: 'hidden',
                   marginBottom: 10,
@@ -1054,7 +1047,7 @@ function PhaseData({
               <div
                 style={{
                   fontSize: 13,
-                  color: '#21261A',
+                  color: 'var(--ah-text)',
                   letterSpacing: 0.5,
                 }}
               >
@@ -1146,9 +1139,9 @@ function PhaseVideo({
           width: 32,
           height: 32,
           borderRadius: '50%',
-          border: '1px solid rgba(33,38,26,0.3)',
+          border: '1px solid color-mix(in srgb, var(--ah-text) 30%, transparent)',
           background: 'rgba(0,0,0,0.6)',
-          color: '#21261A',
+          color: 'var(--ah-text)',
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
@@ -1175,7 +1168,7 @@ function PhaseVideo({
             height: 'auto',
             ...videoConstraints,
             borderRadius: 4,
-            border: '1px solid rgba(33,38,26,0.12)',
+            border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
           }}
         />
       ) : (
@@ -1190,7 +1183,7 @@ function PhaseVideo({
             height: 'auto',
             ...videoConstraints,
             borderRadius: 4,
-            border: '1px solid rgba(33,38,26,0.12)',
+            border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
           }}
         />
       )}
@@ -1214,9 +1207,9 @@ function PhaseVideo({
               width: 36,
               height: 36,
               borderRadius: '50%',
-              border: '1px solid rgba(33,38,26,0.3)',
+              border: '1px solid color-mix(in srgb, var(--ah-text) 30%, transparent)',
               background: 'rgba(0,0,0,0.6)',
-              color: '#21261A',
+              color: 'var(--ah-text)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -1245,9 +1238,9 @@ function PhaseVideo({
               width: 36,
               height: 36,
               borderRadius: '50%',
-              border: '1px solid rgba(33,38,26,0.3)',
+              border: '1px solid color-mix(in srgb, var(--ah-text) 30%, transparent)',
               background: 'rgba(0,0,0,0.6)',
-              color: '#21261A',
+              color: 'var(--ah-text)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -1273,16 +1266,16 @@ function PhaseVideo({
           maxWidth: trendVideo.aspectRatio === '16:9' ? '80vw' : trendVideo.aspectRatio === '1:1' ? '60vh' : '40vh',
         }}
       >
-        <p style={{ fontSize: 16, fontWeight: 500, color: '#21261A', margin: 0 }}>
+        <p style={{ fontSize: 16, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>
           {trendVideo.name}
         </p>
         {trendVideo.title && (
-          <p style={{ fontSize: 13, color: '#4A4E40', margin: '2px 0 0' }}>
+          <p style={{ fontSize: 13, color: 'var(--ah-text-muted)', margin: '2px 0 0' }}>
             {trendVideo.title}
           </p>
         )}
         {trendVideo.description && (
-          <p style={{ fontSize: 14, color: '#4A4E40', lineHeight: 1.5, margin: '8px 0 0' }}>
+          <p style={{ fontSize: 14, color: 'var(--ah-text-muted)', lineHeight: 1.5, margin: '8px 0 0' }}>
             {trendVideo.description}
           </p>
         )}

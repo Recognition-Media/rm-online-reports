@@ -6,7 +6,7 @@ import { motion, useInView, useMotionValue, useTransform, animate } from 'framer
 import type { PortableTextBlock } from '@portabletext/types'
 import type { DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
-const INTRO_COLORS = ['#066DBA', '#8C001C', '#D17DD0'] // blue, purple, coral/red
+const INTRO_COLORS = ['var(--ah-accent)', 'var(--ah-accent)', 'var(--ah-accent)'] // blue, purple, coral/red
 
 function AnimatedNumber({ value, color }: { value: number; color: string }) {
   const ref = useRef(null)
@@ -57,7 +57,7 @@ export function TrendIntro({
         position: 'relative',
         overflowX: 'hidden',
         overflowY: 'auto',
-        background: '#FDC04F',
+        background: 'var(--ah-slide-bg)',
       }}
     >
       <AnimatedBg variant={0} />
@@ -70,7 +70,7 @@ export function TrendIntro({
               fontSize: 11,
               letterSpacing: 4,
               textTransform: 'uppercase',
-              color: '#066DBA',
+              color: 'var(--ah-accent)',
               fontWeight: 500,
             }}>
               {eyebrow}
@@ -82,7 +82,7 @@ export function TrendIntro({
         {headline && (
           <h2 className="text-[28px] leading-[36px] md:text-[48px] md:leading-[58px] mb-6 md:mb-8" style={{
             fontWeight: 400,
-            color: '#21261A',
+            color: 'var(--ah-text)',
             letterSpacing: '-2px',
             maxWidth: 750,
           }}>
@@ -97,7 +97,7 @@ export function TrendIntro({
             className="text-sm md:text-base mb-6 md:mb-8"
             style={{
               lineHeight: '26px',
-              color: '#21261A',
+              color: 'var(--ah-text)',
               maxWidth: 700,
             }}
           >
@@ -123,7 +123,7 @@ export function TrendIntro({
                   transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1], delay: 0.2 + i * 0.15 }}
                   style={{
                     height: 2,
-                    background: `${color}40`,
+                    background: `color-mix(in srgb, ${color} 25%, transparent)`,
                     borderRadius: 2,
                   }}
                   className="mb-2 md:mb-3"
@@ -133,7 +133,7 @@ export function TrendIntro({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.5 + i * 0.15 }}
                   className="text-xs md:text-sm"
-                  style={{ color: '#4A4E40', lineHeight: 1.5 }}
+                  style={{ color: 'var(--ah-text-muted)', lineHeight: 1.5 }}
                 >
                   {stat.label}
                 </motion.div>

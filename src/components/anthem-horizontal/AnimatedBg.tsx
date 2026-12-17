@@ -21,7 +21,7 @@ export function AnimatedBg({ variant = 0 }: { variant?: number }) {
     : { bottom: 0, right: 0 }
 
   return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
+    <div className="ah-animated-bg" style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
       <svg
         style={{
           position: 'absolute',

@@ -12,12 +12,12 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
 const FALLBACK_DESCRIPTION = ''
 
 const FALLBACK_STATS: (HeroStat & { color: string; description?: string })[] = [
-  { label: 'IADAS Members', value: '3,300+', color: '#8C001C' },
-  { label: 'Countries', value: '77', color: '#066DBA' },
-  { label: 'Year Founded', value: '1998', color: '#21261A' },
+  { label: 'IADAS Members', value: '3,300+', color: 'var(--ah-accent)' },
+  { label: 'Countries', value: '77', color: 'var(--ah-accent)' },
+  { label: 'Year Founded', value: '1998', color: 'var(--ah-text)' },
 ]
 
-const STAT_COLORS = ['#8C001C', '#066DBA', '#21261A']
+const STAT_COLORS = ['var(--ah-accent)', 'var(--ah-accent)', 'var(--ah-text)']
 
 function AnimatedNumber({ value, color, inView }: { value: string; color: string; inView: boolean }) {
   const [display, setDisplay] = useState('0')
@@ -75,7 +75,7 @@ export function IadasSection({ report }: { report: Report }) {
       ref={ref}
       className="px-5 md:px-[60px] md:pt-[calc(13vh-3px)]"
       style={{
-        background: '#FDC04F',
+        background: 'var(--ah-slide-bg)',
         minHeight: '100vh',
         paddingBottom: 50,
         position: 'relative',
@@ -90,7 +90,7 @@ export function IadasSection({ report }: { report: Report }) {
             fontSize: 11,
             letterSpacing: 4,
             textTransform: 'uppercase',
-            color: '#8C001C',
+            color: 'var(--ah-accent)',
             fontWeight: 500,
             marginBottom: 24,
           }}
@@ -103,7 +103,7 @@ export function IadasSection({ report }: { report: Report }) {
           style={{
             fontSize: 'clamp(32px, 4vw, 48px)',
             fontWeight: 400,
-            color: '#21261A',
+            color: 'var(--ah-text)',
             lineHeight: 1.2,
             letterSpacing: '-0.5px',
             maxWidth: 850,
@@ -118,7 +118,7 @@ export function IadasSection({ report }: { report: Report }) {
           style={{
             fontSize: 16,
             lineHeight: 1.75,
-            color: '#21261A',
+            color: 'var(--ah-text)',
             fontWeight: 400,
             maxWidth: 750,
             marginBottom: 40,
@@ -135,7 +135,7 @@ export function IadasSection({ report }: { report: Report }) {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: i * 0.15, ease: 'easeOut' }}
-              className="py-4 md:pr-10 md:mr-10 md:border-r md:border-[#21261A]/[0.14] last:md:border-r-0 last:md:pr-0 last:md:mr-0"
+              className="py-4 md:pr-10 md:mr-10 md:border-r md:border-[color:var(--ah-text)]/[0.14] last:md:border-r-0 last:md:pr-0 last:md:mr-0"
             >
               <div style={{ marginBottom: 8 }}>
                 <AnimatedNumber value={stat.value} color={stat.color} inView={isInView} />
@@ -145,7 +145,7 @@ export function IadasSection({ report }: { report: Report }) {
                   fontSize: 12,
                   textTransform: 'uppercase',
                   letterSpacing: 2,
-                  color: '#4A4E40',
+                  color: 'var(--ah-text-muted)',
                   fontWeight: 500,
                   marginBottom: 4,
                 }}
@@ -165,7 +165,7 @@ export function IadasSection({ report }: { report: Report }) {
             rel="noopener noreferrer"
             style={{
               flex: 1,
-              border: '1px solid rgba(33,38,26,0.12)',
+              border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
               padding: '28px 32px',
               display: 'flex',
               alignItems: 'center',
@@ -178,14 +178,15 @@ export function IadasSection({ report }: { report: Report }) {
             <img
               src={`${basePath}/iadas-logo.png`}
               alt="IADAS"
-              // The IADAS logo file is white; on Anthem yellow it's shown dark.
-              style={{ width: 48, height: 'auto', opacity: 0.85, flexShrink: 0, filter: 'brightness(0)' }}
+              // The IADAS logo file is white; .ah-iadas-logo shows it dark on yellow, cream inside the dark frame.
+              className="ah-iadas-logo"
+              style={{ width: 48, height: 'auto', opacity: 0.85, flexShrink: 0 }}
             />
             <div>
-              <h4 style={{ fontSize: 13, fontWeight: 500, color: '#21261A', margin: 0 }}>
+              <h4 style={{ fontSize: 13, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>
                 {report.iadasCardTitle || 'International Academy of Digital Arts & Sciences'}
               </h4>
-              <p style={{ fontSize: 12, color: '#4A4E40', lineHeight: 1.6, margin: '4px 0 0' }}>
+              <p style={{ fontSize: 12, color: 'var(--ah-text-muted)', lineHeight: 1.6, margin: '4px 0 0' }}>
                 {report.iadasCardDescription || 'All entries to the Anthem Awards are reviewed by The International Academy of Digital Arts and Sciences.'}
               </p>
             </div>
@@ -198,7 +199,7 @@ export function IadasSection({ report }: { report: Report }) {
             rel="noopener noreferrer"
             style={{
               flex: 1,
-              border: '1px solid rgba(33,38,26,0.12)',
+              border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
               padding: '28px 32px',
               display: 'flex',
               alignItems: 'center',
@@ -214,10 +215,10 @@ export function IadasSection({ report }: { report: Report }) {
               style={{ width: 72, height: 'auto', opacity: 0.9, flexShrink: 0 }}
             />
             <div>
-              <h4 style={{ fontSize: 13, fontWeight: 500, color: '#21261A', margin: 0 }}>
+              <h4 style={{ fontSize: 13, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>
                 {report.auditorCardTitle || 'Official Tabulation Consultant'}
               </h4>
-              <p style={{ fontSize: 12, color: '#4A4E40', lineHeight: 1.6, margin: '4px 0 0' }}>
+              <p style={{ fontSize: 12, color: 'var(--ah-text-muted)', lineHeight: 1.6, margin: '4px 0 0' }}>
                 {report.auditorCardDescription}
               </p>
             </div>

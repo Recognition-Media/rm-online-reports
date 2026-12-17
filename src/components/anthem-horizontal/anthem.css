@@ -102,10 +102,10 @@ body.anthem-horizontal-template .ah-frame {
 body.anthem-horizontal-template .ah-frame-shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ah-frame-dark); }
 body.anthem-horizontal-template .ah-frame-logo { position: absolute; left: 6.7%; top: 12%; height: 10.2%; width: auto; }
 body.anthem-horizontal-template .ah-frame-trophy { position: absolute; left: 64.6%; bottom: 0; height: 65.6%; width: auto; }
-/* Content area: inside the dark shape, clear of the logo (and the trophy when shown). Scrolls if a slide runs long. */
-body.anthem-horizontal-template .ah-frame-content { position: absolute; top: 22%; bottom: 7%; left: 15%; right: 17%; overflow-y: auto; display: flex; flex-direction: column; }
+/* Content area: inside the dark shape, right of the logo (and clear of the trophy / stickers). Scrolls if a slide runs long. */
+body.anthem-horizontal-template .ah-frame-content { position: absolute; top: 10%; bottom: 6%; left: 15%; right: 17%; overflow-y: auto; display: flex; flex-direction: column; }
 body.anthem-horizontal-template .ah-frame--trophy .ah-frame-content { right: 38%; }
-body.anthem-horizontal-template .ah-frame-content > section { min-height: 100% !important; padding: 0 !important; margin: auto 0; flex-shrink: 0; }
+body.anthem-horizontal-template .ah-frame-content > * { min-height: 100% !important; padding: 0 !important; margin: auto 0; flex-shrink: 0; }
 body.anthem-horizontal-template .ah-frame-content [data-content] { margin-left: 0 !important; }
 body.anthem-horizontal-template .ah-frame .gradient-bar { background: var(--ah-accent); }
 body.anthem-horizontal-template .ah-frame h1,
@@ -125,3 +125,25 @@ body.anthem-horizontal-template .ah-frame h2 { color: var(--ah-accent) !importan
 body.anthem-horizontal-template .ah-type-number { font-family: var(--font-sans); font-weight: 700 !important; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 body.anthem-horizontal-template .ah-type-statement { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em !important; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 body.anthem-horizontal-template .ah-type-quote { font-family: var(--font-display); font-weight: 400 !important; }
+body.anthem-horizontal-template .ah-frame--stickers .ah-frame-content { right: 30%; }
+body.anthem-horizontal-template .ah-frame-sticker { position: absolute; height: auto; }
+/* Inside the frame: no colour glows (the report keeps to dark, yellow and cream), sections fill the content box. */
+body.anthem-horizontal-template .ah-frame .ah-animated-bg { display: none; }
+body.anthem-horizontal-template .ah-frame-content > * { width: 100% !important; height: auto !important; overflow: visible !important; }
+body.anthem-horizontal-template .ah-iadas-logo { filter: brightness(0); }
+body.anthem-horizontal-template .ah-frame .ah-iadas-logo { filter: none; }
+
+/* Phones: each slide is a dark rounded card on a thin yellow edge; the corner art is left out so text has room. */
+@media (max-width: 767px) {
+  body.anthem-horizontal-template .ah-frame { height: auto; padding: 8px 10px; }
+  body.anthem-horizontal-template .ah-frame-shape,
+  body.anthem-horizontal-template .ah-frame-logo,
+  body.anthem-horizontal-template .ah-frame-trophy,
+  body.anthem-horizontal-template .ah-frame-sticker { display: none; }
+  body.anthem-horizontal-template .ah-frame-content,
+  body.anthem-horizontal-template .ah-frame--trophy .ah-frame-content,
+  body.anthem-horizontal-template .ah-frame--stickers .ah-frame-content { position: relative; inset: auto; display: block; overflow: visible; background: var(--ah-frame-dark); border-radius: 24px; padding: 40px 20px; }
+  body.anthem-horizontal-template .ah-frame-content > * { min-height: 0 !important; }
+}
+body.anthem-horizontal-template .ah-frame .ah-type-statement { font-size: clamp(28px, 3.2vw, 46px) !important; }
+body.anthem-horizontal-template .ah-frame--trophy .ah-type-number { font-size: clamp(36px, 3.6vw, 60px) !important; }

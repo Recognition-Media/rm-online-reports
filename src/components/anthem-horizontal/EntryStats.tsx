@@ -19,7 +19,7 @@ import type { HeroStat } from '@/sanity/types'
 // Per-position colors for the stat blocks. No built-in numbers or labels: they come from the CMS (By the Numbers).
 const STAT_STYLE: { color: string; description: string }[] = [
   { color: 'var(--ah-accent)', description: '' },
-  { color: '#066DBA', description: '' },
+  { color: 'var(--ah-accent)', description: '' },
   { color: 'var(--ah-text)', description: '' },
   { color: 'var(--ah-accent)', description: '' },
 ]
@@ -181,7 +181,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
             fontSize: 11,
             letterSpacing: 4,
             textTransform: 'uppercase',
-            color: '#00B469',
+            color: 'var(--ah-accent)',
             fontWeight: 500,
             marginBottom: 24,
           }}
@@ -197,7 +197,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
               lineHeight: 1.2,
               letterSpacing: -1,
             }}
-            className="ah-type-statement [&_strong]:text-[#00B469] [&_strong]:font-normal [&_em]:text-[#066DBA] [&_em]:not-italic [&_em]:font-normal"
+            className="ah-type-statement [&_strong]:text-[color:var(--ah-accent)] [&_strong]:font-normal [&_em]:text-[color:var(--ah-accent)] [&_em]:not-italic [&_em]:font-normal"
           >
             <PortableText value={statement} />
           </div>
