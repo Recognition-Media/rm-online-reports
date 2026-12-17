@@ -17,7 +17,7 @@ import { ScrollReveal } from '../ScrollReveal'
 import { ReportScroll } from '../SmoothScroll'
 import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
-import { SlideFrame } from './SlideFrame'
+import { SlideFrame, PinnedShape, BgModeContext, type BgMode } from './SlideFrame'
 import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
 import { MobileNav } from '../MobileNav'
@@ -65,6 +65,12 @@ export function ReportView({ report }: { report: Report }) {
   const [hasAccess, setHasAccess] = useState(false)
   const [showGate, setShowGate] = useState(false)
   const [entered, setEntered] = useState(false)
+  // Background mock-up picked by the link (?bg=pinned|morph|ribbon); default is the per-slide shape.
+  const [bgMode, setBgMode] = useState<BgMode>('slides')
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get('bg')
+    if (v === 'pinned' || v === 'morph' || v === 'ribbon') setBgMode(v)
+  }, [])
   const [showGoodbye, setShowGoodbye] = useState(false)
   const reportRef = useRef<HTMLDivElement>(null)
 
@@ -194,6 +200,7 @@ export function ReportView({ report }: { report: Report }) {
   const lastTrendSlide = firstTrendSlide + enabledTrendCount - 1
 
   return (
+    <BgModeContext.Provider value={bgMode}>
     <main className="anthem-horizontal-template">
       <AnalyticsScripts report={report} />
 
@@ -316,17 +323,17 @@ export function ReportView({ report }: { report: Report }) {
 
             {/* ── Desktop: fully horizontal carousel ── */}
             {!isMobile && (
-              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered}>
+              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered} backdrop={(slide) => <PinnedShape mode={bgMode} slide={slide} />}>
                 {/* Slide 1: Welcome Letter */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame>
+                  <SlideFrame index={0}>
                     <IntroLetter report={report} />
                   </SlideFrame>
                 </div>
 
                 {/* Slide 2: How the Anthem Awards Are Judged */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame>
+                  <SlideFrame index={1}>
                     <IadasSection report={report} />
                   </SlideFrame>
                 </div>
@@ -334,7 +341,7 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Slide 3: By the Numbers — only when the CMS has stats or a statement */}
                 {hasNumbers && (
                   <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                    <SlideFrame art="trophy">
+                    <SlideFrame art="trophy" index={2}>
                       <EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} />
                     </SlideFrame>
                   </div>
@@ -342,7 +349,7 @@ export function ReportView({ report }: { report: Report }) {
 
                 {/* Slide 4: Trend Intro */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame art="stickers">
+                  <SlideFrame art="stickers" index={introSlide}>
                     <TrendIntro
                       eyebrow={report.trendIntroEyebrow}
                       headline={report.trendIntroHeadline}
@@ -360,7 +367,7 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Slides 5+: Trend sections */}
                 {allTrends.map((section, i) => (
                   <div key={i} style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                    <SlideFrame>
+                    <SlideFrame index={firstTrendSlide + i}>
                       <TrendSection section={section} index={i} slideOffset={firstTrendSlide} />
                     </SlideFrame>
                   </div>
@@ -369,7 +376,7 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Advice for Future Projects */}
                 {hasAdvice && (
                   <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                    <SlideFrame>
+                    <SlideFrame index={lastTrendSlide + 1}>
                       <AdviceSection report={report} />
                     </SlideFrame>
                   </div>
@@ -377,7 +384,7 @@ export function ReportView({ report }: { report: Report }) {
 
                 {/* Last slide: Thank You */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                <SlideFrame>
+                <SlideFrame index={lastTrendSlide + (hasAdvice ? 2 : 1)}>
                 <div
                   id="thank-you-desktop"
                   style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'safe center', position: 'relative', overflowX: 'hidden', overflowY: 'auto', padding: '0 60px', paddingBottom: 50 }}
@@ -424,5 +431,6 @@ export function ReportView({ report }: { report: Report }) {
         )
       })()}
     </main>
+    </BgModeContext.Provider>
   )
 }

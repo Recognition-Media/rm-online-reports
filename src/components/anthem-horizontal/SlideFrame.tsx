@@ -1,6 +1,42 @@
 'use client'
 
+import { createContext, useContext } from 'react'
+import { motion } from 'framer-motion'
 import { assetPath } from '@/lib/assetPath'
+
+/** Background mock-ups (2026-12-16, local preview via ?bg=): 'slides' = each slide draws its own shape (current);
+ *  'pinned' = one shape stays still while slides glide inside it; 'morph' = pinned, and the shape reshapes per
+ *  slide; 'ribbon' = one continuous dark band whose wavy edges meet from slide to slide. */
+export type BgMode = 'slides' | 'pinned' | 'morph' | 'ribbon'
+export const BgModeContext = createContext<BgMode>('slides')
+
+const SHAPE = 'M299 0 L1489 0 L1805 760 C1840 845 1850 960 1806 1080 L122 1080 L0 786 L0 160 C30 120 70 96 108 80 Z'
+
+// Morph variants: same commands as SHAPE so the outline can animate from one to the next.
+const MORPHS = [
+  SHAPE,
+  'M240 0 L1540 0 L1840 690 C1878 800 1880 960 1836 1080 L80 1080 L0 840 L0 140 C40 90 120 40 200 0 Z',
+  'M60 0 L1600 0 L1870 720 C1900 820 1900 980 1860 1080 L150 1080 L30 860 L0 260 C0 180 20 80 60 0 Z',
+  'M360 0 L1450 0 L1770 800 C1815 890 1830 1000 1790 1080 L160 1080 L0 740 L0 130 C40 80 110 40 200 0 Z',
+]
+
+// Ribbon: every slide's band meets the next at the same height with flat edges, so the band reads as one.
+const RIBBON_WAVES: [number, number][] = [[20, 1060], [95, 990], [0, 1040], [80, 1075], [35, 1000]]
+function ribbonPath(i: number) {
+  const [t, b] = RIBBON_WAVES[i % RIBBON_WAVES.length]
+  return `M0 60 C320 60 560 ${t} 960 ${t} C1360 ${t} 1600 60 1920 60 L1920 1030 C1600 1030 1360 ${b} 960 ${b} C560 ${b} 320 1030 0 1030 Z`
+}
+
+/** The still (or morphing) shape behind the slide track, for 'pinned' and 'morph'. */
+export function PinnedShape({ mode, slide }: { mode: BgMode; slide: number }) {
+  if (mode !== 'pinned' && mode !== 'morph') return null
+  const d = mode === 'morph' ? MORPHS[slide % MORPHS.length] : SHAPE
+  return (
+    <svg className="ah-pinned-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+      <motion.path initial={false} animate={{ d }} transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }} />
+    </svg>
+  )
+}
 
 // Cause stickers along the right edge, placed as in the designer's stickers mockup (percent of the slide).
 const STICKERS = [
@@ -15,12 +51,15 @@ const STICKERS = [
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
  *  The shape is traced from the 1920×1080 mockup and stretches with the window; content colours switch to the
  *  dark theme through the --ah-* variables set on .ah-frame (anthem.css). */
-export function SlideFrame({ art = 'plain', children }: { art?: 'plain' | 'trophy' | 'stickers'; children: React.ReactNode }) {
+export function SlideFrame({ art = 'plain', index = 0, children }: { art?: 'plain' | 'trophy' | 'stickers'; index?: number; children: React.ReactNode }) {
+  const mode = useContext(BgModeContext)
   return (
-    <div className={`ah-frame ah-frame--${art}`}>
-      <svg className="ah-frame-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M299 0 L1489 0 L1805 760 C1840 845 1850 960 1806 1080 L122 1080 L0 786 L0 160 C30 120 70 96 108 80 Z" />
-      </svg>
+    <div className={`ah-frame ah-frame--${art} ah-bg--${mode}`}>
+      {(mode === 'slides' || mode === 'ribbon') && (
+        <svg className="ah-frame-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+          <path d={mode === 'ribbon' ? ribbonPath(index) : SHAPE} />
+        </svg>
+      )}
       {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
       <img className="ah-frame-logo" src={assetPath('/anthem-horizontal/sticker-yellow.svg')} alt="" aria-hidden="true" />
       {art === 'trophy' && (

@@ -27,12 +27,15 @@ export function TrendContainer({
   trendCount,
   trendTitles,
   showNav = true,
+  backdrop,
   children,
 }: {
   trendCount: number
   trendTitles: string[]
   /** False while the landing page is showing, so the bottom nav bar can't pop up over it. */
   showNav?: boolean
+  /** Drawn behind the slide track and kept still while slides move (background mock-ups). */
+  backdrop?: (activeSlide: number) => React.ReactNode
   children: React.ReactNode
 }) {
   const isMobile = useIsMobile()
@@ -111,10 +114,12 @@ export function TrendContainer({
         background: '#FDC04F',
       }}
     >
+      {backdrop?.(activeTrend)}
       <motion.div
         animate={{ x: `-${activeTrend * 100}vw` }}
         transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }}
         style={{
+          position: 'relative',
           display: 'flex',
           height: '100%',
           width: `${trendCount * 100}vw`,

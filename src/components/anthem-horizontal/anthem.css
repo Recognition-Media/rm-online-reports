@@ -183,3 +183,9 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-frame #trend-intro .mb-6.md\:mb-10 { margin-bottom: 18px; }
 .anthem-horizontal-template .ah-frame #trend-intro .report-links p { margin-bottom: 12px; }
 .anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote { margin-bottom: 26px; }
+
+/* Background mock-ups (?bg=pinned|morph|ribbon). Pinned/morph: the slides are see-through over one shape that stays
+   on screen; ribbon: each slide's band is see-through yellow-free at its edges so the bands join. Desktop only. */
+.anthem-horizontal-template .ah-pinned-shape { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ah-frame-dark); pointer-events: none; }
+.anthem-horizontal-template .ah-frame.ah-bg--pinned,
+.anthem-horizontal-template .ah-frame.ah-bg--morph { background: transparent; }
