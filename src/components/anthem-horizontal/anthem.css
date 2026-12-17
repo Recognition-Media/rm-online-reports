@@ -33,8 +33,8 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .anthem-hero-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 64%; background: #8C3E4E; }
 .anthem-horizontal-template .anthem-hero-curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .anthem-horizontal-template .anthem-hero-panel { position: absolute; top: 0; bottom: 0; left: 65.5%; right: 4.2%; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 4.2); }
-.anthem-horizontal-template .anthem-hero-logos { display: flex; align-items: center; gap: calc(var(--u) * 1.8); }
-.anthem-horizontal-template .anthem-hero-sticker { height: calc(var(--u) * 8.2); width: auto; }
+.anthem-horizontal-template .anthem-hero-logos { display: flex; align-items: center; gap: calc(var(--u) * 2.2); }
+.anthem-horizontal-template .anthem-hero-sticker { height: calc(var(--u) * 7.2); width: auto; } /* about 92% of the IADAS logo, as in the designer mockup */
 .anthem-horizontal-template .anthem-hero-iadas { height: calc(var(--u) * 7.8); width: auto; }
 .anthem-horizontal-template .anthem-hero-lead { font-family: var(--font-sans); font-variation-settings: 'wdth' 120; font-weight: 500; text-transform: uppercase; font-size: calc(var(--u) * 1.9); line-height: 1.02; letter-spacing: 0.02em; color: var(--ah-deep); margin: 0 0 calc(var(--u) * 0.9); }
 .anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: calc(var(--u) * 4.05); line-height: 0.98; color: var(--ah-red); margin: 0; }
@@ -44,7 +44,8 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .anthem-hero-photo { position: relative; width: 100%; height: 52svh; flex-shrink: 0; }
   .anthem-horizontal-template .anthem-hero-curve { display: none; }
   .anthem-horizontal-template .anthem-hero-panel { position: relative; left: auto; right: auto; flex: 1; padding: 28px 24px 40px; gap: 24px; justify-content: flex-start; }
-  .anthem-horizontal-template .anthem-hero-sticker, .anthem-horizontal-template .anthem-hero-iadas { height: 64px; }
+  .anthem-horizontal-template .anthem-hero-iadas { height: 64px; }
+  .anthem-horizontal-template .anthem-hero-sticker { height: 59px; }
   .anthem-horizontal-template .anthem-hero-logos { gap: 16px; }
   .anthem-horizontal-template .anthem-hero-lead { font-size: 15px; margin-bottom: 8px; }
   .anthem-horizontal-template .anthem-hero-headline { font-size: 34px; }
