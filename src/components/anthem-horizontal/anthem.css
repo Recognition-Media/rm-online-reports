@@ -281,3 +281,16 @@ body.anthem-horizontal-template,
 /* Link under a video (e.g. the full series on YouTube) */
 .anthem-horizontal-template .ah-video-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 18px; border-radius: 12px; background: var(--ah-red); color: #fff; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s; }
 .anthem-horizontal-template .ah-video-link:hover { background: #6E0016; }
+/* Room above the clip for the badge, so it isn't cropped on shorter screens (2026-12-17). */
+.anthem-horizontal-template .ah-video:not(.ah-video--stacked) .ah-video-stage,
+.anthem-horizontal-template .ah-video--wide .ah-video-stage { margin-top: 34px; }
+.anthem-horizontal-template .ah-video .ah-vdeco-badge { top: -30px; }
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { top: -34px; left: -44px; }
+.anthem-horizontal-template .ah-video-frame { height: min(60vh, 600px); }
+.anthem-horizontal-template .ah-video--wide .ah-video-frame { height: auto; max-height: 48vh; width: min(46vw, 760px, calc(48vh * 16 / 9)); }
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-video .ah-vdeco-badge { top: -3%; }
+  .anthem-horizontal-template .ah-video--stacked:not(.ah-video--wide) .ah-video-frame { height: auto; }
+  .anthem-horizontal-template .ah-video--wide .ah-video-frame { width: 100%; max-height: none; }
+  .anthem-horizontal-template .ah-video--wide .ah-video-stage { margin-top: 0; }
+}
