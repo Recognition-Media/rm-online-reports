@@ -11,6 +11,14 @@ const arrowPath = {
   chevron2: 'M100,60 L54,106',
 }
 
+// Arrow button colours (2026-12-17, comparing): maroon with a white arrow (default), or blue with a cream arrow
+// (?arrows=blue). Solid and fully opaque so readers notice them; the arrow is drawn chunky with round ends to sit
+// with Decoy, which has no arrow character of its own.
+function arrowColors() {
+  const blue = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('arrows') === 'blue'
+  return blue ? { bg: '#066DBA', hover: '#0A5A97', fg: '#E3DDCA' } : { bg: '#8C001C', hover: '#6E0016', fg: '#FFFFFF' }
+}
+
 function Arrow({ rotation, onClick, position, isTouch }: {
   rotation: number
   onClick: () => void
@@ -20,22 +28,24 @@ function Arrow({ rotation, onClick, position, isTouch }: {
   return (
     <motion.button
       initial={{ opacity: 0 }}
-      animate={{ opacity: 0.75 }}
+      animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      whileHover={{ opacity: 1 }}
-      transition={{ duration: 0.4 }}
+      whileHover={{ scale: 1.08, backgroundColor: arrowColors().hover }}
+      whileTap={{ scale: 0.95 }}
+      transition={{ duration: 0.25 }}
       onClick={(e) => { e.stopPropagation(); onClick() }}
       className="no-custom-cursor"
       style={{
         position: 'fixed',
         ...position,
         zIndex: 50,
-        background: 'rgba(0, 0, 0, 0.5)',
-        border: '1px solid rgba(33,38,26, 0.15)',
+        background: arrowColors().bg,
+        border: 'none',
         borderRadius: '50%',
+        boxShadow: '0 6px 18px rgba(0, 0, 0, 0.35)',
         cursor: 'pointer',
-        width: 64,
-        height: 64,
+        width: 68,
+        height: 68,
         padding: 0,
         display: 'flex',
         alignItems: 'center',
@@ -49,9 +59,7 @@ function Arrow({ rotation, onClick, position, isTouch }: {
         fill="none"
         style={{ transform: `rotate(${rotation}deg)` }}
       >
-        <line x1="-30" y1="60" x2="100" y2="60" stroke="white" strokeWidth="5" strokeLinecap="round" />
-        <line x1="100" y1="60" x2="54" y2="14" stroke="white" strokeWidth="5" strokeLinecap="round" />
-        <line x1="100" y1="60" x2="54" y2="106" stroke="white" strokeWidth="5" strokeLinecap="round" />
+        <path d="M14 60 H98 M60 22 L98 60 L60 98" stroke={arrowColors().fg} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </motion.button>
   )
