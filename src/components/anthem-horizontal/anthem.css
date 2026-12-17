@@ -175,3 +175,8 @@ body.anthem-horizontal-template .ah-frame h2.ah-judged-heading { color: var(--ah
 body.anthem-horizontal-template .ah-judged-highlight { color: var(--ah-accent); }
 /* Trends at a Glance: bold words in the intro copy show in yellow (the highlight). */
 body.anthem-horizontal-template #trend-intro [data-content] strong { color: var(--ah-accent); font-weight: inherit; }
+/* Trends at a Glance holds a lot of copy: a slightly smaller headline and tighter spacing so it fits one slide. */
+body.anthem-horizontal-template .ah-frame #trend-intro h2 { font-size: clamp(28px, 2.6vw, 38px) !important; line-height: 1.15 !important; letter-spacing: -0.5px !important; margin-bottom: 18px !important; }
+body.anthem-horizontal-template .ah-frame #trend-intro .mb-6.md\:mb-10 { margin-bottom: 18px; }
+body.anthem-horizontal-template .ah-frame #trend-intro .report-links p { margin-bottom: 12px; }
+body.anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote { margin-bottom: 26px; }
