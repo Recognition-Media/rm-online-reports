@@ -40,7 +40,7 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
           transition={{ duration: 0.6 }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
-          <img src={assetPath('/anthem-horizontal/sticker-cream.svg')} alt="6th Annual Anthem Awards" className="anthem-hero-sticker" />
+          <img src={assetPath('/anthem-horizontal/sticker-landing.svg')} alt="6th Annual Anthem Awards" className="anthem-hero-sticker" />
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
           <img src={assetPath('/anthem-horizontal/iadas-dark.webp')} alt="IADAS" className="anthem-hero-iadas" />
         </motion.div>
