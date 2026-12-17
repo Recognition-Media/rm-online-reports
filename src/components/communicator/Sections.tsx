@@ -53,7 +53,7 @@ export function IntroSection() {
       <div className="mx-auto max-w-6xl">
         <Eyebrow n="02" />
         <Heading>{INTRO.heading}</Heading>
-        <div className="mt-10 grid gap-6 text-[18px] leading-relaxed text-white/85 md:grid-cols-2 md:gap-12 md:text-[20px]">
+        <div className="mt-10 grid gap-6 text-[17px] leading-relaxed text-white/80 md:grid-cols-2 md:gap-12">
           {INTRO.paragraphs.map((p, i) => (
             <p key={i} className={`m-0 ${i === 0 ? 'comm-display text-[22px] leading-snug text-white md:col-span-2 md:text-[30px]' : ''}`}>{p}</p>
           ))}

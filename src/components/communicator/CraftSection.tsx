@@ -51,7 +51,10 @@ export function CraftSection() {
 
           <div className="mt-12 md:sticky md:top-6">
             <p className="comm-display m-0 max-w-3xl text-[clamp(18px,2vw,26px)] leading-snug text-white">{CRAFT.chartQuestion}</p>
-            <p className="mt-3 max-w-3xl text-[15px] text-white/65">{CRAFT.instruction}</p>
+            <div className="mt-6 flex max-w-3xl items-start gap-3 rounded-xl border border-[#E2FF23]/40 bg-[#E2FF23]/[0.08] px-4 py-3">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="mt-0.5 h-5 w-5 shrink-0 animate-bounce text-[#E2FF23]" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+              <p className="m-0 text-[16px] leading-snug text-white">{CRAFT.instruction}</p>
+            </div>
 
             <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Media type">
               {MEDIA.map((m) => {
@@ -62,10 +65,10 @@ export function CraftSection() {
                     type="button"
                     aria-pressed={on}
                     onClick={() => setSelected(on ? null : m.id)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[13px] transition-colors ${on ? 'border-transparent text-black' : 'border-white/20 text-white hover:border-white/60'}`}
+                    className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[14px] font-medium transition-colors ${on ? 'border-transparent text-black' : 'border-white/35 bg-white/[0.07] text-white hover:border-[#E2FF23] hover:bg-white/[0.12]'}`}
                     style={on ? { background: m.color } : undefined}
                   >
-                    {!on && <span className="h-2.5 w-2.5 rounded-full" style={{ background: m.color }} />}
+                    {!on && <span className="h-3 w-3 rounded-full" style={{ background: m.color }} />}
                     {m.name}
                   </button>
                 )
@@ -74,7 +77,7 @@ export function CraftSection() {
                 type="button"
                 aria-pressed={!selected}
                 onClick={() => setSelected(null)}
-                className={`rounded-full border px-4 py-2 text-[13px] transition-colors ${!selected ? 'border-white bg-white text-black' : 'border-white/20 text-white hover:border-white/60'}`}
+                className={`rounded-full border px-5 py-2.5 text-[14px] font-medium transition-colors ${!selected ? 'border-white bg-white text-black' : 'border-white/35 bg-white/[0.07] text-white hover:border-[#E2FF23] hover:bg-white/[0.12]'}`}
               >
                 {CRAFT.seeAll}
               </button>

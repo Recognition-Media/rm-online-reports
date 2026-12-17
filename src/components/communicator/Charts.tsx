@@ -138,13 +138,13 @@ export function FrequencyLines({ series, labels, visible, yLabel }: { series: Se
             points={s.values.map((v, i) => `${x(i)},${y(v)}`).join(' ')}
             fill="none"
             stroke={s.color}
-            strokeWidth={single ? 4 : 2.5}
+            strokeWidth={single ? 2.5 : 1.25}
             strokeLinejoin="round"
             strokeLinecap="round"
           />
           {s.values.map((v, i) => (
             <g key={i}>
-              <circle cx={x(i)} cy={y(v)} r={single ? 6 : 3.5} fill={s.color}>
+              <circle cx={x(i)} cy={y(v)} r={single ? 4.5 : 2.5} fill={s.color}>
                 <title>{`${s.name}, ${labels[i]}: ${v}%`}</title>
               </circle>
               {single && (
