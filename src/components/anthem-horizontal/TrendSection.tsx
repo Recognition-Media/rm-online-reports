@@ -6,7 +6,14 @@ import { PortableText } from '@portabletext/react'
 import { motion } from 'framer-motion'
 import type { TrendSection as TrendSectionType, DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
-import { InterviewVideo } from './InterviewVideo'
+import { InterviewVideo, type VideoDeco } from './InterviewVideo'
+
+// Video decoration mock-up picked by the link (?vdeco=a|b|c); 'a' (stickers) by default.
+function videoDeco(): VideoDeco {
+  if (typeof window === 'undefined') return 'a'
+  const v = new URLSearchParams(window.location.search).get('vdeco')
+  return v === 'b' || v === 'c' ? v : 'a'
+}
 import { urlFor } from '@/sanity/image'
 
 // Use Next.js basePath from config — works at build time for static export
@@ -342,7 +349,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             )
             if (mod === 'video' && hasVideo && section.trendVideo) return (
               <div key="video" style={{ marginTop: 48 }}>
-                <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked />
+                <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked seed={index} deco={videoDeco()} />
               </div>
             )
             if (mod === 'video' && hasVideo && videoConfig) return (
@@ -536,6 +543,8 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             video={section.trendVideo!}
             label={section.videoFeatureLabel}
             active={isActive && phase === totalPhases - 1}
+            seed={index}
+            deco={videoDeco()}
           />
         </motion.div>
       )}

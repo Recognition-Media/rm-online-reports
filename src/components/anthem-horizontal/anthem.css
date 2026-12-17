@@ -227,7 +227,7 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-video { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); margin: 0; }
 .anthem-horizontal-template .ah-video--stacked { flex-direction: column; align-items: flex-start; gap: 18px; }
 .anthem-horizontal-template .ah-video-frame { position: relative; height: min(66vh, 620px); max-width: 100%; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); flex-shrink: 0; }
-.anthem-horizontal-template .ah-video--wide .ah-video-frame { height: auto; width: min(62vw, 960px); max-height: 60vh; }
+.anthem-horizontal-template .ah-video--wide .ah-video-frame { height: auto; width: min(50vw, 820px); max-height: 56vh; }
 .anthem-horizontal-template .ah-video--stacked:not(.ah-video--wide) .ah-video-frame { height: auto; width: min(100%, 360px); }
 .anthem-horizontal-template .ah-video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
 .anthem-horizontal-template .ah-video-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--ah-red); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); cursor: pointer; transition: transform 0.2s, background-color 0.2s; }
@@ -251,3 +251,36 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-video--wide .ah-video-frame { width: 100%; max-height: none; }
   .anthem-horizontal-template .ah-video-play { width: 68px; height: 68px; }
 }
+
+/* Video decorations (mock-ups ?vdeco=a|b|c), from the quote templates: stickers overlapping the clip's corners, a
+   round cream badge in maroon Decoy, a tilted yellow card or the trophy outline behind. */
+.anthem-horizontal-template .ah-video-stage { position: relative; flex-shrink: 0; }
+.anthem-horizontal-template .ah-video--stacked .ah-video-stage { width: 100%; display: flex; justify-content: center; }
+.anthem-horizontal-template .ah-video-stage .ah-video-frame { position: relative; z-index: 1; }
+.anthem-horizontal-template .ah-vdeco { position: absolute; z-index: 2; pointer-events: none; height: auto; }
+.anthem-horizontal-template .ah-vdeco-tl { width: 34%; left: -17%; top: -6%; transform: rotate(-14deg); }
+.anthem-horizontal-template .ah-vdeco-br { width: 36%; right: -18%; bottom: -5%; transform: rotate(10deg); }
+.anthem-horizontal-template .ah-vdeco-badge { right: -30%; top: -7%; width: 42%; aspect-ratio: 1; border-radius: 50%; background: var(--ah-cream); display: flex; align-items: center; justify-content: center; padding: 10%; box-sizing: border-box; transform: rotate(-12deg); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+.anthem-horizontal-template .ah-vdeco-badge span { font-family: var(--font-display); font-weight: 700; color: var(--ah-red); font-size: clamp(14px, 1.35vw, 21px); line-height: 1; text-align: center; }
+.anthem-horizontal-template .ah-vdeco-card { z-index: 0; inset: 0; border-radius: 22px; background: var(--ah-yellow); transform: translate(7%, 4%) rotate(6deg); }
+.anthem-horizontal-template .ah-vdeco--b .ah-video-frame { transform: rotate(-2.5deg); }
+.anthem-horizontal-template .ah-vdeco-trophy { z-index: 0; height: 112%; width: auto; left: 52%; bottom: -6%; }
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-tl { width: 16%; left: -7%; top: -12%; }
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-br { width: 17%; right: -7%; bottom: -12%; }
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { width: 17%; right: -7%; top: -13%; }
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-trophy { left: 78%; }
+/* On the slide, keep the name block clear of the badge and stickers */
+.anthem-horizontal-template .ah-video:not(.ah-video--stacked) { gap: clamp(90px, 9vw, 150px); }
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-vdeco-tl { width: 26%; left: -2%; top: -4%; }
+  .anthem-horizontal-template .ah-vdeco-br { width: 28%; right: -2%; bottom: -4%; }
+  .anthem-horizontal-template .ah-vdeco-badge { width: 27%; right: -3%; top: -3%; padding: 6%; }
+  .anthem-horizontal-template .ah-vdeco-badge span { font-size: 13px; }
+  .anthem-horizontal-template .ah-vdeco-trophy { display: none; }
+}
+/* When the round badge carries the label, the small label above the name is left out (no repeat). */
+.anthem-horizontal-template .ah-vdeco--a ~ .ah-video-info .ah-video-label,
+.anthem-horizontal-template .ah-vdeco--b ~ .ah-video-info .ah-video-label { display: none; }
+.anthem-horizontal-template .ah-vdeco-badge { width: clamp(96px, 8.6vw, 140px); height: clamp(96px, 8.6vw, 140px); aspect-ratio: auto; padding: 0 12px; }
+.anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { width: clamp(96px, 8.6vw, 140px); right: -6%; top: -16%; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-vdeco-badge { width: 92px; height: 92px; padding: 0 10px; } }

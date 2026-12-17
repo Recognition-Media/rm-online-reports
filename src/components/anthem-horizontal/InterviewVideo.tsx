@@ -2,6 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { TrendVideo } from '@/sanity/types'
+import { assetPath } from '@/lib/assetPath'
+
+// Decoration around the clip (2026-12-17 mock-ups, ?vdeco=a|b|c): a = cause stickers on the corners + round badge,
+// b = tilted yellow card behind + badge, c = trophy outline behind + one sticker. Each trend gets different stickers.
+const CAUSES = ['human-rights', 'sustainability', 'health', 'diversity', 'education', 'humanitarian', 'technology']
+export type VideoDeco = 'a' | 'b' | 'c'
 
 /**
  * Trend video module (2026-12-17), By Popular Demand style: the clip shows its still with a play button, and plays
@@ -9,14 +15,28 @@ import type { TrendVideo } from '@/sanity/types'
  * organization. No quote. Judge interviews are 9:16; a case study is 16:9. All from the CMS (Video Module):
  * label = the trend's Feature Label, name / title / description(organization) / poster on the video itself.
  */
-export function InterviewVideo({ video, label, active = true, stacked = false }: {
+export function InterviewVideo({ video, label, active = true, stacked = false, seed = 0, deco = 'a' }: {
   video: TrendVideo
   label?: string
   /** False when the slide or step isn't showing: the clip pauses. */
   active?: boolean
   /** Info under the video instead of beside it (phones). */
   stacked?: boolean
+  /** Picks this trend's stickers. */
+  seed?: number
+  deco?: VideoDeco
 }) {
+  const s1 = CAUSES[(seed * 2) % CAUSES.length]
+  const s2 = CAUSES[(seed * 2 + 1) % CAUSES.length]
+  const sticker = (name: string, cls: string) => (
+    // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+    <img className={`ah-vdeco ${cls}`} src={assetPath(`/anthem-horizontal/cause-${name}.svg`)} alt="" aria-hidden="true" />
+  )
+  const badge = label ? (
+    <div className="ah-vdeco ah-vdeco-badge" aria-hidden="true">
+      <span>{label}</span>
+    </div>
+  ) : null
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   const [started, setStarted] = useState(false)
@@ -45,6 +65,12 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
 
   return (
     <figure className={`ah-video${wide ? ' ah-video--wide' : ''}${stacked || wide ? ' ah-video--stacked' : ''}`}>
+      <div className={`ah-video-stage ah-vdeco--${deco}`}>
+      {deco === 'b' && <div className="ah-vdeco ah-vdeco-card" aria-hidden="true" />}
+      {deco === 'c' && (
+        // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+        <img className="ah-vdeco ah-vdeco-trophy" src={assetPath('/anthem-horizontal/trophy-outline.webp')} alt="" aria-hidden="true" />
+      )}
       <div className="ah-video-frame" style={{ aspectRatio: video.aspectRatio.replace(':', ' / ') }}>
         {src ? (
           <>
@@ -101,6 +127,10 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
           // No file uploaded yet (CMS: Video Module → Video File)
           <div className="ah-video-pending">Video coming soon</div>
         )}
+      </div>
+      {deco === 'a' && sticker(s1, 'ah-vdeco-tl')}
+      {(deco === 'a' || deco === 'c') && sticker(s2, 'ah-vdeco-br')}
+      {(deco === 'a' || deco === 'b') && badge}
       </div>
       <figcaption className="ah-video-info">
         {label && <p className="ah-video-label">{label}</p>}
