@@ -62,7 +62,8 @@ function isTouchDevice() {
   return 'ontouchstart' in window || navigator.maxTouchPoints > 0
 }
 
-export function IdleArrows({ active }: { active: boolean }) {
+/** Slide positions come from ReportView (they shift when optional slides are on or off). */
+export function IdleArrows({ active, introSlide = 3, firstTrendSlide = 4, lastTrendSlide = Infinity }: { active: boolean; introSlide?: number; firstTrendSlide?: number; lastTrendSlide?: number }) {
   const [idle, setIdle] = useState(false)
   const [context, setContext] = useState<'vertical' | 'trend' | 'none'>(() => {
     if (typeof window !== 'undefined' && !window.matchMedia('(max-width: 768px)').matches) return 'trend'
@@ -225,9 +226,9 @@ export function IdleArrows({ active }: { active: boolean }) {
     const trendCount = parseInt(container.getAttribute('data-trend-count') || '0', 10)
     if (activeSlide === 0) return 'first'
     if (activeSlide === trendCount - 1) return 'thankYou'
-    if (activeSlide === 3) return 'trendIntro'
-    // Slides 1, 2 are non-trend (By the Numbers, How We Judge)
-    if (activeSlide <= 3) return 'nonTrend'
+    if (activeSlide === introSlide) return 'trendIntro'
+    // Anything outside the trends (judging, numbers, advice) is a plain slide: the arrow just goes to the next one
+    if (activeSlide < firstTrendSlide || activeSlide > lastTrendSlide) return 'nonTrend'
     return null
   }
 
@@ -310,17 +311,17 @@ export function IdleArrows({ active }: { active: boolean }) {
             {showRight && special === 'trendIntro' && (
               <motion.button
                 key="right-pill"
-                initial={{ opacity: 0.75 }}
+                initial={{ opacity: 0 }}
                 animate={{
-                  opacity: 0.75,
+                  opacity: 1,
                   boxShadow: [
-                    '0 0 0px rgba(6,109,186, 0)',
-                    '0 0 12px rgba(6,109,186, 0.3)',
-                    '0 0 0px rgba(6,109,186, 0)',
+                    '0 0 0px rgba(140,0,28, 0)',
+                    '0 0 16px rgba(140,0,28, 0.45)',
+                    '0 0 0px rgba(140,0,28, 0)',
                   ],
                 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                whileHover={{ opacity: 0.85 }}
+                whileHover={{ scale: 1.03 }}
                 transition={{
                   opacity: { duration: 0.6 },
                   boxShadow: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
@@ -332,15 +333,16 @@ export function IdleArrows({ active }: { active: boolean }) {
                   top: 'calc(50% - 28px)',
                   right: '20px',
                   zIndex: 50,
-                  background: '#21261A',
-                  border: '1px solid rgba(33,38,26, 0.15)',
+                  // "See the Trends" — Anthem red with cream text (2026-12-16)
+                  background: '#8C001C',
+                  border: 'none',
                   borderRadius: 32,
                   cursor: 'pointer',
                   padding: '14px 24px 14px 20px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 12,
-                  color: '#21261A',
+                  color: '#E3DDCA',
                 }}
               >
                 <span style={{

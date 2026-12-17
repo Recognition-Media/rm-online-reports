@@ -50,7 +50,8 @@ function useIsMobile() {
   return isMobile
 }
 
-export function TrendSection({ section, index, forceMobile }: { section: TrendSectionType; index: number; forceMobile?: boolean }) {
+/** `slideOffset`: the desktop slide number of the first trend (slides before it vary with the CMS content). */
+export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: { section: TrendSectionType; index: number; forceMobile?: boolean; slideOffset?: number }) {
   const _isMobile = useIsMobile()
   const isMobile = forceMobile || _isMobile
   const resolvedBasePath = useBasePath()
@@ -118,9 +119,9 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
     function checkActive() {
       const container = document.getElementById('trends')
       if (!container) return
-      // The trend's slide index = index + 4 (letter=0, numbers=1, judge=2, summary=3, then trends)
+      // The trend's slide index = its position after the slides that come before the trends
       const activeSlideIndex = parseInt(container.getAttribute('data-active-trend') || '0', 10)
-      const mySlideIndex = index + 4
+      const mySlideIndex = index + slideOffset
       const shouldBeActive = activeSlideIndex === mySlideIndex
       setIsActive(shouldBeActive)
       if (shouldBeActive) {
@@ -185,7 +186,7 @@ export function TrendSection({ section, index, forceMobile }: { section: TrendSe
   }, [isActive, phase, isMobile])
 
   // Expose advance/retreat for click-to-navigate (via custom events, desktop only)
-  const mySlideIndex = index + 4
+  const mySlideIndex = index + slideOffset
   useEffect(() => {
     if (!isActive || isMobile) return
     function handleAdvance(e: Event) {

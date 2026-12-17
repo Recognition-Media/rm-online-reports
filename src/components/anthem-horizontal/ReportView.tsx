@@ -184,6 +184,15 @@ export function ReportView({ report }: { report: Report }) {
     setHasAccess(true)
   }
 
+  // Desktop slide order: letter, judging, (numbers), glance, trends, (advice), thank you. Slides that only show
+  // when the CMS fills them in shift the ones after, so positions are worked out here and passed down.
+  const hasAdvice = !!(report.adviceHeadline || report.adviceItems?.length)
+  const hasNumbers = !!(report.entryStats?.length || report.byTheNumbersStatement?.length)
+  const firstTrendSlide = 2 + (hasNumbers ? 1 : 0) + 1
+  const enabledTrendCount = (report.trendSections || []).filter((s) => s.enabled !== false).length
+  const introSlide = firstTrendSlide - 1
+  const lastTrendSlide = firstTrendSlide + enabledTrendCount - 1
+
   return (
     <main className="anthem-horizontal-template">
       <AnalyticsScripts report={report} />
@@ -208,7 +217,7 @@ export function ReportView({ report }: { report: Report }) {
       </AnimatePresence>
 
       {/* Navigation arrows */}
-      <IdleArrows active={entered} />
+      <IdleArrows active={entered} introSlide={introSlide} firstTrendSlide={firstTrendSlide} lastTrendSlide={lastTrendSlide} />
 
       {/* Mobile navigation */}
       <MobileNav
@@ -226,8 +235,6 @@ export function ReportView({ report }: { report: Report }) {
           s.trendTitle.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim()
         )
 
-        const hasAdvice = !!(report.adviceHeadline || report.adviceItems?.length)
-        const hasNumbers = !!(report.entryStats?.length || report.byTheNumbersStatement?.length)
 
         // Desktop: all slides in one horizontal carousel
         const desktopSlideCount = 2 + (hasNumbers ? 1 : 0) + 1 + allTrends.length + (hasAdvice ? 1 : 0) + 1 // letter, iadas, stats, intro, trends, advice, thank you
@@ -354,7 +361,7 @@ export function ReportView({ report }: { report: Report }) {
                 {allTrends.map((section, i) => (
                   <div key={i} style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
                     <SlideFrame>
-                      <TrendSection section={section} index={i} />
+                      <TrendSection section={section} index={i} slideOffset={firstTrendSlide} />
                     </SlideFrame>
                   </div>
                 ))}
