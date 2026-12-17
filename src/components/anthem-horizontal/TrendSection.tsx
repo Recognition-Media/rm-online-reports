@@ -9,6 +9,7 @@ import { AnimatedBg } from './AnimatedBg'
 import { InterviewVideo } from './InterviewVideo'
 import { ProjectCards } from './ProjectCards'
 import { urlFor } from '@/sanity/image'
+import { assetPath } from '@/lib/assetPath'
 
 // Use Next.js basePath from config — works at build time for static export
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
@@ -315,9 +316,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
               <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
                 {quotes.map((quote, i) => (
                   <div key={i}>
-                    <div className="ah-type-quote" style={{ fontSize: 48, lineHeight: 0.8, color: `color-mix(in srgb, ${trendColor} 15%, transparent)`, fontWeight: 700, marginBottom: -10, userSelect: 'none' }}>
-                      &ldquo;
-                    </div>
+                    <QuoteMark size={40} />
                     <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ah-text)', marginBottom: 12 }}>
                       <div className="report-links [&_p]:inline">
                         <PortableText value={quote.quoteText} />
@@ -730,6 +729,23 @@ function PhaseTitle({
 
 // Positions for quotes as they accumulate
 // Counter-clockwise: newest enters right-center, older ones rotate left and up
+// Quote-mark sticker (2026-12-17): the designer's quotation marks, lilac/maroon or cream/blue, picked at random per
+// quote after the page loads (so the pre-rendered page and the browser agree), with a slight random tilt.
+function QuoteMark({ size }: { size: number }) {
+  const [pick, setPick] = useState<{ v: 'lilac' | 'blue'; r: number } | null>(null)
+  useEffect(() => {
+    setPick({ v: Math.random() < 0.5 ? 'lilac' : 'blue', r: Math.round(Math.random() * 16 - 8) })
+  }, [])
+  return (
+    <div className="ah-quote-mark" style={{ width: size, height: size * 0.99 }}>
+      {pick && (
+        // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+        <img src={assetPath(`/anthem-horizontal/quote-${pick.v}.svg`)} alt="" aria-hidden="true" style={{ transform: `rotate(${pick.r}deg)` }} />
+      )}
+    </div>
+  )
+}
+
 function getQuoteLayout(position: number, visibleCount: number) {
   if (visibleCount === 1) {
     return { top: '50%', left: 'calc(50% - 103px)', xOffset: '-50%', yOffset: '-50%', scale: 1, opacity: 1, maxWidth: 'min(87vw, 1195px)' }
@@ -835,14 +851,18 @@ function PhaseQuote({
     </div>
   )
 
+  // When it's the only quote on screen it shows large, and shrinks as the next ones arrive (team feedback 2026-12-17).
+  const solo = !isMobile && isNewest && visibleCount === 1 && !videoActive
+
   // Desktop newest quote with large image: image to the left, everything else to the right
   const quoteContent = !isMobile && isNewest && hasImage ? (
-    <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+    <div className={`ah-quote-main${solo ? ' is-solo' : ''}`} style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
       {/* Large portrait — centered vertically against the whole quote block */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={resolvedHeadshot}
         alt={quote.name}
+        className="ah-quote-portrait"
         style={{
           width: 125,
           height: 125,
@@ -856,10 +876,8 @@ function PhaseQuote({
 
       {/* Quote mark + text + attribution */}
       <div style={{ flex: 1 }}>
-        <div className="ah-type-quote" style={{ fontSize: 100, lineHeight: 0.8, color: 'color-mix(in srgb, var(--ah-accent) 15%, transparent)', fontWeight: 700, marginBottom: -24, userSelect: 'none' }}>
-          &ldquo;
-        </div>
-        <div data-content className="ah-type-quote" style={{ fontSize: 19, lineHeight: 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: 20 }}>
+        <QuoteMark size={solo ? 76 : 56} />
+        <div data-content className="ah-type-quote ah-quote-text" style={{ fontSize: 19, lineHeight: 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: 20 }}>
           <div className="report-links [&_p]:inline">
             <PortableText value={quote.quoteText} />
           </div>
@@ -880,9 +898,7 @@ function PhaseQuote({
   ) : (
     <>
       {/* Quote mark */}
-      <div className="ah-type-quote" style={{ fontSize: isMobile ? 60 : 100, lineHeight: 0.8, color: 'color-mix(in srgb, var(--ah-accent) 15%, transparent)', fontWeight: 700, marginBottom: isMobile ? -16 : -24, userSelect: 'none' }}>
-        &ldquo;
-      </div>
+      <QuoteMark size={isMobile ? 44 : 48} />
       {/* Quote text */}
       <div data-content className="ah-type-quote" style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
         <div className="report-links [&_p]:inline">
@@ -919,19 +935,21 @@ function PhaseQuote({
 
   return (
     <motion.div
-      initial={isNew ? { opacity: 0, x: 300, scale: 1 } : false}
+      initial={isNew ? { opacity: 0, x: solo ? '-30%' : '20%', y: solo ? '-50%' : '0%', scale: 1 } : false}
       animate={{
         opacity: finalOpacity,
         scale: finalScale,
-        x: 0,
-        top: layout.top,
-        left: layout.left,
-        maxWidth: layout.maxWidth,
+        // The lone first quote sits centred in the slide; once others arrive it moves to the usual layout.
+        x: solo ? '-50%' : '0%',
+        y: solo ? '-50%' : '0%',
+        top: solo ? '50%' : layout.top,
+        left: solo ? '50%' : layout.left,
+        maxWidth: solo ? '100%' : layout.maxWidth,
+        width: solo ? '100%' : 'auto',
       }}
       transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
       style={{
         position: 'absolute',
-        transform: `translate(${layout.xOffset}, ${layout.yOffset})`,
         transformOrigin: 'top left',
       }}
     >

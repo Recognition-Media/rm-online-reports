@@ -406,3 +406,25 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-projects-row { max-width: 900px; }
   .anthem-horizontal-template .ah-projects-row--2 { max-width: 640px; }
 }
+
+/* Quotes (2026-12-17): quote-mark stickers; the newest quote is large while it's the only one, then eases down. */
+.anthem-horizontal-template .ah-quote-mark { margin: 0 0 14px; }
+.anthem-horizontal-template .ah-quote-mark img { width: 100%; height: 100%; display: block; }
+.anthem-horizontal-template .ah-quote-main .ah-quote-text { transition: font-size 0.6s cubic-bezier(0.23, 1, 0.32, 1); font-size: 22px !important; }
+.anthem-horizontal-template .ah-quote-main .ah-quote-portrait { transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1), height 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+.anthem-horizontal-template .ah-quote-main.is-solo .ah-quote-text { font-size: clamp(28px, 2.5vw, 40px) !important; line-height: 1.3 !important; }
+.anthem-horizontal-template .ah-quote-main.is-solo .ah-quote-portrait { width: 180px !important; height: 180px !important; }
+.anthem-horizontal-template .ah-quote-main.is-solo { gap: 44px !important; }
+.anthem-horizontal-template .ah-quote-main .ah-quote-mark { transition: width 0.6s, height 0.6s; }
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-quote-main.is-solo .ah-quote-text { font-size: clamp(24px, 2.2vw, 32px) !important; }
+  .anthem-horizontal-template .ah-quote-main.is-solo .ah-quote-portrait { width: 150px !important; height: 150px !important; }
+}
+/* Quote text takes its size from the quote block, not the body-copy rule */
+.anthem-horizontal-template .ah-frame .ah-type-quote .report-links p { font-size: inherit !important; line-height: inherit !important; margin: 0 !important; max-width: none; }
+.anthem-horizontal-template .ah-quote-main.is-solo { width: 100%; box-sizing: border-box; padding: 0 2%; }
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-quote-main:not(.is-solo) .ah-quote-text { font-size: 18px !important; line-height: 1.4 !important; margin-bottom: 12px !important; }
+  .anthem-horizontal-template .ah-quote-main:not(.is-solo) .ah-quote-portrait { width: 100px !important; height: 100px !important; }
+  .anthem-horizontal-template .ah-quote-main:not(.is-solo) .ah-quote-mark { width: 42px !important; height: 42px !important; margin-bottom: 8px; }
+}
