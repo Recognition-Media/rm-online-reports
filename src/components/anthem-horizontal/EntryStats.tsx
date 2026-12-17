@@ -17,11 +17,8 @@ import type { HeroStat } from '@/sanity/types'
 /*  Defaults                                                          */
 /* ------------------------------------------------------------------ */
 
-// Per-position colors for the stat blocks. No built-in numbers or labels: they come from the CMS (By the Numbers).
+// One colour for every stat block so they read as a set (2026-12-16). No built-in numbers or labels: they come from the CMS (By the Numbers).
 const STAT_STYLE: { color: string; description: string }[] = [
-  { color: 'var(--ah-accent)', description: '' },
-  { color: 'var(--ah-accent)', description: '' },
-  { color: 'var(--ah-text)', description: '' },
   { color: 'var(--ah-accent)', description: '' },
 ]
 type StatData = HeroStat & { suffix?: string; color: string; description: string }
@@ -227,7 +224,7 @@ export function EntryStats({ stats, eyebrow, statement }: { stats?: HeroStat[]; 
       {/* 3. Stat blocks (from the CMS) */}
       {data.length > 0 && (<div
         data-content
-        className="grid grid-cols-2 md:flex"
+        className="grid grid-cols-2 md:grid-cols-none md:grid-flow-col md:auto-cols-fr"
         style={{
           maxWidth: 1000,
           width: '100%',
