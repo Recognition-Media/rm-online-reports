@@ -91,6 +91,8 @@ export interface TrendVideo {
   poster?: { url: string }
   /** Anthem: cause area sticker key (e.g. 'health') */
   cause?: string
+  /** Anthem: text for the link under the video (linkUrl) */
+  linkLabel?: string
   youtubeUrl?: string
   image?: { url: string; alt?: string }
   linkUrl?: string

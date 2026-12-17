@@ -278,3 +278,6 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-vdeco-badge span { font-size: 13px; }
   .anthem-horizontal-template .ah-frame-videodeco { display: none; }
 }
+/* Link under a video (e.g. the full series on YouTube) */
+.anthem-horizontal-template .ah-video-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 12px 18px; border-radius: 12px; background: var(--ah-red); color: #fff; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 600; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; transition: background-color 0.2s; }
+.anthem-horizontal-template .ah-video-link:hover { background: #6E0016; }

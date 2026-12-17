@@ -51,8 +51,16 @@ export default defineType({
       name: 'linkUrl',
       title: 'Click-Through URL',
       type: 'url',
-      description: 'Destination when the image is clicked (e.g. project case study page).',
-      hidden: ({ parent }) => parent?.sourceType !== 'image',
+      description: 'Destination when the image is clicked (e.g. project case study page). Anthem reports: also a link under an uploaded video (e.g. the full series on YouTube).',
+      // Anthem horizontal also shows it as a link under an uploaded video (2026-12-17).
+      hidden: ({ parent, document }) => parent?.sourceType !== 'image' && document?.property !== 'anthem',
+    },
+    {
+      name: 'linkLabel',
+      title: 'Link Text (Anthem)',
+      type: 'string',
+      description: 'e.g. "Watch the full series on YouTube". Shown with the Click-Through URL under the video.',
+      hidden: ({ document }) => document?.property !== 'anthem',
     },
     {
       // Anthem horizontal: the cause area of the person / project — picks the cause sticker on the video's corner.
