@@ -4,11 +4,12 @@ import { createContext, useContext } from 'react'
 import { motion } from 'framer-motion'
 import { assetPath } from '@/lib/assetPath'
 
-/** Background mock-ups (2026-12-16, local preview via ?bg=): 'slides' = each slide draws its own shape (current);
- *  'pinned' = one shape stays still while slides glide inside it; 'morph' = pinned, and the shape reshapes per
- *  slide; 'ribbon' = one continuous dark band whose wavy edges meet from slide to slide. */
+/** Desktop background. 'morph' (default, chosen 2026-12-16): one shape stays on screen while the slides glide
+ *  inside it, and it gently reshapes per slide, so no yellow gap sweeps through between slides. Alternatives kept
+ *  for comparison via ?bg=: 'slides' = each slide draws its own shape; 'pinned' = still shape, no reshaping;
+ *  'ribbon' = one continuous dark band whose wavy edges meet from slide to slide. */
 export type BgMode = 'slides' | 'pinned' | 'morph' | 'ribbon'
-export const BgModeContext = createContext<BgMode>('slides')
+export const BgModeContext = createContext<BgMode>('morph')
 
 const SHAPE = 'M299 0 L1489 0 L1805 760 C1840 845 1850 960 1806 1080 L122 1080 L0 786 L0 160 C30 120 70 96 108 80 Z'
 
@@ -32,9 +33,14 @@ export function PinnedShape({ mode, slide }: { mode: BgMode; slide: number }) {
   if (mode !== 'pinned' && mode !== 'morph') return null
   const d = mode === 'morph' ? MORPHS[slide % MORPHS.length] : SHAPE
   return (
-    <svg className="ah-pinned-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
-      <motion.path initial={false} animate={{ d }} transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }} />
-    </svg>
+    <>
+      <svg className="ah-pinned-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+        <motion.path initial={false} animate={{ d }} transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }} />
+      </svg>
+      {/* The logo stays with the shape rather than sliding with each slide */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+      <img className="ah-frame-logo ah-pinned-logo" src={assetPath('/anthem-horizontal/sticker-yellow.svg')} alt="" aria-hidden="true" />
+    </>
   )
 }
 
@@ -60,8 +66,10 @@ export function SlideFrame({ art = 'plain', index = 0, children }: { art?: 'plai
           <path d={mode === 'ribbon' ? ribbonPath(index) : SHAPE} />
         </svg>
       )}
-      {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
-      <img className="ah-frame-logo" src={assetPath('/anthem-horizontal/sticker-yellow.svg')} alt="" aria-hidden="true" />
+      {(mode === 'slides' || mode === 'ribbon') && (
+        // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+        <img className="ah-frame-logo" src={assetPath('/anthem-horizontal/sticker-yellow.svg')} alt="" aria-hidden="true" />
+      )}
       {art === 'trophy' && (
         // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
         <img className="ah-frame-trophy" src={assetPath('/anthem-horizontal/trophy-outline.webp')} alt="" aria-hidden="true" />

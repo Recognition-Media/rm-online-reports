@@ -65,11 +65,11 @@ export function ReportView({ report }: { report: Report }) {
   const [hasAccess, setHasAccess] = useState(false)
   const [showGate, setShowGate] = useState(false)
   const [entered, setEntered] = useState(false)
-  // Background mock-up picked by the link (?bg=pinned|morph|ribbon); default is the per-slide shape.
-  const [bgMode, setBgMode] = useState<BgMode>('slides')
+  // Desktop background: the morphing shape by default; ?bg=slides|pinned|ribbon shows the alternatives.
+  const [bgMode, setBgMode] = useState<BgMode>('morph')
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get('bg')
-    if (v === 'pinned' || v === 'morph' || v === 'ribbon') setBgMode(v)
+    if (v === 'slides' || v === 'pinned' || v === 'ribbon') setBgMode(v)
   }, [])
   const [showGoodbye, setShowGoodbye] = useState(false)
   const reportRef = useRef<HTMLDivElement>(null)
