@@ -158,13 +158,14 @@ export function IadasSection({ report }: { report: Report }) {
 
         {/* Credential cards */}
         <div className="flex flex-col gap-4 md:flex-row md:gap-6" style={{ marginTop: 26 }}>
-          {/* IADAS card */}
+          {/* IADAS card — the only card: Anthem has no tabulation/auditor partner (KPMG card removed 2026-12-16) */}
           <a
             href={report.iadasCardUrl || 'https://www.iadas.net'}
             target="_blank"
             rel="noopener noreferrer"
             style={{
               flex: 1,
+              maxWidth: 560,
               border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
               padding: '28px 32px',
               display: 'flex',
@@ -192,37 +193,6 @@ export function IadasSection({ report }: { report: Report }) {
             </div>
           </a>
 
-          {/* Auditor card: Anthem has none, so it only shows when the CMS fills it in. */}
-          {report.auditorCardTitle && (<a
-            href={report.auditorCardUrl || undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              flex: 1,
-              border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
-              padding: '28px 32px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 24,
-              textDecoration: 'none',
-              color: 'inherit',
-            }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${basePath}/anthem-horizontal/sticker-dark.svg`}
-              alt="Auditor"
-              style={{ width: 72, height: 'auto', opacity: 0.9, flexShrink: 0 }}
-            />
-            <div>
-              <h4 style={{ fontSize: 13, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>
-                {report.auditorCardTitle || 'Official Tabulation Consultant'}
-              </h4>
-              <p style={{ fontSize: 12, color: 'var(--ah-text-muted)', lineHeight: 1.6, margin: '4px 0 0' }}>
-                {report.auditorCardDescription}
-              </p>
-            </div>
-          </a>)}
         </div>
 
         {/* Bottom gradient bar */}
