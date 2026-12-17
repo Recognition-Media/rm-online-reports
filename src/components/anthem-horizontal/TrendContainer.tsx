@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { TrendSubnav } from './TrendSubnav'
+import { SectionNav } from './SectionNav'
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() => {
@@ -123,14 +123,8 @@ export function TrendContainer({
         {children}
       </motion.div>
 
-      {/* Subnav — all pages */}
-      {isActive && showNav && (
-        <TrendSubnav
-          titles={trendTitles}
-          activeTrend={activeTrend}
-          onNavigate={navigateToTrend}
-        />
-      )}
+      {/* Section nav — the By Popular Demand pill: where you are, and a menu to jump to any section */}
+      <SectionNav titles={trendTitles} current={activeTrend} go={navigateToTrend} shown={isActive && showNav} />
     </section>
   )
 }

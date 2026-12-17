@@ -26,9 +26,9 @@ const STICKERS = [
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
  *  `index` is the slide's position, which picks its swell. Content colours switch to the dark theme through the
  *  --ah-* variables set on .ah-frame (anthem.css). */
-export function SlideFrame({ art = 'plain', index = 0, children }: { art?: 'plain' | 'trophy' | 'stickers'; index?: number; children: React.ReactNode }) {
+export function SlideFrame({ art = 'plain', index = 0, navId, children }: { art?: 'plain' | 'trophy' | 'stickers'; index?: number; navId?: string; children: React.ReactNode }) {
   return (
-    <div className={`ah-frame ah-frame--${art}`}>
+    <div id={navId} className={`ah-frame ah-frame--${art}`}>
       <svg className="ah-frame-shape" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
         <path d={ribbonPath(index)} />
       </svg>

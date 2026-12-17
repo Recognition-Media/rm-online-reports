@@ -204,10 +204,9 @@ export function SignupGate({ report, onComplete }: { report: Report; onComplete:
               <button
                 type="submit"
                 disabled={submitting || !consented}
-                className="anthem-gate-button flex items-center justify-between w-full max-w-[300px] mx-auto uppercase font-medium py-4 md:py-[18px] px-5 md:px-6 mt-3 md:mt-4 text-xs md:text-sm tracking-wider transition-colors disabled:opacity-50 cursor-pointer"
+                className="anthem-gate-button ah-btn w-full max-w-[300px] mx-auto mt-3 md:mt-4"
               >
-                <span>{submitting ? 'Submitting...' : (report.submitButtonText || 'Access the Report')}</span>
-                <span className="text-base md:text-lg">→</span>
+                {submitting ? 'Submitting...' : (report.submitButtonText || 'Access the Report')}
               </button>
             </div>
           </form>

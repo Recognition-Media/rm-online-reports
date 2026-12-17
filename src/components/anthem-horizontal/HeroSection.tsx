@@ -58,8 +58,7 @@ export function HeroSection({ report, carouselImages, onSeeReport }: HeroSection
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <span>{report.heroButtonText || 'See The Report'}</span>
-          <span aria-hidden="true">→</span>
+          {report.heroButtonText || 'See The Report'}
         </motion.button>
       </div>
     </section>

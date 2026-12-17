@@ -336,22 +336,16 @@ export function IdleArrows({ active, introSlide = 3, firstTrendSlide = 4, lastTr
                   // "See the Trends" — Anthem red with cream text (2026-12-16)
                   background: '#8C001C',
                   border: 'none',
-                  borderRadius: 32,
+                  borderRadius: 14,
                   cursor: 'pointer',
-                  padding: '14px 24px 14px 20px',
+                  padding: '15px 22px 15px 24px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: 12,
                   color: '#E3DDCA',
                 }}
               >
-                <span style={{
-                  fontSize: 11,
-                  fontWeight: 600,
-                  letterSpacing: 2.5,
-                  textTransform: 'uppercase',
-                  whiteSpace: 'nowrap',
-                }}>
+                <span className="ah-btn-text" style={{ fontSize: 14, whiteSpace: 'nowrap' }}>
                   See the Trends
                 </span>
                 <motion.svg

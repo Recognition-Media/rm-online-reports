@@ -20,7 +20,7 @@ import { IdleArrows } from './IdleArrows'
 import { SlideFrame } from './SlideFrame'
 import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
-import { MobileNav } from '../MobileNav'
+import { PhoneSectionNav } from './SectionNav'
 import './anthem.css'
 import { trackCtaClick } from '@/lib/analytics'
 
@@ -219,14 +219,6 @@ export function ReportView({ report }: { report: Report }) {
       {/* Navigation arrows */}
       <IdleArrows active={entered} introSlide={introSlide} firstTrendSlide={firstTrendSlide} lastTrendSlide={lastTrendSlide} />
 
-      {/* Mobile navigation */}
-      <MobileNav
-        active={entered}
-        trendTitles={(report.trendSections || [])
-          .filter((s) => s.enabled !== false)
-          .map((s) => s.trendTitle.replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, '').trim())
-        }
-      />
 
       {/* Report content */}
       {hasAccess && (() => {
@@ -244,21 +236,28 @@ export function ReportView({ report }: { report: Report }) {
           ...(hasNumbers ? [report.byTheNumbersEyebrow || 'By the Numbers'] : []),
           report.trendIntroEyebrow || 'Quick Summary',
           ...trendTitles.map((t, i) => `Trend ${String(i + 1).padStart(2, '0')}: ${t}`),
-          ...(hasAdvice ? [report.adviceEyebrow || 'Advice'] : []),
+          ...(hasAdvice ? [report.adviceHeadline || 'Advice'] : []),
           'Thank You',
         ]
+
+        // Phone section stops follow the same order as the desktop slides (and the same titles in the pill).
+        let phoneStop = 0
+        const stop = () => phoneStop++
+        const firstPhoneTrendStop = firstTrendSlide
+        const afterTrendsStop = firstTrendSlide + allTrends.length
 
         return (
           <div ref={reportRef}>
             {/* ── Mobile: vertical scroll ── */}
+            {isMobile && <PhoneSectionNav titles={desktopSlideTitles} shown={entered} />}
             {isMobile && (
               <ReportScroll active={entered} trendCount={allTrends.length}>
                 {/* Each slide sits in the dark frame, a rounded card on phones */}
-                <SlideFrame><IntroLetter report={report} /></SlideFrame>
-                <SlideFrame><IadasSection report={report} /></SlideFrame>
-                {hasNumbers && <SlideFrame><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>}
+                <SlideFrame navId={`ah-stop-${stop()}`}><IntroLetter report={report} /></SlideFrame>
+                <SlideFrame navId={`ah-stop-${stop()}`}><IadasSection report={report} /></SlideFrame>
+                {hasNumbers && <SlideFrame navId={`ah-stop-${stop()}`}><EntryStats stats={report.entryStats} eyebrow={report.byTheNumbersEyebrow} statement={report.byTheNumbersStatement} /></SlideFrame>}
 
-                <SlideFrame>
+                <SlideFrame navId={`ah-stop-${stop()}`}>
                   <TrendIntro
                     eyebrow={report.trendIntroEyebrow}
                     headline={report.trendIntroHeadline}
@@ -275,16 +274,16 @@ export function ReportView({ report }: { report: Report }) {
                 {allTrends.length > 0 && (
                   <TrendContainer trendCount={allTrends.length} trendTitles={trendTitles}>
                     {allTrends.map((section, i) => (
-                      <SlideFrame key={`mobile-${i}`}><TrendSection section={section} index={i} forceMobile /></SlideFrame>
+                      <SlideFrame key={`mobile-${i}`} navId={`ah-stop-${firstPhoneTrendStop + i}`}><TrendSection section={section} index={i} forceMobile /></SlideFrame>
                     ))}
                   </TrendContainer>
                 )}
 
-                {hasAdvice && <SlideFrame><AdviceSection report={report} /></SlideFrame>}
+                {hasAdvice && <SlideFrame navId={`ah-stop-${afterTrendsStop}`}><AdviceSection report={report} /></SlideFrame>}
 
                 {/* Mobile Thank You */}
                 {showGoodbye && (
-                  <SlideFrame>
+                  <SlideFrame navId={`ah-stop-${afterTrendsStop + (hasAdvice ? 1 : 0)}`}>
                   <section
                     id="thank-you"
                     className="px-5"

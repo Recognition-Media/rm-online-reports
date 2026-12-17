@@ -39,9 +39,6 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .anthem-hero-lead { font-family: var(--font-sans); font-variation-settings: 'wdth' 120; font-weight: 500; text-transform: uppercase; font-size: calc(var(--u) * 1.9); line-height: 1.02; letter-spacing: 0.02em; color: var(--ah-deep); margin: 0 0 calc(var(--u) * 0.9); }
 .anthem-horizontal-template .anthem-hero-headline { font-family: var(--font-display); font-weight: 700; font-size: calc(var(--u) * 4.05); line-height: 0.98; color: var(--ah-red); margin: 0; }
 .anthem-horizontal-template .anthem-hero-subtitle { font-size: calc(var(--u) * 1.1); line-height: 1.45; color: var(--ah-deep); margin-top: calc(var(--u) * 1.2); }
-.anthem-horizontal-template .anthem-hero-button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: calc(var(--u) * 7.1); padding: 0 calc(var(--u) * 2.8); background: var(--ah-deep); color: var(--ah-cream); font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 500; font-size: calc(var(--u) * 1.15); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; }
-.anthem-horizontal-template .anthem-hero-button span:last-child { font-size: 1.4em; }
-.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); }
 @media (max-width: 767px) {
   .anthem-horizontal-template .anthem-hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
   .anthem-horizontal-template .anthem-hero-photo { position: relative; width: 100%; height: 52svh; flex-shrink: 0; }
@@ -52,7 +49,6 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .anthem-hero-lead { font-size: 15px; margin-bottom: 8px; }
   .anthem-horizontal-template .anthem-hero-headline { font-size: 34px; }
   .anthem-horizontal-template .anthem-hero-subtitle { font-size: 16px; }
-  .anthem-horizontal-template .anthem-hero-button { height: 64px; padding: 0 22px; font-size: 14px; }
 }
 
 /* Footer */
@@ -79,8 +75,6 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .anthem-gate-card { background: #F6F2E7; color: var(--ah-deep); border-radius: 16px; }
 .anthem-horizontal-template .anthem-gate-accent { color: var(--ah-red); }
 /* Button matches the landing page's: square, deep green, cream uppercase text, red on hover. */
-.anthem-horizontal-template .anthem-gate-button { background: var(--ah-deep); color: var(--ah-cream); }
-.anthem-horizontal-template .anthem-gate-button:not(:disabled):hover { background: var(--ah-red); }
 
 /* ---------- Slide colour theme + dark slide frame (designer mockups, 2026-12-16) ----------
    Slide components colour themselves from these variables; the defaults are the light (yellow) look, and
@@ -184,3 +178,43 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-frame #trend-intro .report-links p { margin-bottom: 12px; }
 .anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote { margin-bottom: 26px; }
 
+
+/* Section nav (SectionNav) — the horizontal bar along the bottom: a thin progress line and the current section on
+   Anthem yellow (it sits on the ribbon's bottom yellow edge). The section name opens a dark menu of every section. */
+.anthem-horizontal-template .ah-snav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; transform: translateY(100%); opacity: 0; pointer-events: none; transition: opacity 250ms ease, transform 250ms ease; font-family: var(--font-sans); padding-bottom: env(safe-area-inset-bottom, 0px); background: rgba(253, 192, 79, 0.96); }
+.anthem-horizontal-template .ah-snav.is-shown { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.anthem-horizontal-template .ah-snav-track { height: 3px; background: rgba(33, 38, 26, 0.12); }
+.anthem-horizontal-template .ah-snav-progress { height: 3px; background: var(--ah-deep); transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+.anthem-horizontal-template .ah-snav-inner { max-width: 1000px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; gap: 16px; }
+.anthem-horizontal-template .ah-snav-toggle { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 12px 0; border: 0; background: none; color: var(--ah-deep); cursor: pointer; text-align: left; }
+.anthem-horizontal-template .ah-snav-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; }
+.anthem-horizontal-template .ah-snav-toggle:hover .ah-snav-label { text-decoration: underline; text-underline-offset: 4px; }
+.anthem-horizontal-template .ah-snav-chev { font-size: 10px; }
+.anthem-horizontal-template .ah-snav-count { margin-left: auto; flex-shrink: 0; font-size: 11px; font-weight: 600; color: rgba(33, 38, 26, 0.55); font-variant-numeric: tabular-nums; }
+.anthem-horizontal-template .ah-snav-menu-wrap { position: absolute; bottom: 100%; left: 0; right: 0; max-width: 1000px; margin: 0 auto; padding: 0 16px 10px; box-sizing: border-box; }
+.anthem-horizontal-template .ah-snav-menu { width: 420px; max-width: 100%; max-height: min(70vh, 560px); overflow-y: auto; box-sizing: border-box; padding: 12px; border: 1px solid rgba(227, 221, 202, 0.18); border-radius: 18px; background: var(--ah-deep); color: var(--ah-cream); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35); }
+.anthem-horizontal-template .ah-snav-menu ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.anthem-horizontal-template .ah-snav-menu button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: inherit; font-size: 15px; line-height: 1.3; text-align: left; cursor: pointer; }
+.anthem-horizontal-template .ah-snav-menu button:hover { background: rgba(227, 221, 202, 0.08); }
+.anthem-horizontal-template .ah-snav-menu button[aria-current] { background: rgba(253, 192, 79, 0.14); color: var(--ah-yellow); }
+.anthem-horizontal-template .ah-snav-n { flex-shrink: 0; width: 22px; font-weight: 700; font-size: 12px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.anthem-horizontal-template .ah-snav-t { min-width: 0; overflow-wrap: anywhere; }
+.anthem-horizontal-template .ah-snav-toggle:focus-visible, .anthem-horizontal-template .ah-snav-menu button:focus-visible { outline: 2px solid var(--ah-deep); outline-offset: 2px; }
+.anthem-horizontal-template .ah-snav-menu button:focus-visible { outline-color: var(--ah-yellow); }
+@media (prefers-reduced-motion: reduce) { .anthem-horizontal-template .ah-snav, .anthem-horizontal-template .ah-snav-progress { transition: none; } }
+
+/* Buttons — the newsletter asset's style (2026-12-17): Roc Grotesk Variable in wide capitals on a rounded rectangle,
+   no arrow. Colour by what's behind: dark with yellow text on the yellow landing panel, yellow with dark text on the
+   cream sign-up box; See the Trends stays Anthem red with cream text (IdleArrows). */
+.anthem-horizontal-template .ah-btn,
+.anthem-horizontal-template .ah-btn-text,
+.anthem-horizontal-template .anthem-hero-button { font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.anthem-horizontal-template .ah-btn { display: flex; align-items: center; justify-content: center; padding: 16px 24px; border: 0; border-radius: 14px; font-size: 15px; line-height: 1; cursor: pointer; transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
+.anthem-horizontal-template .anthem-hero-button { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; padding: calc(var(--u) * 1.5) calc(var(--u) * 2); border: 0; border-radius: calc(var(--u) * 1); background: var(--ah-deep); color: var(--ah-yellow); font-size: calc(var(--u) * 1.9); line-height: 1; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); color: var(--ah-cream); }
+.anthem-horizontal-template .anthem-gate-button { background: var(--ah-yellow); color: var(--ah-deep); }
+.anthem-horizontal-template .anthem-gate-button:not(:disabled):hover { background: var(--ah-deep); color: var(--ah-yellow); }
+.anthem-horizontal-template .anthem-gate-button:disabled { opacity: 0.45; cursor: default; }
+@media (max-width: 767px) {
+  .anthem-horizontal-template .anthem-hero-button { padding: 18px 26px; font-size: 17px; border-radius: 14px; }
+}
