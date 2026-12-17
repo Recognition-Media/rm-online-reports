@@ -316,7 +316,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
               <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
                 {quotes.map((quote, i) => (
                   <div key={i}>
-                    <QuoteMark size={40} />
+                    <QuoteMark size={40} seed={quote.name} />
                     <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ah-text)', marginBottom: 12 }}>
                       <div className="report-links [&_p]:inline">
                         <PortableText value={quote.quoteText} />
@@ -729,19 +729,18 @@ function PhaseTitle({
 
 // Positions for quotes as they accumulate
 // Counter-clockwise: newest enters right-center, older ones rotate left and up
-// Quote-mark sticker (2026-12-17): the designer's quotation marks, lilac/maroon or cream/blue, picked at random per
-// quote after the page loads (so the pre-rendered page and the browser agree), with a slight random tilt.
-function QuoteMark({ size }: { size: number }) {
-  const [pick, setPick] = useState<{ v: 'lilac' | 'blue'; r: number } | null>(null)
-  useEffect(() => {
-    setPick({ v: Math.random() < 0.5 ? 'lilac' : 'blue', r: Math.round(Math.random() * 16 - 8) })
-  }, [])
+// Quote-mark sticker (2026-12-17): the designer's quotation marks, mixed lilac/maroon and cream/blue with a slight
+// tilt. The mix comes from the quote itself (its author's name), so it's the same on every visit and is there from
+// the first frame — no pop-in.
+function QuoteMark({ size, seed }: { size: number; seed: string }) {
+  let h = 0
+  for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  const variant = h % 2 === 0 ? 'lilac' : 'blue'
+  const tilt = (h % 13) - 6
   return (
     <div className="ah-quote-mark" style={{ width: size, height: size * 0.99 }}>
-      {pick && (
-        // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
-        <img src={assetPath(`/anthem-horizontal/quote-${pick.v}.svg`)} alt="" aria-hidden="true" style={{ transform: `rotate(${pick.r}deg)` }} />
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+      <img src={assetPath(`/anthem-horizontal/quote-${variant}.svg`)} alt="" aria-hidden="true" style={{ transform: `rotate(${tilt}deg)` }} />
     </div>
   )
 }
@@ -876,7 +875,7 @@ function PhaseQuote({
 
       {/* Quote mark + text + attribution */}
       <div style={{ flex: 1 }}>
-        <QuoteMark size={solo ? 76 : 56} />
+        <QuoteMark size={solo ? 76 : 56} seed={quote.name} />
         <div data-content className="ah-type-quote ah-quote-text" style={{ fontSize: 19, lineHeight: 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: 20 }}>
           <div className="report-links [&_p]:inline">
             <PortableText value={quote.quoteText} />
@@ -898,7 +897,7 @@ function PhaseQuote({
   ) : (
     <>
       {/* Quote mark */}
-      <QuoteMark size={isMobile ? 44 : 48} />
+      <QuoteMark size={isMobile ? 44 : 48} seed={quote.name} />
       {/* Quote text */}
       <div data-content className="ah-type-quote" style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
         <div className="report-links [&_p]:inline">
@@ -935,7 +934,8 @@ function PhaseQuote({
 
   return (
     <motion.div
-      initial={isNew ? { opacity: 0, x: solo ? '-30%' : '20%', y: solo ? '-50%' : '0%', scale: 1 } : false}
+      // A new quote starts in its final place and shape and only fades and slides in (no rewrapping on screen).
+      initial={isNew ? { opacity: 0, x: solo ? '-44%' : '6%', y: solo ? '-50%' : '0%', scale: 1, top: solo ? '50%' : layout.top, left: solo ? '50%' : layout.left } : false}
       animate={{
         opacity: finalOpacity,
         scale: finalScale,
@@ -944,13 +944,13 @@ function PhaseQuote({
         y: solo ? '-50%' : '0%',
         top: solo ? '50%' : layout.top,
         left: solo ? '50%' : layout.left,
-        maxWidth: solo ? '100%' : layout.maxWidth,
-        width: solo ? '100%' : 'auto',
       }}
       transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
       style={{
         position: 'absolute',
         transformOrigin: 'top left',
+        maxWidth: solo ? '100%' : layout.maxWidth,
+        width: solo ? '100%' : undefined,
       }}
     >
       {quoteContent}
