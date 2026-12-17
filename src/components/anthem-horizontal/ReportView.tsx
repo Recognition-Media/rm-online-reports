@@ -17,7 +17,7 @@ import { ScrollReveal } from '../ScrollReveal'
 import { ReportScroll } from '../SmoothScroll'
 import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
-import { SlideFrame, PinnedShape, BgModeContext, type BgMode } from './SlideFrame'
+import { SlideFrame } from './SlideFrame'
 import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
 import { MobileNav } from '../MobileNav'
@@ -65,12 +65,6 @@ export function ReportView({ report }: { report: Report }) {
   const [hasAccess, setHasAccess] = useState(false)
   const [showGate, setShowGate] = useState(false)
   const [entered, setEntered] = useState(false)
-  // Desktop background: linked shapes by default; ?bg=slides|pinned|morph|ribbon shows the alternatives.
-  const [bgMode, setBgMode] = useState<BgMode>('linked')
-  useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get('bg')
-    if (v === 'slides' || v === 'pinned' || v === 'morph' || v === 'ribbon') setBgMode(v)
-  }, [])
   const [showGoodbye, setShowGoodbye] = useState(false)
   const reportRef = useRef<HTMLDivElement>(null)
 
@@ -200,7 +194,6 @@ export function ReportView({ report }: { report: Report }) {
   const lastTrendSlide = firstTrendSlide + enabledTrendCount - 1
 
   return (
-    <BgModeContext.Provider value={bgMode}>
     <main className="anthem-horizontal-template">
       <AnalyticsScripts report={report} />
 
@@ -323,7 +316,7 @@ export function ReportView({ report }: { report: Report }) {
 
             {/* ── Desktop: fully horizontal carousel ── */}
             {!isMobile && (
-              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered} backdrop={(slide) => <PinnedShape mode={bgMode} slide={slide} />}>
+              <TrendContainer trendCount={desktopSlideCount} trendTitles={desktopSlideTitles} showNav={entered}>
                 {/* Slide 1: Welcome Letter */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
                   <SlideFrame index={0}>
@@ -431,6 +424,5 @@ export function ReportView({ report }: { report: Report }) {
         )
       })()}
     </main>
-    </BgModeContext.Provider>
   )
 }
