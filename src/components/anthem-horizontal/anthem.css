@@ -376,3 +376,4 @@ body.anthem-horizontal-template,
 }
 /* The leftover blue glow from the copied layout (closing page) stays hidden, inside or outside the frame */
 .anthem-horizontal-template .ah-animated-bg { display: none; }
+.anthem-horizontal-template .ah-highlight { color: var(--ah-accent); }

@@ -911,6 +911,11 @@ function PhaseQuote({
 /*  Phase: Data Module — Editorial Spread                              */
 /* ------------------------------------------------------------------ */
 
+// Words wrapped in **double asterisks** in the CMS show as the yellow highlight (e.g. a trend's stat sentence).
+function highlightStars(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 === 1 ? <span key={i} className="ah-highlight">{part}</span> : part))
+}
+
 function PhaseData({
   stats,
   eyebrow,
@@ -964,7 +969,7 @@ function PhaseData({
         )}
         {subheadline && (
           <p className="ah-type-statement" style={{ fontSize: isMobile ? 22 : 'clamp(24px, 2.4vw, 34px)', lineHeight: 1.25, color: 'var(--ah-text)', margin: 0 }}>
-            {subheadline}
+            {highlightStars(subheadline)}
           </p>
         )}
       </div>
@@ -1016,7 +1021,7 @@ function PhaseData({
               color: 'var(--ah-text)',
             }}
           >
-            {subheadline}
+            {highlightStars(subheadline)}
           </p>
         )}
       </div>
