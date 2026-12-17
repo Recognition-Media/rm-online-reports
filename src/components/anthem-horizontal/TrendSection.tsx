@@ -4,8 +4,9 @@ import { useRef, useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { PortableText } from '@portabletext/react'
 import { motion } from 'framer-motion'
-import type { TrendSection as TrendSectionType, DataStat, TrendVideo } from '@/sanity/types'
+import type { TrendSection as TrendSectionType, DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
+import { InterviewVideo } from './InterviewVideo'
 import { urlFor } from '@/sanity/image'
 
 // Use Next.js basePath from config — works at build time for static export
@@ -339,7 +340,12 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
                 ))}
               </div>
             )
-            if (mod === 'video' && hasVideo && (section.trendVideo || videoConfig)) return (
+            if (mod === 'video' && hasVideo && section.trendVideo) return (
+              <div key="video" style={{ marginTop: 48 }}>
+                <InterviewVideo video={section.trendVideo} label={section.videoFeatureLabel} stacked />
+              </div>
+            )
+            if (mod === 'video' && hasVideo && videoConfig) return (
             <div style={{ marginTop: 48, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
               <div style={{ width: '100%', maxWidth: 400, position: 'relative' }}>
                 {(() => {
@@ -526,11 +532,10 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             zIndex: 20,
           }}
         >
-          <PhaseVideo
-            trendVideo={section.trendVideo!}
-            trendColor={trendColor}
-            onClose={() => { setVideoClosed(true); setPhase(totalPhases - 2) }}
-            isActive={isActive && phase === totalPhases - 1}
+          <InterviewVideo
+            video={section.trendVideo!}
+            label={section.videoFeatureLabel}
+            active={isActive && phase === totalPhases - 1}
           />
         </motion.div>
       )}
@@ -734,7 +739,7 @@ function PhaseQuote({
   const isLatest = position === 0
 
   // When video is active, all quotes dim further and the newest shrinks too
-  const finalOpacity = !visible ? 0 : videoActive ? 0.15 : layout.opacity
+  const finalOpacity = !visible ? 0 : videoActive ? 0 : layout.opacity
   const finalScale = videoActive && isLatest ? 0.8 : layout.scale
 
   const isNewest = position === 0
@@ -1082,229 +1087,6 @@ function PhaseData({
             </div>
           )
         })}
-      </div>
-    </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/*  Phase: Video                                                       */
-/* ------------------------------------------------------------------ */
-
-function PhaseVideo({
-  trendVideo,
-  trendColor,
-  onClose,
-  isActive,
-}: {
-  trendVideo: TrendVideo
-  trendColor: string
-  onClose: () => void
-  isActive: boolean
-}) {
-  const videoRef = useRef<HTMLVideoElement>(null)
-  const [muted, setMuted] = useState(false)
-
-  const isYoutube = trendVideo.sourceType === 'youtube'
-  const youtubeId = isYoutube && trendVideo.youtubeUrl
-    ? trendVideo.youtubeUrl.match(/(?:v=|\/embed\/|youtu\.be\/)([^&?#]+)/)?.[1]
-    : null
-
-  useEffect(() => {
-    if (isYoutube) return
-    const el = videoRef.current
-    if (!el) return
-    if (isActive) {
-      el.currentTime = 0
-      el.muted = false
-      el.play().catch(() => {
-        el.muted = true
-        setMuted(true)
-        el.play()
-      })
-      setMuted(false)
-    } else {
-      el.pause()
-      el.currentTime = 0
-    }
-  }, [isActive, isYoutube])
-
-  function toggleMute() {
-    if (videoRef.current) {
-      videoRef.current.muted = !videoRef.current.muted
-      setMuted(videoRef.current.muted)
-    }
-  }
-
-  function replay() {
-    if (videoRef.current) {
-      videoRef.current.currentTime = 0
-      videoRef.current.play()
-    }
-  }
-
-  // Map CMS aspect ratio to CSS and constraints
-  const cssAspectRatio = trendVideo.aspectRatio.replace(':', '/')
-  const videoConstraints: React.CSSProperties =
-    trendVideo.aspectRatio === '16:9'
-      ? { maxWidth: '66vw', maxHeight: '57vh' }
-      : trendVideo.aspectRatio === '1:1'
-        ? { maxHeight: '50vh', maxWidth: '50vh' }
-        : { maxHeight: '57vh', maxWidth: '33vh' } // 9:16
-
-  return (
-    <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      {/* Close button */}
-      <button
-        onClick={(e) => { e.stopPropagation(); onClose() }}
-        className="no-custom-cursor"
-        style={{
-          position: 'absolute',
-          top: -40,
-          right: 0,
-          width: 32,
-          height: 32,
-          borderRadius: '50%',
-          border: '1px solid color-mix(in srgb, var(--ah-text) 30%, transparent)',
-          background: 'rgba(0,0,0,0.6)',
-          color: 'var(--ah-text)',
-          cursor: 'pointer',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 30,
-          pointerEvents: 'auto',
-        }}
-      >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" strokeWidth="1.5">
-          <line x1="2" y1="2" x2="12" y2="12" />
-          <line x1="12" y1="2" x2="2" y2="12" />
-        </svg>
-      </button>
-
-      {/* YouTube embed */}
-      {isYoutube && youtubeId ? (
-        <iframe
-          src={isActive ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0` : `https://www.youtube.com/embed/${youtubeId}?rel=0`}
-          allow="autoplay; encrypted-media"
-          allowFullScreen
-          style={{
-            aspectRatio: cssAspectRatio,
-            width: '100%',
-            height: 'auto',
-            ...videoConstraints,
-            borderRadius: 4,
-            border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
-          }}
-        />
-      ) : (
-        /* Uploaded video */
-        <video
-          ref={videoRef}
-          src={trendVideo.videoFile?.url}
-          playsInline
-          style={{
-            aspectRatio: cssAspectRatio,
-            width: 'auto',
-            height: 'auto',
-            ...videoConstraints,
-            borderRadius: 4,
-            border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
-          }}
-        />
-      )}
-
-      {/* Controls — only for uploaded videos */}
-      {!isYoutube && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: trendVideo.name ? 80 : 12,
-            right: 12,
-            display: 'flex',
-            gap: 8,
-            pointerEvents: 'auto',
-          }}
-        >
-          <button
-            onClick={toggleMute}
-            className="no-custom-cursor"
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              border: '1px solid color-mix(in srgb, var(--ah-text) 30%, transparent)',
-              background: 'rgba(0,0,0,0.6)',
-              color: 'var(--ah-text)',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 14,
-            }}
-          >
-            {muted ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                <line x1="23" y1="9" x2="17" y2="15" />
-                <line x1="17" y1="9" x2="23" y2="15" />
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                <path d="M11 5L6 9H2v6h4l5 4V5z" />
-                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              </svg>
-            )}
-          </button>
-          <button
-            onClick={replay}
-            className="no-custom-cursor"
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: '50%',
-              border: '1px solid color-mix(in srgb, var(--ah-text) 30%, transparent)',
-              background: 'rgba(0,0,0,0.6)',
-              color: 'var(--ah-text)',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 14,
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-              <polyline points="1 4 1 10 7 10" />
-              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
-            </svg>
-          </button>
-        </div>
-      )}
-
-      {/* Context caption below video */}
-      <div
-        style={{
-          marginTop: 12,
-          paddingTop: 10,
-          borderTop: `2px solid ${trendColor}`,
-          width: '100%',
-          maxWidth: trendVideo.aspectRatio === '16:9' ? '80vw' : trendVideo.aspectRatio === '1:1' ? '60vh' : '40vh',
-        }}
-      >
-        <p style={{ fontSize: 16, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>
-          {trendVideo.name}
-        </p>
-        {trendVideo.title && (
-          <p style={{ fontSize: 13, color: 'var(--ah-text-muted)', margin: '2px 0 0' }}>
-            {trendVideo.title}
-          </p>
-        )}
-        {trendVideo.description && (
-          <p style={{ fontSize: 14, color: 'var(--ah-text-muted)', lineHeight: 1.5, margin: '8px 0 0' }}>
-            {trendVideo.description}
-          </p>
-        )}
       </div>
     </div>
   )

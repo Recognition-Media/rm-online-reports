@@ -55,6 +55,14 @@ export default defineType({
       hidden: ({ parent }) => parent?.sourceType !== 'image',
     },
     {
+      // Anthem horizontal (6th Annual Anthem report): the still shown with the play button before the clip starts.
+      name: 'poster',
+      title: 'Still Image (Anthem)',
+      type: 'image',
+      description: 'Shown with the play button before the video starts. Optional.',
+      hidden: ({ parent, document }) => parent?.sourceType !== 'upload' || document?.property !== 'anthem',
+    },
+    {
       name: 'aspectRatio',
       title: 'Aspect Ratio',
       type: 'string',

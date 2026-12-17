@@ -221,3 +221,33 @@ body.anthem-horizontal-template,
 @media (max-width: 767px) {
   .anthem-horizontal-template .anthem-hero-button { height: 64px; padding: 0 22px; font-size: 14px; }
 }
+
+/* Trend video module (InterviewVideo): judge interview 9:16 with the name block beside it; case study 16:9 with it
+   below. Still image + maroon play button until clicked; slim controls once playing. */
+.anthem-horizontal-template .ah-video { display: flex; align-items: center; gap: clamp(28px, 4vw, 64px); margin: 0; }
+.anthem-horizontal-template .ah-video--stacked { flex-direction: column; align-items: flex-start; gap: 18px; }
+.anthem-horizontal-template .ah-video-frame { position: relative; height: min(66vh, 620px); max-width: 100%; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); flex-shrink: 0; }
+.anthem-horizontal-template .ah-video--wide .ah-video-frame { height: auto; width: min(62vw, 960px); max-height: 60vh; }
+.anthem-horizontal-template .ah-video--stacked:not(.ah-video--wide) .ah-video-frame { height: auto; width: min(100%, 360px); }
+.anthem-horizontal-template .ah-video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.anthem-horizontal-template .ah-video-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--ah-red); color: #fff; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); cursor: pointer; transition: transform 0.2s, background-color 0.2s; }
+.anthem-horizontal-template .ah-video-play:hover { transform: translate(-50%, -50%) scale(1.08); background: #6E0016; }
+.anthem-horizontal-template .ah-video-play svg { width: 34px; height: 34px; margin-left: 4px; fill: currentColor; }
+.anthem-horizontal-template .ah-video-controls { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 999px; background: rgba(21, 24, 17, 0.72); backdrop-filter: blur(8px); }
+.anthem-horizontal-template .ah-video-controls button { display: flex; width: 30px; height: 30px; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: none; color: var(--ah-cream); cursor: pointer; }
+.anthem-horizontal-template .ah-video-controls button:hover { background: rgba(227, 221, 202, 0.14); }
+.anthem-horizontal-template .ah-video-controls svg { width: 18px; height: 18px; fill: currentColor; }
+.anthem-horizontal-template .ah-video-bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(227, 221, 202, 0.25); overflow: hidden; }
+.anthem-horizontal-template .ah-video-bar span { display: block; height: 100%; background: var(--ah-yellow); }
+.anthem-horizontal-template .ah-video-pending { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--ah-text-muted); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px dashed var(--ah-rule); border-radius: 18px; background: #1d2118; }
+.anthem-horizontal-template .ah-video-info { max-width: 340px; }
+.anthem-horizontal-template .ah-video-label { margin: 0 0 14px; font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--ah-accent); }
+.anthem-horizontal-template .ah-video-name { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; color: var(--ah-accent); }
+.anthem-horizontal-template .ah-video-role { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ah-text); }
+.anthem-horizontal-template .ah-video-org { margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: var(--ah-text-muted); }
+.anthem-horizontal-template .ah-video--stacked .ah-video-info { max-width: 100%; }
+.anthem-horizontal-template .ah-video--stacked .ah-video-name { font-size: 26px; }
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-video--wide .ah-video-frame { width: 100%; max-height: none; }
+  .anthem-horizontal-template .ah-video-play { width: 68px; height: 68px; }
+}

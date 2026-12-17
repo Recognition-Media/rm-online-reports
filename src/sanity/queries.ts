@@ -204,9 +204,11 @@ export const reportBySlugQuery = groq`
         headshotUrl
       },
       showVideo,
+      videoFeatureLabel,
       trendVideo {
         sourceType,
         videoFile { "url": asset->url },
+        poster { "url": asset->url },
         youtubeUrl,
         image { "url": asset->url, "alt": asset->altText },
         linkUrl,
@@ -218,6 +220,7 @@ export const reportBySlugQuery = groq`
       secondaryStandout {
         sourceType,
         videoFile { "url": asset->url },
+        poster { "url": asset->url },
         youtubeUrl,
         image { "url": asset->url, "alt": asset->altText },
         linkUrl,

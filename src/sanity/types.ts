@@ -87,6 +87,8 @@ export interface DataStat {
 export interface TrendVideo {
   sourceType: 'upload' | 'youtube' | 'image'
   videoFile?: { url: string }
+  /** Anthem: still shown with the play button */
+  poster?: { url: string }
   youtubeUrl?: string
   image?: { url: string; alt?: string }
   linkUrl?: string
