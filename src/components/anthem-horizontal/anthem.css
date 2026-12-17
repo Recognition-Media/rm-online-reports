@@ -204,17 +204,18 @@ body.anthem-horizontal-template,
 @media (prefers-reduced-motion: reduce) { .anthem-horizontal-template .ah-snav, .anthem-horizontal-template .ah-snav-progress { transition: none; } }
 
 /* Buttons — the newsletter asset's style (2026-12-17): Roc Grotesk Variable in wide capitals on a rounded rectangle,
-   no arrow. Colour by what's behind: dark with yellow text on the yellow landing panel, yellow with dark text on the
-   cream sign-up box; See the Trends stays Anthem red with cream text (IdleArrows). */
+   no arrow. Yellow with dark text on the cream sign-up box; See the Trends stays Anthem red with cream text (IdleArrows). */
 .anthem-horizontal-template .ah-btn,
-.anthem-horizontal-template .ah-btn-text,
-.anthem-horizontal-template .anthem-hero-button { font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.anthem-horizontal-template .ah-btn-text { font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
 .anthem-horizontal-template .ah-btn { display: flex; align-items: center; justify-content: center; padding: 16px 24px; border: 0; border-radius: 14px; font-size: 15px; line-height: 1; cursor: pointer; transition: background-color 0.2s, color 0.2s, opacity 0.2s; }
-.anthem-horizontal-template .anthem-hero-button { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; padding: calc(var(--u) * 1.5) calc(var(--u) * 2); border: 0; border-radius: calc(var(--u) * 1); background: var(--ah-deep); color: var(--ah-yellow); font-size: calc(var(--u) * 1.9); line-height: 1; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
-.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); color: var(--ah-cream); }
 .anthem-horizontal-template .anthem-gate-button { background: var(--ah-yellow); color: var(--ah-deep); }
 .anthem-horizontal-template .anthem-gate-button:not(:disabled):hover { background: var(--ah-deep); color: var(--ah-yellow); }
 .anthem-horizontal-template .anthem-gate-button:disabled { opacity: 0.45; cursor: default; }
+
+/* Landing "See The Report": the original approved button for now (2026-12-17) — full-width dark bar, cream caps, arrow. */
+.anthem-horizontal-template .anthem-hero-button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: calc(var(--u) * 7.1); padding: 0 calc(var(--u) * 2.8); border: 0; background: var(--ah-deep); color: var(--ah-cream); font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 500; font-size: calc(var(--u) * 1.15); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s; }
+.anthem-horizontal-template .anthem-hero-button span:last-child { font-size: 1.4em; }
+.anthem-horizontal-template .anthem-hero-button:hover { background: var(--ah-red); }
 @media (max-width: 767px) {
-  .anthem-horizontal-template .anthem-hero-button { padding: 18px 26px; font-size: 17px; border-radius: 14px; }
+  .anthem-horizontal-template .anthem-hero-button { height: 64px; padding: 0 22px; font-size: 14px; }
 }
