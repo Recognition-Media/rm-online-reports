@@ -19,6 +19,12 @@ const FALLBACK_STATS: (HeroStat & { color: string; description?: string })[] = [
 
 const STAT_COLORS = ['var(--ah-accent)', 'var(--ah-accent)', 'var(--ah-text)']
 
+// Shows "International Academy of Digital Arts and/& Sciences" in the headline in yellow, wherever it appears.
+function highlightAcademy(text: string) {
+  const parts = text.split(/(International Academy of Digital Arts (?:and|&) Sciences)/i)
+  return parts.map((part, i) => (i % 2 === 1 ? <span key={i} className="ah-judged-highlight">{part}</span> : part))
+}
+
 function AnimatedNumber({ value, color, inView }: { value: string; color: string; inView: boolean }) {
   const [display, setDisplay] = useState('0')
   const match = value.match(/^([^0-9]*)([0-9,]+(?:\.\d+)?)(.*)$/)
@@ -99,18 +105,19 @@ export function IadasSection({ report }: { report: Report }) {
         </p>
 
         {/* Heading */}
+        {/* Cream headline with the Academy's name in yellow (2026-12-16) */}
         <h2
+          className="ah-judged-heading"
           style={{
-            fontSize: 'clamp(32px, 4vw, 48px)',
+            fontSize: 'clamp(24px, 2.4vw, 34px)',
             fontWeight: 400,
-            color: 'var(--ah-text)',
-            lineHeight: 1.2,
-            letterSpacing: '-0.5px',
+            lineHeight: 1.25,
+            letterSpacing: '-0.3px',
             maxWidth: 850,
             marginBottom: 24,
           }}
         >
-          {heading}
+          {highlightAcademy(heading)}
         </h2>
 
         {/* Description */}
