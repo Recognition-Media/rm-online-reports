@@ -725,3 +725,11 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-mquote { background: none; border-radius: 0; padding: 4px 0 4px 52px; }
 .anthem-horizontal-template .ah-mquote-mark { left: 12px; top: 4px; }
 .anthem-horizontal-template .ah-mquotes { gap: 28px; }
+/* Phones: maroon round arrow beside "Standout Projects" (matches the slide arrows); taps to the next card */
+.anthem-horizontal-template .ah-swipe-next { display: none; }
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-projects-label { align-items: center !important; }
+  .anthem-horizontal-template .ah-swipe-next { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; flex-shrink: 0; border: 0; border-radius: 50%; background: var(--ah-red); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); cursor: pointer; }
+}
+/* Phones: links in copy (e.g. Shared Influence) keep the underline but drop the small ↗ */
+@media (max-width: 767px) { .anthem-horizontal-template .report-links a::after { display: none; } }

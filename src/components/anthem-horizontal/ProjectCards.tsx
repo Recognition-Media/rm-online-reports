@@ -1,5 +1,6 @@
 'use client'
 
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import type { FeaturedProject } from '@/sanity/types'
 import { urlFor } from '@/sanity/image'
@@ -15,10 +16,24 @@ export function ProjectCards({ projects, label = 'Standout Projects', active = t
   label?: string
   active?: boolean
 }) {
+  const rowRef = useRef<HTMLUListElement>(null)
+  // Phones: the maroon arrow scrolls the row to the next card (swiping still works)
+  const next = () => {
+    const row = rowRef.current
+    if (!row) return
+    const card = row.children[0] as HTMLElement | undefined
+    const step = card ? card.offsetWidth + 16 : row.clientWidth * 0.8
+    const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4
+    row.scrollTo({ left: atEnd ? 0 : row.scrollLeft + step, behavior: 'smooth' })
+  }
   return (
     <div className="ah-projects">
-      <p className="ah-projects-label">{label}{projects.length > 1 && <span className="ah-swipe-hint" aria-hidden="true">Swipe →</span>}</p>
-      <ul className={`ah-projects-row ah-projects-row--${projects.length}`}>
+      <p className="ah-projects-label">{label}{projects.length > 1 && (
+          <button type="button" className="ah-swipe-next" onClick={next} aria-label="Next project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        )}</p>
+      <ul ref={rowRef} className={`ah-projects-row ah-projects-row--${projects.length}`}>
         {projects.map((p, i) => {
           const body = (
             <>
