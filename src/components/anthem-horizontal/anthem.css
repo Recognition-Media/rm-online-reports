@@ -430,3 +430,9 @@ body.anthem-horizontal-template,
 /* Video-step trophy and edge stickers: clear as quickly as the step leaves, arrive with it */
 .anthem-horizontal-template .ah-frame-videodeco { transition: opacity 0.22s ease; }
 .anthem-horizontal-template .ah-frame:has([data-video-step="true"]) .ah-frame-videodeco { transition: opacity 0.5s ease 0.22s; }
+
+/* Entrant name on showcased work: leads, in bold wide cream capitals (team feedback 2026-12-17) */
+.anthem-horizontal-template .ah-entrant { margin: 0 0 8px; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 700; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ah-cream); }
+.anthem-horizontal-template .ah-entrant--card { margin: 16px 0 6px; font-size: 14px; }
+.anthem-horizontal-template .ah-entrant--card + .ah-project-title { margin-top: 0; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-entrant--card { font-size: 13px; } }
