@@ -18,6 +18,7 @@ import { ReportScroll } from '../SmoothScroll'
 import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
 import { SlideFrame } from './SlideFrame'
+import { assetPath } from '@/lib/assetPath'
 import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
 import { PhoneSectionNav, type NavTab } from './SectionNav'
@@ -58,7 +59,26 @@ function useIsMobile() {
 export function ReportView({ report }: { report: Report }) {
   useEffect(() => {
     document.body.classList.add('anthem-horizontal-template')
-    return () => { document.body.classList.remove('anthem-horizontal-template') }
+    // Browser-tab icon: the Anthem "A" (same as anthemawards.com) for this report only, put back on leave.
+    // Next.js can add its own icon link after this runs, so new ones are caught too.
+    const saved = new Map<HTMLLinkElement, [string | null, string | null]>()
+    const swap = () => {
+      document.querySelectorAll<HTMLLinkElement>('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((l) => {
+        const want = assetPath(l.rel === 'apple-touch-icon' ? '/anthem-horizontal/favicon-180.png' : '/anthem-horizontal/favicon-32.png')
+        if (l.getAttribute('href') === want) return
+        if (!saved.has(l)) saved.set(l, [l.getAttribute('href'), l.getAttribute('type')])
+        l.setAttribute('href', want)
+        l.setAttribute('type', 'image/png')
+      })
+    }
+    swap()
+    const mo = new MutationObserver(swap)
+    mo.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] })
+    return () => {
+      mo.disconnect()
+      document.body.classList.remove('anthem-horizontal-template')
+      saved.forEach(([href, type], l) => { if (href) l.setAttribute('href', href); if (type) l.setAttribute('type', type) })
+    }
   }, [])
   const isMobile = useIsMobile()
   const cookieKey = `report-access-${report.slug.current}`
