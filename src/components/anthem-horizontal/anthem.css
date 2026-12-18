@@ -187,7 +187,7 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-snav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; transform: translateY(100%); opacity: 0; pointer-events: none; transition: opacity 250ms ease, transform 250ms ease; font-family: var(--font-sans); padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--ah-yellow); }
 .anthem-horizontal-template .ah-snav.is-shown { transform: translateY(0); opacity: 1; pointer-events: auto; }
 .anthem-horizontal-template .ah-snav-track { height: 3px; background: rgba(33, 38, 26, 0.12); }
-.anthem-horizontal-template .ah-snav-progress { height: 3px; background: var(--ah-deep); transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+.anthem-horizontal-template .ah-snav-progress { height: 3px; background: var(--ah-red); transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
 .anthem-horizontal-template .ah-snav-tabs { display: flex; justify-content: center; gap: 4px; margin: 0 auto; padding: 7px 16px; list-style: none; max-width: 1280px; overflow-x: auto; scrollbar-width: none; }
 .anthem-horizontal-template .ah-snav-tabs::-webkit-scrollbar { display: none; }
 .anthem-horizontal-template .ah-snav-tabs li { flex-shrink: 0; position: relative; }
