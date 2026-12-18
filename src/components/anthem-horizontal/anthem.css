@@ -618,7 +618,7 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-video-name-link:hover { text-decoration-color: var(--ah-accent); }
 
 /* Kinetic stickers (2026-12-18): every sticker drifts and sways gently on its own rhythm. Uses the separate
-   translate/rotate properties so each sticker keeps its placed tilt. Trophies, photos and badges stay still. */
+   translate/rotate properties so each sticker keeps its placed tilt. Trophies, photos and the video label badges (From The Judges' Table, Case Study) stay still. */
 @keyframes ah-drift {
   0%, 100% { translate: 0 0; rotate: 0deg; }
   25% { translate: 2px -6px; rotate: 3deg; }
@@ -631,14 +631,12 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-vd-bottom,
 .anthem-horizontal-template .ah-letter-top,
 .anthem-horizontal-template .ah-letter-bottom,
-.anthem-horizontal-template .ah-vdeco-br,
-.anthem-horizontal-template .ah-vdeco-badge { animation: ah-drift 7s ease-in-out infinite; }
+.anthem-horizontal-template .ah-vdeco-br { animation: ah-drift 7s ease-in-out infinite; }
 .anthem-horizontal-template .ah-step-sticker:nth-of-type(3n+1),
 .anthem-horizontal-template .ah-frame-sticker:nth-of-type(odd),
 .anthem-horizontal-template .ah-vd-bottom,
 .anthem-horizontal-template .ah-letter-bottom { animation-duration: 8.5s; animation-delay: -2.2s; }
-.anthem-horizontal-template .ah-step-sticker:nth-of-type(3n+2),
-.anthem-horizontal-template .ah-vdeco-badge { animation-duration: 6.2s; animation-delay: -4.1s; }
+.anthem-horizontal-template .ah-step-sticker:nth-of-type(3n+2) { animation-duration: 6.2s; animation-delay: -4.1s; }
 .anthem-horizontal-template .ah-step-sticker:nth-of-type(3n) { animation-duration: 9.4s; animation-delay: -1.3s; }
 @media (prefers-reduced-motion: reduce) {
   .anthem-horizontal-template .ah-frame-sticker, .anthem-horizontal-template .ah-step-sticker, .anthem-horizontal-template .ah-vd-top,
