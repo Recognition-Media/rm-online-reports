@@ -143,7 +143,7 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
         {video.description && <p className="ah-video-org">{video.description}</p>}
         {video.linkUrl && (
           <a className="ah-video-link" href={video.linkUrl} target="_blank" rel="noopener noreferrer">
-            {video.linkLabel || 'Watch the full video'} <span aria-hidden="true">↗</span>
+            {video.linkLabel || 'Watch the full video'}
           </a>
         )}
       </figcaption>
