@@ -75,7 +75,7 @@ export function IntroLetter({ report }: { report: Report }) {
                 <div key={i}>
                   <p className="font-medium" style={{ fontSize: 14, color: 'var(--ah-text)' }}>
                     {author.linkedInUrl ? (
-                      <a href={author.linkedInUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--ah-text)', textDecoration: 'none' }} className="hover:underline">
+                      <a href={author.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-quote-name" aria-label={`${author.name} on LinkedIn`}>
                         {author.name}
                       </a>
                     ) : author.name}
