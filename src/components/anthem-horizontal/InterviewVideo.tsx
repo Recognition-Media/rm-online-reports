@@ -28,7 +28,6 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
     video.episodeUrl ? (
       <a className="ah-vdeco ah-vdeco-badge is-link" href={video.episodeUrl} target="_blank" rel="noopener noreferrer" aria-label={`${label}: watch the full episode`}>
         <span>{label}</span>
-        <em aria-hidden="true">Full episode ↗</em>
       </a>
     ) : (
       <div className="ah-vdeco ah-vdeco-badge" aria-hidden="true">
