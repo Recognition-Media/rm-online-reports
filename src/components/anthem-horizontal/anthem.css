@@ -665,3 +665,10 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote blockquote { font-size: 16px; }
   .anthem-horizontal-template .ah-frame #trend-intro .ah-intro-quote { margin-bottom: 10px; }
 }
+
+/* Safari: a box sized only by height + aspect-ratio inside a flex row can collapse to 0 wide, hiding the portrait
+   interview videos (2026-12-18). Give 9:16 frames an explicit width from their height. */
+.anthem-horizontal-template .ah-video:not(.ah-video--wide):not(.ah-video--stacked) .ah-video-frame { width: calc(min(60vh, 600px) * 9 / 16); }
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-video:not(.ah-video--wide):not(.ah-video--stacked) .ah-video-frame { width: calc(min(54vh, 600px) * 9 / 16); }
+}
