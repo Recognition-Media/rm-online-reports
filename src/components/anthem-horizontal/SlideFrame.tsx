@@ -41,7 +41,7 @@ const ADVICE_STICKERS = [
 const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
 export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, children }: {
-  art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged'
+  art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged' | 'letter'
   index?: number
   navId?: string
   /** Trend slide: show the trophy and edge stickers while its video step is up. */
@@ -108,6 +108,18 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
             style={{ left: `${st.left}%`, top: `${st.top}%`, width: `${st.width}%`, ['--r' as string]: `${st.rotate}deg`, animationDelay: `${st.delay}s` }}
           />
         ))}
+      {art === 'letter' && (
+        // Opening letter (2026-12-18): the trophy in the empty space to the right of the letter, and stickers across
+        // the ribbon's top and bottom edges, as on the video steps
+        <div className="ah-letter-deco" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+          <img className="ah-letter-trophy" src={assetPath('/anthem-horizontal/trophy-outline.webp')} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+          <img className="ah-letter-top" src={assetPath('/anthem-horizontal/cause-health.svg')} alt="" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
+          <img className="ah-letter-bottom" src={assetPath('/anthem-horizontal/cause-sustainability.svg')} alt="" />
+        </div>
+      )}
       {art === 'judged' && (
         // How It's Judged (designer mockup 2026-12-18): two tilted winner photos with rounded corners down the right side
         <>

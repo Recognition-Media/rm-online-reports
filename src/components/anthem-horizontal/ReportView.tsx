@@ -340,7 +340,7 @@ export function ReportView({ report }: { report: Report }) {
               <TrendContainer trendCount={desktopSlideCount} navTabs={navTabs} showNav={entered}>
                 {/* Slide 1: Welcome Letter */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame index={0}>
+                  <SlideFrame index={0} art="letter">
                     <IntroLetter report={report} />
                   </SlideFrame>
                 </div>
