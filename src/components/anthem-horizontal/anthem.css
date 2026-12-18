@@ -441,7 +441,7 @@ body.anthem-horizontal-template,
 /* Trend running header (desktop): trend number + title at the top of every step after the first. Its space is kept on
    all steps so nothing jumps when it appears. */
 .anthem-horizontal-template .ah-trend { --rh: 64px; }
-.anthem-horizontal-template .ah-runhead { position: absolute; top: 0; left: 0; right: 0; z-index: 25; display: flex; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ah-rule); opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
+.anthem-horizontal-template .ah-runhead { position: absolute; top: 0; left: 0; right: 0; z-index: 25; display: flex; align-items: baseline; gap: 16px; padding-bottom: 14px; opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
 .anthem-horizontal-template .ah-trend[data-runhead="true"] .ah-runhead { opacity: 1; transition: opacity 0.5s ease 0.22s; }
 .anthem-horizontal-template .ah-runhead-n { flex-shrink: 0; font-size: 12px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--ah-accent); }
 .anthem-horizontal-template .ah-runhead-t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; color: var(--ah-cream); }
