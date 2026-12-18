@@ -958,7 +958,11 @@ function PhaseQuote({
   // their corner spots and dim, all at once. The lone first quote is the same text block scaled up (not re-set in a
   // bigger font), so it shrinks smoothly with no rewrapping when the next quote arrives.
   // A little less enlargement on short laptop screens so the block clears the nav bar
-  const SOLO_SCALE = typeof window !== 'undefined' && window.innerHeight <= 800 ? 1.08 : 1.28
+  // Wider block, gentler enlargement (2026-12-18): the lone first quote spans most of the slide's width so its lines
+  // aren't narrow; on short laptop screens it's barely enlarged so it clears the nav bar.
+  const shortScreen = typeof window !== 'undefined' && window.innerHeight <= 800
+  const SOLO_SCALE = shortScreen ? 1.2 : 1.24
+  const SOLO_WIDTH = shortScreen ? 'min(720px, 72%)' : 'min(760px, 76%)'
   // While hidden, wait in the shape it will appear in, so it never rewraps as it fades in: the first quote waits as
   // the big centred block, the others as the newest-quote width.
   const upcomingSolo = !visible && visibleCount === 0 && position === -1
@@ -968,7 +972,7 @@ function PhaseQuote({
   const soloShift = `-${(SOLO_SCALE / 2) * 100}%`
   return (
     <motion.div
-      initial={isNew ? { opacity: 0, x: big ? '-52%' : '18%', y: big ? soloShift : '0%', top: big ? '50%' : place.top, left: big ? '50%' : place.left, scale: big ? SOLO_SCALE : 1, maxWidth: big ? 'min(820px, 60vw)' : place.maxWidth } : false}
+      initial={isNew ? { opacity: 0, x: big ? '-52%' : '18%', y: big ? soloShift : '0%', top: big ? '50%' : place.top, left: big ? '50%' : place.left, scale: big ? SOLO_SCALE : 1, maxWidth: big ? SOLO_WIDTH : place.maxWidth } : false}
       animate={{
         opacity: finalOpacity,
         scale: big ? SOLO_SCALE : finalScale,
@@ -976,10 +980,11 @@ function PhaseQuote({
         y: big ? soloShift : '0%',
         top: big ? '50%' : place.top,
         left: big ? '50%' : place.left,
-        maxWidth: big ? 'min(820px, 60vw)' : place.maxWidth,
+        maxWidth: big ? SOLO_WIDTH : place.maxWidth,
       }}
       transition={{ duration: 0.7, ease: EASE }}
-      style={{ position: 'absolute', transformOrigin: 'top left' }}
+      // The big first quote takes a set width (an absolute block otherwise shrinks to its content)
+      style={{ position: 'absolute', transformOrigin: 'top left', width: big ? SOLO_WIDTH : undefined }}
     >
       {quoteContent}
     </motion.div>
