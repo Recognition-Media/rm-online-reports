@@ -584,3 +584,11 @@ body.anthem-horizontal-template,
 /* Stat step beside a photo: slightly smaller number and sentence so long stats still fit above the nav bar */
 .anthem-horizontal-template .ah-stat-with-photo .ah-type-number { font-size: clamp(52px, 6vw, 104px) !important; margin-bottom: 14px !important; }
 .anthem-horizontal-template .ah-stat-with-photo:has(.ah-type-number) .ah-type-statement { font-size: clamp(22px, 2.1vw, 32px) !important; }
+/* Projects-step cluster on shorter screens: the cards run lower, so keep just the trophy and one sticker, both to the
+   right of the third card */
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-step-sticker[data-for="projects"][data-idx="1"],
+  .anthem-horizontal-template .ah-step-sticker[data-for="projects"][data-idx="2"] { display: none; }
+  .anthem-horizontal-template .ah-step-sticker[data-for="projects"][data-idx="0"] { left: 91% !important; }
+  .anthem-horizontal-template .ah-step-sticker[data-for="projects"][data-idx="3"] { left: 85.5% !important; }
+}

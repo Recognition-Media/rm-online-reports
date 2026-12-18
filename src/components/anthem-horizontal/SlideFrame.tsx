@@ -32,7 +32,7 @@ const ADVICE_STICKERS = [
 
 // Per-step stickers on a trend slide (designer mockups 2026-12-18, Trend 1): each set shows only while its step is up.
 // Step kinds come from the trend's data-step-kind (title, data, quote-1, quote-2, quote-3, video, projects).
-export type StepSticker = { src: string; left: number; top: number; width: number; rotate: number }
+export type StepSticker = { src: string; left: number; top?: number; bottom?: number; width: number; rotate: number }
 export type StepStickers = Partial<Record<string, StepSticker[]>>
 export const TREND1_STICKERS: StepStickers = {
   'quote-1': [
@@ -43,6 +43,12 @@ export const TREND1_STICKERS: StepStickers = {
   'quote-2': [
     { src: 'cause-health.svg', left: 78.4, top: 14.8, width: 12.5, rotate: 12 },
     { src: 'cause-sustainability.svg', left: 4.6, top: 64, width: 14, rotate: 0 },
+  ],
+  projects: [
+    { src: 'trophy-outline.webp', left: 88, bottom: 7.5, width: 5.6, rotate: 0 },
+    { src: 'cause-education.svg', left: 70.5, bottom: 9, width: 4.2, rotate: -12 },
+    { src: 'cause-human-rights.svg', left: 76, bottom: 14, width: 4.4, rotate: 8 },
+    { src: 'cause-technology.svg', left: 81.5, bottom: 8.5, width: 4.2, rotate: -6 },
   ],
   video: [
     { src: 'cause-sustainability.svg', left: 71, top: -0.5, width: 6, rotate: -10 },
@@ -60,18 +66,27 @@ const L = {
   video: [{ left: 71, top: -0.5, width: 6, rotate: -10 }, { left: 8.8, top: 58, width: 6.2, rotate: 0 }, { left: 85.5, top: 25, width: 6, rotate: 0 }],
 }
 const place = (spots: Omit<StepSticker, 'src'>[], names: string[]): StepSticker[] => spots.map((p, i) => ({ ...p, src: `cause-${names[i]}.svg` }))
-const mix = (q1: string[], q2: string[], q3: string[], video: string[]): StepStickers => ({
+// Projects step (2026-12-18): a smaller version of the mockup's cluster tucked into the bottom-right corner under the
+// cards — the trophy, with stickers only to its left.
+const projectsCluster = (names: string[]): StepSticker[] => [
+  { src: 'trophy-outline.webp', left: 88, bottom: 7.5, width: 5.6, rotate: 0 },
+  { src: `cause-${names[0]}.svg`, left: 70.5, bottom: 9, width: 4.2, rotate: -12 },
+  { src: `cause-${names[1]}.svg`, left: 76, bottom: 14, width: 4.4, rotate: 8 },
+  { src: `cause-${names[2]}.svg`, left: 81.5, bottom: 8.5, width: 4.2, rotate: -6 },
+]
+const mix = (q1: string[], q2: string[], q3: string[], video: string[], projects: string[]): StepStickers => ({
   'quote-1': place(L.q1, q1),
   'quote-2': place(L.q2, q2),
   'quote-3': place(L.q3, q3),
   video: place(L.video, video),
+  projects: projectsCluster(projects),
 })
 export const TREND_STICKERS: StepStickers[] = [
   TREND1_STICKERS,
-  mix(['health', 'human-rights', 'sustainability'], ['humanitarian', 'technology'], ['diversity', 'health'], ['health', 'sustainability', 'technology']),
-  mix(['education', 'sustainability', 'humanitarian'], ['technology', 'health'], ['human-rights', 'education'], ['education', 'humanitarian', 'human-rights']),
-  mix(['sustainability', 'education', 'technology'], ['diversity', 'humanitarian'], ['education', 'human-rights'], ['human-rights', 'education', 'diversity']),
-  mix(['human-rights', 'humanitarian', 'diversity'], ['education', 'technology'], ['sustainability', 'diversity'], ['technology', 'diversity', 'humanitarian']),
+  mix(['health', 'human-rights', 'sustainability'], ['humanitarian', 'technology'], ['diversity', 'health'], ['health', 'sustainability', 'technology'], ['education', 'diversity', 'humanitarian']),
+  mix(['education', 'sustainability', 'humanitarian'], ['technology', 'health'], ['human-rights', 'education'], ['education', 'humanitarian', 'human-rights'], ['sustainability', 'health', 'technology']),
+  mix(['sustainability', 'education', 'technology'], ['diversity', 'humanitarian'], ['education', 'human-rights'], ['human-rights', 'education', 'diversity'], ['humanitarian', 'technology', 'sustainability']),
+  mix(['human-rights', 'humanitarian', 'diversity'], ['education', 'technology'], ['sustainability', 'diversity'], ['technology', 'diversity', 'humanitarian'], ['health', 'education', 'human-rights']),
 ]
 
 /** Slide background: Anthem yellow with the dark ribbon, the sticker logo top-left, and the slide's content inside
@@ -151,16 +166,17 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
       )}
       {stepStickers &&
         Object.entries(stepStickers).map(([kind, list]) =>
-          (list || []).map((st) => (
+          (list || []).map((st, idx) => (
             // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
             <img
               key={kind + st.src}
               className="ah-step-sticker"
               data-for={kind}
+              data-idx={idx}
               src={assetPath(`/anthem-horizontal/${st.src}`)}
               alt=""
               aria-hidden="true"
-              style={{ left: `${st.left}%`, top: `${st.top}%`, width: `${st.width}%`, transform: `rotate(${st.rotate}deg)` }}
+              style={{ left: `${st.left}%`, ...(st.bottom !== undefined ? { bottom: `calc(${st.bottom}% + 14px)` } : { top: `${st.top}%` }), width: `${st.width}%`, transform: `rotate(${st.rotate}deg)` }}
             />
           )),
         )}
