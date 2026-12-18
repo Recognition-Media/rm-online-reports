@@ -555,3 +555,17 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-title-with-photo { padding-right: 34%; }
 @media (max-width: 767px) { .anthem-horizontal-template .ah-title-photo { display: none; } .anthem-horizontal-template .ah-title-with-photo { padding-right: 0; } }
 .anthem-horizontal-template .ah-title-photo { right: 3%; width: min(29%, 360px); margin-top: calc(min(29vw, 360px) * -0.6); }
+
+/* Per-step stickers (SlideFrame stepStickers): hidden until their step is up */
+.anthem-horizontal-template .ah-step-sticker { position: absolute; z-index: 1; height: auto; pointer-events: none; opacity: 0; transition: opacity 0.22s ease; }
+.anthem-horizontal-template .ah-frame:has([data-step-kind="quote-1"]) .ah-step-sticker[data-for="quote-1"],
+.anthem-horizontal-template .ah-frame:has([data-step-kind="quote-2"]) .ah-step-sticker[data-for="quote-2"],
+.anthem-horizontal-template .ah-frame:has([data-step-kind="quote-3"]) .ah-step-sticker[data-for="quote-3"],
+.anthem-horizontal-template .ah-frame:has([data-step-kind="data"]) .ah-step-sticker[data-for="data"],
+.anthem-horizontal-template .ah-frame:has([data-step-kind="video"]) .ah-step-sticker[data-for="video"],
+.anthem-horizontal-template .ah-frame:has([data-step-kind="projects"]) .ah-step-sticker[data-for="projects"] { opacity: 1; transition: opacity 0.5s ease 0.22s; }
+/* Stat step photo: same tilted rounded square as the title photo; the stat narrows beside it */
+.anthem-horizontal-template .ah-stat-with-photo { padding-right: 36%; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-step-sticker { display: none; } .anthem-horizontal-template .ah-stat-with-photo { padding-right: 0; } }
+/* When the first quote shares its step with stickers on the right, it's narrower so they don't overlap */
+.anthem-horizontal-template .ah-frame:has(.ah-step-sticker[data-for="quote-1"]) .ah-quote-block.is-big { width: min(600px, 54%) !important; max-width: min(600px, 54%) !important; }

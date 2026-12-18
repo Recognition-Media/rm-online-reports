@@ -30,6 +30,27 @@ const ADVICE_STICKERS = [
   { src: 'cause-human-rights.svg', left: 4, top: 66, width: 7, rotate: -10, delay: 1.8 },
 ]
 
+// Per-step stickers on a trend slide (designer mockups 2026-12-18, Trend 1): each set shows only while its step is up.
+// Step kinds come from the trend's data-step-kind (title, data, quote-1, quote-2, quote-3, video, projects).
+export type StepSticker = { src: string; left: number; top: number; width: number; rotate: number }
+export type StepStickers = Partial<Record<string, StepSticker[]>>
+export const TREND1_STICKERS: StepStickers = {
+  'quote-1': [
+    { src: 'cause-technology.svg', left: 80.6, top: 13.5, width: 11.3, rotate: -8 },
+    { src: 'cause-diversity.svg', left: 77.5, top: 42, width: 9.5, rotate: 0 },
+    { src: 'cause-education.svg', left: 83.5, top: 69, width: 13, rotate: 8 },
+  ],
+  'quote-2': [
+    { src: 'cause-health.svg', left: 78.4, top: 14.8, width: 12.5, rotate: 12 },
+    { src: 'cause-sustainability.svg', left: 4.6, top: 64, width: 14, rotate: 0 },
+  ],
+  video: [
+    { src: 'cause-sustainability.svg', left: 71, top: -0.5, width: 6, rotate: -10 },
+    { src: 'cause-human-rights.svg', left: 8.8, top: 58, width: 6.2, rotate: 0 },
+    { src: 'cause-diversity.svg', left: 85.5, top: 25, width: 6, rotate: 0 },
+  ],
+}
+
 /** Slide background: Anthem yellow with the dark ribbon, the sticker logo top-left, and the slide's content inside
  *  the dark space (designer's NL backgrounds, 2026-12-16). `art` adds the trophy outline bottom-right or
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
@@ -40,7 +61,7 @@ const ADVICE_STICKERS = [
 // visit, never repeating the video's own cause sticker.
 const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
-export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, children }: {
+export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, stepStickers, children }: {
   art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged' | 'letter'
   index?: number
   navId?: string
@@ -50,6 +71,8 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
   videoCause?: string
   /** False drops the sticker on the bottom edge (Trend 1). */
   bottomSticker?: boolean
+  /** Hand-placed stickers per step; on the video step they replace the random edge stickers. */
+  stepStickers?: StepStickers
   children: React.ReactNode
 }) {
   // Random picks happen after the page loads, so the pre-rendered page and the browser agree.
@@ -86,16 +109,31 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
         <div className="ah-frame-videodeco" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
           <img className="ah-vd-trophy" src={assetPath('/anthem-horizontal/trophy-outline.webp')} alt="" />
-          {picks && (
+          {picks && !stepStickers?.video && (
             // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
             <img className="ah-vd-top" src={assetPath(`/anthem-horizontal/cause-${picks[0]}.svg`)} alt="" />
           )}
-          {picks && bottomSticker && (
+          {picks && bottomSticker && !stepStickers?.video && (
             // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
             <img className="ah-vd-bottom" src={assetPath(`/anthem-horizontal/cause-${picks[1]}.svg`)} alt="" />
           )}
         </div>
       )}
+      {stepStickers &&
+        Object.entries(stepStickers).map(([kind, list]) =>
+          (list || []).map((st) => (
+            // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+            <img
+              key={kind + st.src}
+              className="ah-step-sticker"
+              data-for={kind}
+              src={assetPath(`/anthem-horizontal/${st.src}`)}
+              alt=""
+              aria-hidden="true"
+              style={{ left: `${st.left}%`, top: `${st.top}%`, width: `${st.width}%`, transform: `rotate(${st.rotate}deg)` }}
+            />
+          )),
+        )}
       {art === 'advice' &&
         ADVICE_STICKERS.map((st) => (
           // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public

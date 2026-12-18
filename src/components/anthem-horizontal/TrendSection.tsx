@@ -96,6 +96,8 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
   const projectCards = section.showFeaturedProjects !== false ? (section.featuredProjects || []).filter((p) => p.image) : []
   const hasProjectCards = projectCards.length > 0
   const titlePhoto = section.sectionImages?.[0]
+  // Second CMS image: photo beside the stat on the "What Moved the Needle" step (2026-12-18)
+  const statPhoto = section.sectionImages?.[1]
 
   type PhaseType = 'title' | 'data' | 'quote' | 'projects' | 'video'
   const phaseList: PhaseType[] = ['title']
@@ -116,6 +118,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
   const projectsPhase = phaseList.indexOf('projects')
   const videoPhase = phaseList.indexOf('video')
   const [phase, setPhase] = useState(0)
+  const stepKind = phaseList[phase] === 'quote' ? `quote-${phase - quoteStartPhase + 1}` : phaseList[phase]
   const [isActive, setIsActive] = useState(false)
   const [completed, setCompleted] = useState(false)
   const [videoClosed, setVideoClosed] = useState(false)
@@ -441,6 +444,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
       data-trend-phase={phase}
       data-video-step={hasVideo && phase === videoPhase ? 'true' : undefined}
       data-runhead={phase > 0 ? 'true' : undefined}
+      data-step-kind={stepKind}
       className="ah-trend"
       ref={sectionRef}
       style={{
@@ -496,6 +500,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
               x: phase < dataPhase ? 200 : phase > dataPhase ? -200 : 0,
             }}
             transition={stepTransition(phase === dataPhase)}
+            className={statPhoto ? 'ah-stat-with-photo' : undefined}
             style={{
               position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -559,7 +564,20 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         </motion.div>
       )}
 
-            {/* Standout projects — image cards */}
+            {statPhoto && hasData && (
+        <motion.div
+          className="ah-title-photo ah-stat-photo"
+          aria-hidden="true"
+          initial={false}
+          animate={{ opacity: phase === dataPhase ? 1 : 0, x: phase < dataPhase ? 200 : phase > dataPhase ? -200 : 0, rotate: 8 }}
+          transition={stepTransition(phase === dataPhase)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- sized by the Sanity CDN */}
+          <img src={urlFor(statPhoto).width(900).height(900).fit('crop').auto('format').url()} alt="" />
+        </motion.div>
+      )}
+
+      {/* Standout projects — image cards */}
       {hasProjectCards && (
         <motion.div
           animate={{ opacity: phase === projectsPhase ? 1 : 0, x: phase < projectsPhase ? 200 : phase > projectsPhase ? -200 : 0 }}
@@ -999,6 +1017,7 @@ function PhaseQuote({
       }}
       transition={{ duration: 0.7, ease: EASE }}
       // The big first quote takes a set width (an absolute block otherwise shrinks to its content)
+      className={big ? 'ah-quote-block is-big' : 'ah-quote-block'}
       style={{ position: 'absolute', transformOrigin: 'top left', width: big ? SOLO_WIDTH : undefined }}
     >
       {quoteContent}
