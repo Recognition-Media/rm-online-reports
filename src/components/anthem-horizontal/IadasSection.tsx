@@ -143,7 +143,7 @@ export function IadasSection({ report }: { report: Report }) {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: i * 0.15, ease: 'easeOut' }}
-              className="py-4 md:pr-10 md:mr-10 last:md:pr-0 last:md:mr-0"
+              className="py-4 md:pr-10 md:mr-10 md:border-r md:border-[color:var(--ah-text)]/[0.14] last:md:border-r-0 last:md:pr-0 last:md:mr-0"
             >
               <div style={{ marginBottom: 8 }}>
                 <AnimatedNumber value={stat.value} color={stat.color} inView={isInView} />
@@ -174,9 +174,7 @@ export function IadasSection({ report }: { report: Report }) {
             style={{
               flex: 1,
               maxWidth: 560,
-              // No outline (2026-12-17): a slightly lighter panel groups the card instead
-              background: 'color-mix(in srgb, var(--ah-cream) 6%, transparent)',
-              borderRadius: 16,
+              border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)',
               padding: '28px 32px',
               display: 'flex',
               alignItems: 'center',
