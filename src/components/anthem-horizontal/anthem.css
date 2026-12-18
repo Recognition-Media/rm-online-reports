@@ -649,3 +649,9 @@ body.anthem-horizontal-template,
 /* Links in CMS copy: yellow underline (arrow icon kept) */
 .anthem-horizontal-template .ah-frame .report-links a { border-bottom: 1px solid color-mix(in srgb, var(--ah-accent) 60%, transparent); }
 .anthem-horizontal-template .ah-frame .report-links a:hover { color: var(--ah-accent); border-color: var(--ah-accent); }
+/* Advice tips: body copy at 15px on every screen size (2026-12-18), slightly brighter for readability */
+.anthem-horizontal-template .ah-frame #advice .ah-advice-body { font-size: 15px !important; line-height: 1.5 !important; color: color-mix(in srgb, var(--ah-text) 85%, transparent); }
+/* Project card arrow matches the Thank You links: thin outlined circle, yellow arrow; fills maroon on hover. A dark
+   tint behind it keeps it readable on light images. */
+.anthem-horizontal-template .ah-project-open { width: 40px !important; height: 40px !important; background: color-mix(in srgb, var(--ah-frame-dark) 72%, transparent) !important; border: 1px solid color-mix(in srgb, var(--ah-cream) 30%, transparent); color: var(--ah-accent) !important; box-shadow: none !important; backdrop-filter: blur(4px); transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+.anthem-horizontal-template a.ah-project:hover .ah-project-open { background: var(--ah-red) !important; border-color: var(--ah-red); color: #fff !important; transform: none; }

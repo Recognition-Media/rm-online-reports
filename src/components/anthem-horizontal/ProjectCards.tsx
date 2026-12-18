@@ -32,7 +32,12 @@ export function ProjectCards({ projects, label = 'Standout Projects', active = t
                   // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
                   <img className="ah-project-badge" src={assetPath(`/anthem-horizontal/award-${p.award.toLowerCase()}.svg`)} alt={`${p.award} Winner`} />
                 )}
-                {p.url && <span className="ah-project-open" aria-hidden="true">↗</span>}
+                {p.url && (
+                  // Same arrow and circle as the Thank You page links (2026-12-18)
+                  <span className="ah-project-open" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+                  </span>
+                )}
               </div>
               <h3 className="ah-project-title">{p.title}</h3>
               {/* The entrant credited right under the title, prominently (team feedback 2026-12-17) */}
