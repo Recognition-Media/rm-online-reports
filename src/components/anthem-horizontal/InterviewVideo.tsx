@@ -23,10 +23,18 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
   stacked?: boolean
 }) {
   const sticker = video.cause
+  // The badge links to the full Judges' Table episode when the CMS has one (2026-12-18)
   const badge = label ? (
-    <div className="ah-vdeco ah-vdeco-badge" aria-hidden="true">
-      <span>{label}</span>
-    </div>
+    video.episodeUrl ? (
+      <a className="ah-vdeco ah-vdeco-badge is-link" href={video.episodeUrl} target="_blank" rel="noopener noreferrer" aria-label={`${label}: watch the full episode`}>
+        <span>{label}</span>
+        <em aria-hidden="true">Full episode ↗</em>
+      </a>
+    ) : (
+      <div className="ah-vdeco ah-vdeco-badge" aria-hidden="true">
+        <span>{label}</span>
+      </div>
+    )
   ) : null
   const ref = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)

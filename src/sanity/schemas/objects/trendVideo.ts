@@ -63,6 +63,13 @@ export default defineType({
       hidden: ({ document }) => document?.property !== 'anthem',
     },
     {
+      name: 'episodeUrl',
+      title: 'Full Episode URL (Anthem)',
+      type: 'url',
+      description: 'Links the round label badge on the video (e.g. the full Judges’ Table episode on YouTube).',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
       name: 'linkLabel',
       title: 'Link Text (Anthem)',
       type: 'string',

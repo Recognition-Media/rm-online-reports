@@ -99,6 +99,8 @@ export interface TrendVideo {
   linkLabel?: string
   /** Anthem: the interviewee's LinkedIn (links their name) */
   linkedInUrl?: string
+  /** Anthem: full episode link on the round badge */
+  episodeUrl?: string
   youtubeUrl?: string
   image?: { url: string; alt?: string }
   linkUrl?: string

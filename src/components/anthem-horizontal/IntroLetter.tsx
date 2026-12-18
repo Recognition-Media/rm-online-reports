@@ -35,7 +35,7 @@ export function IntroLetter({ report }: { report: Report }) {
             marginBottom: 32,
           }}
         >
-          Opening Letter
+          Opening Letter From Our Academy Director
         </p>
 
         {/* Body with purple left border */}
