@@ -391,8 +391,9 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-project-award--gold { background: var(--ah-yellow); }
 .anthem-horizontal-template .ah-project-award--silver { background: #D9D6CC; }
 .anthem-horizontal-template .ah-project-award--bronze { background: #D69A6A; }
-.anthem-horizontal-template .ah-project-open { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ah-red); color: #fff; font-size: 15px; opacity: 0; transition: opacity 0.2s; }
-.anthem-horizontal-template a.ah-project:hover .ah-project-open, .anthem-horizontal-template a.ah-project:focus-visible .ah-project-open { opacity: 1; }
+/* The ↗ shows on every linked card (not only on hover) so it's clear the cards open (team feedback 2026-12-17) */
+.anthem-horizontal-template .ah-project-open { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ah-red); color: #fff; font-size: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); transition: transform 0.2s; }
+.anthem-horizontal-template a.ah-project:hover .ah-project-open { transform: scale(1.12); }
 .anthem-horizontal-template .ah-project-title { margin: 16px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.15; color: var(--ah-accent); }
 .anthem-horizontal-template a.ah-project:hover .ah-project-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .anthem-horizontal-template .ah-project-org { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ah-text); }
