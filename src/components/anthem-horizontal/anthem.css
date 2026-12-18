@@ -579,3 +579,8 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-frame-statphoto { position: absolute; z-index: 1; left: 68.5%; top: calc(56.5% - 10.8vw); width: 21.6%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 22%; transform: rotate(8deg); pointer-events: none; opacity: 0; transition: opacity 0.22s ease; }
 .anthem-horizontal-template .ah-frame:has([data-step-kind="data"]) .ah-frame-statphoto { opacity: 1; transition: opacity 0.5s ease 0.22s; }
 @media (max-width: 767px) { .anthem-horizontal-template .ah-frame-statphoto { display: none; } }
+/* First quote narrows beside the quote-1 stickers only (not when a trend has none) */
+.anthem-horizontal-template .ah-frame:not(:has(.ah-step-sticker[data-for="quote-1"])) .ah-quote-block.is-big { width: auto; }
+/* Stat step beside a photo: slightly smaller number and sentence so long stats still fit above the nav bar */
+.anthem-horizontal-template .ah-stat-with-photo .ah-type-number { font-size: clamp(52px, 6vw, 104px) !important; margin-bottom: 14px !important; }
+.anthem-horizontal-template .ah-stat-with-photo:has(.ah-type-number) .ah-type-statement { font-size: clamp(22px, 2.1vw, 32px) !important; }

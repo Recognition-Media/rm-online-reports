@@ -51,6 +51,29 @@ export const TREND1_STICKERS: StepStickers = {
   ],
 }
 
+// Trends 2–5: the same placements as Trend 1, with a different mix of stickers in each. The video step never repeats
+// the video's own cause sticker (Trend 2 education, Trend 3 diversity, Trends 4–5 health).
+const L = {
+  q1: [{ left: 80.6, top: 13.5, width: 11.3, rotate: -8 }, { left: 77.5, top: 42, width: 9.5, rotate: 0 }, { left: 83.5, top: 69, width: 13, rotate: 8 }],
+  q2: [{ left: 78.4, top: 14.8, width: 12.5, rotate: 12 }, { left: 4.6, top: 64, width: 14, rotate: 0 }],
+  q3: [{ left: 82, top: 14, width: 10, rotate: -10 }, { left: 84, top: 66, width: 11, rotate: 8 }],
+  video: [{ left: 71, top: -0.5, width: 6, rotate: -10 }, { left: 8.8, top: 58, width: 6.2, rotate: 0 }, { left: 85.5, top: 25, width: 6, rotate: 0 }],
+}
+const place = (spots: Omit<StepSticker, 'src'>[], names: string[]): StepSticker[] => spots.map((p, i) => ({ ...p, src: `cause-${names[i]}.svg` }))
+const mix = (q1: string[], q2: string[], q3: string[], video: string[]): StepStickers => ({
+  'quote-1': place(L.q1, q1),
+  'quote-2': place(L.q2, q2),
+  'quote-3': place(L.q3, q3),
+  video: place(L.video, video),
+})
+export const TREND_STICKERS: StepStickers[] = [
+  TREND1_STICKERS,
+  mix(['health', 'human-rights', 'sustainability'], ['humanitarian', 'technology'], ['diversity', 'health'], ['health', 'sustainability', 'technology']),
+  mix(['education', 'sustainability', 'humanitarian'], ['technology', 'health'], ['human-rights', 'education'], ['education', 'humanitarian', 'human-rights']),
+  mix(['sustainability', 'education', 'technology'], ['diversity', 'humanitarian'], ['education', 'human-rights'], ['human-rights', 'education', 'diversity']),
+  mix(['human-rights', 'humanitarian', 'diversity'], ['education', 'technology'], ['sustainability', 'diversity'], ['technology', 'diversity', 'humanitarian']),
+]
+
 /** Slide background: Anthem yellow with the dark ribbon, the sticker logo top-left, and the slide's content inside
  *  the dark space (designer's NL backgrounds, 2026-12-16). `art` adds the trophy outline bottom-right or
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
