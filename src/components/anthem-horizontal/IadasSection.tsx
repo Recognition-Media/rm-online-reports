@@ -21,7 +21,8 @@ const STAT_COLORS = ['var(--ah-accent)', 'var(--ah-accent)', 'var(--ah-text)']
 
 // Shows "International Academy of Digital Arts and/& Sciences" in the headline in yellow, wherever it appears.
 function highlightAcademy(text: string) {
-  const parts = text.split(/(International Academy of Digital Arts (?:and|&) Sciences)/i)
+  // A full stop right after the name is part of the highlight (2026-12-18)
+  const parts = text.split(/(International Academy of Digital Arts (?:and|&) Sciences\.?)/i)
   return parts.map((part, i) => (i % 2 === 1 ? <span key={i} className="ah-judged-highlight">{part}</span> : part))
 }
 
