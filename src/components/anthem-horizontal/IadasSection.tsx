@@ -163,10 +163,15 @@ export function IadasSection({ report }: { report: Report }) {
               </p>
             </motion.div>
           ))}
+          {/* Phones: the IADAS logo fills the spot next to the last stat, in place of the card below (2026-12-18) */}
+          <a href={report.iadasCardUrl || 'https://www.iadas.net'} target="_blank" rel="noopener noreferrer" className="md:hidden flex items-center py-4" aria-label="International Academy of Digital Arts & Sciences">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${basePath}/iadas-logo.png`} alt="IADAS" className="ah-iadas-logo" style={{ width: 56, height: 'auto', opacity: 0.85 }} />
+          </a>
         </div>
 
-        {/* Credential cards */}
-        <div className="flex flex-col gap-4 md:flex-row md:gap-6" style={{ marginTop: 26 }}>
+        {/* Credential cards (desktop; on phones the logo sits beside the stats instead) */}
+        <div className="hidden md:flex flex-col gap-4 md:flex-row md:gap-6" style={{ marginTop: 26 }}>
           {/* IADAS card — the only card: Anthem has no tabulation/auditor partner (KPMG card removed 2026-12-16) */}
           <a
             href={report.iadasCardUrl || 'https://www.iadas.net'}
