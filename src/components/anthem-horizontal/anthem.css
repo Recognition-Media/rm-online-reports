@@ -512,3 +512,6 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-frame #how-judged [data-content] > p:not(:first-child) { margin-bottom: 14px !important; }
   .anthem-horizontal-template .ah-frame #how-judged .ah-type-number { font-size: clamp(36px, 3.4vw, 50px) !important; }
 }
+/* Closing page: bold words show in yellow (e.g. "Consider this your inside look.") */
+.anthem-horizontal-template #thank-you-desktop [data-content] strong,
+.anthem-horizontal-template #thank-you [data-content] strong { color: var(--ah-accent); }
