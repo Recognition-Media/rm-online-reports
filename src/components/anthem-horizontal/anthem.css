@@ -548,3 +548,10 @@ body.anthem-horizontal-template,
 @media (min-width: 768px) and (max-width: 1400px) {
   .anthem-horizontal-template .ah-letter-trophy { left: 88%; height: 34%; }
 }
+
+/* Trend title-step photo (desktop): tilted rounded square on the right; the title and copy narrow to make room */
+.anthem-horizontal-template .ah-title-photo { position: absolute; z-index: 5; right: -2%; top: 50%; width: min(30%, 380px); aspect-ratio: 1; margin-top: calc(min(30vw, 380px) * -0.55); border-radius: 22%; overflow: hidden; pointer-events: none; }
+.anthem-horizontal-template .ah-title-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.anthem-horizontal-template .ah-title-with-photo { padding-right: 34%; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-title-photo { display: none; } .anthem-horizontal-template .ah-title-with-photo { padding-right: 0; } }
+.anthem-horizontal-template .ah-title-photo { right: 3%; width: min(29%, 360px); margin-top: calc(min(29vw, 360px) * -0.6); }

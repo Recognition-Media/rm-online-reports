@@ -95,6 +95,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
   // ("Project Cards"; at the end if it isn't listed). Without images they stay a text list on the title step.
   const projectCards = section.showFeaturedProjects !== false ? (section.featuredProjects || []).filter((p) => p.image) : []
   const hasProjectCards = projectCards.length > 0
+  const titlePhoto = section.sectionImages?.[0]
 
   type PhaseType = 'title' | 'data' | 'quote' | 'projects' | 'video'
   const phaseList: PhaseType[] = ['title']
@@ -469,6 +470,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         <motion.div
           animate={{ opacity: phase === 0 ? 1 : 0, x: phase === 0 ? 0 : -200 }}
           transition={stepTransition(phase === 0)}
+          className={titlePhoto ? 'ah-title-with-photo' : undefined}
           style={{
             position: phase === 0 ? 'relative' : 'absolute',
             top: phase === 0 ? 0 : 12,
@@ -544,7 +546,20 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         })}
       </div>
 
-      {/* Standout projects — image cards */}
+      {/* Title-step photo (2026-12-18): the trend's first CMS image, tilted with rounded corners on the right */}
+      {titlePhoto && (
+        <motion.div
+          className="ah-title-photo"
+          aria-hidden="true"
+          animate={{ opacity: phase === 0 ? 1 : 0, x: phase === 0 ? 0 : -200, rotate: 8 }}
+          transition={stepTransition(phase === 0)}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- sized by the Sanity CDN */}
+          <img src={urlFor(titlePhoto).width(900).height(900).fit('crop').auto('format').url()} alt="" />
+        </motion.div>
+      )}
+
+            {/* Standout projects — image cards */}
       {hasProjectCards && (
         <motion.div
           animate={{ opacity: phase === projectsPhase ? 1 : 0, x: phase < projectsPhase ? 200 : phase > projectsPhase ? -200 : 0 }}
