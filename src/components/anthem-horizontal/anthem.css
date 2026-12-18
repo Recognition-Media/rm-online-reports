@@ -490,3 +490,20 @@ body.anthem-horizontal-template,
 @media (min-width: 768px) and (max-height: 800px) {
   .anthem-horizontal-template .ah-frame #how-judged h2 { font-size: clamp(22px, 1.8vw, 27px) !important; }
 }
+/* Opening letter: bold words show in yellow */
+.anthem-horizontal-template #welcome-letter strong { color: var(--ah-accent) !important; font-weight: 700 !important; }
+/* Opening letter (desktop): two columns so the whole letter and signature fit on one slide */
+@media (min-width: 768px) {
+  .anthem-horizontal-template .ah-frame #welcome-letter .report-links { column-count: 2; column-gap: 48px; }
+  .anthem-horizontal-template .ah-frame #welcome-letter .report-links p { max-width: none; break-inside: avoid-column; }
+  .anthem-horizontal-template .ah-frame #welcome-letter [data-content] > div:last-child { margin-top: 20px !important; padding-top: 16px !important; }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-frame #welcome-letter .gradient-bar { margin-bottom: 20px !important; }
+  .anthem-horizontal-template .ah-frame #welcome-letter p.uppercase { margin-bottom: 18px !important; }
+}
+@media (min-width: 768px) {
+  .anthem-horizontal-template .ah-frame #welcome-letter .report-links p { margin-top: 0 !important; }
+  /* Signature sits under "Sincerely," in the right-hand column */
+  .anthem-horizontal-template .ah-frame #welcome-letter [data-content] > div:last-child { margin-left: calc(50% + 24px) !important; border-top: 0 !important; margin-top: 0 !important; padding-top: 4px !important; }
+}
