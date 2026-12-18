@@ -741,3 +741,19 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-video--wide .ah-video-play--corner svg { width: 16px; height: 16px; }
   .anthem-horizontal-template .ah-video--wide .ah-vdeco-br { width: 40px !important; right: -6px !important; bottom: -12px !important; }
 }
+
+/* Footer mirroring anthemawards.com's mobile footer (2026-12-18): Anthem navy, white type, stacked columns */
+.anthem-horizontal-template .anthem-footer--site { background: #172947; color: #fff; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-inner { padding: 56px 24px 48px; max-width: 520px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-head { margin: 0 0 18px; font-family: var(--font-sans); font-variation-settings: 'wdth' 100; font-weight: 800; font-size: 20px; letter-spacing: 0.01em; text-transform: uppercase; color: #fff; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-webby { display: block; width: 210px; height: auto; margin-bottom: 44px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-list { list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-link { font-family: var(--font-sans); font-size: 19px; line-height: 1.4; color: #fff; text-decoration: none; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-link:hover { color: var(--ah-yellow); }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-social { display: inline-flex; align-items: center; gap: 12px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-icon { display: inline-flex; width: 18px; height: 18px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-icon svg { width: 100%; height: 100%; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-triangle { display: block; width: 210px; margin-top: 12px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-triangle img { display: block; width: 100%; height: auto; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-inner { max-width: none; padding-bottom: 96px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-triangle { width: min(56vw, 240px); margin: 24px 0 0 auto; }
