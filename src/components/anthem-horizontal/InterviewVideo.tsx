@@ -34,6 +34,10 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
   const [muted, setMuted] = useState(false)
   const [progress, setProgress] = useState(0)
   const wide = video.aspectRatio === '16:9'
+  const [playStyle, setPlayStyle] = useState<'corner' | 'outside'>('corner')
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('play') === 'outside') setPlayStyle('outside')
+  }, [])
   const src = video.videoFile?.url
 
   useEffect(() => {
@@ -76,8 +80,11 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
               onClick={toggle}
             />
             {!playing && (
-              <button type="button" className="ah-video-play" onClick={toggle} aria-label={started ? 'Play' : `Play video: ${video.name}`}>
+              // Play button mock-ups (2026-12-18, keeping faces clear): 'corner' = small button + PLAY in the bottom-left
+              // corner (default); 'outside' = small icon in the corner and the main button under the name.
+              <button type="button" className={`ah-video-play ah-video-play--${playStyle}`} onClick={toggle} aria-label={started ? 'Play' : `Play video: ${video.name}`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                {playStyle === 'corner' && <span>Play</span>}
               </button>
             )}
             {started && (
@@ -128,6 +135,11 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
         {wide && video.title && <p className="ah-entrant">by {video.title}</p>}
         {!wide && video.title && <p className="ah-video-role">{video.title}</p>}
         {video.description && <p className="ah-video-org">{video.description}</p>}
+        {playStyle === 'outside' && src && (
+          <button type="button" className="ah-video-link ah-video-watch" onClick={toggle}>
+            <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span> {playing ? 'Pause' : wide ? 'Watch the Case Study' : 'Watch the Interview'}
+          </button>
+        )}
         {video.linkUrl && (
           <a className="ah-video-link" href={video.linkUrl} target="_blank" rel="noopener noreferrer">
             {video.linkLabel || 'Watch the full video'} <span aria-hidden="true">↗</span>

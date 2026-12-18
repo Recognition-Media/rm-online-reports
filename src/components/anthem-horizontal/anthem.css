@@ -606,3 +606,15 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-frame--thanks .ah-closing-link { padding: 12px 0 !important; }
   .anthem-horizontal-template .ah-frame--thanks #thank-you-desktop > div > div:first-child { margin-bottom: 20px !important; }
 }
+
+/* Play button off the face (mock-ups ?play=corner|outside) */
+.anthem-horizontal-template .ah-video-play--corner,
+.anthem-horizontal-template .ah-video-play--outside { left: 14px; top: auto; bottom: 14px; transform: none; }
+.anthem-horizontal-template .ah-video-play--corner:hover,
+.anthem-horizontal-template .ah-video-play--outside:hover { transform: scale(1.05); }
+.anthem-horizontal-template .ah-video-play--corner { width: auto; height: 46px; padding: 0 18px 0 12px; gap: 6px; border-radius: 999px; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.anthem-horizontal-template .ah-video-play--corner svg { width: 22px; height: 22px; margin-left: 2px; }
+.anthem-horizontal-template .ah-video-play--outside { width: 42px; height: 42px; }
+.anthem-horizontal-template .ah-video-play--outside svg { width: 20px; height: 20px; margin-left: 2px; }
+.anthem-horizontal-template .ah-video-watch { border: 0; cursor: pointer; margin-top: 18px; }
+.anthem-horizontal-template .ah-video-watch + .ah-video-link { margin-top: 10px; }
