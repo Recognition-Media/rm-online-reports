@@ -316,7 +316,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
               <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
                 {quotes.map((quote, i) => (
                   <div key={i}>
-                    <QuoteMark size={40} seed={quote.name} />
+                    <QuoteMark size={40} seed={quote.name} order={index + i} />
                     <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ah-text)', marginBottom: 12 }}>
                       <div className="report-links [&_p]:inline">
                         <PortableText value={quote.quoteText} />
@@ -528,6 +528,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
                 visible={isVisible || isVideoPhase}
                 videoActive={isVideoPhase}
                 color={trendColor}
+                markOrder={index + i}
               />
             </div>
           )
@@ -729,13 +730,13 @@ function PhaseTitle({
 
 // Positions for quotes as they accumulate
 // Counter-clockwise: newest enters right-center, older ones rotate left and up
-// Quote-mark sticker (2026-12-17): the designer's quotation marks, mixed lilac/maroon and cream/blue with a slight
-// tilt. The mix comes from the quote itself (its author's name), so it's the same on every visit and is there from
-// the first frame — no pop-in.
-function QuoteMark({ size, seed }: { size: number; seed: string }) {
+// Quote-mark sticker (2026-12-17): the designer's quotation marks. Colours alternate within each trend (lilac/maroon,
+// cream/blue, …) so every trend shows both, and the starting colour alternates from trend to trend; each mark has a
+// slight tilt taken from the author's name. Same on every visit, there from the first frame.
+function QuoteMark({ size, seed, order }: { size: number; seed: string; order: number }) {
   let h = 0
   for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) >>> 0
-  const variant = h % 2 === 0 ? 'lilac' : 'blue'
+  const variant = order % 2 === 0 ? 'lilac' : 'blue'
   const tilt = (h % 13) - 6
   return (
     <div className="ah-quote-mark" style={{ width: size, height: size * 0.99 }}>
@@ -781,8 +782,11 @@ function PhaseQuote({
   videoActive = false,
   color,
   isMobile,
+  markOrder = 0,
 }: {
   quote: { name: string; title?: string; quoteText: any[]; linkedInUrl?: string; headshot?: any; headshotUrl?: string }
+  /** Trend number + quote number: picks the quote-mark colour so both colours appear in every trend. */
+  markOrder?: number
   position: number
   visibleCount: number
   isNew: boolean
@@ -882,7 +886,7 @@ function PhaseQuote({
 
       {/* Quote mark + text + attribution */}
       <div style={{ flex: 1 }}>
-        <QuoteMark size={solo ? 76 : 56} seed={quote.name} />
+        <QuoteMark size={solo ? 76 : 56} seed={quote.name} order={markOrder} />
         <div data-content className="ah-type-quote ah-quote-text" style={{ fontSize: 19, lineHeight: 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: 20 }}>
           <div className="report-links [&_p]:inline">
             <PortableText value={quote.quoteText} />
@@ -904,7 +908,7 @@ function PhaseQuote({
   ) : (
     <>
       {/* Quote mark */}
-      <QuoteMark size={isMobile ? 44 : 48} seed={quote.name} />
+      <QuoteMark size={isMobile ? 44 : 48} seed={quote.name} order={markOrder} />
       {/* Quote text */}
       <div data-content className="ah-type-quote" style={{ fontSize: isMobile ? 16 : 19, lineHeight: isMobile ? 1.5 : 1.45, color: 'var(--ah-text)', fontWeight: 400, marginBottom: isMobile ? 14 : 20 }}>
         <div className="report-links [&_p]:inline">
