@@ -4,14 +4,18 @@ import Image from 'next/image'
 import type { Report } from '@/sanity/types'
 import { urlFor } from '@/sanity/image'
 
-// Anthem footer (6th Annual Anthem report). Links are Anthem's own; social accounts are listed in SOCIAL
-// once confirmed (left empty rather than guessed).
+// Anthem footer (6th Annual Anthem report). Links are Anthem's own; social accounts confirmed 2026-12-18.
 const ORG_LINKS: { label: string; href: string }[] = [
   { label: 'The Anthem Awards', href: 'https://www.anthemawards.com/' },
   { label: 'IADAS', href: 'https://www.iadas.net' },
   { label: 'Privacy Policy', href: 'https://www.anthemawards.com/privacy-policy/' },
 ]
-const SOCIAL: { label: string; href: string }[] = []
+const SOCIAL: { label: string; href: string }[] = [
+  { label: 'Instagram', href: 'https://www.instagram.com/anthemawards/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/anthem-awards' },
+  { label: 'X', href: 'https://x.com/anthemawards' },
+  { label: 'Facebook', href: 'https://www.facebook.com/anthemawards' },
+]
 
 const linkClass = 'anthem-footer-link text-sm transition-colors'
 
