@@ -439,6 +439,8 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
       data-trend-index={index}
       data-trend-phase={phase}
       data-video-step={hasVideo && phase === videoPhase ? 'true' : undefined}
+      data-runhead={phase > 0 ? 'true' : undefined}
+      className="ah-trend"
       ref={sectionRef}
       style={{
         width: '100vw',
@@ -454,7 +456,14 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
     >
       <AnimatedBg variant={index} />
 
-      <div style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '100%' }}>
+      {/* Running header (team feedback 2026-12-17): after the first step, the trend number and title stay at the top
+          while the stat, quotes, video and projects change below it. Space for it is kept on every step (anthem.css). */}
+      <div className="ah-runhead" aria-hidden={phase === 0}>
+        <span className="ah-runhead-n">Trend {index + 1}</span>
+        <span className="ah-runhead-t">{section.trendTitle}</span>
+      </div>
+
+      <div className="ah-steps" style={{ maxWidth: 1000, width: '100%', margin: '0 auto', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '100%' }}>
 
         {/* Page 0: Title + Body — always rendered */}
         <motion.div
@@ -540,6 +549,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         <motion.div
           animate={{ opacity: phase === projectsPhase ? 1 : 0, x: phase < projectsPhase ? 200 : phase > projectsPhase ? -200 : 0 }}
           transition={stepTransition(phase === projectsPhase)}
+          className="ah-step-abs"
           style={{
             position: 'absolute', inset: 0,
             display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -559,6 +569,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             x: phase > videoPhase ? -200 : 0,
           }}
           transition={stepTransition(phase === videoPhase)}
+          className="ah-step-abs"
           style={{
             position: 'absolute', inset: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',

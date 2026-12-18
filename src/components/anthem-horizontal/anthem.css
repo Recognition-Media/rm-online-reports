@@ -437,3 +437,20 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-entrant--card { margin: 2px 0 4px; font-size: 16px; }
 .anthem-horizontal-template .ah-project-title { margin-bottom: 4px; }
 @media (max-width: 767px) { .anthem-horizontal-template .ah-entrant--card { font-size: 15px; } }
+
+/* Trend running header (desktop): trend number + title at the top of every step after the first. Its space is kept on
+   all steps so nothing jumps when it appears. */
+.anthem-horizontal-template .ah-trend { --rh: 64px; }
+.anthem-horizontal-template .ah-runhead { position: absolute; top: 0; left: 0; right: 0; z-index: 25; display: flex; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--ah-rule); opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
+.anthem-horizontal-template .ah-trend[data-runhead="true"] .ah-runhead { opacity: 1; transition: opacity 0.5s ease 0.22s; }
+.anthem-horizontal-template .ah-runhead-n { flex-shrink: 0; font-size: 12px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase; color: var(--ah-accent); }
+.anthem-horizontal-template .ah-runhead-t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.7vw, 26px); line-height: 1.2; color: var(--ah-cream); }
+.anthem-horizontal-template .ah-trend > .ah-steps { margin-top: var(--rh) !important; min-height: calc(100% - var(--rh)) !important; }
+.anthem-horizontal-template .ah-trend > .ah-step-abs { top: var(--rh) !important; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-runhead { display: none; } .anthem-horizontal-template .ah-trend { --rh: 0px; } }
+@media (min-width: 768px) and (max-height: 800px) {
+  /* Room for the running header: slightly smaller videos on short screens */
+  .anthem-horizontal-template .ah-video--wide .ah-video-frame { max-height: 40vh; width: min(46vw, 760px, calc(40vh * 16 / 9)); }
+  .anthem-horizontal-template .ah-video:not(.ah-video--wide) .ah-video-frame { height: min(54vh, 600px); }
+  .anthem-horizontal-template .ah-video-link { margin-top: 10px; padding: 10px 16px; }
+}
