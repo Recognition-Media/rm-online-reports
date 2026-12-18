@@ -451,3 +451,10 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-quote-main .ah-quote-portrait { width: 100px !important; height: 100px !important; }
   .anthem-horizontal-template .ah-quote-main .ah-quote-mark { width: 42px !important; height: 42px !important; margin-bottom: 8px; }
 }
+
+/* Quote line-break rule (2026-12-17): quotes wrap into even lines and never leave a single word alone on the last
+   line ("balance"); the pull quote on Trends at a Glance and the stat sentences follow it too. */
+.anthem-horizontal-template .ah-type-quote,
+.anthem-horizontal-template .ah-type-quote p,
+.anthem-horizontal-template .ah-intro-quote blockquote,
+.anthem-horizontal-template .ah-type-statement { text-wrap: balance; }
