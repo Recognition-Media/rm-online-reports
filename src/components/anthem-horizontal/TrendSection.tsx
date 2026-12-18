@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { PortableText } from '@portabletext/react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import type { TrendSection as TrendSectionType, DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
 import { InterviewVideo } from './InterviewVideo'
@@ -954,29 +954,35 @@ function PhaseQuote({
     )
   }
 
-  const place = { x: solo ? '-50%' : '0%', y: solo ? '-50%' : '0%', top: solo ? '50%' : layout.top, left: solo ? '50%' : layout.left }
-  // Moving off the steps (to the cards or video) or back: fade out quickly, return with a short delay.
-  const quoteTransition = finalOpacity > 0 ? { duration: 0.6, delay: isNew || visibleCount === 1 ? 0.22 : 0, ease: EASE } : { duration: 0.22, ease: EASE }
+  // Webby Entrant Report motion (2026-12-18): the new quote slides in from the right while the earlier ones glide to
+  // their corner spots and dim, all at once. The lone first quote is the same text block scaled up (not re-set in a
+  // bigger font), so it shrinks smoothly with no rewrapping when the next quote arrives.
+  // A little less enlargement on short laptop screens so the block clears the nav bar
+  const SOLO_SCALE = typeof window !== 'undefined' && window.innerHeight <= 800 ? 1.08 : 1.28
+  // While hidden, wait in the shape it will appear in, so it never rewraps as it fades in: the first quote waits as
+  // the big centred block, the others as the newest-quote width.
+  const upcomingSolo = !visible && visibleCount === 0 && position === -1
+  const big = solo || upcomingSolo
+  const place = !visible && !upcomingSolo ? getQuoteLayout(0, 2) : layout
+  // Scaling from the top-left corner: shift by half the scaled size to keep the block centred.
+  const soloShift = `-${(SOLO_SCALE / 2) * 100}%`
   return (
-    // Keyed by "solo": when the next quote arrives, the big centred first quote fades out and fades back in small in
-    // its corner, instead of shrinking across the screen.
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={solo ? 'solo' : 'stack'}
-        initial={isNew ? { opacity: 0, ...place, x: solo ? '-44%' : '6%', scale: 1 } : { opacity: 0, ...place, scale: finalScale }}
-        animate={{ opacity: finalOpacity, scale: finalScale, ...place }}
-        exit={{ opacity: 0, transition: { duration: 0.2, ease: EASE } }}
-        transition={quoteTransition}
-        style={{
-          position: 'absolute',
-          transformOrigin: 'top left',
-          maxWidth: solo ? '100%' : layout.maxWidth,
-          width: solo ? '100%' : undefined,
-        }}
-      >
-        {quoteContent}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      initial={isNew ? { opacity: 0, x: big ? '-52%' : '18%', y: big ? soloShift : '0%', top: big ? '50%' : place.top, left: big ? '50%' : place.left, scale: big ? SOLO_SCALE : 1, maxWidth: big ? 'min(820px, 60vw)' : place.maxWidth } : false}
+      animate={{
+        opacity: finalOpacity,
+        scale: big ? SOLO_SCALE : finalScale,
+        x: big ? soloShift : '0%',
+        y: big ? soloShift : '0%',
+        top: big ? '50%' : place.top,
+        left: big ? '50%' : place.left,
+        maxWidth: big ? 'min(820px, 60vw)' : place.maxWidth,
+      }}
+      transition={{ duration: 0.7, ease: EASE }}
+      style={{ position: 'absolute', transformOrigin: 'top left' }}
+    >
+      {quoteContent}
+    </motion.div>
   )
 }
 
