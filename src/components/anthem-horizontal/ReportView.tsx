@@ -347,7 +347,7 @@ export function ReportView({ report }: { report: Report }) {
 
                 {/* Slide 2: How the Anthem Awards Are Judged */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                  <SlideFrame index={1}>
+                  <SlideFrame index={1} art="judged">
                     <IadasSection report={report} />
                   </SlideFrame>
                 </div>

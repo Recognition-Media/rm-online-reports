@@ -41,7 +41,7 @@ const ADVICE_STICKERS = [
 const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
 export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, children }: {
-  art?: 'plain' | 'trophy' | 'stickers' | 'advice'
+  art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged'
   index?: number
   navId?: string
   /** Trend slide: show the trophy and edge stickers while its video step is up. */
@@ -108,6 +108,15 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
             style={{ left: `${st.left}%`, top: `${st.top}%`, width: `${st.width}%`, ['--r' as string]: `${st.rotate}deg`, animationDelay: `${st.delay}s` }}
           />
         ))}
+      {art === 'judged' && (
+        // How It's Judged (designer mockup 2026-12-18): two tilted winner photos with rounded corners down the right side
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- static photos from /public */}
+          <img className="ah-judged-photo ah-judged-photo--1" src={assetPath('/anthem-horizontal/judged-1.webp')} alt="" aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static photos from /public */}
+          <img className="ah-judged-photo ah-judged-photo--2" src={assetPath('/anthem-horizontal/judged-2.webp')} alt="" aria-hidden="true" />
+        </>
+      )}
       <div className="ah-frame-content">{children}</div>
     </div>
   )

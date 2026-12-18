@@ -526,3 +526,15 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-closing-link:hover .ah-closing-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .anthem-horizontal-template .ah-frame #thank-you-desktop > div { align-items: start; }
 .anthem-horizontal-template .ah-closing-link { align-items: flex-start; }
+
+/* How It's Judged photos (desktop): two tilted rounded-square winner photos on the right, text kept clear of them */
+.anthem-horizontal-template .ah-judged-photo { position: absolute; z-index: 2; object-fit: cover; border-radius: 22%; pointer-events: none; aspect-ratio: 1; height: auto; }
+.anthem-horizontal-template .ah-judged-photo--1 { left: 68%; top: 10.5%; width: 19.5%; object-position: center 25%; transform: rotate(9deg); }
+.anthem-horizontal-template .ah-judged-photo--2 { left: 74.5%; top: 54%; width: 20%; object-position: center 30%; transform: rotate(-12deg); }
+.anthem-horizontal-template .ah-frame--judged .ah-frame-content { right: 33%; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-judged-photo { display: none; } }
+@media (min-width: 768px) and (max-width: 1400px) {
+  .anthem-horizontal-template .ah-frame--judged .ah-frame-content { right: 29%; }
+  .anthem-horizontal-template .ah-judged-photo--1 { left: 72%; width: 17.5%; }
+  .anthem-horizontal-template .ah-judged-photo--2 { left: 77%; width: 18%; }
+}
