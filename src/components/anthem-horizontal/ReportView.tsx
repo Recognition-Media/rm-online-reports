@@ -18,6 +18,7 @@ import { ReportScroll } from '../SmoothScroll'
 import { AnimatedBg } from './AnimatedBg'
 import { IdleArrows } from './IdleArrows'
 import { SlideFrame, TREND1_STICKERS } from './SlideFrame'
+import { urlFor } from '@/sanity/image'
 import { assetPath } from '@/lib/assetPath'
 import { AdviceSection } from './AdviceSection'
 import { TrendIntro } from './TrendIntro'
@@ -382,7 +383,7 @@ export function ReportView({ report }: { report: Report }) {
                 {allTrends.map((section, i) => (
                   <div key={i} style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
                     {/* Trend 1's video has no sticker on the bottom edge (Jordana, 2026-12-17) */}
-                    <SlideFrame index={firstTrendSlide + i} videoDeco videoCause={section.trendVideo?.cause} bottomSticker={i !== 0} stepStickers={i === 0 ? TREND1_STICKERS : undefined}>
+                    <SlideFrame index={firstTrendSlide + i} videoDeco videoCause={section.trendVideo?.cause} bottomSticker={i !== 0} stepStickers={i === 0 ? TREND1_STICKERS : undefined} statPhoto={section.sectionImages?.[1] ? urlFor(section.sectionImages[1]).width(900).height(900).fit('crop').auto('format').url() : undefined}>
                       <TrendSection section={section} index={i} slideOffset={firstTrendSlide} />
                     </SlideFrame>
                   </div>

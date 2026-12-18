@@ -573,3 +573,9 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-stat-with-photo { padding-right: 27%; }
 .anthem-horizontal-template .ah-stat-photo { right: -4%; width: min(25%, 330px); margin-top: calc(min(25vw, 330px) * -0.55); }
 .anthem-horizontal-template .ah-stat-photo { right: 2%; width: min(22%, 300px); margin-top: calc(min(22vw, 300px) * -0.55); }
+
+/* Stat-step photo on the slide itself, at the designer mockup's size and place (centre at 79% across, 56% down;
+   ~22% of the slide wide), tilted; only on the "What Moved the Needle" step */
+.anthem-horizontal-template .ah-frame-statphoto { position: absolute; z-index: 1; left: 68.5%; top: calc(56.5% - 10.8vw); width: 21.6%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 22%; transform: rotate(8deg); pointer-events: none; opacity: 0; transition: opacity 0.22s ease; }
+.anthem-horizontal-template .ah-frame:has([data-step-kind="data"]) .ah-frame-statphoto { opacity: 1; transition: opacity 0.5s ease 0.22s; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-frame-statphoto { display: none; } }

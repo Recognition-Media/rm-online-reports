@@ -61,7 +61,7 @@ export const TREND1_STICKERS: StepStickers = {
 // visit, never repeating the video's own cause sticker.
 const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
-export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, stepStickers, children }: {
+export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, stepStickers, statPhoto, children }: {
   art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged' | 'letter'
   index?: number
   navId?: string
@@ -73,6 +73,9 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
   bottomSticker?: boolean
   /** Hand-placed stickers per step; on the video step they replace the random edge stickers. */
   stepStickers?: StepStickers
+  /** Photo beside a trend's stat ("What Moved the Needle"), placed on the slide itself so it can reach past the
+   *  text area to the mockup's size; shown only on that step. */
+  statPhoto?: string
   children: React.ReactNode
 }) {
   // Random picks happen after the page loads, so the pre-rendered page and the browser agree.
@@ -118,6 +121,10 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
             <img className="ah-vd-bottom" src={assetPath(`/anthem-horizontal/cause-${picks[1]}.svg`)} alt="" />
           )}
         </div>
+      )}
+      {statPhoto && (
+        // eslint-disable-next-line @next/next/no-img-element -- sized by the Sanity CDN
+        <img className="ah-frame-statphoto" src={statPhoto} alt="" aria-hidden="true" />
       )}
       {stepStickers &&
         Object.entries(stepStickers).map(([kind, list]) =>

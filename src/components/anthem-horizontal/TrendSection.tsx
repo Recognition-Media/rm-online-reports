@@ -564,19 +564,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         </motion.div>
       )}
 
-            {statPhoto && hasData && (
-        <motion.div
-          className="ah-title-photo ah-stat-photo"
-          aria-hidden="true"
-          initial={false}
-          animate={{ opacity: phase === dataPhase ? 1 : 0, x: phase < dataPhase ? 200 : phase > dataPhase ? -200 : 0, rotate: 8 }}
-          transition={stepTransition(phase === dataPhase)}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- sized by the Sanity CDN */}
-          <img src={urlFor(statPhoto).width(900).height(900).fit('crop').auto('format').url()} alt="" />
-        </motion.div>
-      )}
-
+      
       {/* Standout projects — image cards */}
       {hasProjectCards && (
         <motion.div
