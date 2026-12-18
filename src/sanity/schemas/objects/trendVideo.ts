@@ -56,6 +56,13 @@ export default defineType({
       hidden: ({ parent, document }) => parent?.sourceType !== 'image' && document?.property !== 'anthem',
     },
     {
+      name: 'linkedInUrl',
+      title: 'LinkedIn URL (Anthem)',
+      type: 'url',
+      description: 'Links the person’s name under the video to their LinkedIn.',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
       name: 'linkLabel',
       title: 'Link Text (Anthem)',
       type: 'string',

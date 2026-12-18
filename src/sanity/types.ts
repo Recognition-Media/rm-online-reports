@@ -97,6 +97,8 @@ export interface TrendVideo {
   cause?: string
   /** Anthem: text for the link under the video (linkUrl) */
   linkLabel?: string
+  /** Anthem: the interviewee's LinkedIn (links their name) */
+  linkedInUrl?: string
   youtubeUrl?: string
   image?: { url: string; alt?: string }
   linkUrl?: string

@@ -124,7 +124,11 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
       </div>
       <figcaption className="ah-video-info">
         {label && <p className="ah-video-label">{label}</p>}
-        <p className="ah-video-name">{video.name}</p>
+        <p className="ah-video-name">
+          {video.linkedInUrl ? (
+            <a href={video.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-video-name-link" aria-label={`${video.name} on LinkedIn`}>{video.name}</a>
+          ) : video.name}
+        </p>
         {/* Showcased work (16:9 case study): "by" the entrant, prominently, under the title (team feedback
             2026-12-17). Judge interviews keep name, then role. */}
         {wide && video.title && <p className="ah-entrant">by {video.title}</p>}
