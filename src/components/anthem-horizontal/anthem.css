@@ -733,3 +733,11 @@ body.anthem-horizontal-template,
 }
 /* Phones: links in copy (e.g. Shared Influence) keep the underline but drop the small ↗ */
 @media (max-width: 767px) { .anthem-horizontal-template .report-links a::after { display: none; } }
+/* Phones, 16:9 case study: smaller badge, PLAY pill and sticker so the short video isn't crowded */
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-video--wide .ah-vdeco-badge { width: 64px !important; height: 64px !important; left: 8px !important; top: 8px !important; padding: 0 6px !important; }
+  .anthem-horizontal-template .ah-video--wide .ah-vdeco-badge span { font-size: 10px !important; }
+  .anthem-horizontal-template .ah-video--wide .ah-video-play--corner { height: 34px; padding: 0 12px 0 9px; font-size: 11px; left: 8px; bottom: 8px; }
+  .anthem-horizontal-template .ah-video--wide .ah-video-play--corner svg { width: 16px; height: 16px; }
+  .anthem-horizontal-template .ah-video--wide .ah-vdeco-br { width: 40px !important; right: -6px !important; bottom: -12px !important; }
+}
