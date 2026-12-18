@@ -458,3 +458,5 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-type-quote p,
 .anthem-horizontal-template .ah-intro-quote blockquote,
 .anthem-horizontal-template .ah-type-statement { text-wrap: balance; }
+/* Award badge on project cards: the gallery's Anthem "A" triangle, bottom-left of the image */
+.anthem-horizontal-template .ah-project-img img.ah-project-badge { position: absolute; left: 12px; bottom: 10px; width: 22%; max-width: 76px; height: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); transform: none !important; }

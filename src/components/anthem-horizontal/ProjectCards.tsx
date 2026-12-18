@@ -3,9 +3,10 @@
 import { motion } from 'framer-motion'
 import type { FeaturedProject } from '@/sanity/types'
 import { urlFor } from '@/sanity/image'
+import { assetPath } from '@/lib/assetPath'
 
 /**
- * Standout projects as image cards (2026-12-17, Telly Watchlist style): image with the award pill, title in Decoy,
+ * Standout projects as image cards (2026-12-17, Telly Watchlist style): image with the award badge, title in Decoy,
  * organization and category. A card with a URL opens it in a new tab. Desktop: a row of 2–3; phones: a swipeable row.
  * All from the CMS (trend → Featured Projects).
  */
@@ -26,7 +27,11 @@ export function ProjectCards({ projects, label = 'Standout Projects', active = t
                   // eslint-disable-next-line @next/next/no-img-element -- sized by the Sanity CDN
                   <img src={urlFor(p.image).width(900).height(600).fit('crop').auto('format').url()} alt="" loading="lazy" />
                 )}
-                {p.award && <span className={`ah-project-award ah-project-award--${p.award.toLowerCase()}`}>{p.award}</span>}
+                {/* Award badge — the Anthem "A" triangle used in the winners gallery (2026-12-18) */}
+                {p.award && (
+                  // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+                  <img className="ah-project-badge" src={assetPath(`/anthem-horizontal/award-${p.award.toLowerCase()}.svg`)} alt={`${p.award} Winner`} />
+                )}
                 {p.url && <span className="ah-project-open" aria-hidden="true">↗</span>}
               </div>
               <h3 className="ah-project-title">{p.title}</h3>
