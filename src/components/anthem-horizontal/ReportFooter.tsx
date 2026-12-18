@@ -47,7 +47,7 @@ export function ReportFooter({ report }: { report: Report }) {
         <p className="anthem-footer-head">Presented by:</p>
         <a href="https://www.webbyawards.com/" target="_blank" rel="noopener noreferrer" aria-label="The Webby Awards">
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
-          <img src={assetPath('/anthem-horizontal/footer-webby-presented.svg')} alt="The Webby Awards" className="anthem-footer-webby" />
+          <img src={assetPath('/anthem-horizontal/footer-webby-presented.svg')} alt="The Webby Awards" className="anthem-footer-presenter" />
         </a>
 
         <p className="anthem-footer-head">Information</p>

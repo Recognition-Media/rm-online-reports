@@ -746,7 +746,7 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .anthem-footer--site { background: #172947; color: #fff; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-inner { padding: 56px 24px 48px; max-width: 520px; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-head { margin: 0 0 18px; font-family: var(--font-sans); font-variation-settings: 'wdth' 100; font-weight: 800; font-size: 20px; letter-spacing: 0.01em; text-transform: uppercase; color: #fff; }
-.anthem-horizontal-template .anthem-footer--site .anthem-footer-webby { display: block; width: 210px; height: auto; margin-bottom: 44px; }
+.anthem-horizontal-template .anthem-footer--site .anthem-footer-presenter { display: block; width: 210px; height: auto; margin-bottom: 44px; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-list { list-style: none; margin: 0 0 40px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-link { font-family: var(--font-sans); font-size: 19px; line-height: 1.4; color: #fff; text-decoration: none; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-link:hover { color: var(--ah-yellow); }
