@@ -371,7 +371,7 @@ export function ReportView({ report }: { report: Report }) {
                 {/* Advice for Future Projects */}
                 {hasAdvice && (
                   <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                    <SlideFrame index={lastTrendSlide + 1}>
+                    <SlideFrame index={lastTrendSlide + 1} art="advice">
                       <AdviceSection report={report} />
                     </SlideFrame>
                   </div>

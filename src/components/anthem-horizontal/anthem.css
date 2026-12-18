@@ -460,3 +460,33 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-type-statement { text-wrap: balance; }
 /* Award badge on project cards: the gallery's Anthem "A" triangle, bottom-left of the image */
 .anthem-horizontal-template .ah-project-img img.ah-project-badge { position: absolute; left: 12px; bottom: 10px; width: 22%; max-width: 76px; height: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)); transform: none !important; }
+
+/* Advice slide (2026-12-18): no rules between tips; stickers float gently in the empty space */
+.anthem-horizontal-template .ah-advice-list li { border-top: 0 !important; }
+.anthem-horizontal-template .ah-float { z-index: 2; pointer-events: none; transform: rotate(var(--r, 0deg)); animation: ah-float 6s ease-in-out infinite; }
+@keyframes ah-float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 3deg)); }
+}
+@media (prefers-reduced-motion: reduce) { .anthem-horizontal-template .ah-float { animation: none; } }
+/* Content stops above the always-on nav bar (about 62px tall) */
+@media (min-width: 768px) { .anthem-horizontal-template .ah-frame-content { bottom: 70px !important; } }
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-advice-intro { margin-bottom: 16px; }
+  .anthem-horizontal-template .ah-advice-headline { margin-bottom: 8px; }
+  .anthem-horizontal-template .ah-advice-list { row-gap: 8px; }
+  .anthem-horizontal-template .ah-advice-list li { padding-top: 8px; }
+  .anthem-horizontal-template .ah-advice-body { font-size: 14px; line-height: 1.45; }
+}
+/* How It's Judged and the closing page: a little tighter so they fit above the nav bar */
+@media (min-width: 768px) {
+  .anthem-horizontal-template .ah-frame #how-judged h2 { font-size: clamp(22px, 2.1vw, 31px) !important; margin-bottom: 12px !important; }
+  .anthem-horizontal-template .ah-frame #how-judged [data-content] > p:not(:first-child) { margin-bottom: 20px !important; }
+  .anthem-horizontal-template .ah-frame #how-judged [data-content] > p:first-child { margin-bottom: 14px !important; }
+  .anthem-horizontal-template .ah-frame #how-judged .ah-type-number { font-size: clamp(40px, 4vw, 60px) !important; }
+  .anthem-horizontal-template .ah-frame #how-judged [data-content] > div:last-of-type > a { padding: 18px 24px !important; }
+  .anthem-horizontal-template .ah-frame #thank-you-desktop h2 { margin-bottom: 18px !important; }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+  .anthem-horizontal-template .ah-frame #how-judged h2 { font-size: clamp(22px, 1.8vw, 27px) !important; }
+}

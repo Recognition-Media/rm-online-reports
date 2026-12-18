@@ -22,6 +22,14 @@ const STICKERS = [
   { src: 'cause-sustainability.svg', left: 87, top: 80, width: 11.5, rotate: 0 },
 ]
 
+// Advice slide (2026-12-18): stickers floating gently in the empty space around the tips, clear of the text.
+const ADVICE_STICKERS = [
+  { src: 'cause-health.svg', left: 64, top: 9, width: 7.5, rotate: -12, delay: 0 },
+  { src: 'cause-education.svg', left: 78, top: 15, width: 9.5, rotate: 8, delay: 1.2 },
+  { src: 'cause-sustainability.svg', left: 87.5, top: 70, width: 8, rotate: 10, delay: 0.6 },
+  { src: 'cause-human-rights.svg', left: 4, top: 66, width: 7, rotate: -10, delay: 1.8 },
+]
+
 /** Slide background: Anthem yellow with the dark ribbon, the sticker logo top-left, and the slide's content inside
  *  the dark space (designer's NL backgrounds, 2026-12-16). `art` adds the trophy outline bottom-right or
  *  the cause stickers down the right edge. On phones it becomes a dark rounded card (anthem.css).
@@ -33,7 +41,7 @@ const STICKERS = [
 const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
 export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, children }: {
-  art?: 'plain' | 'trophy' | 'stickers'
+  art?: 'plain' | 'trophy' | 'stickers' | 'advice'
   index?: number
   navId?: string
   /** Trend slide: show the trophy and edge stickers while its video step is up. */
@@ -88,6 +96,18 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
           )}
         </div>
       )}
+      {art === 'advice' &&
+        ADVICE_STICKERS.map((st) => (
+          // eslint-disable-next-line @next/next/no-img-element -- static brand art from /public
+          <img
+            key={st.src}
+            className="ah-frame-sticker ah-float"
+            src={assetPath(`/anthem-horizontal/${st.src}`)}
+            alt=""
+            aria-hidden="true"
+            style={{ left: `${st.left}%`, top: `${st.top}%`, width: `${st.width}%`, ['--r' as string]: `${st.rotate}deg`, animationDelay: `${st.delay}s` }}
+          />
+        ))}
       <div className="ah-frame-content">{children}</div>
     </div>
   )
