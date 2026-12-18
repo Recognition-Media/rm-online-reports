@@ -51,8 +51,55 @@ export default defineType({
       name: 'linkUrl',
       title: 'Click-Through URL',
       type: 'url',
-      description: 'Destination when the image is clicked (e.g. project case study page).',
-      hidden: ({ parent }) => parent?.sourceType !== 'image',
+      description: 'Destination when the image is clicked (e.g. project case study page). Anthem reports: also a link under an uploaded video (e.g. the full series on YouTube).',
+      // Anthem horizontal also shows it as a link under an uploaded video (2026-12-17).
+      hidden: ({ parent, document }) => parent?.sourceType !== 'image' && document?.property !== 'anthem',
+    },
+    {
+      name: 'linkedInUrl',
+      title: 'LinkedIn URL (Anthem)',
+      type: 'url',
+      description: 'Links the person’s name under the video to their LinkedIn.',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
+      name: 'episodeUrl',
+      title: 'Full Episode URL (Anthem)',
+      type: 'url',
+      description: 'Links the round label badge on the video (e.g. the full Judges’ Table episode on YouTube).',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
+      name: 'linkLabel',
+      title: 'Link Text (Anthem)',
+      type: 'string',
+      description: 'e.g. "Watch the full series on YouTube". Shown with the Click-Through URL under the video.',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
+      // Anthem horizontal: the cause area of the person / project — picks the cause sticker on the video's corner.
+      name: 'cause',
+      title: 'Cause Area (Anthem)',
+      type: 'string',
+      options: { list: [
+        { title: 'Belonging & Inclusion', value: 'diversity' },
+        { title: 'Education, Art & Culture', value: 'education' },
+        { title: 'Health', value: 'health' },
+        { title: 'Human & Civil Rights', value: 'human-rights' },
+        { title: 'Humanitarian Action & Services', value: 'humanitarian' },
+        { title: 'Sustainability, Environment & Climate', value: 'sustainability' },
+        { title: 'Technology', value: 'technology' },
+      ] },
+      description: 'Shows that cause’s sticker on the video. Leave empty for no sticker.',
+      hidden: ({ document }) => document?.property !== 'anthem',
+    },
+    {
+      // Anthem horizontal (6th Annual Anthem report): the still shown with the play button before the clip starts.
+      name: 'poster',
+      title: 'Still Image (Anthem)',
+      type: 'image',
+      description: 'Shown with the play button before the video starts. Optional.',
+      hidden: ({ parent, document }) => parent?.sourceType !== 'upload' || document?.property !== 'anthem',
     },
     {
       name: 'aspectRatio',

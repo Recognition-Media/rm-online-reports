@@ -37,6 +37,10 @@ export interface FeaturedProject {
   title: string
   url?: string
   image?: SanityImage
+  /** Anthem project cards */
+  organization?: string
+  award?: 'Gold' | 'Silver' | 'Bronze'
+  category?: string
 }
 
 export interface WinEntry {
@@ -87,6 +91,16 @@ export interface DataStat {
 export interface TrendVideo {
   sourceType: 'upload' | 'youtube' | 'image'
   videoFile?: { url: string }
+  /** Anthem: still shown with the play button */
+  poster?: { url: string }
+  /** Anthem: cause area sticker key (e.g. 'health') */
+  cause?: string
+  /** Anthem: text for the link under the video (linkUrl) */
+  linkLabel?: string
+  /** Anthem: the interviewee's LinkedIn (links their name) */
+  linkedInUrl?: string
+  /** Anthem: full episode link on the round badge */
+  episodeUrl?: string
   youtubeUrl?: string
   image?: { url: string; alt?: string }
   linkUrl?: string
@@ -348,6 +362,14 @@ export interface Report {
   trendIntroBody?: PortableTextBlock[]
   trendIntroStats?: DataStat[]
   trendIntroCta?: string
+  // Anthem horizontal only
+  trendIntroHighlights?: { title?: string; description?: string }[]
+  trendIntroQuote?: string
+  trendIntroQuoteAttribution?: string
+  adviceEyebrow?: string
+  adviceHeadline?: string
+  adviceIntro?: string
+  adviceItems?: { title?: string; body?: string }[]
   keyFindingsEyebrow?: string
   keyFindingsHeading?: string
   keyFindingsSubtitle?: string
@@ -375,6 +397,7 @@ export interface Report {
   thankYouCtaTitle?: string
   thankYouCtaDescription?: string
   thankYouCtaUrl?: string
+  thankYouCtaEyebrow?: string
   signupTitle?: string
   signupSubhead?: string
   formFields?: FormField[]

@@ -54,6 +54,7 @@ export default defineType({
               { title: 'Tips Module', value: 'tips' },
               { title: 'Expert Quotes', value: 'quotes' },
               { title: 'Video Module', value: 'video' },
+              { title: 'Project Cards (Anthem)', value: 'projects' },
             ]},
             validation: (r) => r.required(),
           },
@@ -61,7 +62,7 @@ export default defineType({
         preview: {
           select: { module: 'module' },
           prepare({ module }) {
-            const labels: Record<string, string> = { data: 'Data Module', tips: 'Tips Module', quotes: 'Expert Quotes', video: 'Video Module' }
+            const labels: Record<string, string> = { data: 'Data Module', tips: 'Tips Module', quotes: 'Expert Quotes', video: 'Video Module', projects: 'Project Cards (Anthem)' }
             return { title: labels[module] || module }
           },
         },
@@ -82,7 +83,7 @@ export default defineType({
     { name: 'showData', title: 'Show Data Module', type: 'boolean', initialValue: false, description: 'Toggle the data/stats phase', fieldset: 'data' },
     { name: 'dataEyebrow', title: 'Data Eyebrow', type: 'string', description: 'Small label above the headline (e.g. "What Judges Said")', hidden: ({ parent }) => parent?.showData === false, fieldset: 'data' },
     { name: 'dataHeadline', title: 'Data Headline', type: 'string', hidden: ({ parent }) => parent?.showData === false, fieldset: 'data' },
-    { name: 'dataSubheadline', title: 'Data Subheadline', type: 'text', rows: 2, hidden: ({ parent }) => parent?.showData === false, fieldset: 'data' },
+    { name: 'dataSubheadline', title: 'Data Subheadline', type: 'text', rows: 2, description: 'Anthem reports: wrap words in **double asterisks** to highlight them in yellow.', hidden: ({ parent }) => parent?.showData === false, fieldset: 'data' },
     { name: 'dataContext', title: 'Data Context Line (legacy)', type: 'string', hidden: () => true },
     { name: 'dataStats', title: 'Data Stats', type: 'array', of: [{ type: 'dataStat' }], description: 'Percentage bars shown in the data module', hidden: ({ parent }) => parent?.showData === false, fieldset: 'data' },
 
