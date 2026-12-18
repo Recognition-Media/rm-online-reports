@@ -205,6 +205,18 @@ export function ReportView({ report }: { report: Report }) {
     setHasAccess(true)
   }
 
+  // Links inside CMS copy (e.g. "Shared Influence" in Trend 3) open in a new tab, like every other outbound link here.
+  useEffect(() => {
+    const mark = () => document.querySelectorAll<HTMLAnchorElement>('.anthem-horizontal-template .report-links a[href^="http"]').forEach((a) => {
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+    })
+    mark()
+    const mo = new MutationObserver(mark)
+    mo.observe(document.body, { childList: true, subtree: true })
+    return () => mo.disconnect()
+  }, [])
+
   // Desktop slide order: letter, judging, (numbers), glance, trends, (advice), thank you. Slides that only show
   // when the CMS fills them in shift the ones after, so positions are worked out here and passed down.
   const hasAdvice = !!(report.adviceHeadline || report.adviceItems?.length)

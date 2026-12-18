@@ -646,3 +646,6 @@ body.anthem-horizontal-template,
 /* Trend copy: bold words show as the yellow highlight */
 .anthem-horizontal-template .ah-frame .ah-trend .report-links strong,
 .anthem-horizontal-template #trends-mobile .report-links strong { color: var(--ah-accent); font-weight: 700; }
+/* Links in CMS copy: yellow underline (arrow icon kept) */
+.anthem-horizontal-template .ah-frame .report-links a { border-bottom: 1px solid color-mix(in srgb, var(--ah-accent) 60%, transparent); }
+.anthem-horizontal-template .ah-frame .report-links a:hover { color: var(--ah-accent); border-color: var(--ah-accent); }
