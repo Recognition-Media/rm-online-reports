@@ -1044,7 +1044,7 @@ function PhaseData({
     return (
       <div style={{ maxWidth: 820 }}>
         <div style={{ fontSize: 11, letterSpacing: 4, textTransform: 'uppercase', color, fontWeight: 500, marginBottom: isMobile ? 16 : 28 }}>
-          {eyebrow || 'What Judges Said'}
+          {eyebrow || 'What Moved the Needle'}
         </div>
         {headline && (
           <div className="ah-type-number" style={{ fontSize: isMobile ? 64 : 'clamp(72px, 9vw, 132px)', lineHeight: 0.95, color, marginBottom: isMobile ? 16 : 24 }}>
@@ -1081,7 +1081,7 @@ function PhaseData({
             marginBottom: 24,
           }}
         >
-          {eyebrow || 'What Judges Said'}
+          {eyebrow || 'What Moved the Needle'}
         </div>
         {headline && (
           <h2
