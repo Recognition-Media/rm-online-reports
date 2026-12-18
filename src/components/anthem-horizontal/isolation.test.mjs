@@ -33,8 +33,12 @@ test('Webby horizontal layout files are unchanged from main', () => {
 
 test('no Webby names, logos or links outside comments (IADAS judges Anthem, so it stays)', () => {
   const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/([^:])\/\/[^\n'"`]*$/gm, '$1')
+  // The one deliberate mention: the footer's "Presented by: The Webby Awards" credit, mirroring anthemawards.com
+  // (2026-12-18). Only that logo, its alt/label text and its link are allowed, and only in ReportFooter.tsx.
+  const PRESENTED_BY = /https:\/\/www\.webbyawards\.com\/|footer-webby-presented\.svg|"The Webby Awards"/g
   for (const f of files()) {
-    const code = strip(readFileSync(join(here, f), 'utf8'))
+    let code = strip(readFileSync(join(here, f), 'utf8'))
+    if (f.endsWith('ReportFooter.tsx')) code = code.replace(PRESENTED_BY, '')
     const hit = code.match(/webby|kpmg|aktiv/i)
     assert.equal(hit, null, `${f} still mentions "${hit?.[0]}" near: ${hit ? code.slice(Math.max(0, hit.index - 60), hit.index + 60) : ''}`)
   }
