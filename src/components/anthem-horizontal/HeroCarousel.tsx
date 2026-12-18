@@ -22,8 +22,11 @@ export function HeroCarousel({ images }: { images: CarouselImage[] }) {
         // eslint-disable-next-line @next/next/no-img-element -- Sanity CDN already sizes and converts these
         <img
           key={i}
-          // 2000px wide so the photos stay sharp on high-resolution (retina) screens
+          // Up to 2000px wide so the photos stay sharp on high-resolution (retina) screens; phones get a smaller
+          // copy (the photo is full-width there, the left ~60% on desktop)
           src={urlFor(img.image).width(2000).quality(82).auto('format').url()}
+          srcSet={[800, 1200, 1600, 2000].map((w) => `${urlFor(img.image).width(w).quality(82).auto('format').url()} ${w}w`).join(', ')}
+          sizes="(max-width: 767px) 100vw, 62vw"
           alt={img.caption || ''}
           fetchPriority={i === 0 ? 'high' : 'low'}
           decoding="async"

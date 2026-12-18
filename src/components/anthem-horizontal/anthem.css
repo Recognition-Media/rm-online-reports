@@ -24,8 +24,6 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .gradient-bar { background: var(--ah-red); }
 
 /* Utility grounds used by the hero and footer. */
-.anthem-horizontal-template .anthem-bg-deep { background: var(--ah-deep); }
-.anthem-horizontal-template .anthem-bg-yellow { background: var(--ah-yellow); }
 
 /* Hero — landing page from the designer's mockup (1920×1080). Desktop sizes use --u, 1/100 of the
    width of a 16:9 frame that fits the window, so the composition scales without cropping. */
@@ -54,12 +52,9 @@ body.anthem-horizontal-template,
 
 /* Footer */
 .anthem-horizontal-template .anthem-footer { background: var(--ah-deep); color: var(--ah-cream); }
-.anthem-horizontal-template .anthem-footer-rule { border-top: 1px solid rgba(227, 221, 202, 0.2); }
 .anthem-horizontal-template .anthem-footer-head { color: var(--ah-cream); }
 .anthem-horizontal-template .anthem-footer-link { color: rgba(227, 221, 202, 0.7); }
 .anthem-horizontal-template .anthem-footer-link:hover { color: var(--ah-yellow); }
-.anthem-horizontal-template .anthem-footer-tagline { font-family: var(--font-display); font-weight: 700; font-size: clamp(56px, 9vw, 140px); line-height: 1; color: var(--ah-yellow); }
-.anthem-horizontal-template .anthem-footer-bar { background: #161a11; color: rgba(227, 221, 202, 0.8); }
 
 
 /* Headers in red Decoy (brief: Winners Announcement — red header text). The copied components set their
@@ -67,7 +62,6 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template h1,
 .anthem-horizontal-template h2 { font-family: var(--font-display) !important; font-weight: 700 !important; color: var(--ah-red) !important; letter-spacing: -0.01em !important; }
 /* The footer's campaign line stays yellow on deep green. */
-.anthem-horizontal-template .anthem-footer-tagline { color: var(--ah-yellow) !important; }
 
 /* Sign-up pop-up (anthem-horizontal/SignupGate) — the W31 pop-up's design in Anthem colours: deep-green tinted
    overlay, thin red frame, rounded corners, cream card; the button is the landing page's Anthem button. --gate-* feed the shared .signup-gate-scope input rules in globals.css. */
@@ -116,7 +110,6 @@ body.anthem-horizontal-template,
      2. Slide / section headlines  Decoy Bold (all h1, h2 — rule above)
      3. Big statements ........... Decoy Regular (.ah-type-statement: the By the Numbers sentence)
      4. Judge pull quotes ........ Decoy Regular, incl. the quote mark (.ah-type-quote)
-     5. Footer tagline ........... Decoy Bold (.anthem-footer-tagline)
    ROC GROTESK VARIABLE — everything else: big numbers in Bold (.ah-type-number: By the Numbers, IADAS stats,
    trends-intro stats — even, easy-to-scan figures, chosen over Decoy's old-style ones), body text, eyebrow labels (uppercase, letter-spaced), the landing
    lead-in and buttons (uppercase, wide), names and titles, stat labels, captions, form fields, navigation. */
@@ -387,16 +380,11 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-project-img { position: relative; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; background: #2a2f22; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); }
 .anthem-horizontal-template .ah-project-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
 .anthem-horizontal-template a.ah-project:hover .ah-project-img img { transform: scale(1.04); }
-.anthem-horizontal-template .ah-project-award { position: absolute; left: 12px; top: 12px; padding: 6px 11px; border-radius: 999px; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 700; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ah-deep); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
-.anthem-horizontal-template .ah-project-award--gold { background: var(--ah-yellow); }
-.anthem-horizontal-template .ah-project-award--silver { background: #D9D6CC; }
-.anthem-horizontal-template .ah-project-award--bronze { background: #D69A6A; }
 /* The ↗ shows on every linked card (not only on hover) so it's clear the cards open (team feedback 2026-12-17) */
 .anthem-horizontal-template .ah-project-open { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ah-red); color: #fff; font-size: 16px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); transition: transform 0.2s; }
 .anthem-horizontal-template a.ah-project:hover .ah-project-open { transform: scale(1.12); }
 .anthem-horizontal-template .ah-project-title { margin: 16px 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.15; color: var(--ah-accent); }
 .anthem-horizontal-template a.ah-project:hover .ah-project-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.anthem-horizontal-template .ah-project-org { margin: 0; font-size: 15px; line-height: 1.4; color: var(--ah-text); }
 .anthem-horizontal-template .ah-project-cat { margin: 3px 0 0; font-size: 14px; line-height: 1.4; color: var(--ah-text-muted); }
 @media (max-width: 767px) {
   .anthem-horizontal-template .ah-projects-row { grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
@@ -413,12 +401,8 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-quote-mark { margin: 0 0 14px; }
 .anthem-horizontal-template .ah-quote-mark img { width: 100%; height: 100%; display: block; }
 .anthem-horizontal-template .ah-quote-main .ah-quote-text { font-size: 22px !important; }
-@media (min-width: 768px) and (max-height: 800px) {
-}
 /* Quote text takes its size from the quote block, not the body-copy rule */
 .anthem-horizontal-template .ah-frame .ah-type-quote .report-links p { font-size: inherit !important; line-height: inherit !important; margin: 0 !important; max-width: none; }
-@media (min-width: 768px) and (max-height: 800px) {
-}
 /* Video-step trophy and edge stickers: clear as quickly as the step leaves, arrive with it */
 .anthem-horizontal-template .ah-frame-videodeco { transition: opacity 0.22s ease; }
 .anthem-horizontal-template .ah-frame:has([data-video-step="true"]) .ah-frame-videodeco { transition: opacity 0.5s ease 0.22s; }
@@ -571,8 +555,6 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-frame:has(.ah-step-sticker[data-for="quote-1"]) .ah-quote-block.is-big { width: min(600px, 54%) !important; max-width: min(600px, 54%) !important; }
 /* Stat step: the copy keeps most of the width (as in the mockup); the photo sits further right and a bit smaller */
 .anthem-horizontal-template .ah-stat-with-photo { padding-right: 27%; }
-.anthem-horizontal-template .ah-stat-photo { right: -4%; width: min(25%, 330px); margin-top: calc(min(25vw, 330px) * -0.55); }
-.anthem-horizontal-template .ah-stat-photo { right: 2%; width: min(22%, 300px); margin-top: calc(min(22vw, 300px) * -0.55); }
 
 /* Stat-step photo on the slide itself, at the designer mockup's size and place (centre at 79% across, 56% down;
    ~22% of the slide wide), tilted; only on the "What Moved the Needle" step */
@@ -695,11 +677,9 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-mquote-name { margin: 0; font-size: 15px; font-weight: 600; color: var(--ah-text); }
 .anthem-horizontal-template .ah-mquote-title { margin: 3px 0 0; font-size: 13px !important; line-height: 1.4 !important; color: var(--ah-text-muted); }
 
-/* Swipe hint on the project card rows (phones only) */
-.anthem-horizontal-template .ah-swipe-hint { display: none; }
+/* Project label row: label + the maroon next arrow (phones) */
 @media (max-width: 767px) {
   .anthem-horizontal-template .ah-projects-label { display: flex; justify-content: space-between; align-items: baseline; }
-  .anthem-horizontal-template .ah-swipe-hint { display: inline; letter-spacing: 2px; color: var(--ah-text-muted); }
 
   /* Big stat numbers fit the phone width (e.g. "Approximately 50%") */
   .anthem-horizontal-template #trends-mobile .ah-type-number { font-size: clamp(40px, 12.5vw, 56px) !important; line-height: 1 !important; overflow-wrap: anywhere; }
