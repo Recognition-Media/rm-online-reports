@@ -122,10 +122,10 @@ export function InterviewVideo({ video, label, active = true, stacked = false }:
       </div>
       <figcaption className="ah-video-info">
         {label && <p className="ah-video-label">{label}</p>}
-        {/* Showcased work (16:9 case study): the entrant leads, above the project title (team feedback 2026-12-17).
-            Judge interviews keep name first, then role. */}
-        {wide && video.title && <p className="ah-entrant">{video.title}</p>}
         <p className="ah-video-name">{video.name}</p>
+        {/* Showcased work (16:9 case study): "by" the entrant, prominently, under the title (team feedback
+            2026-12-17). Judge interviews keep name, then role. */}
+        {wide && video.title && <p className="ah-entrant">by {video.title}</p>}
         {!wide && video.title && <p className="ah-video-role">{video.title}</p>}
         {video.description && <p className="ah-video-org">{video.description}</p>}
         {video.linkUrl && (

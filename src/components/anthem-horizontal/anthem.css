@@ -431,8 +431,9 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-frame-videodeco { transition: opacity 0.22s ease; }
 .anthem-horizontal-template .ah-frame:has([data-video-step="true"]) .ah-frame-videodeco { transition: opacity 0.5s ease 0.22s; }
 
-/* Entrant name on showcased work: leads, in bold wide cream capitals (team feedback 2026-12-17) */
-.anthem-horizontal-template .ah-entrant { margin: 0 0 8px; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 700; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.25; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ah-cream); }
-.anthem-horizontal-template .ah-entrant--card { margin: 16px 0 6px; font-size: 14px; }
-.anthem-horizontal-template .ah-entrant--card + .ah-project-title { margin-top: 0; }
-@media (max-width: 767px) { .anthem-horizontal-template .ah-entrant--card { font-size: 13px; } }
+/* Entrant credit on showcased work: "by …" under the title, bold cream, larger than the details (team feedback
+   2026-12-17) */
+.anthem-horizontal-template .ah-entrant { margin: 2px 0 6px; font-family: var(--font-sans); font-weight: 700; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.3; color: var(--ah-cream); }
+.anthem-horizontal-template .ah-entrant--card { margin: 2px 0 4px; font-size: 16px; }
+.anthem-horizontal-template .ah-project-title { margin-bottom: 4px; }
+@media (max-width: 767px) { .anthem-horizontal-template .ah-entrant--card { font-size: 15px; } }

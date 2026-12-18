@@ -29,9 +29,9 @@ export function ProjectCards({ projects, label = 'Standout Projects', active = t
                 {p.award && <span className={`ah-project-award ah-project-award--${p.award.toLowerCase()}`}>{p.award}</span>}
                 {p.url && <span className="ah-project-open" aria-hidden="true">↗</span>}
               </div>
-              {/* The entrant leads, above the project title (team feedback 2026-12-17) */}
-              {p.organization && <p className="ah-entrant ah-entrant--card">{p.organization}</p>}
               <h3 className="ah-project-title">{p.title}</h3>
+              {/* The entrant credited right under the title, prominently (team feedback 2026-12-17) */}
+              {p.organization && <p className="ah-entrant ah-entrant--card">by {p.organization}</p>}
               {p.category && <p className="ah-project-cat">{p.category}</p>}
             </>
           )
