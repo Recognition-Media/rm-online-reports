@@ -17,7 +17,7 @@ export function ProjectCards({ projects, label = 'Standout Projects', active = t
 }) {
   return (
     <div className="ah-projects">
-      <p className="ah-projects-label">{label}</p>
+      <p className="ah-projects-label">{label}{projects.length > 1 && <span className="ah-swipe-hint" aria-hidden="true">Swipe →</span>}</p>
       <ul className={`ah-projects-row ah-projects-row--${projects.length}`}>
         {projects.map((p, i) => {
           const body = (

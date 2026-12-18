@@ -681,3 +681,47 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .ah-vdeco-badge.is-link:hover { transform: rotate(-12deg) scale(1.06); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); }
 .anthem-horizontal-template .ah-vdeco-badge em { font-style: normal; font-family: var(--font-sans); font-variation-settings: 'wdth' 125; font-weight: 700; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ah-deep); }
 @media (max-width: 767px) { .anthem-horizontal-template .ah-vdeco-badge em { font-size: 8px; } }
+
+/* ---------- Phone pass (2026-12-18) ---------- */
+/* Quotes as cards: coloured edge matches the quote sticker; mark hangs beside the first line; 56px headshots */
+.anthem-horizontal-template .ah-mquotes { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+.anthem-horizontal-template .ah-mquote { position: relative; margin: 0; padding: 20px 18px 18px 56px; border-radius: 16px; background: color-mix(in srgb, var(--ah-cream) 6%, transparent); border-left: 4px solid #D17DD0; }
+.anthem-horizontal-template .ah-mquote.is-blue { border-left-color: #066DBA; }
+.anthem-horizontal-template .ah-mquote-mark { position: absolute; left: 14px; top: 18px; }
+.anthem-horizontal-template .ah-mquote-mark .ah-quote-mark { margin: 0; }
+.anthem-horizontal-template .ah-mquote-text { margin: 0 0 16px; font-size: 17px; line-height: 1.5; color: var(--ah-text); }
+.anthem-horizontal-template .ah-mquote-by { display: flex; align-items: center; gap: 12px; margin-left: -38px; }
+.anthem-horizontal-template .ah-mquote-photo { width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid var(--ah-accent); }
+.anthem-horizontal-template .ah-mquote-name { margin: 0; font-size: 15px; font-weight: 600; color: var(--ah-text); }
+.anthem-horizontal-template .ah-mquote-title { margin: 3px 0 0; font-size: 13px !important; line-height: 1.4 !important; color: var(--ah-text-muted); }
+
+/* Swipe hint on the project card rows (phones only) */
+.anthem-horizontal-template .ah-swipe-hint { display: none; }
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-projects-label { display: flex; justify-content: space-between; align-items: baseline; }
+  .anthem-horizontal-template .ah-swipe-hint { display: inline; letter-spacing: 2px; color: var(--ah-text-muted); }
+
+  /* Big stat numbers fit the phone width (e.g. "Approximately 50%") */
+  .anthem-horizontal-template #trends-mobile .ah-type-number { font-size: clamp(40px, 12.5vw, 56px) !important; line-height: 1 !important; overflow-wrap: anywhere; }
+
+  /* Video label badge sits on the video's top-left corner on phones (it was clipped off the card edge) */
+  .anthem-horizontal-template .ah-video .ah-vdeco-badge,
+  .anthem-horizontal-template .ah-video:not(.ah-video--wide):not(.ah-video--stacked) .ah-vdeco-badge { left: 6px !important; top: 6px !important; width: 82px !important; height: 82px !important; }
+}
+@media (max-width: 767px) {
+  .anthem-horizontal-template .ah-video .ah-vdeco-badge,
+  .anthem-horizontal-template .ah-video:not(.ah-video--wide):not(.ah-video--stacked) .ah-vdeco-badge { top: 12px !important; left: 12px !important; transform: rotate(-10deg) !important; }
+  .anthem-horizontal-template .ah-video-stage { padding-top: 6px; }
+}
+@media (max-width: 767px) {
+  /* Words never break mid-word; long stats just get a smaller size */
+  .anthem-horizontal-template #trends-mobile .ah-type-number { overflow-wrap: normal !important; word-break: keep-all; font-size: clamp(36px, 11vw, 52px) !important; }
+  /* Badge text sized for the smaller phone circle */
+  .anthem-horizontal-template .ah-video .ah-vdeco-badge { width: 92px !important; height: 92px !important; padding: 0 8px !important; }
+  .anthem-horizontal-template .ah-video .ah-vdeco-badge span { font-size: 12px !important; }
+  .anthem-horizontal-template .ah-video .ah-vdeco-badge em { font-size: 7px !important; }
+}
+/* Phone quotes: no panel behind them (2026-12-18) — just the coloured left edge */
+.anthem-horizontal-template .ah-mquote { background: none; border-radius: 0; padding: 4px 0 4px 52px; }
+.anthem-horizontal-template .ah-mquote-mark { left: 12px; top: 4px; }
+.anthem-horizontal-template .ah-mquotes { gap: 28px; }

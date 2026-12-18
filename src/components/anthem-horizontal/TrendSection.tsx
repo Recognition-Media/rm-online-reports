@@ -317,41 +317,40 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
               </div>
             )
             if (mod === 'quotes' && quotes.length > 0) return (
-              <div key="quotes" style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 32 }}>
-                {quotes.map((quote, i) => (
-                  <div key={i}>
-                    <QuoteMark size={40} seed={quote.name} order={index + i} />
-                    <div data-content className="ah-type-quote" style={{ fontSize: 16, lineHeight: 1.6, color: 'var(--ah-text)', marginBottom: 12 }}>
-                      <div className="report-links [&_p]:inline">
-                        <PortableText value={quote.quoteText} />
-                      </div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      {(quote.headshot || quote.headshotUrl) ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={quote.headshot ? urlFor(quote.headshot).width(100).height(100).fit('crop').url() : `${resolvedBasePath}${quote.headshotUrl}`}
-                          alt={quote.name}
-                          style={{
-                            width: 36, height: 36, borderRadius: '50%',
-                            objectFit: 'cover', objectPosition: 'center 20%',
-                            flexShrink: 0, border: `2px solid ${trendColor}`,
-                          }}
-                        />
-                      ) : (
-                        <div style={{ width: 24, height: 2, background: trendColor, borderRadius: 2 }} />
-                      )}
-                      <div>
-                        <p style={{ fontSize: 14, fontWeight: 500, color: 'var(--ah-text)' }}>
-                          {quote.linkedInUrl ? (
-                            <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-quote-name" aria-label={`${quote.name} on LinkedIn`}>{quote.name}</a>
-                          ) : quote.name}
-                        </p>
-                        {quote.title && <p style={{ fontSize: 11, color: 'var(--ah-text-muted)', marginTop: 2 }}>{quote.title}</p>}
-                      </div>
-                    </div>
-                  </div>
-                ))}
+              <div key="quotes" className="ah-mquotes">
+                {/* Phones (2026-12-18): each quote is its own card with a coloured edge matching its sticker, the
+                    quote mark hangs beside the first line, and a larger headshot sits beside the name. */}
+                {quotes.map((quote, i) => {
+                  const lilac = (index + i) % 2 === 0
+                  return (
+                    <figure key={i} className={`ah-mquote ${lilac ? 'is-lilac' : 'is-blue'}`}>
+                      <div className="ah-mquote-mark"><QuoteMark size={30} seed={quote.name} order={index + i} /></div>
+                      <blockquote data-content className="ah-type-quote ah-mquote-text">
+                        <div className="report-links [&_p]:inline">
+                          <PortableText value={quote.quoteText} />
+                        </div>
+                      </blockquote>
+                      <figcaption className="ah-mquote-by">
+                        {(quote.headshot || quote.headshotUrl) && (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={quote.headshot ? urlFor(quote.headshot).width(168).height(168).fit('crop').url() : `${resolvedBasePath}${quote.headshotUrl}`}
+                            alt={quote.name}
+                            className="ah-mquote-photo"
+                          />
+                        )}
+                        <div>
+                          <p className="ah-mquote-name">
+                            {quote.linkedInUrl ? (
+                              <a href={quote.linkedInUrl} target="_blank" rel="noopener noreferrer" className="ah-quote-name" aria-label={`${quote.name} on LinkedIn`}>{quote.name}</a>
+                            ) : quote.name}
+                          </p>
+                          {quote.title && <p className="ah-mquote-title">{quote.title}</p>}
+                        </div>
+                      </figcaption>
+                    </figure>
+                  )
+                })}
               </div>
             )
             if (mod === 'projects' && hasProjectCards) return (
