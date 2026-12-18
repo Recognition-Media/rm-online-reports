@@ -34,6 +34,22 @@ const ADVICE_STICKERS = [
 // Step kinds come from the trend's data-step-kind (title, data, quote-1, quote-2, quote-3, video, projects).
 export type StepSticker = { src: string; left: number; top?: number; bottom?: number; width: number; rotate: number }
 export type StepStickers = Partial<Record<string, StepSticker[]>>
+// Projects step (2026-12-18, designer mockup): the trophy standing on the bottom-right edge with seven cause stickers
+// clustered around it. `names` orders the seven causes so each trend's mix differs. Stickers that would touch card
+// copy on a given screen size are hidden there (anthem.css).
+const CLUSTER_SPOTS = [
+  { left: 77.8, top: 80.5, width: 4.2, rotate: -10 },
+  { left: 81.4, top: 72, width: 3.4, rotate: 0 },
+  { left: 83.4, top: 75.7, width: 3.4, rotate: 6 },
+  { left: 84.8, top: 63, width: 3.4, rotate: 0 },
+  { left: 92.6, top: 58.6, width: 4.2, rotate: -8 },
+  { left: 95.3, top: 73.5, width: 3.4, rotate: 8 },
+  { left: 94.4, top: 80.5, width: 3.3, rotate: -10 },
+]
+const projectsCluster = (names: string[]): StepSticker[] => [
+  { src: 'trophy-outline.webp', left: 87.3, bottom: 4.2, width: 7.1, rotate: 0 }, // base sits on the ribbon's yellow edge
+  ...CLUSTER_SPOTS.map((p, i) => ({ ...p, src: `cause-${names[i]}.svg` })),
+]
 export const TREND1_STICKERS: StepStickers = {
   'quote-1': [
     { src: 'cause-technology.svg', left: 80.6, top: 13.5, width: 11.3, rotate: -8 },
@@ -44,12 +60,7 @@ export const TREND1_STICKERS: StepStickers = {
     { src: 'cause-health.svg', left: 78.4, top: 14.8, width: 12.5, rotate: 12 },
     { src: 'cause-sustainability.svg', left: 4.6, top: 64, width: 14, rotate: 0 },
   ],
-  projects: [
-    { src: 'trophy-outline.webp', left: 88, bottom: 7.5, width: 5.6, rotate: 0 },
-    { src: 'cause-education.svg', left: 70.5, bottom: 9, width: 4.2, rotate: -12 },
-    { src: 'cause-human-rights.svg', left: 76, bottom: 14, width: 4.4, rotate: 8 },
-    { src: 'cause-technology.svg', left: 81.5, bottom: 8.5, width: 4.2, rotate: -6 },
-  ],
+  projects: projectsCluster(['education', 'diversity', 'technology', 'human-rights', 'sustainability', 'humanitarian', 'health']),
   video: [
     { src: 'cause-sustainability.svg', left: 71, top: -0.5, width: 6, rotate: -10 },
     { src: 'cause-human-rights.svg', left: 8.8, top: 58, width: 6.2, rotate: 0 },
@@ -66,14 +77,6 @@ const L = {
   video: [{ left: 71, top: -0.5, width: 6, rotate: -10 }, { left: 8.8, top: 58, width: 6.2, rotate: 0 }, { left: 85.5, top: 25, width: 6, rotate: 0 }],
 }
 const place = (spots: Omit<StepSticker, 'src'>[], names: string[]): StepSticker[] => spots.map((p, i) => ({ ...p, src: `cause-${names[i]}.svg` }))
-// Projects step (2026-12-18): a smaller version of the mockup's cluster tucked into the bottom-right corner under the
-// cards — the trophy, with stickers only to its left.
-const projectsCluster = (names: string[]): StepSticker[] => [
-  { src: 'trophy-outline.webp', left: 88, bottom: 7.5, width: 5.6, rotate: 0 },
-  { src: `cause-${names[0]}.svg`, left: 70.5, bottom: 9, width: 4.2, rotate: -12 },
-  { src: `cause-${names[1]}.svg`, left: 76, bottom: 14, width: 4.4, rotate: 8 },
-  { src: `cause-${names[2]}.svg`, left: 81.5, bottom: 8.5, width: 4.2, rotate: -6 },
-]
 const mix = (q1: string[], q2: string[], q3: string[], video: string[], projects: string[]): StepStickers => ({
   'quote-1': place(L.q1, q1),
   'quote-2': place(L.q2, q2),
@@ -83,10 +86,10 @@ const mix = (q1: string[], q2: string[], q3: string[], video: string[], projects
 })
 export const TREND_STICKERS: StepStickers[] = [
   TREND1_STICKERS,
-  mix(['health', 'human-rights', 'sustainability'], ['humanitarian', 'technology'], ['diversity', 'health'], ['health', 'sustainability', 'technology'], ['education', 'diversity', 'humanitarian']),
-  mix(['education', 'sustainability', 'humanitarian'], ['technology', 'health'], ['human-rights', 'education'], ['education', 'humanitarian', 'human-rights'], ['sustainability', 'health', 'technology']),
-  mix(['sustainability', 'education', 'technology'], ['diversity', 'humanitarian'], ['education', 'human-rights'], ['human-rights', 'education', 'diversity'], ['humanitarian', 'technology', 'sustainability']),
-  mix(['human-rights', 'humanitarian', 'diversity'], ['education', 'technology'], ['sustainability', 'diversity'], ['technology', 'diversity', 'humanitarian'], ['health', 'education', 'human-rights']),
+  mix(['health', 'human-rights', 'sustainability'], ['humanitarian', 'technology'], ['diversity', 'health'], ['health', 'sustainability', 'technology'], ['education', 'diversity', 'technology', 'human-rights', 'sustainability', 'humanitarian', 'health']),
+  mix(['education', 'sustainability', 'humanitarian'], ['technology', 'health'], ['human-rights', 'education'], ['education', 'humanitarian', 'human-rights'], ['health', 'technology', 'diversity', 'sustainability', 'humanitarian', 'education', 'human-rights']),
+  mix(['sustainability', 'education', 'technology'], ['diversity', 'humanitarian'], ['education', 'human-rights'], ['human-rights', 'education', 'diversity'], ['technology', 'human-rights', 'health', 'education', 'diversity', 'sustainability', 'humanitarian']),
+  mix(['human-rights', 'humanitarian', 'diversity'], ['education', 'technology'], ['sustainability', 'diversity'], ['technology', 'diversity', 'humanitarian'], ['human-rights', 'sustainability', 'education', 'health', 'technology', 'diversity', 'humanitarian']),
 ]
 
 /** Slide background: Anthem yellow with the dark ribbon, the sticker logo top-left, and the slide's content inside
@@ -176,7 +179,7 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
               src={assetPath(`/anthem-horizontal/${st.src}`)}
               alt=""
               aria-hidden="true"
-              style={{ left: `${st.left}%`, ...(st.bottom !== undefined ? { bottom: `calc(${st.bottom}% + 14px)` } : { top: `${st.top}%` }), width: `${st.width}%`, transform: `rotate(${st.rotate}deg)` }}
+              style={{ left: `${st.left}%`, ...(st.bottom !== undefined ? { bottom: `${st.bottom}%` } : { top: `${st.top}%` }), width: `${st.width}%`, transform: `rotate(${st.rotate}deg)` }}
             />
           )),
         )}
