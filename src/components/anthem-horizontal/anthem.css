@@ -569,3 +569,7 @@ body.anthem-horizontal-template,
 @media (max-width: 767px) { .anthem-horizontal-template .ah-step-sticker { display: none; } .anthem-horizontal-template .ah-stat-with-photo { padding-right: 0; } }
 /* When the first quote shares its step with stickers on the right, it's narrower so they don't overlap */
 .anthem-horizontal-template .ah-frame:has(.ah-step-sticker[data-for="quote-1"]) .ah-quote-block.is-big { width: min(600px, 54%) !important; max-width: min(600px, 54%) !important; }
+/* Stat step: the copy keeps most of the width (as in the mockup); the photo sits further right and a bit smaller */
+.anthem-horizontal-template .ah-stat-with-photo { padding-right: 27%; }
+.anthem-horizontal-template .ah-stat-photo { right: -4%; width: min(25%, 330px); margin-top: calc(min(25vw, 330px) * -0.55); }
+.anthem-horizontal-template .ah-stat-photo { right: 2%; width: min(22%, 300px); margin-top: calc(min(22vw, 300px) * -0.55); }
