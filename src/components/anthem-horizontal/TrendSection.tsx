@@ -3,7 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { PortableText } from '@portabletext/react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import type { TrendSection as TrendSectionType, DataStat } from '@/sanity/types'
 import { AnimatedBg } from './AnimatedBg'
 import { InterviewVideo } from './InterviewVideo'
@@ -459,7 +459,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
         {/* Page 0: Title + Body — always rendered */}
         <motion.div
           animate={{ opacity: phase === 0 ? 1 : 0, x: phase === 0 ? 0 : -200 }}
-          transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+          transition={stepTransition(phase === 0)}
           style={{
             position: phase === 0 ? 'relative' : 'absolute',
             top: phase === 0 ? 0 : 12,
@@ -484,7 +484,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
               opacity: phase === dataPhase ? 1 : 0,
               x: phase < dataPhase ? 200 : phase > dataPhase ? -200 : 0,
             }}
-            transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+            transition={stepTransition(phase === dataPhase)}
             style={{
               position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
               display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -538,7 +538,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
       {hasProjectCards && (
         <motion.div
           animate={{ opacity: phase === projectsPhase ? 1 : 0, x: phase < projectsPhase ? 200 : phase > projectsPhase ? -200 : 0 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+          transition={stepTransition(phase === projectsPhase)}
           style={{
             position: 'absolute', inset: 0,
             display: 'flex', flexDirection: 'column', justifyContent: 'center',
@@ -557,7 +557,7 @@ export function TrendSection({ section, index, forceMobile, slideOffset = 4 }: {
             opacity: phase === videoPhase ? 1 : 0,
             x: phase > videoPhase ? -200 : 0,
           }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+          transition={stepTransition(phase === videoPhase)}
           style={{
             position: 'absolute', inset: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -743,6 +743,13 @@ function QuoteMark({ size, seed }: { size: number; seed: string }) {
       <img src={assetPath(`/anthem-horizontal/quote-${variant}.svg`)} alt="" aria-hidden="true" style={{ transform: `rotate(${tilt}deg)` }} />
     </div>
   )
+}
+
+// Step changes (2026-12-17): the outgoing step clears quickly, then the incoming one arrives, so two steps never
+// overlap on screen.
+const EASE = [0.23, 1, 0.32, 1] as const
+function stepTransition(arriving: boolean) {
+  return arriving ? { duration: 0.5, delay: 0.22, ease: EASE } : { duration: 0.22, ease: EASE }
 }
 
 function getQuoteLayout(position: number, visibleCount: number) {
@@ -932,29 +939,29 @@ function PhaseQuote({
     )
   }
 
+  const place = { x: solo ? '-50%' : '0%', y: solo ? '-50%' : '0%', top: solo ? '50%' : layout.top, left: solo ? '50%' : layout.left }
+  // Moving off the steps (to the cards or video) or back: fade out quickly, return with a short delay.
+  const quoteTransition = finalOpacity > 0 ? { duration: 0.6, delay: isNew || visibleCount === 1 ? 0.22 : 0, ease: EASE } : { duration: 0.22, ease: EASE }
   return (
-    <motion.div
-      // A new quote starts in its final place and shape and only fades and slides in (no rewrapping on screen).
-      initial={isNew ? { opacity: 0, x: solo ? '-44%' : '6%', y: solo ? '-50%' : '0%', scale: 1, top: solo ? '50%' : layout.top, left: solo ? '50%' : layout.left } : false}
-      animate={{
-        opacity: finalOpacity,
-        scale: finalScale,
-        // The lone first quote sits centred in the slide; once others arrive it moves to the usual layout.
-        x: solo ? '-50%' : '0%',
-        y: solo ? '-50%' : '0%',
-        top: solo ? '50%' : layout.top,
-        left: solo ? '50%' : layout.left,
-      }}
-      transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
-      style={{
-        position: 'absolute',
-        transformOrigin: 'top left',
-        maxWidth: solo ? '100%' : layout.maxWidth,
-        width: solo ? '100%' : undefined,
-      }}
-    >
-      {quoteContent}
-    </motion.div>
+    // Keyed by "solo": when the next quote arrives, the big centred first quote fades out and fades back in small in
+    // its corner, instead of shrinking across the screen.
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={solo ? 'solo' : 'stack'}
+        initial={isNew ? { opacity: 0, ...place, x: solo ? '-44%' : '6%', scale: 1 } : { opacity: 0, ...place, scale: finalScale }}
+        animate={{ opacity: finalOpacity, scale: finalScale, ...place }}
+        exit={{ opacity: 0, transition: { duration: 0.2, ease: EASE } }}
+        transition={quoteTransition}
+        style={{
+          position: 'absolute',
+          transformOrigin: 'top left',
+          maxWidth: solo ? '100%' : layout.maxWidth,
+          width: solo ? '100%' : undefined,
+        }}
+      >
+        {quoteContent}
+      </motion.div>
+    </AnimatePresence>
   )
 }
 

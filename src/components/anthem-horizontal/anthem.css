@@ -427,3 +427,6 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-quote-main:not(.is-solo) .ah-quote-portrait { width: 100px !important; height: 100px !important; }
   .anthem-horizontal-template .ah-quote-main:not(.is-solo) .ah-quote-mark { width: 42px !important; height: 42px !important; margin-bottom: 8px; }
 }
+/* Video-step trophy and edge stickers: clear as quickly as the step leaves, arrive with it */
+.anthem-horizontal-template .ah-frame-videodeco { transition: opacity 0.22s ease; }
+.anthem-horizontal-template .ah-frame:has([data-video-step="true"]) .ah-frame-videodeco { transition: opacity 0.5s ease 0.22s; }
