@@ -400,7 +400,7 @@ export function ReportView({ report }: { report: Report }) {
 
                 {/* Last slide: Thank You */}
                 <div style={{ width: '100vw', height: '100vh', flexShrink: 0 }}>
-                <SlideFrame index={lastTrendSlide + (hasAdvice ? 2 : 1)}>
+                <SlideFrame index={lastTrendSlide + (hasAdvice ? 2 : 1)} art="thanks">
                 <div
                   id="thank-you-desktop"
                   style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'safe center', position: 'relative', overflowX: 'hidden', overflowY: 'auto', padding: '0 60px', paddingBottom: 50 }}

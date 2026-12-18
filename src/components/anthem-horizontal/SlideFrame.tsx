@@ -103,7 +103,7 @@ export const TREND_STICKERS: StepStickers[] = [
 const ALL_CAUSES = ['diversity', 'education', 'health', 'human-rights', 'humanitarian', 'sustainability', 'technology']
 
 export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false, videoCause, bottomSticker = true, stepStickers, statPhoto, children }: {
-  art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged' | 'letter'
+  art?: 'plain' | 'trophy' | 'stickers' | 'advice' | 'judged' | 'letter' | 'thanks'
   index?: number
   navId?: string
   /** Trend slide: show the trophy and edge stickers while its video step is up. */
@@ -206,6 +206,15 @@ export function SlideFrame({ art = 'plain', index = 0, navId, videoDeco = false,
           {/* eslint-disable-next-line @next/next/no-img-element -- static brand art from /public */}
           <img className="ah-letter-bottom" src={assetPath('/anthem-horizontal/cause-sustainability.svg')} alt="" />
         </div>
+      )}
+      {art === 'thanks' && (
+        // Closing page (designer mockup 2026-12-18): three tilted event photos down the right side
+        <>
+          {[1, 2, 3].map((n) => (
+            // eslint-disable-next-line @next/next/no-img-element -- static photos from /public
+            <img key={n} className={`ah-thanks-photo ah-thanks-photo--${n}`} src={assetPath(`/anthem-horizontal/thanks-${n}.webp`)} alt="" aria-hidden="true" />
+          ))}
+        </>
       )}
       {art === 'judged' && (
         // How It's Judged (designer mockup 2026-12-18): two tilted winner photos with rounded corners down the right side
