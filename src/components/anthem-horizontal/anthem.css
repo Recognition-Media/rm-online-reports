@@ -757,3 +757,10 @@ body.anthem-horizontal-template,
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-triangle img { display: block; width: 100%; height: auto; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-inner { max-width: none; padding-bottom: 96px; }
 .anthem-horizontal-template .anthem-footer--site .anthem-footer-triangle { width: min(56vw, 240px); margin: 24px 0 0 auto; }
+
+/* Phones (2026-12-18): no rubber-band bounce past the top or bottom of the report, so the yellow page
+   background never shows above the landing photos or below the footer. Anthem pages only. */
+@media (max-width: 767px) {
+  html:has(> body.anthem-horizontal-template),
+  body.anthem-horizontal-template { overscroll-behavior-y: none; }
+}
