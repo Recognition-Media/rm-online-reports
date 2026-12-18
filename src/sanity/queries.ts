@@ -247,6 +247,7 @@ export const reportBySlugQuery = groq`
     thankYouCtaTitle,
     thankYouCtaDescription,
     thankYouCtaUrl,
+    thankYouCtaEyebrow,
     signupTitle,
     signupSubhead,
     formFields,

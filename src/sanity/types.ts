@@ -393,6 +393,7 @@ export interface Report {
   thankYouCtaTitle?: string
   thankYouCtaDescription?: string
   thankYouCtaUrl?: string
+  thankYouCtaEyebrow?: string
   signupTitle?: string
   signupSubhead?: string
   formFields?: FormField[]

@@ -515,3 +515,14 @@ body.anthem-horizontal-template,
 /* Closing page: bold words show in yellow (e.g. "Consider this your inside look.") */
 .anthem-horizontal-template #thank-you-desktop [data-content] strong,
 .anthem-horizontal-template #thank-you [data-content] strong { color: var(--ah-accent); }
+
+/* Closing page link cards: identical treatment, no boxes or rules */
+.anthem-horizontal-template .ah-closing-link { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 20px 0 !important; text-decoration: none; color: inherit; text-align: left; margin: 8px 0 0 !important; }
+.anthem-horizontal-template .ah-closing-eyebrow { margin-bottom: 10px; font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--ah-accent); }
+.anthem-horizontal-template .ah-closing-title { margin-bottom: 6px; font-size: 18px; line-height: 1.35; color: var(--ah-text); }
+.anthem-horizontal-template .ah-closing-text { font-size: 14px; line-height: 1.5; color: var(--ah-text-muted); }
+.anthem-horizontal-template .ah-closing-arrow { flex-shrink: 0; display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ah-text) 18%, transparent); color: var(--ah-accent); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.anthem-horizontal-template .ah-closing-link:hover .ah-closing-arrow { background: var(--ah-red); border-color: var(--ah-red); color: #fff; }
+.anthem-horizontal-template .ah-closing-link:hover .ah-closing-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.anthem-horizontal-template .ah-frame #thank-you-desktop > div { align-items: start; }
+.anthem-horizontal-template .ah-closing-link { align-items: flex-start; }

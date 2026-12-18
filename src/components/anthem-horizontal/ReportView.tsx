@@ -399,23 +399,25 @@ export function ReportView({ report }: { report: Report }) {
                     <div data-content style={{ fontSize: 16, lineHeight: '28px', color: 'var(--ah-text)', maxWidth: 1000, marginBottom: 40 }} className="[&_p]:mb-5">
                       {report.thankYouBody && <PortableText value={report.thankYouBody} />}
                     </div>
-                    <a href={report.thankYouLinkUrl || 'https://www.anthemawards.com/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_learn_more', report.thankYouLinkUrl || 'https://www.anthemawards.com/', report.property, report.slug.current)} className="no-custom-cursor" style={{ maxWidth: 700, padding: '32px 0', borderTop: '1px solid color-mix(in srgb, var(--ah-text) 6%, transparent)', borderBottom: '1px solid color-mix(in srgb, var(--ah-text) 6%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40, textAlign: 'left', textDecoration: 'none' }}>
-                      <div>
-                        <div style={{ fontSize: 10, letterSpacing: 3, textTransform: 'uppercase', color: 'var(--ah-accent)', fontWeight: 500, marginBottom: 10 }}>{report.thankYouLinkEyebrow || 'Learn More'}</div>
-                        <div style={{ fontSize: 18, fontWeight: 400, color: 'var(--ah-text)', lineHeight: 1.3, marginBottom: 6 }}>{report.thankYouLinkTitle}</div>
-                        <div style={{ fontSize: 14, color: 'var(--ah-text-muted)', lineHeight: 1.5 }}>{report.thankYouLinkDescription}</div>
-                      </div>
-                      <div style={{ width: 48, height: 48, borderRadius: '50%', border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ah-accent)" strokeWidth="1.5"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
-                      </div>
-                    </a>
-                    <a href={report.thankYouCtaUrl || 'https://www.anthemawards.com/'} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick('thank_you_get_in_touch', report.thankYouCtaUrl || 'https://www.anthemawards.com/', report.property, report.slug.current)} data-content style={{ display: 'inline-flex', alignItems: 'center', gap: 24, border: '1px solid color-mix(in srgb, var(--ah-text) 12%, transparent)', padding: '28px 32px', textDecoration: 'none', color: 'inherit', marginTop: 40 }}>
-                      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="color-mix(in srgb, var(--ah-text) 90%, transparent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
-                      <div>
-                        <h4 style={{ fontSize: 13, fontWeight: 500, color: 'var(--ah-text)', margin: 0 }}>{report.thankYouCtaTitle || 'Get in Touch'}</h4>
-                        <p style={{ fontSize: 12, color: 'var(--ah-text-muted)', lineHeight: 1.6, margin: '4px 0 0' }}>{report.thankYouCtaDescription}</p>
-                      </div>
-                    </a>
+                    {/* The two closing links as matching cards (2026-12-18): small yellow label, title, one line, ↗ — no boxes */}
+                    {[
+                      { key: 'thank_you_learn_more', url: report.thankYouLinkUrl, eyebrow: report.thankYouLinkEyebrow || 'Learn More', title: report.thankYouLinkTitle, text: report.thankYouLinkDescription },
+                      { key: 'thank_you_get_in_touch', url: report.thankYouCtaUrl, eyebrow: report.thankYouCtaEyebrow || 'Join the Academy', title: report.thankYouCtaTitle, text: report.thankYouCtaDescription },
+                    ].filter((l) => l.title).map((l) => {
+                      const href = l.url || 'https://www.anthemawards.com/'
+                      return (
+                        <a key={l.key} href={href} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick(l.key, href, report.property, report.slug.current)} className="ah-closing-link no-custom-cursor">
+                          <div>
+                            <div className="ah-closing-eyebrow">{l.eyebrow}</div>
+                            <div className="ah-closing-title">{l.title}</div>
+                            {l.text && <div className="ah-closing-text">{l.text}</div>}
+                          </div>
+                          <span className="ah-closing-arrow" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+                          </span>
+                        </a>
+                      )
+                    })}
                   </div>
                 </div>
                 </SlideFrame>

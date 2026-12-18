@@ -194,6 +194,7 @@ export default defineType({
     { name: 'thankYouLinkTitle', title: 'Link Card Title', type: 'string', group: 'thankYou' },
     { name: 'thankYouLinkDescription', title: 'Link Card Description', type: 'string', group: 'thankYou' },
     { name: 'thankYouLinkUrl', title: 'Link Card URL', type: 'url', group: 'thankYou' },
+    { name: 'thankYouCtaEyebrow', title: 'CTA Card Eyebrow (Anthem)', type: 'string', group: 'thankYou', description: 'Small label above the CTA card title, e.g. "Join the Academy"', hidden: ({ document }) => document?.property !== 'anthem' },
     { name: 'thankYouCtaTitle', title: 'CTA Card Title', type: 'string', group: 'thankYou', description: 'e.g. "Get in Touch"' },
     { name: 'thankYouCtaDescription', title: 'CTA Card Description', type: 'string', group: 'thankYou' },
     { name: 'thankYouCtaUrl', title: 'CTA Card URL', type: 'url', group: 'thankYou' },
