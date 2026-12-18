@@ -643,3 +643,6 @@ body.anthem-horizontal-template,
   .anthem-horizontal-template .ah-vd-bottom, .anthem-horizontal-template .ah-letter-top, .anthem-horizontal-template .ah-letter-bottom,
   .anthem-horizontal-template .ah-vdeco-br, .anthem-horizontal-template .ah-vdeco-badge { animation: none; }
 }
+/* Trend copy: bold words show as the yellow highlight */
+.anthem-horizontal-template .ah-frame .ah-trend .report-links strong,
+.anthem-horizontal-template #trends-mobile .report-links strong { color: var(--ah-accent); font-weight: 700; }
