@@ -31,7 +31,7 @@ export const HEADSHOTS: Record<string, string> = {
 // Photos where the face is small in the frame: zoom in on the face (x/y in %).
 const FOCUS: Record<string, { zoom: number; x: number; y: number }> = {
   'LeNae Goolsby': { zoom: 2.3, x: 48, y: 18 },
-  'Rongrong Chen': { zoom: 1.9, x: 50, y: 12 },
+  'Rongrong Chen': { zoom: 1.9, x: 50, y: 34 },
 }
 
 const SIZES = { lg: 'h-24 w-24 md:h-28 md:w-28 text-[24px]', sm: 'h-12 w-12 text-[14px]' }

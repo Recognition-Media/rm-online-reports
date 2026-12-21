@@ -148,7 +148,7 @@ export function CraftSection() {
               <div className="mt-4"><ScaleLegend labels={survey.scaleLabels} /></div>
               <div className="mt-6"><StageBars key={media.id} stages={block.stages} labels={survey.scaleLabels} instant /></div>
 
-              <div className="mt-12 space-y-16 border-t border-white/10 pt-10">
+              <div className="mt-12 flex flex-col gap-16 border-t border-white/10 pt-10">
                 <Answer block={media.never} />
                 <Answer block={media.glad} />
               </div>
