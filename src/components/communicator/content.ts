@@ -9,12 +9,11 @@ export const SECTIONS = [
   { id: 'craft', label: 'Making the Call, Craft by Craft' },
   { id: 'spotlight', label: 'Spotlight: AI Experts' },
   { id: 'forward', label: 'Looking Forward' },
-  { id: 'closing', label: 'Prove It' },
+  { id: 'closing', label: 'Creating Work in 2027' },
   { id: 'credits', label: 'Credits' },
 ] as const
 
 export const HERO = {
-  eyebrow: 'Communicator Awards // Season 33 Trend Report',
   title: 'Human or Tech',
   subtitle: 'The Biggest Creative Decision of 2027',
   logline: 'Experts uncover when they make the call to use or lose AI and generative tools in their creative work.',
@@ -30,13 +29,12 @@ export const INTRO = {
     'This report is a snapshot of where creatives, marketers, filmmakers, podcasters, strategists, and communicators fit in today, and where the work is heading.',
   ],
   surveyedHeading: 'Who We Surveyed',
-  // {n} is replaced with the number of survey responses.
   surveyedBody:
-    '{n} AIVA Jurors took part, leaders from agencies and in-house teams to independent creators and production companies, serving industries from technology and healthcare to media and nonprofits. Before digging into their work, we asked every Juror the same four questions:',
+    'Before digging into their work, we asked every Juror the same four questions about who they are, where they work and how they use emerging tools today.',
   questions: {
     organization: 'What type of organization do you work for?',
     industries: 'Which industries do you work in or serve?',
-    industriesNote: 'Select all that apply',
+    industriesNote: 'Jurors selected all that applied to them.',
     toolUse: 'How would you describe your use of emerging tools (such as AI, automation and other digital tools) in your day-to-day work?',
     change: 'How has your use of emerging tools changed in the past year?',
   },
@@ -51,12 +49,12 @@ export const CRAFT = {
   heading: 'Making The Call, Craft by Craft',
   chartQuestion: 'How often do you use AI and generative tools in your work?',
   instruction:
-    'Select a media type below to see an expanded view of how the experts responded. Select See All to compare all media types.',
+    'Select a media type below to see an expanded view of how the experts responded. Select “See All” to compare all media types.',
   seeAll: 'See All',
-  yAxis: '% of Jurors who work in each media type',
+  yAxis: '% of jurors in this media type',
 }
 
-export type Quote = { question: string; text: string; name: string; title: string; org: string }
+export type Quote = { question: string; text: string; name: string; title: string; org?: string }
 export type TopResponses = { question: string; intro: string; items: { label: string; detail: string }[] }
 
 export type MediaContent = {
@@ -102,7 +100,7 @@ export const MEDIA: MediaContent[] = [
     glad: {
       question: 'In your design work, which part are you most glad to hand off, and why?',
       text: 'Resizing and versioning, once the design direction has been approved. A campaign can need dozens of adaptations, and rebuilding each one manually takes time away from more demanding design decisions. Automation is useful here, provided someone checks the hierarchy, line breaks, cropping and legibility in each format.',
-      name: 'Anna Dityakina', title: 'Producer', org: 'Yandex',
+      name: 'Anna Dityakina', title: 'Producer',
     },
   },
   {
@@ -192,7 +190,7 @@ export const MEDIA: MediaContent[] = [
   {
     id: 'corpcomms',
     name: 'Corporate Communications',
-    color: '#F2F2F2',
+    color: '#2FA8FF',
     stageQuestion: 'For each type of work, how much do you rely on emerging tools versus doing the work yourself or with your team?',
     never: {
       question: 'In your corporate communications and strategy work, which part would you never hand off to a tool, and why?',
@@ -239,18 +237,14 @@ export const MEDIA: MediaContent[] = [
 export const SPOTLIGHT = {
   eyebrow: 'Spotlight',
   heading: 'When AI Experts Choose Not to Use AI',
-  // DRAFT — the outline only had a placeholder here. {n} = AI jurors.
-  intro: 'Even the experts building with AI draw a line. We asked the {n} Jurors who work in AI and emerging technology how often they deliberately choose not to use emerging tools.',
+  intro: 'These are the Jurors who build with AI and emerging tech every day. So we wanted to know: when do they choose to leave it out of their own work?',
   chartQuestion: 'Even in your AI and emerging technology work, how often do you deliberately choose not to use generative tools?',
   chartColor: '#E2FF23',
-  // {pct} = share answering Sometimes, Often or Always.
-  stat: '{pct}%',
-  statLabel: 'of AI experts sometimes, often or always choose not to use emerging tools',
   stageQuestion: 'For each part of an innovation project, how much do you rely on emerging tools versus doing the work or research yourself or with your team?',
   never: {
     question: 'In your AI and generative tools work, is there any part you wouldn’t hand off to a tool, and why?',
     text: 'I wouldn’t hand off the decision about whether a particular use of AI is acceptable for a project. An output may look convincing while raising questions about consent, rights or how an audience could interpret it. A tool can help identify issues, but it cannot grant permission or accept responsibility.',
-    name: 'Anna Dityakina', title: 'Producer', org: 'Yandex',
+    name: 'Anna Dityakina', title: 'Producer',
   } as Quote,
   glad: {
     question: 'In your AI and generative tools work, which part are you most glad to hand off, and why?',
@@ -269,16 +263,19 @@ export const FORWARD = {
   hiring: 'How do you expect the way you hire or develop new talent to change over the next few years?',
   skills: 'In your opinion, which skills will matter most for new talent over the next few years?',
   skillsNote: 'Jurors ranked their top 3',
-  statements: 'Do you agree or disagree?',
+  statements: 'Agree or Disagree',
 }
 
 export const CLOSING = {
-  heading: 'Prove It.',
+  heading: 'How Are You Creating Work in 2027?',
   paragraphs: [
     'The experts took us behind the curtain on the biggest decisions they make when they create. Every juror draws the line a little differently, and that line will keep moving as AI and generative tools evolve. What doesn’t change is the goal: creating work that stands out and makes an impact.',
-    'The Communicator Awards honors the craft and people behind the best marketing, communications and creative work from every industry.',
-    'If your work makes an impact, Enter Now and “Prove it.” The Final Entry Deadline is on January 29th, 2027.',
+    'The Communicator Awards honors the craft and people behind the best marketing, communications and creative work from every industry for any audience worldwide.',
   ],
+  // Shown as: "{cta} **{ctaBold}**", then the deadline in bold on its own line.
+  cta: 'If you are making the best creative decisions, enter now and',
+  ctaBold: 'Prove It.',
+  deadline: 'The Final Entry Deadline is January 29th, 2027.',
   button: { label: 'Enter Now', url: 'http://entries.communicatorawards.com' },
   links: [
     { title: 'Explore the Categories', body: 'Find the right fit for your projects at the Communicator Awards', url: 'https://www.communicatorawards.com/about/categories/' },
@@ -299,7 +296,7 @@ export const CREDITS = {
     ['Rongrong Chen', 'Global Marketing Expert & Author, Shanghai Ziyoushi Information Technology Co., Ltd.'],
     ['Maurice Cherry', 'Founder, Creative Director, Lunch'],
     ['Chris Davies', 'CEO, Dog and Pony Studios Inc.'],
-    ['Anna Dityakina', 'Producer, Yandex'],
+    ['Anna Dityakina', 'Producer'],
     ['Dima Drapikovsky', 'Creative Lead, Pacific Creative Services'],
     ['LeNae Goolsby', 'Cofounder/COO & Fractional COO, Infinite Health IMC & Fraction COO Solutions'],
     ['Andrew Mendez-Spera', 'Chief Strategist, Offhand Strategy'],
@@ -313,7 +310,7 @@ export const CREDITS = {
   teamHeading: 'The Communicator Awards Team',
   team: [
     ['Josh Campbell', 'AIVA General Manager'],
-    ['Kari Gillenwater', 'AIVA Jury Manager'],
+    ['Kari Gillenwater', 'AIVA Jury Producer'],
     ['Anika Bjarnadottir', 'AIVA Social Media Manager'],
     ['Bri Klaproth', 'AIVA Copywriter'],
     ['Steve Marchese', 'Chief Production Officer & Executive Producer'],

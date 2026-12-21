@@ -1,8 +1,9 @@
 'use client'
 
 // Juror quote cards and "top responses" lists used in the media drawers and
-// the AI spotlight. Headshots load from /communicator/jurors/<name-slug>.jpg
-// (Kari sends them); until a file exists the card shows the juror's initials.
+// the AI spotlight. Headshots live in public/communicator/jurors/ under the
+// file names Kari sent (resized to 640px); HEADSHOTS maps each juror to theirs.
+// A juror without a file shows their initials instead.
 
 import { useState } from 'react'
 import type { Quote, TopResponses } from './content'
@@ -10,27 +11,55 @@ import { isQuote } from './content'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
-export const jurorSlug = (name: string) =>
-  name.toLowerCase().replace(/^dr\.?\s+/, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+export const HEADSHOTS: Record<string, string> = {
+  'Dana Wiker': 'Dana Wiker.jpg',
+  'Rafael Barbosa': 'Rafael Barbosa.jpg',
+  'Andrew Mendez-Spera': 'Andrew Mendez-Spera Juror Profile.png',
+  'Anna Dityakina': 'Anna Dityakina.png',
+  'Rongrong Chen': 'Rongrong Chen.jpg',
+  'Paul J Toth': 'Paul Toth.jpg',
+  'Dr. Nezar Al Rawi': 'Nezar Al Rawi.jpeg',
+  'Jessica Stettler': 'Jessica Stettler.jpg',
+  'LeNae Goolsby': 'LeNae Goolsby1.jpeg',
+  'Maurice Cherry': 'Maurice Cherry.png',
+  'Chris Davies': 'Chris Davies.png',
+  'Plinio Okamoto': 'Plinio Okamato Juror Profile.png', // file name is misspelled; the site says Okamoto
+  'Dima Drapikovsky': 'Dima Drapikovsky.png',
+  'Manthra Shriman Narayan': 'Manthra Shriman Narayan.jpg', // low resolution; a sharper file would help
+}
 
-function Headshot({ name }: { name: string }) {
+// Photos where the face is small in the frame: zoom in on the face (x/y in %).
+const FOCUS: Record<string, { zoom: number; x: number; y: number }> = {
+  'LeNae Goolsby': { zoom: 2.3, x: 48, y: 18 },
+  'Rongrong Chen': { zoom: 1.9, x: 50, y: 12 },
+}
+
+const SIZES = { lg: 'h-24 w-24 md:h-28 md:w-28 text-[24px]', sm: 'h-12 w-12 text-[14px]' }
+
+export function Headshot({ name, size = 'lg' }: { name: string; size?: keyof typeof SIZES }) {
   const [failed, setFailed] = useState(false)
+  const file = HEADSHOTS[name]
   const initials = name.replace(/^Dr\.?\s+/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('')
-  if (failed) {
+  if (!file || failed) {
     return (
-      <span aria-hidden className="comm-gradient comm-display flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-[16px] text-black">
+      <span aria-hidden className={`comm-gradient comm-display flex shrink-0 items-center justify-center rounded-full text-black ${SIZES[size]}`}>
         {initials}
       </span>
     )
   }
+  const focus = FOCUS[name]
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`${base}/communicator/jurors/${jurorSlug(name)}.jpg`}
-      alt=""
-      onError={() => setFailed(true)}
-      className="h-14 w-14 shrink-0 rounded-full object-cover grayscale"
-    />
+    <span className={`block shrink-0 overflow-hidden rounded-full bg-white/10 ${SIZES[size]}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${base}/communicator/jurors/${encodeURIComponent(file)}`}
+        alt=""
+        loading="lazy"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover object-top"
+        style={focus ? { transform: `scale(${focus.zoom})`, transformOrigin: `${focus.x}% ${focus.y}%` } : undefined}
+      />
+    </span>
   )
 }
 
@@ -41,11 +70,11 @@ export function QuoteCard({ quote }: { quote: Quote }) {
       <blockquote className="m-0 border-l-2 border-[#FAA73E] pl-4 text-[17px] leading-relaxed text-white md:text-[18px]">
         “{quote.text}”
       </blockquote>
-      <figcaption className="mt-4 flex items-center gap-3">
+      <figcaption className="mt-5 flex items-center gap-4">
         <Headshot name={quote.name} />
-        <span className="text-[13px] leading-snug">
-          <span className="block font-semibold text-white">{quote.name}</span>
-          <span className="block text-white/65">{quote.title}, {quote.org}</span>
+        <span className="text-[14px] leading-snug">
+          <span className="block text-[16px] font-semibold text-white">{quote.name}</span>
+          <span className="block text-white/65">{quote.org ? `${quote.title}, ${quote.org}` : quote.title}</span>
         </span>
       </figcaption>
     </figure>

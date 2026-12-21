@@ -538,3 +538,26 @@ body.communicator-template .comm-gradient-photo {
   background-position: center;
 }
 
+/* "Human or Tech" sections: tighter spacing, and a gradient stripe across the
+   top of each one so the change from one section to the next is easy to see. */
+body.communicator-template .comm-section {
+  position: relative;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+@media (min-width: 768px) {
+  body.communicator-template .comm-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+body.communicator-template .comm-section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--comm-orange) 0%, var(--comm-red) 55%, var(--comm-magenta) 100%);
+}
+body.communicator-template .comm-section.comm-section--plain::before {
+  display: none;
+}

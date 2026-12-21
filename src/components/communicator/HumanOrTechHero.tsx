@@ -20,23 +20,22 @@ export function HumanOrTechHero({ onExplore }: { onExplore: () => void }) {
       <div className="flex items-center justify-between gap-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${base}/communicator/communicator-logo.svg`} alt="The Communicator Awards" className="h-10 w-auto md:h-12" />
-        <span className="hidden text-right text-[11px] uppercase tracking-[0.2em] text-black/70 md:block">{HERO.eyebrow}</span>
-      </div>
-
-      <div className="relative my-auto py-12">
+        {/* "Trend Report" badge: up here on the plain gradient so it never sits on the black title. */}
         <motion.div
           initial={{ rotate: -20, scale: 0.6, opacity: 0 }}
           animate={{ rotate: 6, scale: 1, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 160, damping: 14, delay: 0.5 }}
-          className="absolute -top-4 right-0 z-10 flex h-28 w-28 items-center justify-center md:right-[6%] md:top-0 md:h-40 md:w-40"
+          className="relative flex h-24 w-24 shrink-0 items-center justify-center md:h-32 md:w-32"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${base}/communicator/badge-star.svg`} alt="" className="absolute inset-0 h-full w-full" />
-          <span className="comm-display relative text-center text-[13px] leading-tight text-[#E2FF23] md:text-[18px]">
+          <span className="comm-display relative text-center text-[12px] leading-tight text-[#E2FF23] md:text-[15px]">
             Trend<br />Report
           </span>
         </motion.div>
+      </div>
 
+      <div className="relative my-auto py-12">
         <h1 className="comm-display m-0 uppercase leading-[0.9] tracking-[-0.02em]">
           <span aria-hidden className="block h-[0.42em] overflow-hidden whitespace-nowrap text-[clamp(30px,8.2vw,150px)] text-black">
             <span className="block -translate-y-[0.5em]">{HERO.title}</span>
@@ -54,8 +53,8 @@ export function HumanOrTechHero({ onExplore }: { onExplore: () => void }) {
           </motion.span>
         </h1>
 
-        <p className="comm-display mt-6 max-w-3xl text-[clamp(20px,2.6vw,36px)] uppercase leading-[1.1] text-black">{HERO.subtitle}</p>
-        <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-black/80 md:text-[19px]">{HERO.logline}</p>
+        <p className="comm-display mt-4 max-w-5xl text-[clamp(26px,4vw,60px)] uppercase leading-[1.02] text-black">{HERO.subtitle}</p>
+        <p className="mt-7 max-w-3xl text-[19px] font-bold leading-snug text-black md:text-[26px]">{HERO.logline}</p>
 
         <button
           type="button"
@@ -67,7 +66,6 @@ export function HumanOrTechHero({ onExplore }: { onExplore: () => void }) {
         </button>
       </div>
 
-      <p className="text-[11px] uppercase tracking-[0.2em] text-black/70 md:hidden">{HERO.eyebrow}</p>
     </section>
   )
 }

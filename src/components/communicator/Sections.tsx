@@ -8,36 +8,29 @@ import { motion } from 'framer-motion'
 import { trackCtaClick } from '@/lib/analytics'
 import { CLOSING, CREDITS, FORWARD, INTRO, SPOTLIGHT } from './content'
 import { survey } from './surveyData'
-import { pct, percents, sum } from './surveyTypes'
-import { AgreeBars, BarList, Columns, RankedSkills, ScaleLegend, StageBars } from './Charts'
-import { QuoteCard } from './Quotes'
+import { percents } from './surveyTypes'
+import { BarList, Columns, ScaleLegend, StageBars } from './Charts'
+import { AgreeDots, ConfidenceMeter, ExpectedUseSlider, LightBars, PlanningTimeline, SkillsChart } from './ForwardCharts'
+import { Headshot, QuoteCard } from './Quotes'
+import { SectionStart } from './SectionStart'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
-function Eyebrow({ n, children }: { n: string; children?: ReactNode }) {
-  return (
-    <p className="comm-display mb-4 flex items-center gap-3 text-[13px] uppercase tracking-[0.2em] text-[#E2FF23]">
-      {n}
-      {children && <span className="text-white/60">{children}</span>}
-    </p>
-  )
+function Heading({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+  return <h2 className={`comm-display m-0 max-w-4xl text-[clamp(30px,5vw,72px)] uppercase leading-[0.95] ${dark ? 'text-black' : 'text-white'}`}>{children}</h2>
 }
 
-function Heading({ children }: { children: ReactNode }) {
-  return <h2 className="comm-display m-0 max-w-4xl text-[clamp(34px,5vw,72px)] uppercase leading-[0.95] text-white">{children}</h2>
-}
-
-function ChartCard({ question, note, children }: { question: string; note?: string; children: ReactNode }) {
+function ChartCard({ question, note, light = false, className = '', children }: { question: string; note?: string; light?: boolean; className?: string; children: ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6 }}
-      className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
+      className={`rounded-2xl p-6 md:p-8 ${light ? 'border border-black/10 bg-[#F6F4F2]' : 'border border-white/10 bg-white/[0.03]'} ${className}`}
     >
-      <p className="comm-display m-0 text-[17px] leading-snug text-white md:text-[19px]">{question}</p>
-      {note && <p className="mt-1 text-[13px] text-white/55">{note}</p>}
+      <p className={`comm-display m-0 text-[17px] leading-snug md:text-[19px] ${light ? 'text-black' : 'text-white'}`}>{question}</p>
+      {note && <p className={`mt-1 text-[13px] ${light ? 'text-black/60' : 'text-white/55'}`}>{note}</p>}
       <div className="mt-6">{children}</div>
     </motion.div>
   )
@@ -49,24 +42,19 @@ export function IntroSection() {
   const tool = survey.who.toolUse
   const toolPct = percents(tool.map((t) => t.count))
   return (
-    <section id="intro" className="bg-black px-6 py-24 md:px-14 md:py-32">
+    <section id="intro" className="comm-section bg-black px-5 md:px-14">
       <div className="mx-auto max-w-6xl">
-        <Eyebrow n="02" />
+        <SectionStart n="02" />
         <Heading>{INTRO.heading}</Heading>
-        <div className="mt-10 grid gap-6 text-[17px] leading-relaxed text-white/80 md:grid-cols-2 md:gap-12">
-          {INTRO.paragraphs.map((p, i) => (
-            <p key={i} className={`m-0 ${i === 0 ? 'comm-display text-[22px] leading-snug text-white md:col-span-2 md:text-[30px]' : ''}`}>{p}</p>
-          ))}
+        <div className="mt-8 flex flex-col gap-5 text-[18px] leading-relaxed text-white/85 md:text-[20px]">
+          {INTRO.paragraphs.map((p, i) => <p key={i} className="m-0">{p}</p>)}
         </div>
 
-        <div className="mt-24">
-          <h3 className="comm-display m-0 text-[clamp(26px,3.4vw,46px)] uppercase text-white">{INTRO.surveyedHeading}</h3>
-          <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-white/80">
-            <span className="comm-display text-[#FAA73E]">{n}</span>
-            {INTRO.surveyedBody.replace('{n}', '')}
-          </p>
+        <div className="mt-16 rounded-3xl bg-gradient-to-br from-[#FAA73E]/15 via-[#E9494D]/10 to-[#902666]/20 p-5 md:mt-20 md:p-10">
+          <h3 className="comm-display m-0 inline-block bg-gradient-to-r from-[#FAA73E] via-[#E9494D] to-[#FF6FA8] bg-clip-text text-[clamp(28px,4vw,54px)] uppercase leading-none text-transparent">{INTRO.surveyedHeading}</h3>
+          <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-white/85">{INTRO.surveyedBody}</p>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
             <ChartCard question={INTRO.questions.organization}>
               <BarList items={survey.who.organization} />
             </ChartCard>
@@ -75,13 +63,16 @@ export function IntroSection() {
             </ChartCard>
             <ChartCard question={INTRO.questions.toolUse}>
               <div className="grid gap-4 sm:grid-cols-3">
-                {tool.map((t, i) => (
-                  <div key={t.label} className="rounded-xl p-4" style={{ background: ['#FAA73E', '#E9494D', '#902666'][i] }}>
-                    <span className="comm-display block text-[40px] leading-none text-black">{toolPct[i]}%</span>
-                    <span className="comm-display mt-2 block text-[15px] text-black">{t.label}</span>
-                    <span className="mt-1 block text-[13px] leading-snug text-black/75">{INTRO.toolUseDetail[t.label]}</span>
-                  </div>
-                ))}
+                {tool.map((t, i) => {
+                  const text = i === 2 ? 'text-white' : 'text-black'
+                  return (
+                    <div key={t.label} className="rounded-xl p-4" style={{ background: ['#FAA73E', '#E9494D', '#902666'][i] }}>
+                      <span className={`comm-display block text-[40px] leading-none ${text}`}>{toolPct[i]}%</span>
+                      <span className={`comm-display mt-2 block text-[15px] ${text}`}>{t.label}</span>
+                      <span className={`mt-1 block text-[13px] leading-snug ${i === 2 ? 'text-white/85' : 'text-black/75'}`}>{INTRO.toolUseDetail[t.label]}</span>
+                    </div>
+                  )
+                })}
               </div>
             </ChartCard>
             <ChartCard question={INTRO.questions.change}>
@@ -97,76 +88,70 @@ export function IntroSection() {
 // ── 04 Spotlight: AI experts ───────────────────────────────────────────────
 export function SpotlightSection() {
   const ai = survey.ai
-  const answered = sum(ai.frequency)
-  const chooseNot = pct(ai.frequency[2] + ai.frequency[3] + ai.frequency[4], answered)
   return (
     <section
       id="spotlight"
-      className="comm-gradient-photo relative px-6 py-24 md:px-14 md:py-32"
+      className="comm-section comm-section--plain comm-gradient-photo relative px-5 md:px-14"
       style={{ backgroundImage: `url(${base}/communicator/prove-it-gradient.jpg)` }}
     >
       <div className="mx-auto max-w-6xl">
-        <p className="comm-display mb-4 text-[13px] uppercase tracking-[0.2em] text-black">04 · {SPOTLIGHT.eyebrow}</p>
-        <h2 className="comm-display m-0 max-w-4xl text-[clamp(34px,5vw,72px)] uppercase leading-[0.95] text-black">{SPOTLIGHT.heading}</h2>
-        <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-black/80">{SPOTLIGHT.intro.replace('{n}', String(ai.respondents))}</p>
+        <SectionStart n="04" label={SPOTLIGHT.eyebrow} dark />
+        <Heading dark>{SPOTLIGHT.heading}</Heading>
+        <p className="mt-6 max-w-3xl text-[18px] leading-relaxed text-black md:text-[20px]">{SPOTLIGHT.intro}</p>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-          <div className="rounded-2xl bg-black p-6 md:p-8">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#E2FF23]">AI &amp; emerging tech Jurors only</p>
-            <p className="comm-display mt-2 text-[17px] leading-snug text-white md:text-[19px]">{SPOTLIGHT.chartQuestion}</p>
-            <div className="mt-8">
-              <Columns items={survey.frequencyLabels.map((label, i) => ({ label, count: ai.frequency[i] }))} color={SPOTLIGHT.chartColor} />
+        <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
+          <div className="space-y-6">
+            <div className="rounded-2xl bg-black p-6 md:p-8">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#E2FF23]">AI &amp; emerging tech Jurors only</p>
+              <p className="comm-display mt-2 text-[17px] leading-snug text-white md:text-[19px]">{SPOTLIGHT.chartQuestion}</p>
+              <div className="mt-8">
+                <Columns items={survey.frequencyLabels.map((label, i) => ({ label, count: ai.frequency[i] }))} color={SPOTLIGHT.chartColor} />
+              </div>
             </div>
+            <div className="rounded-2xl bg-black p-6 md:p-8"><QuoteCard quote={SPOTLIGHT.never} /></div>
+            <div className="rounded-2xl bg-black p-6 md:p-8"><QuoteCard quote={SPOTLIGHT.glad} /></div>
           </div>
-          <div className="flex flex-col justify-center rounded-2xl bg-black p-8">
-            <span className="comm-display text-[clamp(72px,9vw,128px)] leading-none text-[#E2FF23]">{SPOTLIGHT.stat.replace('{pct}', String(chooseNot))}</span>
-            <span className="comm-display mt-4 text-[20px] leading-snug text-white">{SPOTLIGHT.statLabel}</span>
+
+          <div className="rounded-2xl bg-black p-6 md:p-8 lg:sticky lg:top-6">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[#E2FF23]">AI &amp; emerging tech Jurors only</p>
+            <p className="comm-display mt-2 text-[17px] leading-snug text-white md:text-[19px]">{SPOTLIGHT.stageQuestion}</p>
+            <div className="mt-4"><ScaleLegend labels={survey.scaleLabels} /></div>
+            <div className="mt-6"><StageBars stages={ai.stages} labels={survey.scaleLabels} /></div>
           </div>
-        </div>
-
-        <div className="mt-6 rounded-2xl bg-black p-6 md:p-8">
-          <p className="comm-display m-0 text-[17px] leading-snug text-white md:text-[19px]">{SPOTLIGHT.stageQuestion}</p>
-          <div className="mt-4"><ScaleLegend labels={survey.scaleLabels} /></div>
-          <div className="mt-6"><StageBars stages={ai.stages} labels={survey.scaleLabels} /></div>
-        </div>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl bg-black p-6 md:p-8"><QuoteCard quote={SPOTLIGHT.never} /></div>
-          <div className="rounded-2xl bg-black p-6 md:p-8"><QuoteCard quote={SPOTLIGHT.glad} /></div>
         </div>
       </div>
     </section>
   )
 }
 
-// ── 05 Looking Forward ─────────────────────────────────────────────────────
+// ── 05 Looking Forward (on white: the turn from "now" to "next") ───────────
 export function ForwardSection() {
   const f = survey.forward
   return (
-    <section id="forward" className="bg-black px-6 py-24 md:px-14 md:py-32">
+    <section id="forward" className="comm-section bg-white px-5 md:px-14">
       <div className="mx-auto max-w-6xl">
-        <Eyebrow n="05" />
-        <Heading>{FORWARD.heading}</Heading>
-        <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-white/80">{FORWARD.intro}</p>
+        <SectionStart n="05" dark />
+        <Heading dark>{FORWARD.heading}</Heading>
+        <p className="mt-6 max-w-3xl text-[18px] leading-relaxed text-black/80 md:text-[20px]">{FORWARD.intro}</p>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <ChartCard question={FORWARD.planning}>
-            <Columns items={f.planning} color="#FAA73E" />
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <ChartCard light question={FORWARD.planning}>
+            <PlanningTimeline items={f.planning} />
           </ChartCard>
-          <ChartCard question={FORWARD.confidence}>
-            <Columns items={f.confidence} color="#E9494D" ends={FORWARD.confidenceEnds as [string, string]} />
+          <ChartCard light question={FORWARD.confidence}>
+            <ConfidenceMeter items={f.confidence} ends={FORWARD.confidenceEnds as [string, string]} />
           </ChartCard>
-          <ChartCard question={FORWARD.expectedUse}>
-            <Columns items={f.expectedUse} color="#BD3460" />
+          <ChartCard light question={FORWARD.expectedUse}>
+            <ExpectedUseSlider items={f.expectedUse} />
           </ChartCard>
-          <ChartCard question={FORWARD.hiring}>
-            <BarList items={f.hiring} color="#FAA73E" />
+          <ChartCard light question={FORWARD.hiring}>
+            <LightBars items={f.hiring} color="#E9494D" />
           </ChartCard>
-          <ChartCard question={FORWARD.skills} note={FORWARD.skillsNote}>
-            <RankedSkills skills={f.skills} respondents={survey.respondents} />
+          <ChartCard light question={FORWARD.skills} note={FORWARD.skillsNote} className="lg:col-span-2">
+            <SkillsChart skills={f.skills} respondents={survey.respondents} />
           </ChartCard>
-          <ChartCard question={FORWARD.statements}>
-            <AgreeBars statements={f.statements} labels={f.agreeLabels} />
+          <ChartCard light question={FORWARD.statements} className="lg:col-span-2">
+            <AgreeDots statements={f.statements} />
           </ChartCard>
         </div>
       </div>
@@ -175,15 +160,23 @@ export function ForwardSection() {
 }
 
 // ── 06 Closing ─────────────────────────────────────────────────────────────
+const CARD_STYLES = [
+  { className: 'comm-gradient text-black', arrow: 'bg-black text-white' },
+  { className: 'bg-[#E2FF23] text-black', arrow: 'bg-black text-[#E2FF23]' },
+  { className: 'bg-[#902666] text-white', arrow: 'bg-white text-[#902666]' },
+]
+
 export function ClosingSection({ property, slug }: { property?: string; slug: string }) {
   return (
-    <section id="closing" className="bg-[#0c0c0c] px-6 py-24 md:px-14 md:py-32">
+    <section id="closing" className="comm-section bg-[#161616] px-5 md:px-14">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <Eyebrow n="06" />
+          <SectionStart n="06" />
           <Heading>{CLOSING.heading}</Heading>
-          <div className="mt-8 space-y-5 text-[18px] leading-relaxed text-white/85">
-            {CLOSING.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          <div className="mt-8 flex flex-col gap-5 text-[18px] leading-relaxed text-white/85">
+            {CLOSING.paragraphs.map((p, i) => <p key={i} className="m-0">{p}</p>)}
+            <p className="m-0">{CLOSING.cta} <strong className="whitespace-nowrap text-white">{CLOSING.ctaBold}</strong></p>
+            <p className="m-0 font-bold text-white">{CLOSING.deadline}</p>
           </div>
           <a
             href={CLOSING.button.url}
@@ -198,30 +191,37 @@ export function ClosingSection({ property, slug }: { property?: string; slug: st
         </div>
 
         <div className="flex flex-col gap-4 lg:pt-16">
-          {CLOSING.links.map((l) => (
-            <a
-              key={l.url}
-              href={l.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackCtaClick(`closing_${l.title.toLowerCase().replace(/\W+/g, '_')}`, l.url, property, slug)}
-              className="group flex items-center justify-between gap-6 rounded-2xl border border-white/15 p-6 transition-colors hover:border-[#E2FF23]"
-            >
-              <span>
-                <span className="comm-display block text-[18px] text-white">{l.title}</span>
-                <span className="mt-1 block text-[14px] leading-snug text-white/65">{l.body}</span>
-              </span>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white group-hover:border-[#E2FF23] group-hover:text-[#E2FF23]">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
-              </span>
-            </a>
-          ))}
+          {CLOSING.links.map((l, i) => {
+            const st = CARD_STYLES[i % CARD_STYLES.length]
+            return (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackCtaClick(`closing_${l.title.toLowerCase().replace(/\W+/g, '_')}`, l.url, property, slug)}
+                className={`group flex items-center justify-between gap-6 rounded-2xl p-6 transition-transform hover:-translate-y-1 hover:rotate-[-0.5deg] ${st.className}`}
+              >
+                <span>
+                  <span className="comm-display block text-[19px] uppercase leading-tight">{l.title}</span>
+                  <span className="mt-2 block text-[14px] leading-snug opacity-80">{l.body}</span>
+                </span>
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-110 ${st.arrow}`}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+                </span>
+              </a>
+            )
+          })}
         </div>
       </div>
 
-      <div className="mx-auto mt-24 max-w-6xl border-t border-white/10 pt-12">
-        <h3 className="comm-display m-0 text-[22px] uppercase text-white">{CLOSING.aboutHeading}</h3>
-        <p className="mt-4 max-w-4xl text-[16px] leading-relaxed text-white/75">{CLOSING.about}</p>
+      <div className="mx-auto mt-16 grid max-w-6xl items-center gap-8 border-t border-white/10 pt-12 md:grid-cols-[1fr_auto] md:gap-14">
+        <div>
+          <h3 className="comm-display m-0 text-[clamp(26px,3.6vw,46px)] uppercase leading-[1.02] text-white">{CLOSING.aboutHeading}</h3>
+          <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-white/80 md:text-[18px]">{CLOSING.about}</p>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${base}/communicator/statuette.png`} alt="The Communicator Awards statuette" loading="lazy" className="mx-auto h-64 w-auto md:h-80" />
       </div>
     </section>
   )
@@ -230,21 +230,24 @@ export function ClosingSection({ property, slug }: { property?: string; slug: st
 // ── 07 Credits ─────────────────────────────────────────────────────────────
 export function CreditsSection() {
   return (
-    <section id="credits" className="bg-black px-6 pb-32 pt-24 md:px-14">
+    <section id="credits" className="comm-section bg-black px-5 !pb-32 md:px-14">
       <div className="mx-auto max-w-6xl">
-        <Eyebrow n="07" />
+        <SectionStart n="07" />
         <Heading>{CREDITS.heading}</Heading>
 
-        <h3 className="comm-display mb-6 mt-14 text-[18px] uppercase text-[#FAA73E]">{CREDITS.featuredHeading}</h3>
-        <ul className="m-0 grid list-none gap-x-10 gap-y-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        <h3 className="comm-display mb-6 mt-12 text-[18px] uppercase text-[#FAA73E]">{CREDITS.featuredHeading}</h3>
+        <ul className="m-0 grid list-none gap-x-10 gap-y-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
           {CREDITS.featured.map(([name, role]) => (
-            <li key={name}>
-              <span className="block text-[16px] font-semibold text-white">{name}</span>
-              <span className="block text-[14px] leading-snug text-white/60">{role}</span>
+            <li key={name} className="flex items-center gap-4">
+              <Headshot name={name} size="sm" />
+              <span>
+                <span className="block text-[16px] font-semibold text-white">{name}</span>
+                <span className="block text-[14px] leading-snug text-white/60">{role}</span>
+              </span>
             </li>
           ))}
         </ul>
-        <p className="comm-display mt-10 max-w-xl text-[18px] text-white">{CREDITS.thanks}</p>
+        <p className="comm-display mt-12 text-[clamp(18px,2.2vw,26px)] leading-snug text-white">{CREDITS.thanks}</p>
 
         <h3 className="comm-display mb-6 mt-16 text-[18px] uppercase text-[#FAA73E]">{CREDITS.teamHeading}</h3>
         <ul className="m-0 grid list-none gap-x-10 gap-y-5 p-0 sm:grid-cols-2 lg:grid-cols-3">
