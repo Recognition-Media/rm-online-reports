@@ -323,7 +323,7 @@ export const CREDITS = {
     ['Bri Klaproth', 'AIVA Copywriter'],
     ['Steve Marchese', 'Chief Production Officer & Executive Producer'],
     ['Emma Larson', 'Managing Director of Production & Experience Operations'],
-    ['Amy Chen', 'Designer'],
+    ['Amy Chen', 'Senior Designer'],
     ['Cindy Alexander', 'Entrant Support'],
     ['Vanessa Azen', 'Senior Project Manager, Web & Digital'],
   ] as [string, string][],
