@@ -112,7 +112,12 @@ export type Series = { id: string; name: string; color: string; values: number[]
 export function FrequencyLines({
   series, labels, visible, yLabel, onSelect,
 }: { series: Series[]; labels: string[]; visible: Set<string>; yLabel: string; onSelect?: (id: string) => void }) {
-  const [hover, setHover] = useState<string | null>(null)
+  // A highlight only counts for the media-type selection it was made in: on
+  // phones a tap counts as a hover, and would otherwise keep one line lit (the
+  // rest faded) after the drawer closes and the chart goes back to See All.
+  const [hoverState, setHoverState] = useState<{ id: string; visible: Set<string> } | null>(null)
+  const hover = hoverState?.visible === visible ? hoverState.id : null
+  const setHover = (id: string | null) => setHoverState(id ? { id, visible } : null)
   const W = 640, H = 360, L = 66, R = 36, T = 24, B = 44
   const max = Math.max(40, Math.ceil(Math.max(...series.flatMap((s) => s.values)) / 10) * 10)
   const x = (i: number) => L + (i * (W - L - R)) / (labels.length - 1)

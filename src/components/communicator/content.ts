@@ -115,7 +115,7 @@ export const MEDIA: MediaContent[] = [
     },
     glad: {
       question: 'In your websites and apps work, which part are you most glad to hand off, and why?',
-      text: 'Coding all day long. It turns out that the computer is faster, more accurate and just generally better than human, and if you’re a coder I’m sorry to say this. However the best ideas are human and the tweaks and adjustment ideas are human so there’s that.',
+      text: 'Coding all day long. It turns out that the computer is faster, more accurate and just generally better than human, and if you’re a coder I’m sorry to say this. However the best ideas are human and the tweaks and adjustment ideas are human.',
       name: 'Paul J Toth', title: 'Producer | Editor', org: 'pt3 entertainment',
     },
   },
@@ -273,15 +273,23 @@ export const CLOSING = {
     'The Communicator Awards honors the craft and people behind the best marketing, communications and creative work from every industry for any audience worldwide.',
   ],
   // Shown as: "{cta} **{ctaBold}**", then the deadline in bold on its own line.
-  cta: 'If you are making the best creative decisions, enter now and',
+  // "enter now" in the sentence links to the entry site.
+  cta: ['If you are making the best creative decisions, ', 'enter now', ' and'] as const,
   ctaBold: 'Prove It.',
   deadline: 'The Final Entry Deadline is January 29th, 2027.',
-  button: { label: 'Enter Now', url: 'http://entries.communicatorawards.com' },
+  button: { label: 'Enter Now', url: 'https://entries.communicatorawards.com' },
   links: [
     { title: 'Explore the Categories', body: 'Find the right fit for your projects at the Communicator Awards', url: 'https://www.communicatorawards.com/about/categories/' },
     { title: 'See the Winners Gallery', body: 'Looking for more inspiration? Check out past work from Winners.', url: 'https://www.communicatorawards.com/winners/winners-gallery/' },
     { title: 'Subscribe to our Newsletter', body: 'Get announcements, invites and Inside Voices, our series on the people behind award-winning work, straight to your inbox!', url: 'https://www.communicatorawards.com/#subscribe' },
   ],
+  support: {
+    title: 'Any questions?',
+    body: 'Cindy on our Entrant Support team can help you find the best categories for your work and answer any questions about the entry and judging process.',
+    name: 'Cindy Alexander',
+    photo: '/communicator/cindy-alexander.png',
+    url: 'mailto:customerservice@communicatorawards.com',
+  },
   aboutHeading: 'About the Communicator Awards',
   about:
     'The Communicator Awards honors the craft and people behind the best marketing, communications, and creative work from every industry for any audience worldwide. Projects are recognized across Film & Video, Design & Print, Websites & Apps, Corporate Communications & Identity, Podcasts, Integrated Campaigns, Immersive & Experiential, Branded Content, AI & Innovation, Marketing Effectiveness and more.',
@@ -314,6 +322,9 @@ export const CREDITS = {
     ['Anika Bjarnadottir', 'AIVA Social Media Manager'],
     ['Bri Klaproth', 'AIVA Copywriter'],
     ['Steve Marchese', 'Chief Production Officer & Executive Producer'],
+    ['Emma Larson', 'Managing Director of Production & Experience Operations'],
+    ['Amy Chen', 'Designer'],
+    ['Cindy Alexander', 'Entrant Support'],
     ['Vanessa Azen', 'Senior Project Manager, Web & Digital'],
   ] as [string, string][],
 }

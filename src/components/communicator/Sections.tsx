@@ -160,65 +160,89 @@ export function ForwardSection() {
 }
 
 // ── 06 Closing ─────────────────────────────────────────────────────────────
-const CARD_STYLES = [
-  { className: 'comm-gradient text-black', arrow: 'bg-black text-white' },
-  { className: 'bg-[#E2FF23] text-black', arrow: 'bg-black text-[#E2FF23]' },
-  { className: 'bg-[#902666] text-white', arrow: 'bg-white text-[#902666]' },
-]
+// The other ways to engage are secondary to "Enter Now": quiet outlined
+// cards, so the gradient Enter Now button stays the one thing that stands out.
+const LINK_CARD =
+  'group flex items-center justify-between gap-6 rounded-2xl border border-white/15 bg-white/[0.04] p-5 transition-colors hover:border-white/50 hover:bg-white/[0.08]'
+const LINK_ARROW =
+  'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 text-white transition-transform group-hover:scale-110'
+
+function Arrow() {
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+}
 
 export function ClosingSection({ property, slug }: { property?: string; slug: string }) {
+  const [before, linked, after] = CLOSING.cta
+  const support = CLOSING.support
+  const enter = (label: string) => () => trackCtaClick(label, CLOSING.button.url, property, slug)
   return (
     <section id="closing" className="comm-section bg-[#161616] px-5 md:px-14">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
+      <div className="mx-auto max-w-6xl">
+        <SectionStart n="06" />
+        <Heading>{CLOSING.heading}</Heading>
+      </div>
+      <div className="mx-auto mt-8 grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
-          <SectionStart n="06" />
-          <Heading>{CLOSING.heading}</Heading>
-          <div className="mt-8 flex flex-col gap-5 text-[18px] leading-relaxed text-white/85">
+          <div className="flex flex-col gap-5 text-[18px] leading-relaxed text-white/85">
             {CLOSING.paragraphs.map((p, i) => <p key={i} className="m-0">{p}</p>)}
-            <p className="m-0">{CLOSING.cta} <strong className="whitespace-nowrap text-white">{CLOSING.ctaBold}</strong></p>
+            <p className="m-0">
+              {before}
+              <a href={CLOSING.button.url} target="_blank" rel="noopener noreferrer" onClick={enter('closing_enter_now_text')} className="font-semibold text-[#E2FF23] underline underline-offset-4 hover:text-white">{linked}</a>
+              {after} <strong className="whitespace-nowrap text-white">{CLOSING.ctaBold}</strong>
+            </p>
             <p className="m-0 font-bold text-white">{CLOSING.deadline}</p>
           </div>
           <a
             href={CLOSING.button.url}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackCtaClick('closing_enter_now', CLOSING.button.url, property, slug)}
-            className="comm-gradient comm-display mt-10 inline-flex items-center gap-3 rounded-full px-9 py-4 text-[15px] uppercase tracking-[0.06em] text-black transition-transform hover:scale-[1.03]"
+            onClick={enter('closing_enter_now')}
+            className="comm-gradient comm-display mt-10 inline-flex items-center gap-3 rounded-full px-11 py-5 text-[17px] uppercase tracking-[0.06em] text-black shadow-[0_10px_40px_rgba(233,73,77,0.35)] transition-transform hover:scale-[1.03]"
           >
             {CLOSING.button.label}
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
+            <Arrow />
           </a>
         </div>
 
-        <div className="flex flex-col gap-4 lg:pt-16">
-          {CLOSING.links.map((l, i) => {
-            const st = CARD_STYLES[i % CARD_STYLES.length]
-            return (
-              <a
-                key={l.url}
-                href={l.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackCtaClick(`closing_${l.title.toLowerCase().replace(/\W+/g, '_')}`, l.url, property, slug)}
-                className={`group flex items-center justify-between gap-6 rounded-2xl p-6 transition-transform hover:-translate-y-1 hover:rotate-[-0.5deg] ${st.className}`}
-              >
-                <span>
-                  <span className="comm-display block text-[19px] uppercase leading-tight">{l.title}</span>
-                  <span className="mt-2 block text-[14px] leading-snug opacity-80">{l.body}</span>
-                </span>
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-110 ${st.arrow}`}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M7 17L17 7M17 7H7M17 7V17" /></svg>
-                </span>
-              </a>
-            )
-          })}
+        <div className="flex flex-col gap-3">
+          {CLOSING.links.map((l) => (
+            <a
+              key={l.url}
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackCtaClick(`closing_${l.title.toLowerCase().replace(/\W+/g, '_')}`, l.url, property, slug)}
+              className={LINK_CARD}
+            >
+              <span>
+                <span className="comm-display block text-[16px] uppercase leading-tight text-white">{l.title}</span>
+                <span className="mt-1.5 block text-[14px] leading-snug text-white/65">{l.body}</span>
+              </span>
+              <span className={LINK_ARROW}><Arrow /></span>
+            </a>
+          ))}
+          <a
+            href={support.url}
+            onClick={() => trackCtaClick('closing_entrant_support', support.url, property, slug)}
+            className={LINK_CARD}
+          >
+            <span className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${base}${support.photo}`} alt={support.name} loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover object-top" />
+              <span>
+                <span className="comm-display block text-[16px] uppercase leading-tight text-white">{support.title}</span>
+                <span className="mt-1.5 block text-[14px] leading-snug text-white/65">{support.body}</span>
+              </span>
+            </span>
+            <span className={LINK_ARROW}><Arrow /></span>
+          </a>
         </div>
       </div>
 
-      <div className="mx-auto mt-16 grid max-w-6xl items-center gap-8 border-t border-white/10 pt-12 md:grid-cols-[1fr_auto] md:gap-14">
+      <div className="mx-auto mt-16 grid max-w-6xl items-center gap-8 rounded-3xl bg-white p-8 text-black md:grid-cols-[1fr_auto] md:gap-14 md:p-14">
         <div>
-          <h3 className="comm-display m-0 text-[clamp(26px,3.6vw,46px)] uppercase leading-[1.02] text-white">{CLOSING.aboutHeading}</h3>
-          <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-white/80 md:text-[18px]">{CLOSING.about}</p>
+          <h3 className="comm-display m-0 text-[clamp(26px,3.6vw,46px)] uppercase leading-[1.02] text-black">{CLOSING.aboutHeading}</h3>
+          <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-black/75 md:text-[18px]">{CLOSING.about}</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${base}/communicator/statuette.png`} alt="The Communicator Awards statuette" loading="lazy" className="mx-auto h-64 w-auto md:h-80" />

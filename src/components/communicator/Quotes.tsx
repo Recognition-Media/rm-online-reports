@@ -30,8 +30,14 @@ export const HEADSHOTS: Record<string, string> = {
 
 // Photos where the face is small in the frame: zoom in on the face (x/y in %).
 const FOCUS: Record<string, { zoom: number; x: number; y: number }> = {
-  'LeNae Goolsby': { zoom: 2.3, x: 48, y: 18 },
+  'LeNae Goolsby': { zoom: 2.3, x: 48, y: 11 },
   'Rongrong Chen': { zoom: 1.9, x: 50, y: 34 },
+}
+
+// Tall photos where the face sits low in the circle: show a lower slice (y in %, 0 = top).
+const SHIFT: Record<string, number> = {
+  'Paul J Toth': 34,
+  'Dr. Nezar Al Rawi': 30,
 }
 
 const SIZES = { lg: 'h-24 w-24 md:h-28 md:w-28 text-[24px]', sm: 'h-12 w-12 text-[14px]' }
@@ -57,7 +63,9 @@ export function Headshot({ name, size = 'lg' }: { name: string; size?: keyof typ
         loading="lazy"
         onError={() => setFailed(true)}
         className="h-full w-full object-cover object-top"
-        style={focus ? { transform: `scale(${focus.zoom})`, transformOrigin: `${focus.x}% ${focus.y}%` } : undefined}
+        style={focus
+          ? { transform: `scale(${focus.zoom})`, transformOrigin: `${focus.x}% ${focus.y}%` }
+          : SHIFT[name] !== undefined ? { objectPosition: `50% ${SHIFT[name]}%` } : undefined}
       />
     </span>
   )

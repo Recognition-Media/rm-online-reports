@@ -70,13 +70,15 @@ export function ConfidenceMeter({ items, ends }: { items: Count[]; ends: [string
     }
   }
   return (
-    <div>
+    // whileInView sits on the wrapper div: Safari on iPhone never reports SVG
+    // shapes entering the screen, so watching each slice left them invisible.
+    <motion.div initial="hidden" whileInView="shown" viewport={{ once: true }}>
       <svg viewBox="0 0 360 204" className="mx-auto h-auto w-full max-w-[420px]" role="img" aria-label={items.map((it, i) => `${it.label}: ${p[i]}%`).join(', ')}>
         {items.map((it, i) => {
           const s = seg(i)
           return (
             <g key={it.label}>
-              <motion.path d={s.d} fill={SCALE[i]} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.1 }} />
+              <motion.path d={s.d} fill={SCALE[i]} variants={{ hidden: { opacity: 0 }, shown: { opacity: 1 } }} transition={{ duration: 0.4, delay: i * 0.1 }} />
               <text x={s.lx} y={s.ly} textAnchor="middle" fontSize="14" fontWeight="700" fill="#000">{p[i]}%</text>
               <text x={s.nx} y={s.ny} textAnchor="middle" fontSize="11" fill="rgba(0,0,0,0.55)">{it.label}</text>
             </g>
@@ -87,7 +89,7 @@ export function ConfidenceMeter({ items, ends }: { items: Count[]; ends: [string
         <span>{ends[0]}</span>
         <span>{ends[1]}</span>
       </div>
-    </div>
+    </motion.div>
   )
 }
 
