@@ -87,7 +87,7 @@ export function ReportView({ report }: { report: Report }) {
 
       <AnimatePresence>
         {showGate && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+          <motion.div className="comm-gate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
             <SignupGate report={report} onComplete={handleSignupComplete} />
           </motion.div>
         )}
