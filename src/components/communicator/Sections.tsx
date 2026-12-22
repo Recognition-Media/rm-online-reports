@@ -16,8 +16,8 @@ import { SectionStart } from './SectionStart'
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
-function Heading({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
-  return <h2 className={`comm-display m-0 max-w-4xl text-[clamp(30px,5vw,72px)] uppercase leading-[0.95] ${dark ? 'text-black' : 'text-white'}`}>{children}</h2>
+function Heading({ children, dark = false, wide = false }: { children: ReactNode; dark?: boolean; wide?: boolean }) {
+  return <h2 className={`comm-display m-0 ${wide ? 'max-w-none' : 'max-w-4xl'} text-[clamp(30px,5vw,72px)] uppercase leading-[0.95] ${dark ? 'text-black' : 'text-white'}`}>{children}</h2>
 }
 
 function ChartCard({ question, note, light = false, className = '', children }: { question: string; note?: string; light?: boolean; className?: string; children: ReactNode }) {
@@ -179,7 +179,7 @@ export function ClosingSection({ property, slug }: { property?: string; slug: st
     <section id="closing" className="comm-section bg-[#161616] px-5 md:px-14">
       <div className="mx-auto max-w-6xl">
         <SectionStart n="06" />
-        <Heading>{CLOSING.heading}</Heading>
+        <Heading wide>{CLOSING.heading}</Heading>
       </div>
       <div className="mx-auto mt-8 grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
         <div>
